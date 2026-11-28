@@ -1,11 +1,17 @@
 {
-  "periodCount": 27,
-  "archiveCount": 27,
+  "periodCount": 28,
+  "archiveCount": 28,
   "reflectionOnly": [],
-  "incompleteReports": [],
-  "latest": "11.16-11.20",
-  "totalChange": -20479.21,
-  "latestDrawdown": -72.73822764542595,
+  "incompleteReports": [
+    {
+      "folder": "2026-11-23_2026-11-27",
+      "date": "2026-11-27",
+      "reason": "11/27部分交割缺失；期末截图日期按本周材料暂归11/27，采集时点及出入金待确认。"
+    }
+  ],
+  "latest": "11.23-11.27",
+  "totalChange": -19324.58,
+  "latestDrawdown": -69.01697467351254,
   "maxDrawdown": -72.73822764542595,
   "weeks": [
     {
@@ -432,6 +438,26 @@
       "conditional": false,
       "weekPct": -15.279358033396365,
       "drawdown": -72.73822764542595
+    },
+    {
+      "label": "11.23-11.27",
+      "href": "../2026-11-23_2026-11-27/",
+      "pnl": 1154.63,
+      "equity": 9613.41,
+      "equityLabel": "9,613.41",
+      "provisional": true,
+      "coveredThrough": "2026-11-27",
+      "equityStatus": "11/27截图暂归（待核时点）",
+      "equityNote": "以11/20已核权益8458.78与本次资产9613.41计算；假设无出入金。日收益截图+200不作为含费已核日收益；未知日不填0。",
+      "avgPosition": null,
+      "bestDay": "待核",
+      "worstDay": "待核",
+      "estimatedWeekPct": 13.650077197893786,
+      "rateBasis": "截至11-27区间收益",
+      "source": "../2026-11-23_2026-11-27/data/summary.json",
+      "conditional": false,
+      "weekPct": 13.650077197893786,
+      "drawdown": -69.01697467351254
     }
   ]
 }
