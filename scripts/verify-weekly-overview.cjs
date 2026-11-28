@@ -5,7 +5,7 @@ const weeks=data.weeks,latest=weeks.find(w=>w.label==='11.02-11.06'),recent=JSON
 assert.equal(data.archiveCount,28);assert.equal(data.reflectionOnly.length,0);
 assert.equal(weeks.length,28);assert.equal(new Set(weeks.map(w=>w.href)).size,weeks.length);
 assert.deepEqual(data.incompleteReports.map(r=>r.folder),['2026-11-23_2026-11-27']);
-assert.equal(weeks.at(-1).provisional,true);assert.equal(weeks.at(-1).pnl,1154.63);assert.equal(weeks.at(-1).equity,9613.41);assert.equal(weeks.at(-1).avgPosition,null);assert.equal(weeks.at(-1).bestDay,'待核');
+assert.equal(weeks.at(-1).provisional,true);assert.equal(weeks.at(-1).pnl,1154.63);assert.equal(weeks.at(-1).equity,9613.41);assert.equal(weeks.at(-1).avgPosition.toFixed(2),'54.75');assert(weeks.at(-1).bestDay.includes('11-24'));
 assert.equal(weeks.find(w=>w.label==='10.19-10.23').pnl,-636);
 assert.equal(latest.label,'11.02-11.06');assert.equal(latest.pnl,-1480.39);assert.equal(latest.equity,10319.97);assert.equal(weeks.find(w=>w.label==='10.26-10.30').equity,recent.endingEquity);
 assert.equal(latest.avgPosition.toFixed(2),'10.08');assert(!latest.conditional);
