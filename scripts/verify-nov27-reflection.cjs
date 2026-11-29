@@ -1,0 +1,32 @@
+const fs = require('fs');
+const path = require('path');
+const assert = require('assert/strict');
+const root = path.resolve(__dirname, '..');
+const read = f => fs.readFileSync(path.join(root, f), 'utf8');
+const page = read('2026-11-23_2026-11-27/index.html');
+const summary = JSON.parse(read('2026-11-23_2026-11-27/data/summary.json'));
+for (const id of ['huadong-comparison','second-review','weekly-reflection']) {
+  assert.equal((page.match(new RegExp(`id="${id}"`, 'g')) || []).length, 1);
+  assert(page.includes(`href="#${id}"`));
+}
+const comparison = page.slice(page.indexOf('id="huadong-comparison"'), page.indexOf('id="second-review"'));
+for (const text of ['天时','题材与地位','买点','卖点','仓位与风控','95.76%','69.66%','−6.65%','待核','本人判断','-862.05','323.86']) assert(comparison.includes(text), text);
+const weights = [...page.matchAll(/mode-priority-label[^>]*>[^<]+<b>(\d+)%<\/b>/g)].map(m => +m[1]);
+assert.deepEqual(weights, [50,30,15,5]);
+assert(!page.includes('主模式与次模式为8:2'));
+for (const text of ['月初权益','达到15%','本月剩余时间停开新仓','只更新本周复盘','五至六成例外','条件另补','市价单写成成交保证','随手','−5.50%','圣剑','待确认','两至三个交易日']) assert(page.includes(text), text);
+assert(!page.includes('买卖动机待本人补充'));
+assert(!page.includes('二次反思待补'));
+assert.equal(summary.partialAccount.pnl, 1154.63);
+assert.deepEqual(summary.partialAccount.days.map(d=>d.pnl), [67.99,470.49,53.02,173.97,389.16]);
+assert.equal(summary.partialAccount.endingEquity, 9613.41);
+assert.equal(summary.reflection.scope, 'weekly-only');
+assert.equal(summary.reflection.monthlyStop.thresholdPct, -15);
+assert.equal(summary.reflection.monthlyAudit.newEntryBudget, 0);
+assert.equal(summary.reflection.monthlyAudit.flowStatus, 'user-confirmed-none');
+assert.equal(summary.reflection.monthlyAudit.returnPct.toFixed(2), '-18.53');
+assert(page.includes('11/30新增开仓预算0'));
+assert.deepEqual(summary.reflection.modeWeights, weights);
+const old = JSON.parse(read('2026-11-16_2026-11-20/data/summary.json'));
+assert.equal(old.closed.find(r=>r.code==='002685').pnl, -862.05);
+console.log('PASS: five-dimension comparison, source boundaries, new weekly-only rules, trade motives and unchanged PnL');

@@ -1,7 +1,7 @@
 {
   "date": "2026-11-27",
   "status": "partial-trades",
-  "reason": "本人确认按周五持仓计算账户盈亏；账户日表已核算，部分逐笔执行字段仍未展示，二次反思待补。",
+  "reason": "账户结果按周五持仓核算；本人二次反思已补，华东两轮对比已建立；部分逐笔执行字段及12元核算差异待核。",
   "tradeCount": 11,
   "closed": [
     [
@@ -152,5 +152,45 @@
         "basis": "本人确认按周五持仓及账户资产核算；逐笔执行字段不反推"
       }
     ]
+  },
+  "reflection": {
+    "updated": "2026-11-28",
+    "status": "user-reflection-added-evidence-pending",
+    "scope": "weekly-only",
+    "modeWeights": [
+      50,
+      30,
+      15,
+      5
+    ],
+    "monthlyStop": {
+      "basis": "month-opening-equity",
+      "thresholdPct": -15,
+      "latch": "remainder-of-month"
+    },
+    "secondaryPosition": {
+      "normalPct": [
+        10,
+        30
+      ],
+      "exceptionPct": [
+        50,
+        60
+      ],
+      "exceptionStatus": "user-confirmed-conditions-pending"
+    },
+    "monthlyAudit": {
+      "openingEquity": 11800.36,
+      "endingEquity": 9613.41,
+      "pnl": -2186.95,
+      "returnPct": -18.53290916548309,
+      "externalFlows": 0,
+      "flowStatus": "user-confirmed-none",
+      "openingBasis": "archived-close-estimate",
+      "ruleConfirmedOn": "2026-11-28",
+      "status": "hit",
+      "nextPlanDate": "2026-11-30",
+      "newEntryBudget": 0
+    }
   }
 }

@@ -38,5 +38,6 @@ hub=read('weekly-trading-review/index.html').replace(/最新一期2026\.11\.23�
 let home=read('index.html');const link=`<p id="nov27-latest"><a href="./${folder}/">11.23–11.27交割初稿：账户+1154.63元（+13.65%），周五按持仓核算，二次反思待补</a></p>`;home=home.replace(/<p id="nov27-latest">[\s\S]*?<\/p>/,'').replace('</main>',link+'</main>');write('index.html',home);
 for(const file of [folder+'/index.html','weekly-trading-review/index.html']){let s=read(file);s=s.replaceAll('周五明细、截图时点及出入金待核','周五按持仓核算；部分执行字段未展示，出入金假设与二次反思待补').replaceAll('缺周五成交；区间收益以无出入金为前提，期末截图时点待核。','周五按持仓核算+389.16元（+4.22%）；区间收益以无出入金为前提。').replaceAll('缺周五逐笔；不作为交割终稿。','账户结果已按周五持仓核算；逐笔执行字段不反推，二次反思待补。');if(file===folder+'/index.html')s=s.replace('>周度归档</a>','>周度归档</a> · <a href="#second-review">二次复盘：买卖点与仓位</a>');write(file,s)}
 require('./format-nov27-review.cjs')(root,summary);
+require('./finalize-nov27-reflection.cjs')(root,summary,{table,color});
 assert.equal(Math.round(days.reduce((s,d)=>s+d.pnl,0)*100),115463);assert.equal(fridayPnl,389.16);console.log({pnl,rate,closed:591.5,ending,fridayPnl,fridayRate});}
 main().catch(e=>{console.error(e);process.exitCode=1});
