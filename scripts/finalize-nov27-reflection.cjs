@@ -8,7 +8,7 @@ module.exports = function finalize(root, summary, helpers) {
   const lessons = JSON.parse(fs.readFileSync(path.join(root, folder, 'data/core-lessons.json'), 'utf8'));
   if (lessons.length < 3 || lessons.length > 6) throw Error('Weekly core lessons must contain 3 to 6 points');
   const esc = text => String(text).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
-  const core = `<section class="panel" id="core-lessons"><h2>本周六点核心心得</h2><p>先看执行质量，再看盈亏结果。以下将本周依据与下一次动作分开；待核事项不当成已证实规律。</p><ol class="weekly-core-lessons">${lessons.map(item => `<li><h3>${esc(item.title)}</h3><p><b>本周依据：</b>${esc(item.evidence)}</p><p><b>下次动作：</b>${esc(item.action)}</p></li>`).join('')}</ol></section>`;
+  const core = `<section class="panel" id="core-lessons"><h2>本周六点核心心得</h2><p>先看执行质量，再看盈亏结果。以下将核心要领、本周依据与下一次动作分开；待核事项不当成已证实规律。</p><ol class="weekly-core-lessons">${lessons.map(item => `<li><h3>${esc(item.title)}</h3><p class="lesson-focus"><strong>核心要领：${esc(item.focus)}</strong></p><p><b>本周依据：</b>${esc(item.evidence)}</p><p><b>下次动作：</b>${esc(item.action)}</p></li>`).join('')}</ol></section>`;
   const reflection = require('./nov27-reflection.cjs')(helpers);
   const split = reflection.indexOf('<section class="panel" id="weekly-reflection">');
   html = html.replace('<section class="panel" id="second-review">', core + reflection.slice(0, split) + '<section class="panel" id="second-review">')
