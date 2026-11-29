@@ -9,7 +9,7 @@ module.exports = function finalize(root, summary, helpers) {
   const split = reflection.indexOf('<section class="panel" id="weekly-reflection">');
   html = html.replace('<section class="panel" id="second-review">', reflection.slice(0, split) + '<section class="panel" id="second-review">')
     .replace('<section class="panel" id="scope">', reflection.slice(split) + '<section class="panel" id="scope">')
-    .replace('<a href="#second-review">二次复盘：买卖点与仓位</a>', '<a href="#huadong-comparison">华东两轮：五维对比</a><a href="#second-review">逐笔买卖与仓位</a><a href="#weekly-reflection">二次反思与行动待办</a>');
+    .replace('<a href="#second-review">二次复盘：买卖点与仓位</a>', '<a href="#huadong-comparison">华东两轮：五维对比</a><a href="#second-review">逐笔买卖与仓位</a><a href="#weekly-reflection">二次反思与行动待办</a><a href="#style-plan">主导风格与极简预案</a>');
   // Update only this week's current checklist; historical weeks and other sites stay intact.
   const disciplineStart = html.indexOf('<section class="trading-discipline"');
   const disciplineEnd = html.indexOf('</section>\n</section>', disciplineStart) + '</section>'.length;
