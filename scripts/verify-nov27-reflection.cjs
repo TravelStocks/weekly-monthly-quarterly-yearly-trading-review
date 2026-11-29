@@ -5,6 +5,12 @@ const root = path.resolve(__dirname, '..');
 const read = f => fs.readFileSync(path.join(root, f), 'utf8');
 const page = read('2026-11-23_2026-11-27/index.html');
 const summary = JSON.parse(read('2026-11-23_2026-11-27/data/summary.json'));
+const lessons = JSON.parse(read('2026-11-23_2026-11-27/data/core-lessons.json'));
+assert.equal(lessons.length, 6);
+assert(lessons.every(item => item.title && item.evidence && item.action));
+assert.equal((page.match(/id="core-lessons"/g)||[]).length, 1);
+assert(page.includes('href="#core-lessons"'));
+assert(page.indexOf('id="core-lessons"') < page.indexOf('id="huadong-comparison"'));
 for (const id of ['huadong-comparison','second-review','weekly-reflection']) {
   assert.equal((page.match(new RegExp(`id="${id}"`, 'g')) || []).length, 1);
   assert(page.includes(`href="#${id}"`));

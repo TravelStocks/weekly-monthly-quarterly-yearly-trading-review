@@ -14,6 +14,7 @@ p{color:var(--muted);margin:10px 0}a{color:var(--blue)}
 .review-page .table-wrap{overflow-x:auto;max-width:100%;border:1px solid var(--line);border-radius:6px;margin:18px 0}.review-page table{border-collapse:collapse;width:100%;min-width:760px;font-size:13px}.review-page th,.review-page td{padding:12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}.review-page th{background:#f6f8fa;color:var(--muted);white-space:nowrap}.review-page tr:last-child td{border-bottom:0}.review-page td{font-variant-numeric:tabular-nums}
 .review-page .chart{overflow:auto;width:100%;background:#fff}.review-page .chart svg{width:100%;min-width:760px;display:block;height:auto}
 #huadong-comparison th:first-child,#huadong-comparison td:first-child{width:100px;min-width:100px}
+.weekly-core-lessons{padding-left:26px;margin:0}.weekly-core-lessons>li{padding:18px 0 16px 6px;border-top:1px solid var(--line)}.weekly-core-lessons>li::marker{font-weight:700;color:#2456c5}.weekly-core-lessons h3{font-size:20px;margin:0 0 8px}.weekly-core-lessons p{margin:6px 0}
 .review-page .evidence img{display:block;width:100%;max-width:650px;height:auto;margin:auto}
 .review-page #preflight{border-top:4px solid #a33325}.review-page #preflight>h2{font-size:36px;color:#7c241c}.review-page #preflight>ol{padding-left:28px}.review-page #preflight>ol>li{padding:14px 0;border-top:1px solid var(--line)}
 .review-page footer{padding:24px 32px;font-size:12px;color:var(--muted)}
