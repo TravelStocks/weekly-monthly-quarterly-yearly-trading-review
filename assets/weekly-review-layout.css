@@ -1,0 +1,22 @@
+:root{--ink:#1c2530;--muted:#607083;--line:#dce3e9;--blue:#2456c5}
+*{box-sizing:border-box}
+body{margin:0;background:#f4f6f8;color:var(--ink);font:15px/1.7 "Microsoft YaHei","PingFang SC",Arial,sans-serif;letter-spacing:0}
+h1,h2,h3{line-height:1.35;letter-spacing:0}
+h1{font-size:30px;margin:12px 0}h2{font-size:24px;margin:0 0 15px}h3{font-size:18px;margin:0 0 10px}
+p{color:var(--muted);margin:10px 0}a{color:var(--blue)}
+.review-shell{max-width:1460px;margin:auto;padding:22px;display:grid;grid-template-columns:210px minmax(0,1fr);gap:24px}
+.side{position:sticky;top:22px;align-self:start;padding:16px 0}.side h2{font-size:19px}.side a{display:block;padding:9px 10px;text-decoration:none;color:#526274;border-left:2px solid transparent}.side a:hover{background:#e8eef3;color:var(--ink);border-color:#b42318}
+.review-page{min-width:0;background:#fff}
+.review-page>.panel{margin:0;padding:30px 32px;border:0;border-bottom:1px solid var(--line);border-radius:0;box-shadow:none;background:#fff;min-width:0;scroll-margin-top:12px}
+.review-hero{padding:32px;display:grid;grid-template-columns:1fr 1fr;gap:24px;border-bottom:1px solid var(--line)}
+.eyebrow{font-size:12px;font-weight:700;color:#a33c30}.status{font-size:12px;color:#7c4b16}
+.numbers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;min-width:0}.numbers span{padding:8px;border-bottom:1px solid var(--line);font-size:12px;color:var(--muted);overflow-wrap:anywhere}.numbers b{display:block;font-size:18px;color:var(--ink);font-variant-numeric:tabular-nums}.numbers b.is-profit,.is-profit{color:#b42318}.numbers b.is-loss,.is-loss{color:#087f63}
+.review-page .table-wrap{overflow-x:auto;max-width:100%;border:1px solid var(--line);border-radius:6px;margin:18px 0}.review-page table{border-collapse:collapse;width:100%;min-width:760px;font-size:13px}.review-page th,.review-page td{padding:12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}.review-page th{background:#f6f8fa;color:var(--muted);white-space:nowrap}.review-page tr:last-child td{border-bottom:0}.review-page td{font-variant-numeric:tabular-nums}
+.review-page .chart{overflow:auto;width:100%;background:#fff}.review-page .chart svg{width:100%;min-width:760px;display:block;height:auto}
+.review-page .evidence img{display:block;width:100%;max-width:650px;height:auto;margin:auto}
+.review-page #preflight{border-top:4px solid #a33325}.review-page #preflight>h2{font-size:36px;color:#7c241c}.review-page #preflight>ol{padding-left:28px}.review-page #preflight>ol>li{padding:14px 0;border-top:1px solid var(--line)}
+.review-page footer{padding:24px 32px;font-size:12px;color:var(--muted)}
+a:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+@media(max-width:1050px){.review-shell{grid-template-columns:170px minmax(0,1fr);padding:16px;gap:16px}.review-hero{grid-template-columns:1fr}}
+@media(max-width:700px){.review-shell{display:block;padding:10px}.side{position:static;padding:8px 0 16px}.side h2{margin:0 0 5px}.side nav{display:flex;gap:3px;overflow-x:auto}.side nav a{white-space:nowrap;font-size:13px;min-height:44px}.side>a{display:inline-block}.review-hero,.review-page>.panel{padding:20px 16px}.review-hero{gap:18px}h1{font-size:28px}h2{font-size:21px}.review-page #preflight>h2{font-size:28px}.numbers{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.review-page footer{padding:20px 16px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
