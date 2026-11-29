@@ -22,7 +22,7 @@ for (const text of ['天时','题材与地位','买点','卖点','仓位与风�
 const weights = [...page.matchAll(/mode-priority-label[^>]*>[^<]+<b>(\d+)%<\/b>/g)].map(m => +m[1]);
 assert.deepEqual(weights, [50,30,15,5]);
 assert(!page.includes('主模式与次模式为8:2'));
-for (const text of ['月初权益','达到15%','本月剩余时间停开新仓','只更新本周复盘','五至六成例外','条件另补','市价单写成成交保证','随手','−5.50%','圣剑','待确认','两至三个交易日']) assert(page.includes(text), text);
+for (const text of ['月初权益','达到15%','不自动停止开仓','只更新本周复盘','五至六成例外','条件另补','市价单写成成交保证','随手','−5.50%','圣剑','待确认','两至三个交易日']) assert(page.includes(text), text);
 assert(!page.includes('买卖动机待本人补充'));
 assert(!page.includes('二次反思待补'));
 assert.equal(summary.partialAccount.pnl, 1154.63);
@@ -30,10 +30,21 @@ assert.deepEqual(summary.partialAccount.days.map(d=>d.pnl), [67.99,470.49,53.02,
 assert.equal(summary.partialAccount.endingEquity, 9613.41);
 assert.equal(summary.reflection.scope, 'weekly-only');
 assert.equal(summary.reflection.monthlyStop.thresholdPct, -15);
-assert.equal(summary.reflection.monthlyAudit.newEntryBudget, 0);
+assert.equal(summary.reflection.monthlyStop.autoStopOpening, false);
+assert.equal(summary.reflection.monthlyStop.autoZeroBudget, false);
+assert.equal(summary.reflection.monthlyAudit.newEntryBudget, null);
+assert.equal(summary.reflection.monthlyAudit.status, 'caution-alert');
 assert.equal(summary.reflection.monthlyAudit.flowStatus, 'user-confirmed-none');
 assert.equal(summary.reflection.monthlyAudit.returnPct.toFixed(2), '-18.53');
-assert(page.includes('11/30新增开仓预算0'));
+assert(!page.includes('11/30新增开仓预算0'));
+assert(page.includes('不自动停止开仓'));
+for (const file of ['2026-11-23_2026-11-27/index.html', 'weekly-trading-review/index.html', 'scripts/finalize-nov27-reflection.cjs', 'scripts/nov27-reflection.cjs']) {
+  const content = read(file);
+  for (const stale of ['月度停开仓已确认', '11/30新增预算仍为0', '11/30新增开仓预算0', '本月剩余时间停开新仓', '周月风控先行，触线时任何分支新增预算均为0', "latch:'remainder-of-month'"]) assert(!content.includes(stale), `${file}: ${stale}`);
+}
+assert.equal(summary.reflection.monthlyStop.revisedOn, '2026-11-29');
+assert.equal(summary.reflection.monthlyAudit.ruleRevisedOn, '2026-11-29');
+assert(lessons[1].action.includes('月亏15%本身只提高谨慎程度'));
 assert.deepEqual(summary.reflection.modeWeights, weights);
 assert.equal((page.match(/id="style-plan"/g) || []).length, 1);
 assert(page.includes('href="#style-plan"'));

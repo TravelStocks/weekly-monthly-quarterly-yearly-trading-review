@@ -26,9 +26,9 @@ module.exports = function finalize(root, summary, helpers) {
     .replace('仅确认地位的“补涨三板龙”列入主做，其余仍少做。', '仅确认地位的“补涨三板龙”列入主做；普通补涨本周收紧为暂不参与。')
     .replace('若做，仅限首日，最多两成仓；更严限仓和周风控优先。', '本周收紧为暂不参与；旧版首日两成例外不作为本周许可。')
     .replace('<li><strong>绕异动</strong></li>', '<li><strong>纯绕异动博弈</strong><span>本周暂不参与；持仓退出时核验异动风险不等于开仓做绕异动。</span></li>')
-    .replace('周亏按周初权益计算，达到5%，本周全部新增开仓预算为0。三份清单均不能豁免。', '周亏按周初权益达到5%，本周新增预算0；月亏按月初权益达到15%，本月新增预算0。触线后回升不解禁，三份清单均不能豁免。');
+    .replace('周亏按周初权益计算，达到5%，本周全部新增开仓预算为0。三份清单均不能豁免。', '周亏按周初权益达到5%，本周新增预算0；月亏按月初权益达到15%为谨慎警戒，不自动停止开仓，也不单凭月亏归零新增预算。周线触线回升不解禁，三份清单均不能豁免。');
   html = html.slice(0, disciplineStart) + discipline + html.slice(disciplineEnd);
-  html = html.replace('先问风控，再问心态，最后问买点与仓位。第一问触线，后两问不能推翻停止开仓。</p>', '先问风控，再问心态，最后问买点与仓位。第一问触线，后两问不能推翻停止开仓。</p><p data-monthly-risk-rule><b>11/28确认：月亏按月初权益计算，达到15%即停止当月剩余时间新增开仓，预算0；后续回升不解禁。出入金另核，月内触线记录待核。本次仅更新周复盘，不宣称已同步总手册。</b></p>')
+  html = html.replace('先问风控，再问心态，最后问买点与仓位。第一问触线，后两问不能推翻停止开仓。</p>', '先问风控，再问心态，最后问买点与仓位。第一问触线，后两问不能推翻停止开仓。</p><p data-monthly-risk-rule><b>11/29更正：月亏按月初权益达到15%为谨慎警戒，不自动停止当月开仓，也不单凭月亏把新增预算归零；是否开仓仍按天时、模式买点、仓位预算与其他独立风控执行。出入金另核，月内触线记录待核。本次仅更新周复盘，不宣称已同步总手册。</b></p>')
     .replace('本周买卖动机待本人补充，不根据上周亏损推断本周动机。', '操作理由已补：华东承接加仓、克来判断天时题材增强后加仓、长华计划外随手单；是否急于回本仍须本人直接回答，不根据上周亏损推断。')
     .replace('三轮收益来自已核买卖价差扣费；模式、题材与卖出动机待本人补充。', '三轮收益来自已核买卖价差扣费；本人模式与操作理由已补，买前证据和部分卖出触发仍待核。')
     .replace('亏损原因待补，不推测切换或跟风', '本人确认：计划外被动跟风随手单；退出触发待核')
@@ -37,7 +37,7 @@ module.exports = function finalize(root, summary, helpers) {
     .replace('总手册纪律不因本次初稿而更改。', '本次按本人确认只更新本周复盘；总手册及每日页面不改。新旧风控口径差异已在规则更新中注明。')
     .replace('Improve：用真实成交补齐环境、买点、仓位、卖点链条。Start：核对克来集中仓位形成过程及周五12元差异。', 'Improve：核对买前承接证据与仓位预算。Start：落实二次反思中的盘口、筹码、两至三日情景推演和未成交核验待办。');
   html = html.replaceAll('二次反思待补', '二次反思已补');
-  html = html.replace('月内触线记录待核。本次仅更新周复盘', '本人已确认11月无额外资金变动。按归档月初权益11,800.36元、11/27权益9,613.41元核算，月损益−2,186.95元、月收益率−18.53%，已触及新确认的15%停开仓线。11/30仍属11月，新增开仓预算统一为0；换周、后续回升或看好龙头不能解除月度限制。已有持仓按退出预案处理，不新增风险。月初权益沿用归档收盘估值；新规则11/28确认，不倒扣历史违规。本次仅更新周复盘');
+  html = html.replace('月内触线记录待核。本次仅更新周复盘，不宣称已同步总手册。', '本人已确认11月无额外资金变动。按归档月初权益11,800.36元、11/27权益9,613.41元核算，月损益−2,186.95元、月收益率−18.53%，已进入15%月亏谨慎警戒区。不能仅凭月亏把11/30新增开仓预算判为0，也不能据此判定可以开仓，仍须核对其他独立风控；已有持仓按退出预案处理。月初权益沿用归档收盘估值；月规则11/28确认、11/29更正，不倒扣历史违规。本次月度规则更正同步周复盘、交易手册与资料站。');
   html = html.replace('本周是否存在出入金、红利或其他现金变动；解释12元核算差异。', '本人已确认11月无额外资金变动；仍须核对证券分项盈亏与账户权益之间12元差异，不能强行归入现金流。')
     .replaceAll('收益以无额外出入金为前提', '本人已确认11月无额外资金变动')
     .replace('无额外出入金为核算前提。', '本人已确认11月无额外资金变动。');
@@ -48,12 +48,12 @@ module.exports = function finalize(root, summary, helpers) {
     let content = fs.readFileSync(target, 'utf8');
     // Only the newest week's text contains these phrases.
     content = content.replaceAll('二次反思待补', '二次反思已补').replaceAll('持仓核算 · 反思待补', '持仓核算 · 反思已补');
-    content = content.replaceAll('买卖点及仓位已列，部分执行字段待核、二次反思已补；收益以无额外出入金为前提。', '华东两轮对比、克来增仓理由与长华跟风错误已补。本人确认无额外资金变动；月累计−18.53%触及新定15%线，11/30新增开仓预算0。部分执行字段待核。');
+    content = content.replaceAll('买卖点及仓位已列，部分执行字段待核、二次反思已补；收益以无额外出入金为前提。', '华东两轮对比、克来增仓理由与长华跟风错误已补。本人确认无额外资金变动；月累计−18.53%进入15%谨慎警戒区，不自动停开仓；是否参与仍须核对其他独立风控。部分执行字段待核。');
     content = content.replaceAll('月累计−18.53%', '月累计<span class="is-loss">−18.53%</span>');
     fs.writeFileSync(target, content);
   }
   summary.reason = '账户结果按周五持仓核算；本人二次反思已补，华东两轮对比已建立；部分逐笔执行字段及12元核算差异待核。';
-  summary.reflection = {updated:'2026-11-28',status:'user-reflection-added-evidence-pending',scope:'weekly-only',modeWeights:[50,30,15,5],monthlyStop:{basis:'month-opening-equity',thresholdPct:-15,latch:'remainder-of-month'},secondaryPosition:{normalPct:[10,30],exceptionPct:[50,60],exceptionStatus:'user-confirmed-conditions-pending'}};
-  summary.reflection.monthlyAudit = {openingEquity:11800.36,endingEquity:9613.41,pnl:-2186.95,returnPct:(9613.41/11800.36-1)*100,externalFlows:0,flowStatus:'user-confirmed-none',openingBasis:'archived-close-estimate',ruleConfirmedOn:'2026-11-28',status:'hit',nextPlanDate:'2026-11-30',newEntryBudget:0};
+  summary.reflection = {updated:'2026-11-28',status:'user-reflection-added-evidence-pending',scope:'weekly-only',modeWeights:[50,30,15,5],monthlyStop:{basis:'month-opening-equity',thresholdPct:-15,latch:'none-alert-only',autoStopOpening:false,autoZeroBudget:false,revisedOn:'2026-11-29',scope:'global-monthly-rule-only'},secondaryPosition:{normalPct:[10,30],exceptionPct:[50,60],exceptionStatus:'user-confirmed-conditions-pending'}};
+  summary.reflection.monthlyAudit = {openingEquity:11800.36,endingEquity:9613.41,pnl:-2186.95,returnPct:(9613.41/11800.36-1)*100,externalFlows:0,flowStatus:'user-confirmed-none',openingBasis:'archived-close-estimate',ruleConfirmedOn:'2026-11-28',ruleRevisedOn:'2026-11-29',status:'caution-alert',nextPlanDate:'2026-11-30',newEntryBudget:null};
   fs.writeFileSync(path.join(root, folder, 'data/summary.json'), JSON.stringify(summary, null, 2));
 };

@@ -166,7 +166,11 @@
     "monthlyStop": {
       "basis": "month-opening-equity",
       "thresholdPct": -15,
-      "latch": "remainder-of-month"
+      "latch": "none-alert-only",
+      "autoStopOpening": false,
+      "autoZeroBudget": false,
+      "revisedOn": "2026-11-29",
+      "scope": "global-monthly-rule-only"
     },
     "secondaryPosition": {
       "normalPct": [
@@ -188,9 +192,10 @@
       "flowStatus": "user-confirmed-none",
       "openingBasis": "archived-close-estimate",
       "ruleConfirmedOn": "2026-11-28",
-      "status": "hit",
+      "ruleRevisedOn": "2026-11-29",
+      "status": "caution-alert",
       "nextPlanDate": "2026-11-30",
-      "newEntryBudget": 0
+      "newEntryBudget": null
     }
   }
 }
