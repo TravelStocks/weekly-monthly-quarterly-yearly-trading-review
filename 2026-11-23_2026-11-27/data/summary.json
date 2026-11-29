@@ -196,6 +196,27 @@
       "status": "caution-alert",
       "nextPlanDate": "2026-11-30",
       "newEntryBudget": null
+    },
+    "weeklyRisk": {
+      "version": "2026-11-29",
+      "basis": "weekly-unit-nav-high",
+      "thresholdPct": 5,
+      "includeOpeningNav": true,
+      "netOfFees": true,
+      "excludeExternalFlows": true,
+      "blocks": [
+        "routine-new-entry",
+        "unplanned-new-entry"
+      ],
+      "exception": {
+        "type": "predefined-premarket-ice-point-thaw",
+        "maxAggregatePositionPct": 20,
+        "requiresEvidence": true
+      },
+      "stricterRiskFirst": true,
+      "scope": "global-weekly-rule",
+      "status": "pending-intraday-nav-evidence",
+      "newEntryBudget": null
     }
   }
 }

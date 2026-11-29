@@ -13,7 +13,7 @@ assert.equal(cash,998432);assert.equal((read(prev+'/index.html').match(/class="f
 const hub=read('weekly-trading-review/index.html');
 assert.equal((hub.match(/class="week-card(?: latest-link)?" href="\.\.\/2026-11-16_2026-11-20\//g)||[]).length,1);
 assert.equal((hub.match(/class="week-card(?: latest-link)?" href="\.\.\/2026-11-09_2026-11-13\//g)||[]).length,1);
-const overview=json('weekly-trading-review/overview-data.json'),point=overview.weeks.at(-1);
+const overview=json('weekly-trading-review/overview-data.json'),point=overview.weeks.find(w=>w.href===`../${folder}/`);
 assert(!point.provisional);assert.equal(point.pnl,a.pnl);assert.equal(point.equity,a.endingEquity);
 assert(point.bestDay.includes('11-18'));assert(point.worstDay.includes('11-17'));
 const svg=hub.match(/<svg class="weekly-chart"[\s\S]*?<\/svg>/)[0];
@@ -22,10 +22,10 @@ console.log('Final week, four backfilled sells, two charts, balances and overvie
 assert(html.includes('id="trade-analysis"'));
 assert(html.includes('<main class="page"><section class="panel" id="preflight">'));
 assert.equal((html.match(/class="preflight-list"/g)||[]).length,1);
-for(const text of ['本周累计亏损有没有达到5%？','我现在是不是急着回本，才想买得更早、买得更重？','现在的天时和题材，是否真正支持这个买点及仓位？'])assert(html.includes(text),text);
+for(const text of ['当周单位净值高点回撤是否达到5%？','我现在是不是急着回本，才想买得更早、买得更重？','现在的天时和题材，是否真正支持这个买点及仓位？'])assert(html.includes(text),text);
 for(const text of ['急于扳回亏损','启动时题材最强','不及预期','如果这周没有亏损'])assert(html.includes(text),text);
 assert(!html.includes('不推断急于回本等未表达的心理动机'));
-for(const text of ['周亏损已经超过5%，还近满仓开新仓','95.76%','96.45%','164.27','38.40%','id="second-review"','14:56:47','8.58','整周亏损达到5%'])assert(html.includes(text),text);
+for(const text of ['周亏损已经超过5%，还近满仓开新仓','95.76%','96.45%','164.27','38.40%','id="second-review"','14:56:47','8.58',require('./weekly-risk-rule.cjs').summary])assert(html.includes(text),text);
 for(const doc of [html,hub]){
  assert(doc.includes('<b class="is-loss">-1,525.54</b>'));
  assert(doc.includes('<b class="is-loss">-15.28%</b>'));

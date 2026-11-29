@@ -22,7 +22,7 @@ for (const text of ['天时','题材与地位','买点','卖点','仓位与风�
 const weights = [...page.matchAll(/mode-priority-label[^>]*>[^<]+<b>(\d+)%<\/b>/g)].map(m => +m[1]);
 assert.deepEqual(weights, [50,30,15,5]);
 assert(!page.includes('主模式与次模式为8:2'));
-for (const text of ['月初权益','达到15%','不自动停止开仓','只更新本周复盘','五至六成例外','条件另补','市价单写成成交保证','随手','−5.50%','圣剑','待确认','两至三个交易日']) assert(page.includes(text), text);
+for (const text of ['月初权益','达到15%','不自动停止开仓','11/29按本人最新确认','五至六成例外','条件另补','市价单写成成交保证','随手','−5.50%','圣剑','待确认','两至三个交易日']) assert(page.includes(text), text);
 assert(!page.includes('买卖动机待本人补充'));
 assert(!page.includes('二次反思待补'));
 assert.equal(summary.partialAccount.pnl, 1154.63);
@@ -48,7 +48,7 @@ assert(lessons[1].action.includes('月亏15%本身只提高谨慎程度'));
 assert.deepEqual(summary.reflection.modeWeights, weights);
 assert.equal((page.match(/id="style-plan"/g) || []).length, 1);
 assert(page.includes('href="#style-plan"'));
-for (const text of ['市场主导风格','五行预案','第三方截图没有直接点名588170','日期与星期不一致','信号先后','任何分支新增预算均为0']) assert(page.includes(text), text);
+for (const text of ['市场主导风格','五行预案','第三方截图没有直接点名588170','日期与星期不一致','信号先后','其他更严停开仓条件触发时，各分支新增预算均为0']) assert(page.includes(text), text);
 assert(fs.existsSync(path.join(root, '2026-11-23_2026-11-27/assets/style-conditional-plan.png')));
 const old = JSON.parse(read('2026-11-16_2026-11-20/data/summary.json'));
 assert.equal(old.closed.find(r=>r.code==='002685').pnl, -862.05);
