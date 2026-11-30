@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="2026-04-20 至 2026-11-27 全量交割模式审计台：区分三主模式意图与执行达标，保留未知分母与待补缺口，按轮次核查逐笔与证据来源。">
+  <title>全量交割模式审计台 · 2026.04.20–11.27</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./audit.css">
+  <script src="./audit.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">跳到主要内容</a>
+  <div class="shell">
+    <nav class="top-nav" aria-label="复盘导航">
+      <a class="nav-home" href="../index.html">← 复盘总览</a>
+      <a href="../large-loss-review/">大亏损总结</a>
+      <a href="../large-profit-review/">大利润总结</a>
+      <a href="#phases-section">阶段统计</a>
+      <a href="#rounds-section">全量轮次</a>
+      <a href="#audit-meta-section">口径与缺口</a>
+    </nav>
+
+    <main id="main">
+      <header class="masthead">
+        <div class="masthead-main">
+          <p class="eyebrow">MODE CONCENTRATION &amp; EXECUTION AUDIT · 全量交割模式审计台</p>
+          <h1>4/20 至今全量交割模式审计</h1>
+          <p class="lead">覆盖 <strong>2026-04-20 至 2026-11-27</strong> 全部已归档交割与持仓快照，不只筛选赢家或输家。核心区分两件事：<strong>有没有往三主模式集中（意图）</strong>，以及<strong>入场、退出与仓位是否达标（执行）</strong>。</p>
+          <div class="boundary-strip" role="note" aria-label="关键时间与口径边界">
+            <span><strong>逐笔截止：</strong><b id="hdr-fills-through">2026-11-26</b></span>
+            <span><strong>持仓快照：</strong><b id="hdr-snapshot-through">2026-11-27</b></span>
+            <span class="boundary-alert"><strong>11/30 边界：</strong>2026-11-30 尚无交割，不代表当天没有交易，不外推至当日</span>
+          </div>
+        </div>
+        <aside class="masthead-rules" aria-label="核心审计原则">
+          <div class="rule-title">四条硬口径</div>
+          <ul>
+            <li><strong>意图 ≠ 合规 ≠ 胜率：</strong>阶段表中的三主模式占比仅反映操作意图，不等同于胜率或完全合规率。</li>
+            <li><strong>未知分母不可丢：</strong>缺少盘前计划与盘口证据的轮次保留在分母中标为“待核”，绝不剔除抬高纯度。</li>
+            <li><strong>盈亏与对错解耦：</strong>红赚绿亏仅展示真实结果，每轮绝不因赚钱标“正确”，也不因正常止损标“错误”。</li>
+            <li><strong>结构单列：</strong>4/20 前开仓跨入轮次单列标识；ETF 独立分组，不混入个股纯度分母。</li>
+          </ul>
+        </aside>
+      </header>
+
+      <section id="load-state" class="state-box" role="status" aria-live="polite">
+        <p>正在加载全量交割审计数据（<code>./data.json</code>）…</p>
+      </section>
+
+      <div id="app" hidden>
+        <section id="kpi-strip" class="kpi-grid" aria-label="全量口径概览"></section>
+
+        <section id="conclusions-section" class="panel" hidden aria-labelledby="conclusions-title">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">00 / SYNTHESIS &amp; PROGRESS</p>
+              <h2 id="conclusions-title">阶段研究结论与专注度评估</h2>
+            </div>
+            <span class="badge-pill">基于已核全量样本</span>
+          </div>
+          <div id="conclusions-list" class="conclusions-grid"></div>
+        </section>
+
+        <section id="phases-section" class="panel" aria-labelledby="phases-title">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">01 / PHASE PROGRESSION</p>
+              <h2 id="phases-title">分阶段专注度与执行判定表</h2>
+            </div>
+            <span class="badge-pill" id="phases-scope-pill">4/20 后新开个股轮次（不含跨入与 ETF）</span>
+          </div>
+          <p class="section-note">
+            “已证三主意图占比”以该阶段<strong>全部个股轮次（含待核未知）</strong>为分母，仅反映有据可查的三主模式意图集中度，<strong>不是胜率，也不是完全合规率</strong>；“部分执行有依据”代表存在已核复盘/规则支持，<strong>不等于全流程合规</strong>。
+          </p>
+
+          <div class="phase-charts" aria-label="基于真实成交轮次的阶段分布图">
+            <div class="chart-card">
+              <div class="chart-head">
+                <h3>各阶段模式意图构成（真实轮次分布 · 含未知分母）</h3>
+                <div class="legend" aria-label="模式图例">
+                  <span><i class="sw sw-main-rise"></i>主升二阶段</span>
+                  <span><i class="sw sw-main-wave2"></i>龙头二波</span>
+                  <span><i class="sw sw-main-cluster"></i>抱团龙</span>
+                  <span><i class="sw sw-aux"></i>辅助补涨</span>
+                  <span><i class="sw sw-outside"></i>模式外</span>
+                  <span><i class="sw sw-pending"></i>待核(未知)</span>
+                </div>
+              </div>
+              <div id="chart-mode-dist" class="stacked-bars"></div>
+            </div>
+
+            <div class="chart-card">
+              <div class="chart-head">
+                <h3>各阶段执行判定构成（独立于模式意图与盈亏）</h3>
+                <div class="legend" aria-label="执行判定图例">
+                  <span><i class="sw sw-supported"></i>部分执行有依据(非全合规)</span>
+                  <span><i class="sw sw-deviation"></i>偏离/违纪</span>
+                  <span><i class="sw sw-pending"></i>执行待核</span>
+                </div>
+              </div>
+              <div id="chart-verdict-dist" class="stacked-bars"></div>
+            </div>
+          </div>
+
+          <div class="table-scroll" tabindex="0" aria-label="阶段统计明细表">
+            <table class="audit-table" id="phases-table">
+              <thead>
+                <tr>
+                  <th>阶段区间</th>
+                  <th class="num">个股轮次<br><small>(全分母)</small></th>
+                  <th class="num">逐笔数</th>
+                  <th class="num">涉及股数</th>
+                  <th class="num">买入日均/峰值<br><small>(只/天)</small></th>
+                  <th class="num">主升二阶段</th>
+                  <th class="num">龙头二波</th>
+                  <th class="num">抱团龙</th>
+                  <th class="num">已证三主意图<br><small>(非胜率/非合规)</small></th>
+                  <th class="num">辅助补涨</th>
+                  <th class="num">模式外</th>
+                  <th class="num">待核<br><small>(未知分母)</small></th>
+                  <th class="num">部分有依据<br><small>(非全合规)</small></th>
+                  <th class="num">偏离</th>
+                  <th class="num">执行待核</th>
+                </tr>
+              </thead>
+              <tbody id="phases-tbody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="rounds-section" class="panel" aria-labelledby="rounds-title">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">02 / ALL ROUNDS LEDGER</p>
+              <h2 id="rounds-title">全量轮次逐轮核查</h2>
+            </div>
+            <span id="filter-status-pill" class="badge-pill" role="status" aria-live="polite"></span>
+          </div>
+
+          <div class="filter-bar" role="region" aria-label="筛选全量交割轮次">
+            <label>
+              <span>标的范围</span>
+              <select id="f-instrument">
+                <option value="all">全部标的（个股 + ETF）</option>
+                <option value="stock">仅个股</option>
+                <option value="etf">仅 ETF</option>
+                <option value="carryIn">仅 4/20 前开仓跨入</option>
+                <option value="missingFills">仅 11/27 缺逐笔/快照</option>
+              </select>
+            </label>
+            <label>
+              <span>月份</span>
+              <select id="f-month">
+                <option value="all">全部月份</option>
+              </select>
+            </label>
+            <label>
+              <span>模式意图</span>
+              <select id="f-mode">
+                <option value="all">全部模式</option>
+                <option value="main-all">三主模式合计</option>
+                <option value="main-rise">主升二阶段连板龙</option>
+                <option value="main-wave2">龙头二波</option>
+                <option value="main-cluster">抱团龙</option>
+                <option value="aux-catchup">辅助 · 补涨/次主</option>
+                <option value="aux-etf">辅助 · ETF</option>
+                <option value="outside">模式外</option>
+                <option value="pending">模式待核（未知）</option>
+              </select>
+            </label>
+            <label>
+              <span>执行判定</span>
+              <select id="f-verdict">
+                <option value="all">全部结论</option>
+                <option value="supported">部分执行有依据（非全合规）</option>
+                <option value="deviation">偏离模式 / 执行失误</option>
+                <option value="pending">执行待核</option>
+                <option value="auxiliary">辅助标的（ETF）</option>
+              </select>
+            </label>
+            <label>
+              <span>排序方式</span>
+              <select id="f-sort">
+                <option value="date-desc">最新交易优先</option>
+                <option value="date-asc">最早交易优先</option>
+                <option value="rate-desc">收益率由高到低</option>
+                <option value="rate-asc">收益率由低到高</option>
+              </select>
+            </label>
+            <label class="search-field">
+              <span>搜索名称或代码</span>
+              <input id="f-search" type="search" placeholder="例如：神剑股份 / 002361 / 588170" autocomplete="off">
+            </label>
+            <div class="filter-actions">
+              <button id="btn-reset" type="button">↺ 重置筛选</button>
+              <button id="btn-toggle-all" type="button" aria-pressed="false">▾ 展开当前全部</button>
+            </div>
+          </div>
+
+          <div id="filtered-summary" class="sub-summary" aria-live="polite"></div>
+          <div id="rounds-list" class="rounds-list"></div>
+        </section>
+
+        <section id="audit-meta-section" class="panel" aria-labelledby="audit-meta-title">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">03 / DATA LINEAGE &amp; KNOWN GAPS</p>
+              <h2 id="audit-meta-title">统计口径、数据边界与已知缺口</h2>
+            </div>
+            <span class="badge-pill" id="meta-updated-pill"></span>
+          </div>
+          <div class="meta-grid">
+            <div class="meta-block">
+              <h3>范围与分轮规则</h3>
+              <p id="meta-scope"></p>
+              <p id="meta-round-rule"></p>
+            </div>
+            <div class="meta-block">
+              <h3>已知缺口与待核事项</h3>
+              <ul id="meta-missing-list" class="dense-list"></ul>
+            </div>
+            <div class="meta-block">
+              <h3>数据校验记录</h3>
+              <ul id="meta-checks-list" class="dense-list"></ul>
+            </div>
+            <div class="meta-block">
+              <h3>分类口径说明</h3>
+              <dl class="enum-dl">
+                <dt>三主模式（操作意图）</dt>
+                <dd><strong>主升二阶段连板龙</strong> · <strong>龙头二波</strong> · <strong>抱团龙</strong></dd>
+                <dt>非三主 / 未知分母</dt>
+                <dd><strong>辅助 · 补涨/次主</strong> · <strong>辅助 · ETF</strong> · <strong>模式外</strong> · <strong>模式待核（证据不足，保留在分母）</strong></dd>
+                <dt>执行判定（与盈亏独立）</dt>
+                <dd><strong>部分执行有依据（非全合规）</strong> · <strong>偏离模式 / 执行失误</strong> · <strong>执行待核</strong> · <strong>辅助标的（ETF）</strong></dd>
+              </dl>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <p>全量交割模式审计台 · 仅基于仓内已归档交割与复盘文本，不虚构行情或未提供逐笔 · A股习惯：红赚绿亏，结果与执行合规分开评估</p>
+    </footer>
+  </div>
+</body>
+</html>

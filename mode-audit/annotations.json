@@ -1,0 +1,1521 @@
+{
+  "001258|2026-07-28": {
+    "mode": "outside",
+    "verdict": "deviation",
+    "evidenceLevel": "已归档本人归因/复盘证据；非独立盘口全核",
+    "analysis": "按本人最新反思，主因归为监管反核节奏错误：只有监管首日上板确认后的参与窗口，次日必须退出，不在次日新开仓。本人认为首日盈亏比高但胜率低，错过窗口再参与可能连续两天大亏。7月28日分11笔买入1,100股，29日全部卖出，计同一轮；卖出本身不另判为新错误。 本次只据已确认原因评估；不因亏损本身判错。",
+    "entry": "入场偏离：监管第一天反核必须上板才是机会，只有第一天能参与而且第二天必须出来",
+    "evidence": [
+      {
+        "source": "large-loss-review/index.html#regulatory-timing-review",
+        "quote": "监管第一天反核必须上板才是机会，只有第一天能参与而且第二天必须出来"
+      }
+    ]
+  },
+  "603131|2026-11-02": {
+    "mode": "aux-catchup",
+    "verdict": "deviation",
+    "evidenceLevel": "已归档本人归因/复盘证据；非独立盘口全核",
+    "analysis": "按本人最新反思，上海沪工这轮主要错在补涨龙的参与高度：补涨龙只能在三板做。补涨高度有限，题材走弱时更容易快速下跌；更高位置入场可能连续两天承受亏损。盈亏比、胜率偏低是本人的模式判断，不是本页统计结论。11月2日买入、3日卖出计同一轮，卖出本身不另判为新错误。 本次只据已确认原因评估；不因亏损本身判错。",
+    "entry": "入场偏离：补涨龙只能在三板做",
+    "evidence": [
+      {
+        "source": "large-loss-review/index.html#catch-up-height-review",
+        "quote": "补涨龙只能在三板做"
+      }
+    ]
+  },
+  "002313|2026-11-12": {
+    "mode": "outside",
+    "verdict": "deviation",
+    "evidenceLevel": "已归档本人归因/复盘证据；非独立盘口全核",
+    "analysis": "周四新开日海智能属于切换，不与浙文影业原抱团仓加仓混同。周五清仓无新增是本人认可的处理，不把卖出再算一次错误。 本次只据已确认原因评估；不因亏损本身判错。",
+    "entry": "入场偏离：周四我判断抱团开始瓦解，却新开日海智能做切换",
+    "evidence": [
+      {
+        "source": "2026-11-09_2026-11-13/index.html#second-review",
+        "quote": "周四我判断抱团开始瓦解，却新开日海智能做切换"
+      }
+    ]
+  },
+  "600721|2026-08-27": {
+    "mode": "main-wave2",
+    "verdict": "deviation",
+    "evidenceLevel": "已归档本人归因/复盘证据；非独立盘口全核",
+    "analysis": "这轮百花医药归为龙头二波买点错误。8月27日买入400股，28日又加仓100股，31日卖出500股。复盘纪律是等突破新高再买入，错过买点后放弃追加。 本次只据已确认原因评估；不因亏损本身判错。",
+    "entry": "入场偏离：8.28的百花医药是“龙头二波买点错误”。",
+    "evidence": [
+      {
+        "source": "large-loss-review/index.html#second-wave-entry-review",
+        "quote": "8.28的百花医药是“龙头二波买点错误”。"
+      }
+    ]
+  },
+  "600110|2026-06-18": {
+    "mode": "outside",
+    "verdict": "deviation",
+    "evidenceLevel": "已归档本人归因/复盘证据；非独立盘口全核",
+    "analysis": "按本人反思，诺德股份这轮的主要错误是在趋势行情下参与非龙头连板。趋势行情下，连板只做已确认的唯一龙头。非龙头连板加速时放弃参与。慢趋势更合我的节奏，可以空仓，也可以小仓位参与，趋势交易合计最多两成。 本次只据已确认原因评估；不因亏损本身判错。",
+    "entry": "入场偏离：趋势行情下不能做连扳非龙头，这是大错误",
+    "evidence": [
+      {
+        "source": "large-loss-review/index.html#trend-nonleader-review",
+        "quote": "趋势行情下不能做连扳非龙头，这是大错误"
+      }
+    ]
+  },
+  "600715|2026-11-04": {
+    "mode": "outside",
+    "verdict": "deviation",
+    "evidenceLevel": "已归档本人归因/复盘证据；非独立盘口全核",
+    "analysis": "11月4日两笔买入、5日全部卖出，已补成含费闭环。主因沿用本人确认：同身位PK未决、龙头唯一性尚未确立就抢先手。原11月4日浮亏不再与闭环重复统计。 本次只据已确认原因评估；不因亏损本身判错。",
+    "entry": "入场偏离：同身位中还有其他个股正在PK龙头唯一性，没有决出胜负之前，一字或者换手都不能随便进去。让市场决定谁是胜者，而不是主观臆断。",
+    "evidence": [
+      {
+        "source": "large-loss-review/index.html#pk-reclassification",
+        "quote": "同身位中还有其他个股正在PK龙头唯一性，没有决出胜负之前，一字或者换手都不能随便进去。让市场决定谁是胜者，而不是主观臆断。"
+      }
+    ]
+  },
+  "600719|2026-05-13": {
+    "mode": "outside",
+    "verdict": "deviation",
+    "evidenceLevel": "已归档本人归因/复盘证据；非独立盘口全核",
+    "analysis": "大连热电本轮入场归为随手单，5月14日卖出结束本轮。 本次只据已确认原因评估；不因亏损本身判错。",
+    "entry": "入场偏离：随手单",
+    "evidence": [
+      {
+        "source": "large-loss-review/index.html#may-impulse-orders",
+        "quote": "随手单"
+      }
+    ]
+  },
+  "600487|2026-06-25": {
+    "mode": "outside",
+    "verdict": "deviation",
+    "evidenceLevel": "已归档本人归因/复盘证据；非独立盘口全核",
+    "analysis": "本人将这轮科技趋势交易归为“趋势模式不熟悉”。科技处于下降趋势时，我容易踏错反弹节奏。趋势模式最多用账户两成仓位。大仓位只留给熟悉的龙头模式。 原复盘记录：科技趋势尾段继续参与个股，承接失效后未及时处理。 本次只据已确认原因评估；不因亏损本身判错。",
+    "entry": "入场偏离：我在下降趋势做反弹踩错了节奏所以导致的大亏损",
+    "evidence": [
+      {
+        "source": "large-loss-review/index.html#trend-mode-review",
+        "quote": "我在下降趋势做反弹踩错了节奏所以导致的大亏损"
+      }
+    ]
+  },
+  "002491|2026-08-13": {
+    "mode": "outside",
+    "verdict": "deviation",
+    "evidenceLevel": "已归档本人归因/复盘证据；非独立盘口全核",
+    "analysis": "8月13日买入通鼎互联300股，14日全部卖出。按本人补充反思，这轮归为切换模式错误。 本次只据已确认原因评估；不因亏损本身判错。",
+    "entry": "入场偏离：8.13的这三个交易以及8.14的都是属于“切换模式错误”。",
+    "evidence": [
+      {
+        "source": "large-loss-review/index.html#switch-mode-review",
+        "quote": "8.13的这三个交易以及8.14的都是属于“切换模式错误”。"
+      }
+    ]
+  },
+  "600664|2026-09-24": {
+    "mode": "outside",
+    "verdict": "deviation",
+    "evidenceLevel": "已归档本人归因/复盘证据；非独立盘口全核",
+    "analysis": "按本人最新反思，9月24日买入哈药股份时没有明确交易模式，属于随手单。9月28日卖出。下次入场前须能说清交易模式，否则放弃下单。 本次只据已确认原因评估；不因亏损本身判错。",
+    "entry": "入场偏离：随手单，不明确模式下的随意下单",
+    "evidence": [
+      {
+        "source": "large-loss-review/index.html#unplanned-september-orders",
+        "quote": "随手单，不明确模式下的随意下单"
+      }
+    ]
+  },
+  "600226|2026-06-25": {
+    "mode": "outside",
+    "verdict": "deviation",
+    "evidenceLevel": "已归档本人归因/复盘证据；非独立盘口全核",
+    "analysis": "本人将这轮科技趋势交易归为“趋势模式不熟悉”。科技处于下降趋势时，我容易踏错反弹节奏。趋势模式最多用账户两成仓位。大仓位只留给熟悉的龙头模式。 原复盘记录：科技趋势尾段仍做个股；低价弹性票不能与趋势核心使用同一持有预期。 本次只据已确认原因评估；不因亏损本身判错。",
+    "entry": "入场偏离：我在下降趋势做反弹踩错了节奏所以导致的大亏损",
+    "evidence": [
+      {
+        "source": "large-loss-review/index.html#trend-mode-review",
+        "quote": "我在下降趋势做反弹踩错了节奏所以导致的大亏损"
+      }
+    ]
+  },
+  "000539|2026-06-01": {
+    "mode": "aux-catchup",
+    "verdict": "deviation",
+    "evidenceLevel": "已归档本人归因/复盘证据；非独立盘口全核",
+    "analysis": "本人把粤电力A这轮归为补涨龙高度错误，个人纪律是补涨龙只能在三板做。6月1日买入500股，2日加仓300股，3日全部卖出，整轮亏损902.36元。 本次只据已确认原因评估；不因亏损本身判错。",
+    "entry": "入场偏离：6.3号的粤电力A是”是”补涨龙只能在三板做“。",
+    "evidence": [
+      {
+        "source": "large-loss-review/index.html#yuedian-catch-up",
+        "quote": "6.3号的粤电力A是”是”补涨龙只能在三板做“。"
+      }
+    ]
+  },
+  "600396|2026-05-15": {
+    "mode": "main-wave2",
+    "verdict": "deviation",
+    "evidenceLevel": "已归档本人归因/复盘证据；非独立盘口全核",
+    "analysis": "15日平仓后买回900股，18日退出。本人归因为龙头二波买点错误，并确认同时有亏损想要摊平成本、想要快速扳平亏损两种动机。 本次只据已确认原因评估；不因亏损本身判错。",
+    "entry": "入场偏离：龙头二波买点错误；亏损想要摊平成本；想要快速扳平亏损",
+    "evidence": [
+      {
+        "source": "large-loss-review/index.html#may-power-review",
+        "quote": "龙头二波买点错误"
+      },
+      {
+        "source": "large-loss-review/index.html#may-power-review",
+        "quote": "亏损想要摊平成本"
+      },
+      {
+        "source": "large-loss-review/index.html#may-power-review",
+        "quote": "想要快速扳平亏损"
+      }
+    ]
+  },
+  "002238|2026-09-24": {
+    "mode": "outside",
+    "verdict": "deviation",
+    "evidenceLevel": "已归档本人归因/复盘证据；非独立盘口全核",
+    "analysis": "按本人最新反思，9月24日买入天威视讯时没有明确交易模式，属于随手单。9月28日卖出。下次入场前须能说清交易模式，否则放弃下单。 本次只据已确认原因评估；不因亏损本身判错。",
+    "entry": "入场偏离：随手单，不明确模式下的随意下单",
+    "evidence": [
+      {
+        "source": "large-loss-review/index.html#unplanned-september-orders",
+        "quote": "随手单，不明确模式下的随意下单"
+      }
+    ]
+  },
+  "603278|2026-10-30": {
+    "mode": "outside",
+    "verdict": "deviation",
+    "evidenceLevel": "已归档本人归因/复盘证据；非独立盘口全核",
+    "analysis": "按本人最新反思，主因归为监管反核节奏错误：监管首日反核必须上板确认才参与，次日必须卖出，不能延后新开仓或反复博弈。本人强调踏错节奏可能从入场日到次日连续大亏。10月30日买入200股、11月2日全部卖出，计一轮跨周含费亏损；不将整轮损失当作11月2日账户日损益。 本次只据已确认原因评估；不因亏损本身判错。",
+    "entry": "入场偏离：监管第一天反核必须上板才是机会，只有第一天能参与而且第二天必须出来",
+    "evidence": [
+      {
+        "source": "large-loss-review/index.html#regulatory-timing-review",
+        "quote": "监管第一天反核必须上板才是机会，只有第一天能参与而且第二天必须出来"
+      }
+    ]
+  },
+  "002879|2026-07-27": {
+    "mode": "outside",
+    "verdict": "deviation",
+    "evidenceLevel": "已归档本人归因/复盘证据；非独立盘口全核",
+    "analysis": "同题材龙头刚结束时，放弃中位股。长缆科技当时既不是龙头，也不是补涨龙，不符合切换模式。 本次只据已确认原因评估；不因亏损本身判错。",
+    "entry": "入场偏离：同题材龙头刚结束的中位非补涨",
+    "evidence": [
+      {
+        "source": "large-loss-review/index.html#changlan-review",
+        "quote": "同题材龙头刚结束的中位非补涨"
+      }
+    ]
+  },
+  "601991|2026-05-14": {
+    "mode": "main-wave2",
+    "verdict": "deviation",
+    "evidenceLevel": "已归档本人归因/复盘证据；非独立盘口全核",
+    "analysis": "14日买入200股，15日卖出。本人归因为龙头二波买点错误，并确认同时有亏损想要摊平成本、想要快速扳平亏损两种动机。 本次只据已确认原因评估；不因亏损本身判错。",
+    "entry": "入场偏离：龙头二波买点错误；亏损想要摊平成本；想要快速扳平亏损",
+    "evidence": [
+      {
+        "source": "large-loss-review/index.html#may-power-review",
+        "quote": "龙头二波买点错误"
+      },
+      {
+        "source": "large-loss-review/index.html#may-power-review",
+        "quote": "亏损想要摊平成本"
+      },
+      {
+        "source": "large-loss-review/index.html#may-power-review",
+        "quote": "想要快速扳平亏损"
+      }
+    ]
+  },
+  "588170|2026-07-10": {
+    "mode": "outside",
+    "verdict": "deviation",
+    "evidenceLevel": "已归档本人归因/复盘证据；非独立盘口全核",
+    "analysis": "本人将这轮科技趋势交易归为“趋势模式不熟悉”。科技处于下降趋势时，我容易踏错反弹节奏。趋势模式最多用账户两成仓位。大仓位只留给熟悉的龙头模式。 本次只据已确认原因评估；不因亏损本身判错。",
+    "entry": "入场偏离：我在下降趋势做反弹踩错了节奏所以导致的大亏损",
+    "evidence": [
+      {
+        "source": "large-loss-review/index.html#trend-mode-review",
+        "quote": "我在下降趋势做反弹踩错了节奏所以导致的大亏损"
+      }
+    ]
+  },
+  "600551|2026-09-02": {
+    "mode": "outside",
+    "verdict": "deviation",
+    "evidenceLevel": "已归档本人归因/复盘证据；非独立盘口全核",
+    "analysis": "当领先身位下方仅差一板、同时有多只有辨识度的个股时，存在低位反卡高位的龙头竞争风险。此情形需等领先身位上板、龙头与买点得到确认，高开不能代替上板确认。9月2日时代出版的问题是未等板上确认，便半路买入。 本次只据已确认原因评估；不因亏损本身判错。",
+    "entry": "入场偏离：高开都不能确认买点，所以当时这个亏损就是没有在板上买而是半路买了",
+    "evidence": [
+      {
+        "source": "large-loss-review/index.html#board-confirmation-review",
+        "quote": "高开都不能确认买点，所以当时这个亏损就是没有在板上买而是半路买了"
+      }
+    ]
+  },
+  "588890|2026-07-01": {
+    "mode": "outside",
+    "verdict": "deviation",
+    "evidenceLevel": "已归档本人归因/复盘证据；非独立盘口全核",
+    "analysis": "本人将这轮科技趋势交易归为“趋势模式不熟悉”。科技处于下降趋势时，我容易踏错反弹节奏。趋势模式最多用账户两成仓位。大仓位只留给熟悉的龙头模式。 原复盘记录：明知三高后的分歧，仍继续加仓，未将判断转为减仓动作。 本次只据已确认原因评估；不因亏损本身判错。",
+    "entry": "入场偏离：我在下降趋势做反弹踩错了节奏所以导致的大亏损",
+    "evidence": [
+      {
+        "source": "large-loss-review/index.html#trend-mode-review",
+        "quote": "我在下降趋势做反弹踩错了节奏所以导致的大亏损"
+      }
+    ]
+  },
+  "002685|2026-11-19": {
+    "mode": "main-rise",
+    "verdict": "deviation",
+    "evidenceLevel": "已归档本人归因/复盘证据；非独立盘口全核",
+    "analysis": "共同主因：弱天时下的左侧重仓龙头试错。11月19日买入、20日分四笔退出只算一轮；另叠加周亏达到5%后仍开新仓、想快速扳回亏损。20日属于风险延续和退出，不再额外计一轮买入错误。汇总费用按周终稿衔接，不分摊逐笔。 本次只据已确认原因评估；不因亏损本身判错。 归为主升龙交易意图，不等于买前已满足主升二阶段、天时和题材条件。",
+    "entry": "入场偏离：弱天时下的左侧重仓龙头试错；周亏达到5%后仍开新仓；想要快速扳平亏损",
+    "evidence": [
+      {
+        "source": "large-loss-review/index.html#weak-left-heavy-review",
+        "quote": "弱天时下的左侧重仓龙头试错"
+      },
+      {
+        "source": "large-loss-review/index.html#weak-left-heavy-review",
+        "quote": "周亏达到5%后仍开新仓"
+      },
+      {
+        "source": "large-loss-review/index.html#weak-left-heavy-review",
+        "quote": "想要快速扳平亏损"
+      }
+    ],
+    "size": "本人确认弱天时左侧近满仓并不适配；上周华东另有急于回本。历史周规则归因保留，不推造现行NAV盘中高点与触线时刻。"
+  },
+  "002194|2026-04-23": {
+    "mode": "outside",
+    "verdict": "deviation",
+    "evidenceLevel": "已归档本人归因/复盘证据；非独立盘口全核",
+    "analysis": "弃强做弱，参与非核心、缺乏预期的跟风标的。 本次只据已确认原因评估；不因亏损本身判错。",
+    "entry": "入场偏离：非核心、无预期的杂毛标的（如武汉凡谷）",
+    "evidence": [
+      {
+        "source": "2026-04-20_2026-04-24/index.html#reflection-section",
+        "quote": "非核心、无预期的杂毛标的（如武汉凡谷）"
+      }
+    ]
+  },
+  "000892|2026-09-03": {
+    "mode": "outside",
+    "verdict": "deviation",
+    "evidenceLevel": "已归档本人归因/复盘证据；非独立盘口全核",
+    "analysis": "同身位PK尚未完成、龙头唯一性未确定就抢先手押注。一字或换手均不代表胜出，须让市场决定胜者，再按计划参与。 本次只据已确认原因评估；不因亏损本身判错。",
+    "entry": "入场偏离：同身位中还有其他个股正在PK龙头唯一性，没有决出胜负之前，一字或者换手都不能随便进去。让市场决定谁是胜者，而不是主观臆断。",
+    "evidence": [
+      {
+        "source": "large-loss-review/index.html#pk-reclassification",
+        "quote": "同身位中还有其他个股正在PK龙头唯一性，没有决出胜负之前，一字或者换手都不能随便进去。让市场决定谁是胜者，而不是主观臆断。"
+      }
+    ]
+  },
+  "159516|2026-07-10": {
+    "mode": "outside",
+    "verdict": "deviation",
+    "evidenceLevel": "已归档本人归因/复盘证据；非独立盘口全核",
+    "analysis": "本人将这轮科技趋势交易归为“趋势模式不熟悉”。科技处于下降趋势时，我容易踏错反弹节奏。趋势模式最多用账户两成仓位。大仓位只留给熟悉的龙头模式。 原复盘记录：资金被其他题材虹吸、承接失效后仍继续低吸摊平。 本次只据已确认原因评估；不因亏损本身判错。",
+    "entry": "入场偏离：我在下降趋势做反弹踩错了节奏所以导致的大亏损",
+    "evidence": [
+      {
+        "source": "large-loss-review/index.html#trend-mode-review",
+        "quote": "我在下降趋势做反弹踩错了节奏所以导致的大亏损"
+      }
+    ]
+  },
+  "600379|2026-05-06": {
+    "mode": "outside",
+    "verdict": "deviation",
+    "evidenceLevel": "已归档本人归因/复盘证据；非独立盘口全核",
+    "analysis": "5月6日、7日买入，8日清仓。按本人复盘，这轮的错误是在趋势行情下参与非龙头连板。 本次只据已确认原因评估；不因亏损本身判错。",
+    "entry": "入场偏离：5.7和5.8的宝光股份属于“趋势行情下不能做连扳非龙头，这是大错误”。",
+    "evidence": [
+      {
+        "source": "large-loss-review/index.html#may-baoguang",
+        "quote": "5.7和5.8的宝光股份属于“趋势行情下不能做连扳非龙头，这是大错误”。"
+      }
+    ]
+  },
+  "600667|2026-07-01": {
+    "mode": "outside",
+    "verdict": "deviation",
+    "evidenceLevel": "已归档本人归因/复盘证据；非独立盘口全核",
+    "analysis": "本人将这轮科技趋势交易归为“趋势模式不熟悉”。科技处于下降趋势时，我容易踏错反弹节奏。趋势模式最多用账户两成仓位。大仓位只留给熟悉的龙头模式。 原复盘记录：科技趋势里的单票试错，没有先确认第一性和唯一性；退出及时值得保留。 本次只据已确认原因评估；不因亏损本身判错。",
+    "entry": "入场偏离：我在下降趋势做反弹踩错了节奏所以导致的大亏损",
+    "evidence": [
+      {
+        "source": "large-loss-review/index.html#trend-mode-review",
+        "quote": "我在下降趋势做反弹踩错了节奏所以导致的大亏损"
+      }
+    ]
+  },
+  "589260|2026-06-30": {
+    "mode": "outside",
+    "verdict": "deviation",
+    "evidenceLevel": "已归档本人归因/复盘证据；非独立盘口全核",
+    "analysis": "本人将这轮科技趋势交易归为“趋势模式不熟悉”。科技处于下降趋势时，我容易踏错反弹节奏。趋势模式最多用账户两成仓位。大仓位只留给熟悉的龙头模式。 本次只据已确认原因评估；不因亏损本身判错。",
+    "entry": "入场偏离：我在下降趋势做反弹踩错了节奏所以导致的大亏损",
+    "evidence": [
+      {
+        "source": "large-loss-review/index.html#trend-mode-review",
+        "quote": "我在下降趋势做反弹踩错了节奏所以导致的大亏损"
+      }
+    ]
+  },
+  "002076|2026-10-22": {
+    "mode": "outside",
+    "verdict": "deviation",
+    "evidenceLevel": "已归档本人归因/复盘证据；非独立盘口全核",
+    "analysis": "星光股份于10-22买入400股，10-23卖出，本轮归为切换模式错误。 本次只据已确认原因评估；不因亏损本身判错。",
+    "entry": "入场偏离：切换模式错误",
+    "evidence": [
+      {
+        "source": "large-loss-review/index.html#guofang-xingguang",
+        "quote": "切换模式错误"
+      }
+    ]
+  },
+  "600863|2026-05-28": {
+    "mode": "aux-catchup",
+    "verdict": "deviation",
+    "evidenceLevel": "已归档本人归因/复盘证据；非独立盘口全核",
+    "analysis": "5月28日买入、29日卖出。按本人最新反思，这轮归为补涨龙高度错误，补涨龙只能在三板做。 本次只据已确认原因评估；不因亏损本身判错。",
+    "entry": "入场偏离：5.26和5.28的华能蒙电和京能电力都是”补涨龙只能在三板做“的错误。",
+    "evidence": [
+      {
+        "source": "large-loss-review/index.html#may-catch-up",
+        "quote": "5.26和5.28的华能蒙电和京能电力都是”补涨龙只能在三板做“的错误。"
+      }
+    ]
+  },
+  "601086|2026-09-14": {
+    "mode": "main-wave2",
+    "verdict": "deviation",
+    "evidenceLevel": "已归档本人归因/复盘证据；非独立盘口全核",
+    "analysis": "国芳集团于09-14买入100股，09-15卖出，本轮归为龙头二波买点错误。 本次只据已确认原因评估；不因亏损本身判错。",
+    "entry": "入场偏离：龙头二波买点错误",
+    "evidence": [
+      {
+        "source": "large-loss-review/index.html#guofang-xingguang",
+        "quote": "龙头二波买点错误"
+      }
+    ]
+  },
+  "600396|2026-05-14": {
+    "mode": "main-wave2",
+    "verdict": "deviation",
+    "evidenceLevel": "已归档本人归因/复盘证据；非独立盘口全核",
+    "analysis": "14日买入900股，15日卖出。本人归因为龙头二波买点错误，并确认同时有亏损想要摊平成本、想要快速扳平亏损两种动机。 本次只据已确认原因评估；不因亏损本身判错。",
+    "entry": "入场偏离：龙头二波买点错误；亏损想要摊平成本；想要快速扳平亏损",
+    "evidence": [
+      {
+        "source": "large-loss-review/index.html#may-power-review",
+        "quote": "龙头二波买点错误"
+      },
+      {
+        "source": "large-loss-review/index.html#may-power-review",
+        "quote": "亏损想要摊平成本"
+      },
+      {
+        "source": "large-loss-review/index.html#may-power-review",
+        "quote": "想要快速扳平亏损"
+      }
+    ]
+  },
+  "002403|2026-09-08": {
+    "mode": "main-rise",
+    "verdict": "deviation",
+    "evidenceLevel": "已归档本人归因/复盘证据；非独立盘口全核",
+    "analysis": "题材已经分歧延续、持续走弱，梯队集体出现负反馈，却仍沿用原有龙头预期继续参与。题材支撑已不足，龙头可能领涨也领跌；不能只看龙头身份而忽略整个梯队。 本次只据已确认原因评估；不因亏损本身判错。 归为主升龙交易意图，不等于买前已满足主升二阶段、天时和题材条件。",
+    "entry": "入场偏离：题材龙头在题材已经分歧延续走弱情况下未看清梯队集体已出现负反馈仍然继续做",
+    "evidence": [
+      {
+        "source": "large-loss-review/index.html#theme-support-review",
+        "quote": "题材龙头在题材已经分歧延续走弱情况下未看清梯队集体已出现负反馈仍然继续做"
+      }
+    ]
+  },
+  "002081|2026-04-23": {
+    "mode": "main-rise",
+    "verdict": "deviation",
+    "evidenceLevel": "已归档本人归因/复盘证据；非独立盘口全核",
+    "analysis": "原反思认可打板逻辑，但记录了盘面恐慌导致的提前卖出；同票其他盈利轮次不相抵。 本次只据已确认原因评估；不因亏损本身判错。",
+    "entry": "入场偏离：原资料未直接否定入场，须与退出问题分开。",
+    "evidence": [
+      {
+        "source": "2026-04-20_2026-04-24/index.html#reflection-section",
+        "quote": "金螳螂因盘面恐慌提前跳空卖出"
+      }
+    ],
+    "exit": "已确认的退出问题：金螳螂因盘面恐慌提前跳空卖出"
+  },
+  "600255|2026-06-04": {
+    "mode": "outside",
+    "verdict": "deviation",
+    "evidenceLevel": "已归档本人归因/复盘证据；非独立盘口全核",
+    "analysis": "6月4日买入鑫科材料800股，6月8日全部卖出。本人将这轮入场归为切换模式错误。 本次只据已确认原因评估；不因亏损本身判错。",
+    "entry": "入场偏离：切换模式错误",
+    "evidence": [
+      {
+        "source": "large-loss-review/index.html#xinke-switch",
+        "quote": "切换模式错误"
+      }
+    ]
+  },
+  "002148|2026-11-16": {
+    "mode": "main-rise",
+    "verdict": "deviation",
+    "evidenceLevel": "已归档本人归因/复盘证据；非独立盘口全核",
+    "analysis": "共同主因：弱天时下的左侧重仓龙头试错。11月16日买入、17日退出是一轮；买前题材与唯一性龙头信号不抵消环境、左右侧和仓位问题。17日实际尾盘卖出，不把退出另判为新错误。 本次只据已确认原因评估；不因亏损本身判错。 归为主升龙交易意图，不等于买前已满足主升二阶段、天时和题材条件。",
+    "entry": "入场偏离：弱天时下的左侧重仓龙头试错",
+    "evidence": [
+      {
+        "source": "large-loss-review/index.html#weak-left-heavy-review",
+        "quote": "弱天时下的左侧重仓龙头试错"
+      }
+    ],
+    "size": "本人确认弱天时左侧近满仓并不适配；上周华东另有急于回本。历史周规则归因保留，不推造现行NAV盘中高点与触线时刻。"
+  },
+  "600198|2026-05-12": {
+    "mode": "outside",
+    "verdict": "deviation",
+    "evidenceLevel": "已归档本人归因/复盘证据；非独立盘口全核",
+    "analysis": "大唐电信本轮入场归为随手单，5月14日卖出结束本轮。 本次只据已确认原因评估；不因亏损本身判错。",
+    "entry": "入场偏离：随手单",
+    "evidence": [
+      {
+        "source": "large-loss-review/index.html#may-impulse-orders",
+        "quote": "随手单"
+      }
+    ]
+  },
+  "512760|2026-06-30": {
+    "mode": "outside",
+    "verdict": "deviation",
+    "evidenceLevel": "已归档本人归因/复盘证据；非独立盘口全核",
+    "analysis": "本人将这轮科技趋势交易归为“趋势模式不熟悉”。科技处于下降趋势时，我容易踏错反弹节奏。趋势模式最多用账户两成仓位。大仓位只留给熟悉的龙头模式。 本次只据已确认原因评估；不因亏损本身判错。",
+    "entry": "入场偏离：我在下降趋势做反弹踩错了节奏所以导致的大亏损",
+    "evidence": [
+      {
+        "source": "large-loss-review/index.html#trend-mode-review",
+        "quote": "我在下降趋势做反弹踩错了节奏所以导致的大亏损"
+      }
+    ]
+  },
+  "000530|2026-10-23": {
+    "mode": "outside",
+    "verdict": "deviation",
+    "evidenceLevel": "已归档本人归因/复盘证据；非独立盘口全核",
+    "analysis": "冰山冷热这轮入场按本人复盘归为模式外交易。 本次只据已确认原因评估；不因亏损本身判错。",
+    "entry": "入场偏离：模式外交易",
+    "evidence": [
+      {
+        "source": "large-loss-review/index.html#woge-bingshan-mode",
+        "quote": "模式外交易"
+      }
+    ]
+  },
+  "000936|2026-08-14": {
+    "mode": "outside",
+    "verdict": "deviation",
+    "evidenceLevel": "已归档本人归因/复盘证据；非独立盘口全核",
+    "analysis": "8月14日分8笔买入华西股份800股。按本人最新反思，这笔从原方向切向科技的交易归为“切换模式错误”。8月17日卖出800股，与14日的买入合计一轮。 本次只据已确认原因评估；不因亏损本身判错。",
+    "entry": "入场偏离：8.14的华西也是”切换模式错误“。",
+    "evidence": [
+      {
+        "source": "large-loss-review/index.html#switch-mode-review",
+        "quote": "8.14的华西也是”切换模式错误“。"
+      }
+    ]
+  },
+  "588710|2026-06-30": {
+    "mode": "outside",
+    "verdict": "deviation",
+    "evidenceLevel": "已归档本人归因/复盘证据；非独立盘口全核",
+    "analysis": "本人将这轮科技趋势交易归为“趋势模式不熟悉”。科技处于下降趋势时，我容易踏错反弹节奏。趋势模式最多用账户两成仓位。大仓位只留给熟悉的龙头模式。 原复盘记录：入场偏晚且未等主线延续确认。 本次只据已确认原因评估；不因亏损本身判错。",
+    "entry": "入场偏离：我在下降趋势做反弹踩错了节奏所以导致的大亏损",
+    "evidence": [
+      {
+        "source": "large-loss-review/index.html#trend-mode-review",
+        "quote": "我在下降趋势做反弹踩错了节奏所以导致的大亏损"
+      }
+    ]
+  },
+  "600726|2026-05-08": {
+    "mode": "main-wave2",
+    "verdict": "deviation",
+    "evidenceLevel": "已归档本人归因/复盘证据；非独立盘口全核",
+    "analysis": "本人将5月8日华电能源这笔买入归为龙头二波买点错误。执行纪律是等突破新高再买入。8日买入500股，11日全部卖出，整轮亏损207.03元。 本次只据已确认原因评估；不因亏损本身判错。",
+    "entry": "入场偏离：5.8号的华电能源是”“龙头二波买点错误”。",
+    "evidence": [
+      {
+        "source": "large-loss-review/index.html#may8-huadian-energy",
+        "quote": "5.8号的华电能源是”“龙头二波买点错误”。"
+      }
+    ]
+  },
+  "600127|2026-08-20": {
+    "mode": "main-rise",
+    "verdict": "deviation",
+    "evidenceLevel": "已归档本人归因/复盘证据；非独立盘口全核",
+    "analysis": "8月20日买入、21日卖出的金健米业归为“题材走弱、梯队负反馈仍做龙头”。题材走弱、梯队出现负反馈时，龙头即使开盘有溢价，也可能很快下杀。按我的纪律，一旦溢价回落、出现下杀，就及时卖出。 本次只据已确认原因评估；不因亏损本身判错。 归为主升龙交易意图，不等于买前已满足主升二阶段、天时和题材条件。",
+    "entry": "入场偏离：龙头有开盘溢价，但很快就会下杀下来，这个时候要及时卖出才行",
+    "evidence": [
+      {
+        "source": "large-loss-review/index.html#theme-support-review",
+        "quote": "龙头有开盘溢价，但很快就会下杀下来，这个时候要及时卖出才行"
+      }
+    ]
+  },
+  "002579|2026-06-02": {
+    "mode": "outside",
+    "verdict": "deviation",
+    "evidenceLevel": "已归档本人归因/复盘证据；非独立盘口全核",
+    "analysis": "6月3日延续持有中京电子，本人将这轮交易归为切换模式错误。 本次只据已确认原因评估；不因亏损本身判错。",
+    "entry": "入场偏离：切换模式错误",
+    "evidence": [
+      {
+        "source": "large-loss-review/index.html#zhongjing-switch",
+        "quote": "切换模式错误"
+      }
+    ]
+  },
+  "588170|2026-06-30": {
+    "mode": "outside",
+    "verdict": "deviation",
+    "evidenceLevel": "已归档本人归因/复盘证据；非独立盘口全核",
+    "analysis": "本人将这轮科技趋势交易归为“趋势模式不熟悉”。科技处于下降趋势时，我容易踏错反弹节奏。趋势模式最多用账户两成仓位。大仓位只留给熟悉的龙头模式。 本次只据已确认原因评估；不因亏损本身判错。",
+    "entry": "入场偏离：我在下降趋势做反弹踩错了节奏所以导致的大亏损",
+    "evidence": [
+      {
+        "source": "large-loss-review/index.html#trend-mode-review",
+        "quote": "我在下降趋势做反弹踩错了节奏所以导致的大亏损"
+      }
+    ]
+  },
+  "002242|2026-10-15": {
+    "mode": "main-wave2",
+    "verdict": "deviation",
+    "evidenceLevel": "已归档本人归因/复盘证据；非独立盘口全核",
+    "analysis": "按本人反思，10月15日抢在突破新高前买入九阳股份，是龙头二波买点错误。提前下注容易在下杀时被洗出，也容易影响心态。10月19日卖出200股，这轮费用前亏损125元。 本次只据已确认原因评估；不因亏损本身判错。",
+    "entry": "入场偏离：龙头二波应该遵循突破新高的买入，而不是抢先下注",
+    "evidence": [
+      {
+        "source": "large-loss-review/index.html#second-wave-entry-review",
+        "quote": "龙头二波应该遵循突破新高的买入，而不是抢先下注"
+      }
+    ]
+  },
+  "003029|2026-10-20": {
+    "mode": "main-rise",
+    "verdict": "deviation",
+    "evidenceLevel": "已归档本人归因/复盘证据；非独立盘口全核",
+    "analysis": "题材已经分歧延续、持续走弱，梯队集体出现负反馈，却仍沿用原有龙头预期继续参与。题材支撑已不足，龙头可能领涨也领跌；不能只看龙头身份而忽略整个梯队。 本次只据已确认原因评估；不因亏损本身判错。 归为主升龙交易意图，不等于买前已满足主升二阶段、天时和题材条件。",
+    "entry": "入场偏离：题材龙头在题材已经分歧延续走弱情况下未看清梯队集体已出现负反馈仍然继续做",
+    "evidence": [
+      {
+        "source": "large-loss-review/index.html#theme-support-review",
+        "quote": "题材龙头在题材已经分歧延续走弱情况下未看清梯队集体已出现负反馈仍然继续做"
+      }
+    ]
+  },
+  "002584|2026-09-17": {
+    "mode": "outside",
+    "verdict": "deviation",
+    "evidenceLevel": "已归档本人归因/复盘证据；非独立盘口全核",
+    "analysis": "切换模式错误：低位接力切换不熟悉，仓位不应超过小仓试错。尽量避免不熟悉的低位接力切换；如参与，最多小仓位试错，不用大仓位押注尚未掌握的模式。9月18日为降低成本而追加的错误另列，跨周仍只计一轮。 本次只据已确认原因评估；不因亏损本身判错。",
+    "entry": "入场偏离：我个人在切换这个低位接力上的模式不熟悉不会，所以不应该大仓位的去做，最多小仓位去试错；想降低成本而追加",
+    "evidence": [
+      {
+        "source": "large-loss-review/index.html#switch-mode-review",
+        "quote": "我个人在切换这个低位接力上的模式不熟悉不会，所以不应该大仓位的去做，最多小仓位去试错"
+      },
+      {
+        "source": "monthly-quarterly-trading-review/2026-09/index.html#reflection-cases",
+        "quote": "想降低成本而追加"
+      }
+    ]
+  },
+  "603687|2026-04-17": {
+    "mode": "pending",
+    "verdict": "deviation",
+    "evidenceLevel": "已归档本人归因/复盘证据；非独立盘口全核",
+    "analysis": "滞涨、长十字星与板块强个股弱出现后，未及时保护已有利润。 本次只据已确认原因评估；不因亏损本身判错。",
+    "entry": "入场偏离：原资料未直接否定入场，须与退出问题分开。",
+    "evidence": [
+      {
+        "source": "2026-04-20_2026-04-24/index.html#reflection-section",
+        "quote": "避免拖至深跌（-8%）割肉"
+      }
+    ],
+    "exit": "已确认的退出问题：避免拖至深跌（-8%）割肉"
+  },
+  "603178|2026-04-20": {
+    "mode": "aux-catchup",
+    "verdict": "deviation",
+    "evidenceLevel": "已归档本人归因/复盘证据；非独立盘口全核",
+    "analysis": "4月20日买入圣龙股份200股，21日全部卖出。本轮归为补涨龙高度错误，纪律是补涨龙只能在三板做。 本次只据已确认原因评估；不因亏损本身判错。",
+    "entry": "入场偏离：补涨龙只能在三板做",
+    "evidence": [
+      {
+        "source": "large-loss-review/index.html#shenglong-review",
+        "quote": "补涨龙只能在三板做"
+      }
+    ]
+  },
+  "600378|2026-08-28": {
+    "mode": "outside",
+    "verdict": "deviation",
+    "evidenceLevel": "已归档本人归因/复盘证据；非独立盘口全核",
+    "analysis": "切换模式错误：低位接力切换不熟悉，仓位不应超过小仓试错。尽量避免不熟悉的低位接力切换；如参与，最多小仓位试错，不用大仓位押注尚未掌握的模式。买入与后续退出合并为同一轮。 本次只据已确认原因评估；不因亏损本身判错。",
+    "entry": "入场偏离：我个人在切换这个低位接力上的模式不熟悉不会，所以不应该大仓位的去做，最多小仓位去试错",
+    "evidence": [
+      {
+        "source": "large-loss-review/index.html#switch-mode-review",
+        "quote": "我个人在切换这个低位接力上的模式不熟悉不会，所以不应该大仓位的去做，最多小仓位去试错"
+      }
+    ]
+  },
+  "603773|2026-04-21": {
+    "mode": "outside",
+    "verdict": "deviation",
+    "evidenceLevel": "已归档本人归因/复盘证据；非独立盘口全核",
+    "analysis": "沃格光电这轮入场按本人复盘归为模式外交易。 本次只据已确认原因评估；不因亏损本身判错。",
+    "entry": "入场偏离：模式外交易",
+    "evidence": [
+      {
+        "source": "large-loss-review/index.html#woge-bingshan-mode",
+        "quote": "模式外交易"
+      }
+    ]
+  },
+  "601700|2026-08-06": {
+    "mode": "main-rise",
+    "verdict": "deviation",
+    "evidenceLevel": "已归档本人归因/复盘证据；非独立盘口全核",
+    "analysis": "按本人最新补充，风范股份这轮主因改归“题材走弱、梯队负反馈仍做龙头”：题材与梯队支撑已经转弱，仍沿用原有龙头预期继续持有。8月7日没有成交，为8月6日至10日这一轮的持仓延续；原阶段与仓位反思保留在历史原文中，主分类采用本次明确归因。 本次只据已确认原因评估；不因亏损本身判错。 归为主升龙交易意图，不等于买前已满足主升二阶段、天时和题材条件。",
+    "entry": "入场偏离：题材走弱、梯队负反馈仍做龙头",
+    "evidence": [
+      {
+        "source": "large-loss-review/index.html#theme-support-review",
+        "quote": "题材走弱、梯队负反馈仍做龙头"
+      }
+    ]
+  },
+  "159050|2026-07-06": {
+    "mode": "outside",
+    "verdict": "deviation",
+    "evidenceLevel": "已归档本人归因/复盘证据；非独立盘口全核",
+    "analysis": "本人将这轮科技趋势交易归为“趋势模式不熟悉”。科技处于下降趋势时，我容易踏错反弹节奏。趋势模式最多用账户两成仓位。大仓位只留给熟悉的龙头模式。 原复盘记录：高潮次日分歧入场偏早，带着回本和摊成本倾向补仓。 本次只据已确认原因评估；不因亏损本身判错。",
+    "entry": "入场偏离：我在下降趋势做反弹踩错了节奏所以导致的大亏损",
+    "evidence": [
+      {
+        "source": "large-loss-review/index.html#trend-mode-review",
+        "quote": "我在下降趋势做反弹踩错了节奏所以导致的大亏损"
+      }
+    ]
+  },
+  "600403|2026-06-05": {
+    "mode": "main-rise",
+    "verdict": "deviation",
+    "evidenceLevel": "已归档本人归因/复盘证据；非独立盘口全核",
+    "analysis": "6月5日至9日这一轮，题材持续走弱、梯队出现负反馈，仍沿用龙头预期参与。6月9日卖出2,800股，本轮亏损538.75元。 本次只据已确认原因评估；不因亏损本身判错。 归为主升龙交易意图，不等于买前已满足主升二阶段、天时和题材条件。",
+    "entry": "入场偏离：6.11的天娱数科和6.9的大有能源是属于题材走弱、梯队负反馈仍做龙头",
+    "evidence": [
+      {
+        "source": "large-loss-review/index.html#theme-support-review",
+        "quote": "6.11的天娱数科和6.9的大有能源是属于题材走弱、梯队负反馈仍做龙头"
+      }
+    ]
+  },
+  "002085|2026-10-19": {
+    "mode": "outside",
+    "verdict": "deviation",
+    "evidenceLevel": "已归档本人归因/复盘证据；非独立盘口全核",
+    "analysis": "切换模式错误：低位接力切换不熟悉，仓位不应超过小仓试错。尽量避免不熟悉的低位接力切换；如参与，最多小仓位试错，不用大仓位押注尚未掌握的模式。买入与后续退出合并为同一轮。 本次只据已确认原因评估；不因亏损本身判错。",
+    "entry": "入场偏离：我个人在切换这个低位接力上的模式不熟悉不会，所以不应该大仓位的去做，最多小仓位去试错",
+    "evidence": [
+      {
+        "source": "large-loss-review/index.html#switch-mode-review",
+        "quote": "我个人在切换这个低位接力上的模式不熟悉不会，所以不应该大仓位的去做，最多小仓位去试错"
+      }
+    ]
+  },
+  "002361|2026-04-20": {
+    "mode": "main-rise",
+    "verdict": "supported",
+    "analysis": "最强核心选择已有复盘支持，仍需补主升二阶段与买前环境证据；4/22、4/24重开分轮，不能继承首轮评价。",
+    "evidenceLevel": "本人反思或归档复盘，买前盘口未全核",
+    "evidence": [
+      {
+        "source": "2026-04-20_2026-04-24/index.html#reflection-section",
+        "quote": "文档里强调“有最强只做最强”"
+      }
+    ]
+  },
+  "002491|2026-05-08": {
+    "mode": "main-rise",
+    "verdict": "supported",
+    "analysis": "板上介入与题材、竞价和量能逻辑有支持；核心选择与执行相对清楚，仍不等于所有仓位和退出均已独立核验。",
+    "evidenceLevel": "本人反思或归档复盘，买前盘口未全核",
+    "evidence": [
+      {
+        "source": "2026-05-08_2026-05-16/index.html#kiss",
+        "quote": "通鼎互联板上介入贴合题材、竞价和量能逻辑。"
+      }
+    ]
+  },
+  "600403|2026-06-03": {
+    "mode": "main-rise",
+    "verdict": "supported",
+    "analysis": "煤炭方向第一性、唯一性及竞价封单强度有明确复盘依据；6/5清仓后的重买是另一轮，不与首轮盈利抵销。",
+    "evidenceLevel": "本人反思或归档复盘，买前盘口未全核",
+    "evidence": [
+      {
+        "source": "2026-06-01_2026-06-05/index.html#weekly-reflection",
+        "quote": "大有能源开始符合“唯一性 + 竞价加单 + 封单强度”的判断"
+      }
+    ]
+  },
+  "001258|2026-07-21": {
+    "mode": "main-rise",
+    "verdict": "supported",
+    "analysis": "明确属于主升2阶段回到电力核心；确认方向、早盘兑现有支持。7/28监管反核另归模式外，不把同票身份贯穿所有轮次。",
+    "evidenceLevel": "本人反思或归档复盘，买前盘口未全核",
+    "evidence": [
+      {
+        "source": "success-failure-trade-review/stock-001258-profit/index.html#main-content",
+        "quote": "这是主升2舒适区里做对的一笔：电力方向确认后回到龙头"
+      }
+    ]
+  },
+  "600721|2026-08-11": {
+    "mode": "main-rise",
+    "verdict": "supported",
+    "analysis": "最高标唯一性、竞价与T字板介入有组合证据；后来8/27二波入场错误另算，不能因名字相同混为一种买点。",
+    "evidenceLevel": "本人反思或归档复盘，买前盘口未全核",
+    "evidence": [
+      {
+        "source": "2026-08-10_2026-08-15/index.html#profit-loss",
+        "quote": "百花医药是“最高标唯一性 + 竞价强度 + T字板介入”三件事同时做对。"
+      }
+    ]
+  },
+  "600241|2026-10-08": {
+    "mode": "main-rise",
+    "verdict": "supported",
+    "analysis": "本人认可六板退出和弱天时兑现，属于主升连板龙意图；已确认的是退出优点，不能据此补齐买前全部条件。",
+    "evidenceLevel": "本人反思或归档复盘，买前盘口未全核",
+    "evidence": [
+      {
+        "source": "2026-10-08_2026-10-16/index.html#kiss",
+        "quote": "保持时代万恒六板退出的正确方向：七板、八板空间未确认就不盲目格局；弱天时出现分歧全部退出。"
+      }
+    ]
+  },
+  "603230|2026-09-21": {
+    "mode": "main-rise",
+    "verdict": "supported",
+    "analysis": "华字辈身位、唯一性、题材梯队与大单承接、分批条件单退出均有复盘支持；仍须区分事后总结与当时实时证据。",
+    "evidenceLevel": "本人反思或归档复盘，买前盘口未全核",
+    "evidence": [
+      {
+        "source": "monthly-quarterly-trading-review/2026-09/index.html#reflection-archive",
+        "quote": "内蒙新华按一字梯队、板块扩散和大单承接执行，方向正确。"
+      }
+    ]
+  },
+  "002421|2026-05-20": {
+    "mode": "main-rise",
+    "verdict": "supported",
+    "analysis": "锁定达实核心、分歧参与和条件单退出有支持；清仓前多次回补按同轮统计，不把每笔成交都算新模式。",
+    "evidenceLevel": "本人反思或归档复盘，买前盘口未全核",
+    "evidence": [
+      {
+        "source": "2026-05-15_2026-05-22/index.html#day-2026-05-20",
+        "quote": "退潮期先降仓，随后用龙头五维锁定达实智能"
+      }
+    ]
+  },
+  "600500|2026-06-12": {
+    "mode": "main-rise",
+    "verdict": "supported",
+    "analysis": "本人认可正常龙头试错，亏损不直接判错；主升二阶段、买前条件与具体仓位仍须补证。",
+    "evidenceLevel": "本人反思或归档复盘，买前盘口未全核",
+    "evidence": [
+      {
+        "source": "large-loss-review/index.html#sinochem-leader-trial",
+        "quote": "正常龙头试错"
+      }
+    ]
+  },
+  "600851|2026-06-24": {
+    "mode": "main-rise",
+    "verdict": "supported",
+    "analysis": "本人认可正常龙头试错，亏损不直接判错；主升二阶段、买前条件与具体仓位仍须补证。",
+    "evidenceLevel": "本人反思或归档复盘，买前盘口未全核",
+    "evidence": [
+      {
+        "source": "large-loss-review/index.html#june24-leader-review",
+        "quote": "正常龙头试错"
+      }
+    ]
+  },
+  "603758|2026-08-11": {
+    "mode": "outside",
+    "verdict": "deviation",
+    "analysis": "本人后续把这轮归入切换模式错误；盈利64.31元不能把模式外交易变成成功执行。",
+    "evidenceLevel": "本人后续明确归类（原赢亏档案）",
+    "evidence": [
+      {
+        "source": "large-loss-review/index.html#aug17-switch-review",
+        "quote": "8.17也是“切换模式错误”，金螳螂这个买的对，是龙头模式买法，但是卖出的两笔交易都是前面切换错误带来的亏损。"
+      }
+    ]
+  },
+  "002119|2026-06-11": {
+    "mode": "outside",
+    "verdict": "supported",
+    "analysis": "归档明确是混沌期小仓套利，不是三主模式。保留小仓风险边界，不因赚钱升级为龙头模式。",
+    "evidenceLevel": "本人反思或归档复盘，买前盘口未全核",
+    "evidence": [
+      {
+        "source": "2026-06-08_2026-06-12/index.html#ticket-analysis",
+        "quote": "赚钱但不可复制成重仓模型，只能归类为混沌期小仓套利。"
+      }
+    ]
+  },
+  "002412|2026-08-25": {
+    "mode": "aux-catchup",
+    "verdict": "deviation",
+    "analysis": "本人确认当时未理解补涨与唯一性加持，属于运气盈利；可研究补涨，但不是已经掌握的三主模式执行。",
+    "evidenceLevel": "本人反思或归档复盘，买前盘口未全核",
+    "evidence": [
+      {
+        "source": "monthly-quarterly-trading-review/2026-09/index.html#reflection-cases",
+        "quote": "汉森制药 002412 运气盈利 事后才理解补涨与高唯一性 可以学模型，不把运气当成熟执行。"
+      }
+    ]
+  },
+  "000993|2026-09-30": {
+    "mode": "outside",
+    "verdict": "supported",
+    "analysis": "监管反抽不计三主模式；本人认可当时轻仓退出，但以当前清单回看属于主模式外，不追溯判定当时违纪。",
+    "evidenceLevel": "本人反思或归档复盘，买前盘口未全核",
+    "evidence": [
+      {
+        "source": "2026-10-08_2026-10-16/index.html#profit-loss",
+        "quote": "本人认可监管反抽的小仓位参与和小利润兑现"
+      }
+    ]
+  },
+  "600578|2026-05-26": {
+    "mode": "aux-catchup",
+    "verdict": "deviation",
+    "analysis": "本人后续与华能蒙电一起归为补涨高度错误；原周报也记录冲高半路补得重，不把低价格或电力题材当主升龙确认。",
+    "evidenceLevel": "本人反思或归档复盘，买前盘口未全核",
+    "evidence": [
+      {
+        "source": "2026-05-25_2026-05-29/index.html#daily",
+        "quote": "问题在于京能电力冲高半路补得重"
+      }
+    ]
+  },
+  "002354|2026-06-10": {
+    "mode": "main-cluster",
+    "verdict": "deviation",
+    "analysis": "有物理AI核心抱团交易意图，入场模式并非随机；本人后续明确题材走弱仍做龙头，环境不支持。条件止损执行是另一维度的优点。",
+    "evidenceLevel": "本人反思或归档复盘，买前盘口未全核",
+    "evidence": [
+      {
+        "source": "2026-06-08_2026-06-12/index.html#stocks",
+        "quote": "周三按物理AI/AI应用核心抱团参与"
+      },
+      {
+        "source": "large-loss-review/index.html#theme-support-review",
+        "quote": "6.11的天娱数科和6.9的大有能源是属于题材走弱、梯队负反馈仍做龙头"
+      }
+    ],
+    "exit": "周四-5%条件止损执行有原复盘记录，不把退出再判为入场错误。"
+  },
+  "600865|2026-09-09": {
+    "mode": "main-rise",
+    "verdict": "supported",
+    "analysis": "日记肯定题材、量能与唯一高标共同确认，属于较清晰的龙头意图；9/10卖出理由仍待补，不宣称整轮全部合规。",
+    "evidenceLevel": "本人反思或归档复盘，买前盘口未全核",
+    "evidence": [
+      {
+        "source": "2026-09-07_2026-09-11/index.html#profit-loss",
+        "quote": "9/9日记肯定题材、量能、唯一高标的共同确认"
+      }
+    ],
+    "exit": "9/10实际卖点动机待当日日记补齐。"
+  },
+  "000823|2026-10-14": {
+    "mode": "main-cluster",
+    "verdict": "pending",
+    "analysis": "本人定位为有题材支撑的科技趋势抱团；尚缺主动核心排序、突破/反包与买前承接证据，只有模式意图，不能确认达标。",
+    "evidenceLevel": "本人反思或归档复盘，买前盘口未全核",
+    "evidence": [
+      {
+        "source": "2026-10-08_2026-10-16/index.html#profit-loss",
+        "quote": "更适应有题材支撑的科技趋势抱团"
+      }
+    ]
+  },
+  "002242|2026-10-23": {
+    "mode": "main-cluster",
+    "verdict": "pending",
+    "analysis": "本人讨论高位抗跌与题材转轮动的抱团延续，周五重开另算一轮；不能把前一轮止损后又涨当作本轮买点证据。",
+    "evidenceLevel": "本人反思或归档复盘，买前盘口未全核",
+    "evidence": [
+      {
+        "source": "2026-10-19_2026-10-23/index.html#ticket-review",
+        "quote": "题材主升转轮动的抱团延续"
+      }
+    ]
+  },
+  "002578|2026-11-09": {
+    "mode": "main-rise",
+    "verdict": "supported",
+    "analysis": "闽发首轮作为光伏主升龙接力参与并在周二退出；本人反思切入偏晚。可确认模式意图和兑现，不把错过更早机会计为实际亏损。",
+    "evidenceLevel": "本人反思或归档复盘，买前盘口未全核",
+    "evidence": [
+      {
+        "source": "2026-11-09_2026-11-13/index.html#second-review",
+        "quote": "兑现这笔龙头接力的溢价。"
+      }
+    ],
+    "size": "竞价买1800股，含费投入9923元；相对期初10319.97元约96.15%，需独立核验重仓条件。"
+  },
+  "000530|2026-11-11": {
+    "mode": "main-cluster",
+    "verdict": "pending",
+    "analysis": "本人将周三四票组合归为抱团分仓，说明交易意图更集中；各票主动地位、反包/突破与买前承接仍须逐票核对，不能只因组合有盈利就全判符合。",
+    "evidenceLevel": "本人反思或归档复盘，买前盘口未全核",
+    "evidence": [
+      {
+        "source": "2026-11-09_2026-11-13/index.html#second-review",
+        "quote": "周三分仓做抱团，四只合计日末仓位40.22%"
+      }
+    ],
+    "size": "属于四票组合；单票约一成的初始思路需与实际持仓时点核对，不能把组合40.22%分成机械等额。",
+    "exit": "11/13卖出；本人认为破均线后退出偏晚，突破二波的入场时点也需核验。"
+  },
+  "002578|2026-11-11": {
+    "mode": "main-cluster",
+    "verdict": "pending",
+    "analysis": "本人将周三四票组合归为抱团分仓，说明交易意图更集中；各票主动地位、反包/突破与买前承接仍须逐票核对，不能只因组合有盈利就全判符合。",
+    "evidenceLevel": "本人反思或归档复盘，买前盘口未全核",
+    "evidence": [
+      {
+        "source": "2026-11-09_2026-11-13/index.html#second-review",
+        "quote": "周三分仓做抱团，四只合计日末仓位40.22%"
+      }
+    ],
+    "size": "属于四票组合；单票约一成的初始思路需与实际持仓时点核对，不能把组合40.22%分成机械等额。"
+  },
+  "600825|2026-11-11": {
+    "mode": "main-cluster",
+    "verdict": "pending",
+    "analysis": "本人将周三四票组合归为抱团分仓，说明交易意图更集中；各票主动地位、反包/突破与买前承接仍须逐票核对，不能只因组合有盈利就全判符合。",
+    "evidenceLevel": "本人反思或归档复盘，买前盘口未全核",
+    "evidence": [
+      {
+        "source": "2026-11-09_2026-11-13/index.html#second-review",
+        "quote": "周三分仓做抱团，四只合计日末仓位40.22%"
+      }
+    ],
+    "size": "属于四票组合；单票约一成的初始思路需与实际持仓时点核对，不能把组合40.22%分成机械等额。"
+  },
+  "601599|2026-11-11": {
+    "mode": "main-cluster",
+    "verdict": "pending",
+    "analysis": "本人将周三四票组合归为抱团分仓，说明交易意图更集中；各票主动地位、反包/突破与买前承接仍须逐票核对，不能只因组合有盈利就全判符合。 周四为原抱团仓加仓，不归日海智能切换；抱团瓦解判断与加仓条件之间存在待解释冲突。",
+    "evidenceLevel": "本人反思或归档复盘，买前盘口未全核",
+    "evidence": [
+      {
+        "source": "2026-11-09_2026-11-13/index.html#second-review",
+        "quote": "周三分仓做抱团，四只合计日末仓位40.22%"
+      }
+    ],
+    "size": "属于四票组合；单票约一成的初始思路需与实际持仓时点核对，不能把组合40.22%分成机械等额。",
+    "entry": "11/11先买200股，11/12再加200股；加仓时如何确认承接与题材仍有效待核。"
+  },
+  "002579|2026-11-23": {
+    "mode": "main-rise",
+    "verdict": "pending",
+    "analysis": "本人按PCB二进三低位定龙参与；又自述有一点切换。可记录龙头意图，但唯一性、主升二阶段和是否独立计划内仍待核，不因盈利消除冲突。",
+    "evidenceLevel": "本人反思或归档复盘，买前盘口未全核",
+    "evidence": [
+      {
+        "source": "2026-11-23_2026-11-27/index.html#weekly-reflection",
+        "quote": "本人按二进三、PCB核心参与"
+      }
+    ],
+    "entry": "10:57:18买100股14.54；低位定龙须核唯一性和事前计划。",
+    "exit": "11/25 09:32:34卖出100股16.80，触发理由待核。",
+    "size": "含费1459元，占前日权益8458.78元约17.25%；未达到重仓，仍需核低位试错预算。"
+  },
+  "603366|2026-11-23": {
+    "mode": "main-wave2",
+    "verdict": "pending",
+    "analysis": "本人明确反包核心、平台突破后承接参与；择日与分时主张较清晰，但具体突破/均线触发尚未独立核验。",
+    "evidenceLevel": "本人反思或归档复盘，买前盘口未全核",
+    "evidence": [
+      {
+        "source": "2026-11-23_2026-11-27/index.html#weekly-reflection",
+        "quote": "本人认为平台企稳突破后承接有效"
+      }
+    ],
+    "entry": "10:40:46买100股9.43；已核仅一笔，不把“吸几笔”的模式概括虚构成成交。",
+    "exit": "11/24 09:33:31以10.06元卖清，次日兑现。",
+    "size": "含费948.01元，占前日权益约11.21%，属于小仓参与。"
+  },
+  "002685|2026-11-24": {
+    "mode": "main-wave2",
+    "verdict": "pending",
+    "analysis": "本人按11/23反包后的竞价与回落承接参与，次日兑现；模式逻辑较上周明确，但买前信号和约七成集中仓位仍未充分过关，不能因盈利判全对。",
+    "evidenceLevel": "本人反思或归档复盘，买前盘口未全核",
+    "evidence": [
+      {
+        "source": "2026-11-23_2026-11-27/index.html#weekly-reflection",
+        "quote": "华东重机 / 龙头二波反包"
+      }
+    ],
+    "entry": "三笔买价相对11/23收盘分别约+3.56%、+5.41%、+3.32%，不是水下；竞价首笔不能用后续承接追认。",
+    "exit": "11/25 11:18:58以8.96元卖700股，约昨收+0.11%；本人考虑异动，实际监管计算窗口待核。",
+    "size": "累计投入5940/前日权益8526.77＝69.66%，日末单票69.63%；高于复盘新提五六成例外，条件待补，不倒扣当时已有同一硬上限。"
+  },
+  "002771|2026-11-26": {
+    "mode": "main-wave2",
+    "verdict": "pending",
+    "analysis": "本人定位反包第二天水下承接，模式意图已明确；09:30:06即成交，必须核承接强是否买前可见，不能把低价当风险有限。",
+    "evidenceLevel": "本人反思或归档复盘，买前盘口未全核",
+    "evidence": [
+      {
+        "source": "2026-11-23_2026-11-27/index.html#weekly-reflection",
+        "quote": "本人认为是反包第二天水下承接参与。"
+      }
+    ],
+    "entry": "17.70买100股，相对前收18.73约-5.50%，不是泛指-2%至-4%区间。",
+    "exit": "11/27清仓由持仓截图确认，具体卖出逐笔待补。",
+    "size": "含费1775元/前日权益9050.28约19.61%，与二波分仓思路相符但预算还需核。"
+  },
+  "603960|2026-11-26": {
+    "mode": "main-rise",
+    "verdict": "pending",
+    "analysis": "本人按最高板量能试错，次日以天时转强、机器人回流和承接增强为增仓理由。模式意图明确，但放量不等于成功承接，缺逐笔无法确认信号先于加仓。",
+    "evidenceLevel": "本人反思或归档复盘，买前盘口未全核",
+    "evidence": [
+      {
+        "source": "2026-11-23_2026-11-27/index.html#weekly-reflection",
+        "quote": "克来机电 / 主升连板龙"
+      }
+    ],
+    "entry": "首笔100股20.46，11/27再增300股的时价待补；不能拿收盘强势追认盘中确认。",
+    "exit": "11/27持400股，退出与失败预案未补，浮盈不能与已实现利润混算。",
+    "size": "首笔22.66%投入，期末单票93.66%、全账户99.94%；不是一成试错，也不是二波五六成例外，最大损失预算待核。"
+  },
+  "605018|2026-11-26": {
+    "mode": "outside",
+    "verdict": "deviation",
+    "analysis": "本人明确是交易计划外、被动跟风的随手单；这是本轮可确认的模式偏离，亏得少或低吸不构成豁免。",
+    "evidenceLevel": "本人反思或归档复盘，买前盘口未全核",
+    "evidence": [
+      {
+        "source": "2026-11-23_2026-11-27/index.html#weekly-reflection",
+        "quote": "不在交易计划内，随手买入的被动品种"
+      }
+    ],
+    "entry": "11:05:30买100股12.69，缺主动核心资格。",
+    "exit": "11/27清仓截图确认，具体触发与卖价待补。",
+    "size": "含费1274.01元/前日权益约14.08%；小仓只能限制金额，不能把错误选择变正确。"
+  },
+  "601991|2026-05-18": {
+    "mode": "main-wave2",
+    "verdict": "deviation",
+    "analysis": "这轮虽赚45.73元，本人后续仍归为二波买点错误并有摊成本、急于回本动机；正收益不是过程合格证。",
+    "evidenceLevel": "本人反思或归档复盘，买前盘口未全核",
+    "evidence": [
+      {
+        "source": "large-loss-review/index.html#may-power-review",
+        "quote": "5.14，5.15和5.18的华电辽能和大唐发电是属于“龙头二波买点错误”"
+      }
+    ]
+  },
+  "601991|2026-06-24": {
+    "mode": "main-wave2",
+    "verdict": "deviation",
+    "analysis": "净赚1.84元近乎打平，但本人明确归为二波买点错误；必须把这一类小赚错误纳入全量审计。",
+    "evidenceLevel": "本人反思或归档复盘，买前盘口未全核",
+    "evidence": [
+      {
+        "source": "large-loss-review/index.html#june24-leader-review",
+        "quote": "按本人复盘归为龙头二波买点错误"
+      }
+    ]
+  },
+  "000725|2026-05-25": {
+    "mode": "outside",
+    "verdict": "deviation",
+    "analysis": "亏损虽只有12.11元，本人明确为趋势模式不熟悉；不计三主模式，也不因小亏忽略模式偏离。",
+    "evidenceLevel": "本人反思或归档复盘，买前盘口未全核",
+    "evidence": [
+      {
+        "source": "large-loss-review/index.html#may-boe",
+        "quote": "5.26的京东方A则是””趋势模式不熟悉“。"
+      }
+    ]
+  },
+  "002081|2026-08-17": {
+    "mode": "main-rise",
+    "verdict": "supported",
+    "analysis": "本人明确认可这次为龙头模式买入；与当天退出的秦安、华西切换仓分开。主升二阶段及完整买前证据仍待核，不把小赚当作确认理由。",
+    "evidenceLevel": "本人反思或归档复盘，买前盘口未全核",
+    "evidence": [
+      {
+        "source": "large-loss-review/index.html#aug17-switch-review",
+        "quote": "金螳螂这个买的对，是龙头模式买法"
+      }
+    ]
+  },
+  "000993|2026-09-15": {
+    "mode": "main-rise",
+    "verdict": "deviation",
+    "analysis": "龙头连板接力意图与退出失误分开：本人明确高度压制下应提前卖出，而非重仓博弈未来溢价。小于2%的损失也属于已确认执行问题。",
+    "evidenceLevel": "本人反思或归档复盘，买前盘口未全核",
+    "evidence": [
+      {
+        "source": "large-loss-review/index.html#board-ceiling-review",
+        "quote": "连扳高度压制，应在高度压制下提前卖出"
+      }
+    ],
+    "exit": "9/17卖出300股；按本人反思高度压制时应更早处理。"
+  },
+  "000504|2026-09-23": {
+    "mode": "outside",
+    "verdict": "deviation",
+    "analysis": "早期周报曾认可医药身位，后续本人明确修订为没有明确模式的随手单。本次采用后续归因，同时保留旧文作对照，不把两种结论混写。",
+    "evidenceLevel": "本人反思或归档复盘，买前盘口未全核",
+    "evidence": [
+      {
+        "source": "large-loss-review/index.html#unplanned-september-orders",
+        "quote": "9.28的南华生物，天威视讯和哈药股份，都属于“随手单，不明确模式下的随意下单”"
+      }
+    ]
+  },
+  "000636|2026-08-12": {
+    "mode": "outside",
+    "verdict": "deviation",
+    "analysis": "本人后续将8/13这些退出对应的科技参与归为切换错误；本轮实际8/12开仓、8/13卖出。不能因轻仓或正收益归入三主模式。",
+    "evidenceLevel": "本人反思或归档复盘，买前盘口未全核",
+    "evidence": [
+      {
+        "source": "large-loss-review/index.html",
+        "quote": "8.13的这三个交易以及8.14的都是属于“切换模式错误”。"
+      }
+    ]
+  },
+  "600487|2026-08-12": {
+    "mode": "outside",
+    "verdict": "deviation",
+    "analysis": "本人后续将8/13这些退出对应的科技参与归为切换错误；本轮实际8/12开仓、8/13卖出。不能因轻仓或正收益归入三主模式。",
+    "evidenceLevel": "本人反思或归档复盘，买前盘口未全核",
+    "evidence": [
+      {
+        "source": "large-loss-review/index.html",
+        "quote": "8.13的这三个交易以及8.14的都是属于“切换模式错误”。"
+      }
+    ]
+  },
+  "002081|2026-04-22": {
+    "mode": "main-rise",
+    "verdict": "supported",
+    "analysis": "原反思认可放量加速打板与核心定位，属于主升连板龙意图；唯一性、环境及详细预算未全核。翌日卖清后重买分开，不把第一轮优点覆盖第二轮。",
+    "evidenceLevel": "本人反思或归档复盘，买前盘口未全核",
+    "evidence": [
+      {
+        "source": "2026-04-20_2026-04-24/index.html#reflection-section",
+        "quote": "打板逻辑在线（如金螳螂）"
+      }
+    ]
+  },
+  "600736|2026-04-22": {
+    "mode": "main-rise",
+    "verdict": "pending",
+    "analysis": "原复盘将其与金螳螂并列核心龙头，可以确认围绕核心的意图；缺本轮完整主升阶段、加仓和退出依据，4/24浮亏不能冒充最终闭环结果。",
+    "evidenceLevel": "本人反思或归档复盘，买前盘口未全核",
+    "evidence": [
+      {
+        "source": "2026-04-20_2026-04-24/index.html#reflection-section",
+        "quote": "不再卖出核心龙头（如金螳螂、苏州高新）"
+      }
+    ]
+  },
+  "603278|2026-10-26": {
+    "mode": "main-rise",
+    "verdict": "pending",
+    "analysis": "既有研究讨论五进六修复接力，但研究买点在10/23，实际本轮10/26才进入。可归高位连板龙意图，不能将事后候选的确认与空间迁移给实际晚买。",
+    "evidenceLevel": "本人反思或归档复盘，买前盘口未全核",
+    "evidence": [
+      {
+        "source": "2026-10-26_2026-10-30/index.html#opportunity-daye-first",
+        "quote": "实际这轮与10/23的候选买点不是同一入场节点。"
+      }
+    ],
+    "entry": "10/26买200股17.23及100股17.29，与10/23回看候选分开。",
+    "exit": "10/27以17.40卖300股，含费盈利27.28元。"
+  },
+  "000678|2026-10-27": {
+    "mode": "main-rise",
+    "verdict": "supported",
+    "analysis": "本人按四板首仓、五板补仓、六板退出复盘，真实卖在涨停价；买点阶段与兑现有依据，核心唯一性、题材及账户仓位仍待核，不能由14.95%盈利证明全套条件。",
+    "evidenceLevel": "本人反思或归档复盘，买前盘口未全核",
+    "evidence": [
+      {
+        "source": "2026-10-26_2026-10-30/index.html#opportunity-xiangyang",
+        "quote": "10/27四板、10/28五板、10/29六板按本人模式分阶段复盘。"
+      }
+    ],
+    "exit": "10/29 09:50:11以19.37卖600股，为当日涨停价；其后重买为新轮。",
+    "size": "首后两批股数各300股不等于账户半仓；不能用投入构成代替仓位。"
+  },
+  "000678|2026-10-29": {
+    "mode": "main-rise",
+    "verdict": "pending",
+    "analysis": "六板兑现后同价重买，是独立再入场；保留连板龙意图，但尚缺新触发和失败预算。不能把首轮已实现盈利当作本轮无风险，也不能仅凭次日亏损推断动机。",
+    "evidenceLevel": "本人反思或归档复盘，买前盘口未全核",
+    "evidence": [
+      {
+        "source": "2026-10-26_2026-10-30/index.html#opportunity-xiangyang",
+        "quote": "若没有独立的新信号，就不能因为仍看好而撤销原来的兑现决定。"
+      }
+    ],
+    "entry": "10:03:59以19.37买600股，距09:50卖出约14分钟，T+1不能当天卖新仓。",
+    "exit": "10/30分三笔卖出，含费亏86.78元。"
+  },
+  "002771|2026-04-17": {
+    "mode": "pending",
+    "verdict": "pending",
+    "analysis": "区间前开仓、4/20退出，只审查跨入仓的处理；不能把11月真视通反包模式移植到4月这轮。缺4/17买前依据，模式待核。",
+    "evidenceLevel": "交易已核；原归档上下文不足以确认模式，相关摘录见下方"
+  },
+  "002217|2026-04-20": {
+    "mode": "pending",
+    "verdict": "pending",
+    "analysis": "有完整隔日闭环，小赚1.08元不证明属于龙头；已有区间高低点描述是事后统计，无法替代买前地位、阶段和触发证据。",
+    "evidenceLevel": "交易已核；原归档上下文不足以确认模式，相关摘录见下方"
+  },
+  "603601|2026-04-20": {
+    "mode": "pending",
+    "verdict": "pending",
+    "analysis": "已有材料肯定兑现位置，但主要是原站事后价位分析，并非本人明确模式。方向赚钱与是否主升/二波/抱团是两件事。",
+    "evidenceLevel": "交易已核；原归档上下文不足以确认模式，相关摘录见下方"
+  },
+  "002328|2026-04-22": {
+    "mode": "pending",
+    "verdict": "pending",
+    "analysis": "原站分析提示弱趋势中参与，但不是本人明确说明；应补当时为何看作核心及转强证据，不直接由亏损把它判成抄底。",
+    "evidenceLevel": "交易已核；原归档上下文不足以确认模式，相关摘录见下方"
+  },
+  "002361|2026-04-22": {
+    "mode": "pending",
+    "verdict": "pending",
+    "analysis": "同股早一轮有最强核心依据，但这次清仓后重新进入是独立信号；月报对神剑的总体肯定不能证明本轮择日、加仓均合格。",
+    "evidenceLevel": "交易已核；原归档上下文不足以确认模式，相关摘录见下方"
+  },
+  "002565|2026-04-23": {
+    "mode": "pending",
+    "verdict": "pending",
+    "analysis": "原站仅有买卖区间位置和被动节奏的描述，未给明确模式与主动地位证据。亏损299.90元不自动等同模式外。",
+    "evidenceLevel": "交易已核；原归档上下文不足以确认模式，相关摘录见下方"
+  },
+  "002361|2026-04-24": {
+    "mode": "pending",
+    "verdict": "pending",
+    "analysis": "再次重开须核独立理由，不能继承4/20那轮的核心评价；已用原归档日净发生额补齐4/27闭环，不再停留于4/24浮亏，但卖出价格仍待补。",
+    "evidenceLevel": "交易已核；原归档上下文不足以确认模式，相关摘录见下方"
+  },
+  "002580|2026-04-27": {
+    "mode": "pending",
+    "verdict": "pending",
+    "analysis": "可核4/27买、4/28卖，日净发生额可补闭环，但缺本轮盘前与逐笔价格证据；此前关于4/14圣阳的研究案例不是实际4/27入场依据。",
+    "evidenceLevel": "交易已核；原归档上下文不足以确认模式，相关摘录见下方"
+  },
+  "000925|2026-04-28": {
+    "mode": "pending",
+    "verdict": "pending",
+    "analysis": "可核隔日闭环股数与时间，缺买前题材、排名和主升阶段证据。不能仅凭股票曾涨停或最终退出给模式标签。",
+    "evidenceLevel": "交易已核；原归档上下文不足以确认模式，相关摘录见下方"
+  },
+  "002082|2026-04-29": {
+    "mode": "pending",
+    "verdict": "pending",
+    "analysis": "跨多周持仓，原复盘提到业绩风险；需要补入场资格、信息披露与风险处理时点，不能把单纯持有延长归成抱团。",
+    "evidenceLevel": "交易已核；原归档上下文不足以确认模式，相关摘录见下方"
+  },
+  "600488|2026-04-29": {
+    "mode": "pending",
+    "verdict": "pending",
+    "analysis": "此前小盘龙头研究说明的是另一个观察节点；本轮4/29开仓、5/6退出，需单独核验当时是否仍有主动地位和有效买点。",
+    "evidenceLevel": "交易已核；原归档上下文不足以确认模式，相关摘录见下方"
+  },
+  "603256|2026-04-30": {
+    "mode": "pending",
+    "verdict": "pending",
+    "analysis": "已有闭环盈利760.40元，但未找到足以对应本轮的买前模式说明。不能因为收益突出就补写龙头身份或良好仓位。",
+    "evidenceLevel": "交易已核；原归档上下文不足以确认模式，相关摘录见下方"
+  },
+  "603278|2026-05-11": {
+    "mode": "pending",
+    "verdict": "pending",
+    "analysis": "原周肯定持仓定力，但没有把这轮明确定位为主升、二波或抱团；不能将10月大业连板研究直接用于5月成交。",
+    "evidenceLevel": "交易已核；原归档上下文不足以确认模式，相关摘录见下方"
+  },
+  "603007|2026-05-13": {
+    "mode": "pending",
+    "verdict": "pending",
+    "analysis": "可核闭环亏38.30元，未找到本轮明确题材地位和入场动机；小亏既不是坏模式证明，也不是试错合格证明。",
+    "evidenceLevel": "交易已核；原归档上下文不足以确认模式，相关摘录见下方"
+  },
+  "601678|2026-05-18": {
+    "mode": "pending",
+    "verdict": "pending",
+    "analysis": "一买一卖的隔日轮次，原页面分钟窗口未覆盖首笔买入；不要借之后走势补买点。需补竞价或买前确认，暂不定模式。",
+    "evidenceLevel": "交易已核；原归档上下文不足以确认模式，相关摘录见下方"
+  },
+  "002208|2026-05-19": {
+    "mode": "pending",
+    "verdict": "pending",
+    "analysis": "隔日盈利有成交支持，但原资料主要描述成交后30分钟表现；这只能说明后续路径，不能证明买前唯一性与所处阶段。",
+    "evidenceLevel": "交易已核；原归档上下文不足以确认模式，相关摘录见下方"
+  },
+  "002272|2026-05-20": {
+    "mode": "pending",
+    "verdict": "pending",
+    "analysis": "买价接近已归档区间高位并不足以判错或判对，须核是标准打板还是追涨、有没有唯一核心与题材支持。",
+    "evidenceLevel": "交易已核；原归档上下文不足以确认模式，相关摘录见下方"
+  },
+  "002580|2026-05-25": {
+    "mode": "pending",
+    "verdict": "pending",
+    "analysis": "5/25尾盘进入、5/28退出，与4月研究点和实际交易不同。现有材料只支持价差与费用结果，二波/抱团身份尚待核。",
+    "evidenceLevel": "交易已核；原归档上下文不足以确认模式，相关摘录见下方"
+  },
+  "002119|2026-06-17": {
+    "mode": "pending",
+    "verdict": "pending",
+    "analysis": "原周定位小仓验证，但未明确是哪一种模式；6/11康强的混沌套利归类不能无条件沿用到6/17重新开仓。",
+    "evidenceLevel": "交易已核；原归档上下文不足以确认模式，相关摘录见下方"
+  },
+  "002636|2026-06-17": {
+    "mode": "pending",
+    "verdict": "pending",
+    "analysis": "尾盘买、隔日卖的执行节奏清楚，是否第一性与唯一性仍是原复盘待问项，不能因42.19元盈利补为主升龙。",
+    "evidenceLevel": "交易已核；原归档上下文不足以确认模式，相关摘录见下方"
+  },
+  "002741|2026-06-17": {
+    "mode": "pending",
+    "verdict": "pending",
+    "analysis": "科技链方向与隔日兑现有记录，主动核心地位、连板或平台结构未确认；科技题材标签本身不是三主模式资格。",
+    "evidenceLevel": "交易已核；原归档上下文不足以确认模式，相关摘录见下方"
+  },
+  "000566|2026-07-02": {
+    "mode": "pending",
+    "verdict": "pending",
+    "analysis": "原复盘认可隔日不强及时处理，但也明确询问计划内接力还是临盘试错；保留这个未决点，不用10.55元小赚归类。",
+    "evidenceLevel": "交易已核；原归档上下文不足以确认模式，相关摘录见下方"
+  },
+  "600094|2026-07-08": {
+    "mode": "pending",
+    "verdict": "pending",
+    "analysis": "原复盘肯定小仓没有升级主仓，这属于风险边界的局部优点；感受水温不等于某个三主模式已成立。",
+    "evidenceLevel": "交易已核；原归档上下文不足以确认模式，相关摘录见下方"
+  },
+  "600664|2026-07-14": {
+    "mode": "pending",
+    "verdict": "pending",
+    "analysis": "900股试仓后再增2200股，买卖与盈利可核；原文仍在询问是否强度确认后加仓，不能从855.03元盈利倒推出合理重仓。",
+    "evidenceLevel": "交易已核；原归档上下文不足以确认模式，相关摘录见下方"
+  },
+  "000815|2026-07-22": {
+    "mode": "pending",
+    "verdict": "pending",
+    "analysis": "原周称科技独立性、弱修复试错，确定性弱于电力。未找到本人明确主升/二波/抱团身份；轮动修复不自动归入抱团。",
+    "evidenceLevel": "交易已核；原归档上下文不足以确认模式，相关摘录见下方"
+  },
+  "600664|2026-07-24": {
+    "mode": "pending",
+    "verdict": "pending",
+    "analysis": "与7/14那轮清仓后重新开仓分开；本轮仅100股医药试错，原文要求后续计划，不能继承前轮盈利评价。",
+    "evidenceLevel": "交易已核；原归档上下文不足以确认模式，相关摘录见下方"
+  },
+  "605179|2026-07-31": {
+    "mode": "pending",
+    "verdict": "pending",
+    "analysis": "跨周试错仓已有后续闭环，但本人入场理由尚缺；同周立新二次参与的错误不能自动归到一鸣身上。",
+    "evidenceLevel": "交易已核；原归档上下文不足以确认模式，相关摘录见下方"
+  },
+  "600313|2026-08-19": {
+    "mode": "pending",
+    "verdict": "pending",
+    "analysis": "本人认可农业试错及退出，不能由小亏判错；这只说明处理可接受，尚不足确认三主模式中的具体身份和板位。",
+    "evidenceLevel": "交易已核；原归档上下文不足以确认模式，相关摘录见下方"
+  },
+  "600664|2026-08-21": {
+    "mode": "pending",
+    "verdict": "pending",
+    "analysis": "第三次独立参与哈药，缺本轮买前理由；不能沿用7月持仓的意图、仓位或医药强度。",
+    "evidenceLevel": "交易已核；原归档上下文不足以确认模式，相关摘录见下方"
+  },
+  "600127|2026-08-31": {
+    "mode": "pending",
+    "verdict": "pending",
+    "analysis": "8/31尾盘试错、9/1兑现有资料，研究中称金健二波的区间并不自动覆盖这个实际买点；结构、承接与主动性待核。",
+    "evidenceLevel": "交易已核；原归档上下文不足以确认模式，相关摘录见下方"
+  },
+  "600354|2026-08-31": {
+    "mode": "pending",
+    "verdict": "pending",
+    "analysis": "与同日金健属于农业方向，但未有本人明确角色排序。不能因金健赚钱就判它为跟风，须核买前两票各自地位。",
+    "evidenceLevel": "交易已核；原归档上下文不足以确认模式，相关摘录见下方"
+  },
+  "000735|2026-09-07": {
+    "mode": "pending",
+    "verdict": "pending",
+    "analysis": "日记认可小仓与回流失败退出，并指出猪肉只是农业小分支；入场属于何种模式仍未明确，风险处理优点与模式资格分开。",
+    "evidenceLevel": "交易已核；原归档上下文不足以确认模式，相关摘录见下方"
+  },
+  "000978|2026-09-10": {
+    "mode": "pending",
+    "verdict": "pending",
+    "analysis": "原500股隔日退出是首轮，随后1000股重开另算；本人当时思路待补，不能把下一轮仓位问题覆盖首轮。",
+    "evidenceLevel": "交易已核；原归档上下文不足以确认模式，相关摘录见下方"
+  },
+  "000978|2026-09-11": {
+    "mode": "pending",
+    "verdict": "pending",
+    "analysis": "清仓后重新买1000股，含费成本10617元；新触发、为何增大规模及上限待核，不能把继续看好当作原仓延续。",
+    "evidenceLevel": "交易已核；原归档上下文不足以确认模式，相关摘录见下方"
+  },
+  "002535|2026-10-26": {
+    "mode": "pending",
+    "verdict": "pending",
+    "analysis": "隔日价差和51.47元盈利已核，但原周明确题材地位、入场与退出理由待补；不依据股票名称或盈利补齐龙头模式。",
+    "evidenceLevel": "交易已核；原归档上下文不足以确认模式，相关摘录见下方"
+  }
+}
