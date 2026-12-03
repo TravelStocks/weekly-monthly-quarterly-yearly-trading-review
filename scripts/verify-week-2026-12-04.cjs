@@ -51,6 +51,9 @@ if(!process.argv.includes('--data-only')){
   for(const token of ['9,973.32','359.91','97.56','1,085.00','48.40','627.08','36.60','117.73','theme-rhythm.html','三屏','周五'])assert(html.includes(token),token);
   assert(!html.includes('NaN'));assert(!html.includes('FZ000'));assert(!html.includes('02310'));
   assert(html.includes('weekly-review-layout.css'));
+  assert(html.includes('本周持有/闭环票：赚钱与亏损主因'));
+  assert(html.includes('不能证明买点、卖点和仓位全部合格'));
+  assert(html.includes('不能断言所有变动都发生在周四，或只有单次买卖'));
   assert((html.match(/<svg\b/g)||[]).length>=4,'Four actual price charts required');
   const charts=html.match(/<svg\b[\s\S]*?<\/svg>/g)||[];
   assert.equal(charts.length,4);
