@@ -4,7 +4,8 @@
   "status": "reflection-draft-awaiting-trades-and-market-evidence",
   "scope": "仅收录本周二次反思素材，不发布完整周报，不更新总交易手册、每日流程、账户收益、资金曲线或历史模式审计",
   "source": "reflection-source-2026-12-03.txt",
-  "attribution": "本人对本周交易及学习材料的转述；游新原始讲解尚未提供，不作为第三方逐字原文或独立验证",
+  "attribution": "本人对本周交易及学习材料的转述；已追加12张学习截图，讲解图可见来去由心水印。口述游新与画面作者是否同一人、原始完整视频仍待核；截图不作为独立行情验证",
+  "learningModule": {"title": "主线的题材节奏", "images": "theme-rhythm-images-2026-12-03.json", "preview": "../theme-rhythm.html", "originalImageCount": 12},
   "headline": "锚定龙头节奏，分清分化低吸、回流参与与分歧减仓",
   "userThesis": "永远以龙头的节奏来定义板块的节奏。分化尽量吸核心；分歧接修复、龙头继续一字时低吸核心；龙头放量分歧给出机会时，买只考虑龙头，非龙头核心冲高减仓。",
   "editorialBoundary": "保留本人框架，暂作为待检验的条件化交易假说：以龙头为首要观察锚，但需同题材前排、梯队、板块广度与量能交叉验证。龙头一字、开板或单次回封，不单独证明整个板块的状态。以下不是已证实的普遍规律或本周买卖结论。",
@@ -77,13 +78,13 @@
     "tradesVerified": false
   },
   "pendingNames": [
-    {"raw": ["华盛天成"], "canonicalName": null, "code": null, "note": "口述名称待与交割及题材表核对，不自动改成相似证券名"},
-    {"raw": ["正通电子", "中龙电子"], "canonicalName": null, "code": null, "note": "口述股票异名，未确认是否同一标的，不猜代码、不并入交割"},
+    {"raw": ["华盛天成"], "canonicalName": null, "code": null, "note": "新增图2题材表显示华胜天成，作为候选字形依据；是否对应口述与本人交易仍待核，不改原文"},
+    {"raw": ["正通电子", "中龙电子"], "canonicalName": null, "code": null, "note": "新增图2题材表显示证通电子，作为候选字形依据；不据此认定两个口述异名为同一标的，不猜代码、不并入交割"},
     {"raw": ["常山北明", "长城北明"], "canonicalName": "常山北明（本人多次明确提及）", "code": null, "note": "长城北明是否同一票的口误待核；不据此生成实际交易"},
     {"raw": ["游新"], "canonicalName": null, "note": "讲解者及原始视频/文章待提供；仅记录本人学习转述"}
   ],
   "todos": [
-    {"id": "source-lesson", "status": "pending", "task": "补游新原始讲解，区分原作者定义、本人理解和本轮案例验证"},
+    {"id": "source-lesson", "status": "partial", "task": "已收12张原图并归入主线的题材节奏；继续核讲解来源与口述称谓，补完整上下文，并对照12月1日/2日不同阶段命名及全天封死与开盘开板的差异"},
     {"id": "date-and-name", "status": "pending", "task": "核华为与机器人各自起止日期、消息时点、核心名单及口述异名；大业类比单列，不强配日期"},
     {"id": "market-timeline", "status": "pending", "task": "并排复核指数/情绪、题材强度与梯队、龙头及前排量价，按盘中时间记录分化、分歧与回流，避免仅按收盘命名"},
     {"id": "execution-check", "status": "pending", "task": "补本周逐笔、权益与仓位，将核心的每次买入、加仓、减仓对齐买前已出现的信号；未提供的不推造"},
