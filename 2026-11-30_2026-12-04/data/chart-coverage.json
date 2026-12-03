@@ -1,0 +1,38 @@
+{
+  "requestedFrom": "2026-11-30",
+  "requestedThrough": "2026-12-03",
+  "results": [
+    {
+      "code": "603960",
+      "status": "available",
+      "count": 192,
+      "first": "2026-11-30 09:35:00",
+      "last": "2026-12-03 15:00:00",
+      "source": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sh603960&scale=5&ma=no&datalen=1023"
+    },
+    {
+      "code": "588170",
+      "status": "available",
+      "count": 192,
+      "first": "2026-11-30 09:35:00",
+      "last": "2026-12-03 15:00:00",
+      "source": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sh588170&scale=5&ma=no&datalen=1023"
+    },
+    {
+      "code": "002197",
+      "status": "available",
+      "count": 192,
+      "first": "2026-11-30 09:35:00",
+      "last": "2026-12-03 15:00:00",
+      "source": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sz002197&scale=5&ma=no&datalen=1023"
+    },
+    {
+      "code": "000889",
+      "status": "available",
+      "count": 192,
+      "first": "2026-11-30 09:35:00",
+      "last": "2026-12-03 15:00:00",
+      "source": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sz000889&scale=5&ma=no&datalen=1023"
+    }
+  ]
+}

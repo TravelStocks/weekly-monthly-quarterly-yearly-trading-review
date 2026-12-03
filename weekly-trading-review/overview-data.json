@@ -1,17 +1,22 @@
 {
-  "periodCount": 28,
-  "archiveCount": 28,
+  "periodCount": 29,
+  "archiveCount": 29,
   "reflectionOnly": [],
   "incompleteReports": [
     {
       "folder": "2026-11-23_2026-11-27",
       "date": "2026-11-27",
       "reason": "账户结果按周五持仓核算；本人二次反思已补，华东两轮对比已建立；部分逐笔执行字段及12元核算差异待核。"
+    },
+    {
+      "folder": "2026-11-30_2026-12-04",
+      "date": "2026-12-03",
+      "reason": "周四收盘资产与无额外资金变动经本人确认；已见逐笔截至12/2 10:42:20，周四增减仓明细及周五待补。"
     }
   ],
-  "latest": "11.23-11.27",
-  "totalChange": -19324.58,
-  "latestDrawdown": -69.01697467351254,
+  "latest": "11.30-12.04",
+  "totalChange": -18964.67,
+  "latestDrawdown": -67.85702199852456,
   "maxDrawdown": -72.73822764542595,
   "weeks": [
     {
@@ -458,6 +463,26 @@
       "conditional": false,
       "weekPct": 13.650077197893786,
       "drawdown": -69.01697467351254
+    },
+    {
+      "label": "11.30-12.04",
+      "href": "../2026-11-30_2026-12-04/",
+      "pnl": 359.91,
+      "equity": 9973.32,
+      "equityLabel": "9,973.32",
+      "provisional": true,
+      "coveredThrough": "2026-12-03",
+      "equityStatus": "周四收盘截图（本人确认）",
+      "equityNote": "11/27账户总资产9613.41元至12/3收盘9973.32元，无额外资金变动经本人确认；阶段收益非完整周收益。周二三按可见成交与真实收盘估值，完整性待核；周四权益差为条件估算。平均仓位仅有四日条件估算，不作已核全周均值。上周12元资产衔接差异原样保留。",
+      "avgPosition": null,
+      "bestDay": "待核",
+      "worstDay": "待核",
+      "estimatedWeekPct": 3.74383283351069,
+      "rateBasis": "截至12-03区间收益",
+      "source": "../2026-11-30_2026-12-04/data/summary.json",
+      "conditional": false,
+      "weekPct": 3.74383283351069,
+      "drawdown": -67.85702199852456
     }
   ]
 }

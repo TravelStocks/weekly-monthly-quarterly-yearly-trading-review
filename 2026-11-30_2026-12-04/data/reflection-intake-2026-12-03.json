@@ -2,6 +2,7 @@
   "receivedAt": "2026-12-03",
   "week": {"start": "2026-11-30", "end": "2026-12-04", "basis": "按接收日期暂归本周；口述中的今天、第四天、第五天不据此补成实际成交日期"},
   "status": "reflection-draft-awaiting-trades-and-market-evidence",
+  "currentReport": {"page":"../index.html","status":"partial-through-2026-12-03","note":"后续已收9笔本周成交及12/3收盘截图，完整成交与周五仍待补；本文件保留反思原有判断，账户结果见summary.json"},
   "scope": "仅收录本周二次反思素材，不发布完整周报，不更新总交易手册、每日流程、账户收益、资金曲线或历史模式审计",
   "source": "reflection-source-2026-12-03.txt",
   "attribution": "本人对本周交易及学习材料的转述；已追加12张学习截图，讲解图可见来去由心水印。口述游新与画面作者是否同一人、原始完整视频仍待核；截图不作为独立行情验证",

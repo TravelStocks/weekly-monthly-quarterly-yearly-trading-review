@@ -2,22 +2,24 @@ const fs=require('node:fs'),path=require('node:path'),assert=require('node:asser
 const root=path.resolve(__dirname,'..'),read=f=>fs.readFileSync(path.join(root,f),'utf8');
 const data=JSON.parse(read('weekly-trading-review/overview-data.json'));
 const weeks=data.weeks,latest=weeks.find(w=>w.label==='11.02-11.06'),recent=JSON.parse(read('2026-10-26_2026-10-30/data/account-estimate.json'));
-assert.equal(data.archiveCount,28);assert.equal(data.reflectionOnly.length,0);
-assert.equal(weeks.length,28);assert.equal(new Set(weeks.map(w=>w.href)).size,weeks.length);
-assert.deepEqual(data.incompleteReports.map(r=>r.folder),['2026-11-23_2026-11-27']);
-assert.equal(weeks.at(-1).provisional,true);assert.equal(weeks.at(-1).pnl,1154.63);assert.equal(weeks.at(-1).equity,9613.41);assert.equal(weeks.at(-1).avgPosition.toFixed(2),'54.75');assert(weeks.at(-1).bestDay.includes('11-24'));
+assert.equal(data.archiveCount,29);assert.equal(data.reflectionOnly.length,0);
+assert.equal(weeks.length,29);assert.equal(new Set(weeks.map(w=>w.href)).size,weeks.length);
+assert.deepEqual(data.incompleteReports.map(r=>r.folder),['2026-11-23_2026-11-27','2026-11-30_2026-12-04']);
+const previous=weeks.find(w=>w.label==='11.23-11.27');
+assert.equal(previous.provisional,true);assert.equal(previous.pnl,1154.63);assert.equal(previous.equity,9613.41);assert.equal(previous.avgPosition.toFixed(2),'54.75');assert(previous.bestDay.includes('11-24'));
+assert.equal(weeks.at(-1).provisional,true);assert.equal(weeks.at(-1).pnl,359.91);assert.equal(weeks.at(-1).equity,9973.32);assert.equal(weeks.at(-1).coveredThrough,'2026-12-03');assert.equal(weeks.at(-1).avgPosition,null);assert.equal(weeks.at(-1).bestDay,'待核');assert.equal(weeks.at(-1).worstDay,'待核');
 assert.equal(weeks.find(w=>w.label==='10.19-10.23').pnl,-636);
 assert.equal(latest.label,'11.02-11.06');assert.equal(latest.pnl,-1480.39);assert.equal(latest.equity,10319.97);assert.equal(weeks.find(w=>w.label==='10.26-10.30').equity,recent.endingEquity);
 assert.equal(latest.avgPosition.toFixed(2),'10.08');assert(!latest.conditional);
 assert.equal(data.totalChange,Math.round(weeks.reduce((s,w)=>s+w.pnl,0)*100)/100);
 let peak=-Infinity;for(const w of weeks){peak=Math.max(peak,w.equity);assert(Math.abs(w.drawdown-(w.equity/peak-1)*100)<1e-9);}
-for(const f of ['weekly-trading-review/index.html','index.html']){const html=read(f);assert(html.includes('9,613.41'));assert(!html.includes('NaN'));}
+for(const f of ['weekly-trading-review/index.html','index.html']){const html=read(f);assert(html.includes('9,973.32'));assert(!html.includes('NaN'));}
 const html=read('weekly-trading-review/index.html'),table=html.match(/<table class="weekly-data-table">([\s\S]*?)<\/table>/)[1];
-assert.equal((table.match(/<tr>/g)||[]).length,29);
+assert.equal((table.match(/<tr>/g)||[]).length,30);
 for(const w of weeks)assert(table.includes(`href="${w.href}"`),`Missing table period ${w.label}`);
-assert(html.includes('-19,324.58'));assert(html.includes('-72.74%'));assert(html.includes('期初期末口径'));
+assert(html.includes('-18,964.67'));assert(html.includes('-72.74%'));assert(html.includes('期初期末口径'));
 assert.equal((html.match(/class="panel overview-panel"/g)||[]).length,1);
-console.log('27 completed periods plus one provisional period verified; historical results unchanged.');
+console.log('27 completed periods plus two provisional periods verified; historical results unchanged.');
 const report=JSON.parse(read('2026-11-02_2026-11-06/data/summary.json')),account=report.account;
 assert.equal(report.tradeCount,8);assert.equal(report.closed.length,3);assert.equal(report.closedPnl,-1504.43);
 assert.equal(account.opening.equity,11800.36);assert.deepEqual(account.days.map(d=>d.pnl),[-813.83,-346.59,-202.02,-117.95,0]);
@@ -37,4 +39,4 @@ for(const value of ['11.09-11.13','-335.65','-3.25%','-67.82%'])assert(svg.inclu
 const lastRow=table.match(/<tr>[^]*?<\/tr>/g).find(r=>r.includes('11.09-11.13'));
 for(const value of [point.label,'-335.65','-3.25%','38.61%','9,984.32','-67.82%',point.bestDay,point.worstDay,'期末资产截图'])assert(lastRow.includes(value));
 const footer=html.match(/<div class="mini-grid chart-summary">([\s\S]*?)<\/div>/)[1];
-for(const value of ['-19,324.58','+1,810.00','-4,839.42','11.23-11.27 +13.65%','-72.74%','-69.02%','9,613.41'])assert(footer.includes(value));
+for(const value of ['-18,964.67','+1,810.00','-4,839.42','11.30-12.04 +3.74%','-72.74%','-67.86%','9,973.32'])assert(footer.includes(value));
