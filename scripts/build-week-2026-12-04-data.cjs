@@ -117,5 +117,22 @@ if(fs.existsSync(coverageFile)){
     assert.equal(cents(summary.partialAccount.days.reduce((s,d)=>s+d.pnl,0)), cents(totalPnl));
   }
 }
+const fridayFile=path.join(dir,'friday-2026-12-04.json');
+if(fs.existsSync(fridayFile)){
+  const f=JSON.parse(fs.readFileSync(fridayFile,'utf8'));
+  assert(f.noTradesConfirmed&&f.noExternalFlowsConfirmed);
+  assert.equal(f.cash,snapshot.cash);assert.equal(f.qty,snapshot.holdings[0].qty);
+  assert.equal(cents(f.equity),cents(f.cash)+cents(f.close*f.qty));
+  summary.friday=f;summary.date=f.date;
+  summary.reason='周五持股不动、现金及无额外资金变动经本人确认；按周五真实收盘价完成全周账户估值，12/2 10:42后至12/3逐笔仍缺。';
+  summary.thursdayAccount=JSON.parse(JSON.stringify(summary.partialAccount));
+  const a=summary.partialAccount;
+  a.days.push({date:f.date,cash:f.cash,marketValue:f.marketValue,equity:f.equity,pnl:f.dayPnl,returnPct:f.dayRate,position:f.position,finalized:true,estimate:false,basis:f.basis});
+  Object.assign(a,{pnl:f.weekPnl,returnPct:f.weekRate,endingEquity:f.equity,endingPosition:f.position,coveredThrough:f.date,equityStatus:'周五确认不变仓，按收盘价估值',basis:summary.reason,estimatedAveragePosition:a.days.reduce((n,d)=>n+d.position,0)/5});
+  summary.publication.fridayComplete=true;
+  summary.publication.accountValuationComplete=true;
+  summary.publication.statementComplete=false;
+  assert.equal(cents(a.days.reduce((n,d)=>n+d.pnl,0)),cents(a.pnl));
+}
 fs.writeFileSync(path.join(dir,'summary.json'),JSON.stringify(summary,null,2)+'\n');
 console.log(JSON.stringify({tradeCount:summary.tradeCount,rounds,account:summary.partialAccount,reconciliation:summary.reconciliation},null,2));

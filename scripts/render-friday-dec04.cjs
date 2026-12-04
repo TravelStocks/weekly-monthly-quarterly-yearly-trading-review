@@ -1,0 +1,31 @@
+const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
+const dir=path.resolve(__dirname,'../2026-11-30_2026-12-04'),file=path.join(dir,'index.html');
+const f=JSON.parse(fs.readFileSync(path.join(dir,'data/friday-2026-12-04.json'),'utf8'));
+const money=n=>n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+let h=fs.readFileSync(file,'utf8');
+const W=820,H=250,L=58,R=20,T=30,B=35,lo=Math.min(...f.bars.map(b=>b.low))-.05,hi=Math.max(...f.bars.map(b=>b.high))+.05;
+const x=i=>L+(i+.5)*(W-L-R)/48,y=p=>T+(hi-p)/(hi-lo)*(H-T-B);
+let svg=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="证通电子12月4日真实五分钟K线，持股不动无成交标记"><rect width="820" height="250" fill="white"/>`;
+for(let i=0;i<5;i++){const p=lo+(hi-lo)*i/4,yy=y(p);svg+=`<line x1="${L}" x2="800" y1="${yy}" y2="${yy}" stroke="#e7edf2"/><text x="50" y="${yy+4}" text-anchor="end" font-size="12" fill="#607083">${p.toFixed(2)}</text>`;}
+for(let i=0;i<48;i++){const b=f.bars[i],c=b.close>=b.open?'#cf2e23':'#087f63';svg+=`<g class="ohlc-candle"><title>${b.day} 开${b.open} 高${b.high} 低${b.low} 收${b.close}</title><line x1="${x(i)}" x2="${x(i)}" y1="${y(b.high)}" y2="${y(b.low)}" stroke="${c}"/><rect x="${x(i)-4}" y="${Math.min(y(b.open),y(b.close))}" width="8" height="${Math.max(1,Math.abs(y(b.open)-y(b.close)))}" fill="${c}"/></g>`;}
+for(const i of [0,11,23,35,47])svg+=`<text x="${x(i)}" y="238" text-anchor="middle" font-size="12" fill="#607083">${f.bars[i].day.slice(11,16)}</text>`;
+svg+='</svg>';
+const section=`<section class="panel" id="friday-valuation"><h2>周五持股不动：全周账户结算</h2><p>本人确认12月4日无买卖、证通电子仍为1,000股，现金243.32元且无额外资金变动。新浪15:00收盘与腾讯行情交叉核对均为10.12元；以下为持仓估值，不冒充券商新截图。</p><div class="table-wrap"><table><thead><tr><th>项目</th><th>计算</th><th>结果</th></tr></thead><tbody><tr><td>周五市值</td><td>1,000 × 10.12</td><td>10,120.00元</td></tr><tr><td>期末总资产</td><td>10,120.00 + 243.32</td><td><b>${money(f.equity)}元</b></td></tr><tr><td>周五账户收益</td><td>1,000 × (10.12 − 9.73)</td><td class="is-profit"><b>+390.00元 / +${f.dayRate.toFixed(2)}%</b></td></tr><tr><td>全周账户收益</td><td>10,363.32 − 9,613.41</td><td class="is-profit"><b>+749.91元 / +7.80%</b></td></tr><tr><td>期末持仓浮盈估算</td><td>1,000 × (10.12 − 9.947)</td><td class="is-profit">+173.00元</td></tr><tr><td>期末仓位</td><td>10,120.00 / 10,363.32</td><td>${f.position.toFixed(2)}%</td></tr></tbody></table></div><p class="notice">全周账户收益已覆盖周五；此前12/2 10:42之后至12/3收盘的逐笔仍缺，不标成交明细完整。周五可用股数、冻结股数未提供新截图，不沿用周四冻结状态。周内净值高点及是否触及风控仍待核，不用全周盈利证明合规。</p><h3>证通电子周五真实五分钟K线</h3><p>48根真实OHLC，时间为交易所北京时间。周五零成交已确认，不添加买卖标记。</p><div class="chart">${svg}</div><p class="muted">来源：<a href="data/friday-2026-12-04.json">周五行情与持仓核算依据</a>。五日条件平均仓位55.45%，依赖周二、周三无未展示成交，不当作已核均值。</p></section>`;
+h=h.replace(/<section class="panel" id="friday-valuation">[\s\S]*?<\/section>/,'');
+assert(h.includes('<section class="panel" id="core-lessons">'));
+h=h.replace('<section class="panel" id="core-lessons">',section+'\n<section class="panel" id="core-lessons">');
+h=h.replace(/<title>[^<]*<\/title>/,'<title>11.30–12.04 交割复盘（周五持仓估值，逐笔待补）</title>');
+h=h.replace(/<header class="review-hero">[\s\S]*?<\/header>/,`<header class="review-hero"><div><span class="eyebrow">2026 · 周度交割复盘</span><h1>11.30–12.04 交割复盘</h1><p>截至12月4日收盘，周五持股不动已确认。全周账户收益按真实收盘价与持仓核算；周内缺失逐笔保留待补，不补造买卖价格与动机。</p><span class="status-badge">全周持仓估值 · 周五零成交 · 周内部分逐笔待补</span></div><div class="numbers"><span>全周账户收益<b class="is-profit">+749.91</b></span><span>全周收益率<b class="is-profit">+7.80%</b></span><span>周五收盘估值资产<b>10,363.32</b></span><span>本周已见逐笔<b>9笔；周五0笔</b></span><span>周五仓位<b>97.65%</b></span><span>周五账户收益<b class="is-profit">+390.00</b></span></div></header>`);
+h=h.replace('账户阶段表（截至 12/03，周五待补）与勾稽说明','账户逐日表与勾稽说明（周五按持仓估值）');
+h=h.replace('<b>阶段口径：</b>','<b>截至周四的历史阶段口径：</b>');
+h=h.replace('11/30–12/03 已由本人确认无外部资金变动，仍须待完整周与最终交割对账最终确认','全周无额外资金变动现已由本人确认，仍保留此前逐笔对账缺口').replace('本数仅为截至周四的阶段变化，不是完整周收益，资产统计不含未核周五','本段保留截至周四的阶段变化；完整周收益见上方周五结算，已计入周五390元增值');
+h=h.replace(/<tr data-friday-row>[\s\S]*?<\/tr>/,'');
+const account=/<section class="panel" id="account-stage">[\s\S]*?<\/section>/;
+h=h.replace(account,block=>block.replace('</tbody>',`<tr data-friday-row><td>2026-12-04</td><td>243.32</td><td>10,120.00</td><td>10,363.32</td><td class="is-profit">+390.00</td><td class="is-profit">+3.91%</td><td>97.65%</td><td>本人确认不变仓、无额外资金变动，按真实收盘价估值</td></tr></tbody>`));
+h=h.replace(/<li><b>12\/04（周五）交割流水与期末持仓截图：[\s\S]*?<\/li>/,'<li><b>周五已确认不变仓：</b>零成交、现金243.32元、无额外资金变动已确认。已按10.12元收盘价核算全周收益；期末券商截图可后补用于核对显示字段，周内缺失逐笔仍须补齐。</li>');
+h=h.replace(/<li><b>无外部资金变动最终确认（含周五）：[\s\S]*?<\/li>/,'<li><b>全周无额外资金变动：</b>11/30至12/4已由本人确认，账户收益按期初期末权益计算。</li>');
+h=h.replace('本周 11/30–12/04 完整每日 KISS 执行卡与周五收尾总结尚未收齐，待周五盘后连同完整逐笔一并归档','本周完整每日KISS执行卡与收尾反思待补；周五持股不动已确认，周内缺失逐笔仍待补齐');
+h=h.replace('材料缺口与周五补齐清单','材料缺口与后续对账清单');
+h=h.replace('阶段初稿（截至 2026-12-03 收盘）','持仓估值稿（截至2026-12-04收盘）').replace('不含合同编号与未核周五数字','不含合同编号；周五按确认持仓和真实收盘价估值');
+if(!h.includes('href="#friday-valuation"'))h=h.replace('<a href="#account-stage">','<a href="#friday-valuation">周五结算与收盘持仓</a>\n<a href="#account-stage">');
+fs.writeFileSync(file,h);console.log('Updated Friday section, overview header and daily row without rebuilding historical content.');

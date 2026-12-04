@@ -2,7 +2,7 @@ const fs=require('node:fs'),path=require('node:path'),assert=require('node:asser
 const root=path.resolve(__dirname,'..'),folder='2026-11-30_2026-12-04';
 const read=f=>fs.readFileSync(path.join(root,f),'utf8');
 const input=JSON.parse(read(folder+'/data/input.json')),s=JSON.parse(read(folder+'/data/summary.json'));
-const a=s.partialAccount,cents=n=>Math.round(n*100);
+const a=s.thursdayAccount||s.partialAccount,cents=n=>Math.round(n*100);
 assert.equal(input.trades.length,9);assert.equal(input.priorTrades.length,9);
 assert.equal(s.visibleFees.commission,45);assert.equal(s.visibleFees.stampTax,4.83);assert.equal(s.visibleFees.total,49.92);
 assert.equal(input.priorTrades.filter(t=>t.date==='2026-11-27').length,6);
@@ -27,7 +27,20 @@ assert.equal(s.closed[0].cost,8546.08);assert.equal(s.closed[0].proceeds,9631.08
 assert.equal(s.closed[1].netPnl,48.4);assert.equal(s.closedPnl,1133.4);assert.equal(s.thisWeekClosedContribution,663.68);
 assert.equal(s.reconciliation.priorAssetGap,12);assert.equal(s.reconciliation.cashGapFromLastVisibleFill,-4098.47);
 assert.deepEqual(s.missingMovements.map(m=>m.netQty),[-3800,-200,800]);
-assert.equal(s.risk.status,'pending-complete-nav');assert.equal(s.publication.fridayComplete,false);
+assert.equal(s.risk.status,'pending-complete-nav');assert.equal(s.publication.fridayComplete,!!s.friday);
+if(s.friday){
+ assert.equal(s.friday.close,10.12);assert.equal(s.friday.qty,1000);assert.equal(s.friday.cash,243.32);
+ assert.equal(s.friday.equity,10363.32);assert.equal(s.friday.dayPnl,390);assert.equal(s.friday.weekPnl,749.91);
+ assert.equal(s.friday.holdingPnlEstimate,173);assert.equal(s.friday.weekRate.toFixed(2),'7.80');
+ assert.equal(s.friday.bars.length,48);assert.equal(s.friday.quoteTime,'2026-12-04 15:00:00');
+ assert.equal(new Set(s.friday.bars.map(b=>b.day)).size,48);
+ assert(s.friday.bars.every(b=>b.day.startsWith('2026-12-04 ')&&[b.open,b.high,b.low,b.close,b.volume].every(Number.isFinite)&&b.low<=Math.min(b.open,b.close)&&b.high>=Math.max(b.open,b.close)));
+ assert(s.friday.noTradesConfirmed&&s.friday.noExternalFlowsConfirmed);
+ assert.equal(s.friday.crossCheck.matched,true);assert.equal(s.friday.tradeCount,0);
+ assert.equal(s.friday.position.toFixed(2),'97.65');assert.equal(s.friday.dayRate.toFixed(2),'3.91');
+ assert.equal(s.partialAccount.days.length,5);assert.equal(s.publication.statementComplete,false);
+ assert.equal(s.partialAccount.estimatedAveragePosition.toFixed(2),'55.45');
+}
 for(const code of s.charts.codes){
   const q=JSON.parse(read(`${folder}/data/${code}-5m.json`));
   assert.equal(q.bars.length,192);assert.equal(new Set(q.bars.map(b=>b.day)).size,192);
@@ -43,7 +56,7 @@ const lessons=JSON.parse(read(folder+'/data/reflection-intake-2026-12-03.json'))
 assert.equal(lessons.coreLessons.length,6);assert.equal(lessons.executionKey.screens.length,3);
 const overview=JSON.parse(read('weekly-trading-review/overview-data.json'));
 assert.equal(overview.weeks.filter(w=>w.href===`../${folder}/`).length,1);
-assert.equal(overview.weeks.at(-1).pnl,a.pnl);assert.equal(overview.weeks.at(-1).provisional,true);
+assert.equal(overview.weeks.at(-1).pnl,s.partialAccount.pnl);assert.equal(overview.weeks.at(-1).provisional,true);
 const prior=JSON.parse(read('2026-11-23_2026-11-27/data/summary.json'));
 assert.equal(prior.partialAccount.endingEquity,9613.41);assert.equal(prior.partialAccount.pnl,1154.63);
 if(!process.argv.includes('--data-only')){
@@ -56,13 +69,15 @@ if(!process.argv.includes('--data-only')){
   assert(html.includes('不能断言所有变动都发生在周四，或只有单次买卖'));
   assert((html.match(/<svg\b/g)||[]).length>=4,'Four actual price charts required');
   const charts=html.match(/<svg\b[\s\S]*?<\/svg>/g)||[];
-  assert.equal(charts.length,4);
+  assert.equal(charts.length,s.friday?5:4);
   for(const chart of charts){
-    assert((chart.match(/<rect\b/g)||[]).length>=192,'192 candle bodies required');
-    assert((chart.match(/<line\b/g)||[]).length>=192,'192 OHLC wicks required');
+    const count=chart.includes('证通电子12月4日')?48:192;
+    assert((chart.match(/<rect\b/g)||[]).length>=count,'Candle bodies required');
+    assert((chart.match(/<line\b/g)||[]).length>=count,'OHLC wicks required');
     assert(!chart.includes('<polyline'),'Do not substitute a close-price line for candles');
   }
   assert.equal(charts.reduce((n,c)=>n+(c.match(/<circle\b/g)||[]).length,0),9,'Only nine verified fills may be plotted');
+  if(s.friday)for(const token of ['10,363.32','749.91','7.80','97.65','390','10.12'])assert(html.includes(token),token);
   for(const unsupported of ['已核一笔中嘉博创计划外随手单','本人复盘确认属计划外随手单','本人已确认属计划外随手单','口述“低位卖出”','阶段仍浮盈'])assert(!html.includes(unsupported),'Unsupported attribution: '+unsupported);
 }
 console.log('PASS: 18 source rows / 9 current fills, cross-week costs, partial equity, 4 real charts, privacy and source boundaries.');
