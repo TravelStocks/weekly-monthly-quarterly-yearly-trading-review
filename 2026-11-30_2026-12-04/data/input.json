@@ -1,0 +1,30 @@
+{
+  "week": {"start":"2026-11-30","end":"2026-12-04"},
+  "coverage": {"receivedAt":"2026-12-03","latestVisibleFill":"2026-12-02 10:42:20","snapshotDate":"2026-12-03","snapshotDateStatus":"user-confirmed-close","fridayStatus":"awaiting-user","missing":"12月3日逐笔尚未显示；不能据持仓反推买卖价格、次数、时点"},
+  "source": {"statement":"codex-clipboard-4d80aa8e-56aa-4467-bb00-38677859366f.png","snapshot":"codex-clipboard-0e20ef0a-4442-4136-bebd-513d91fcadf5.png","privacy":"仅转录脱敏交易字段；原图含合同、成交编号，不复制到网站"},
+  "externalFlows": {"amount":0,"status":"user-confirmed-none","coveredFrom":"2026-11-30","coveredThrough":"2026-12-03"},
+  "opening": {"date":"2026-11-27","cash":6.21,"equity":9613.41,"marketValue":9607.2,"source":"../../2026-11-23_2026-11-27/data/input.json","holdings":[{"code":"603960","name":"克来机电","qty":400,"close":22.51,"marketValue":9004},{"code":"588170","name":"科创半导ETF","qty":800,"close":0.739,"marketValue":591.2}],"unresolvedMarketValueDifference":12},
+  "priorTrades": [
+    {"date":"2026-11-26","time":"09:30:06","code":"002771","name":"真视通","side":"买入","qty":100,"price":17.7,"amount":1770,"commission":5,"stampTax":0,"otherFeeDisplayed":0,"net":-1775,"cash":7275.28},
+    {"date":"2026-11-26","time":"09:38:57","code":"603960","name":"克来机电","side":"买入","qty":100,"price":20.46,"amount":2046,"commission":5,"stampTax":0,"otherFeeDisplayed":0,"net":-2051.02,"cash":5224.26},
+    {"date":"2026-11-26","time":"11:05:30","code":"605018","name":"长华集团","side":"买入","qty":100,"price":12.69,"amount":1269,"commission":5,"stampTax":0,"otherFeeDisplayed":0,"net":-1274.01,"cash":3950.25},
+    {"date":"2026-11-27","time":"09:30:21","code":"603960","name":"克来机电","side":"买入","qty":100,"price":21.71,"amount":2171,"commission":5,"stampTax":0,"otherFeeDisplayed":0,"net":-2176.02,"cash":1774.23},
+    {"date":"2026-11-27","time":"09:36:00","code":"605018","name":"长华集团","side":"卖出","qty":100,"price":12.17,"amount":1217,"commission":5,"stampTax":0.61,"otherFeeDisplayed":0,"net":1211.38,"cash":2985.61},
+    {"date":"2026-11-27","time":"09:36:30","code":"603960","name":"克来机电","side":"买入","qty":100,"price":21.07,"amount":2107,"commission":5,"stampTax":0,"otherFeeDisplayed":0,"net":-2112.02,"cash":873.59},
+    {"date":"2026-11-27","time":"09:48:44","code":"002771","name":"真视通","side":"卖出","qty":100,"price":19.25,"amount":1925,"commission":5,"stampTax":0.96,"otherFeeDisplayed":0,"net":1919.04,"cash":2792.63},
+    {"date":"2026-11-27","time":"13:02:48","code":"603960","name":"克来机电","side":"买入","qty":100,"price":22.02,"amount":2202,"commission":5,"stampTax":0,"otherFeeDisplayed":0,"net":-2207.02,"cash":585.61},
+    {"date":"2026-11-27","time":"13:10:42","code":"588170","name":"科创半导ETF","side":"买入","qty":800,"price":0.718,"amount":574.4,"commission":5,"stampTax":0,"otherFeeDisplayed":0,"net":-579.4,"cash":6.21}
+  ],
+  "trades": [
+    {"date":"2026-11-30","time":"11:24:11","code":"603960","name":"克来机电","side":"卖出","qty":300,"price":24.12,"amount":7236,"commission":5,"stampTax":3.62,"otherFeeDisplayed":0,"net":7227.31,"cash":7233.52},
+    {"date":"2026-11-30","time":"11:29:55","code":"603960","name":"克来机电","side":"卖出","qty":100,"price":24.1,"amount":2410,"commission":5,"stampTax":1.21,"otherFeeDisplayed":0,"net":2403.77,"cash":9637.29},
+    {"date":"2026-11-30","time":"13:11:57","code":"588170","name":"科创半导ETF","side":"卖出","qty":800,"price":0.791,"amount":632.8,"commission":5,"stampTax":0,"otherFeeDisplayed":0,"net":627.8,"cash":null,"cashDerived":10265.09,"cashNote":"截图余额仅显示10265.0…，精确余额由前一行9637.29+627.80及12/1现金衔接核对，不称完整可见"},
+    {"date":"2026-12-01","time":"09:39:15","code":"588170","name":"科创半导ETF","side":"买入","qty":1300,"price":0.794,"amount":1032.2,"commission":5,"stampTax":0,"otherFeeDisplayed":0,"net":-1037.2,"cash":9227.89},
+    {"date":"2026-12-01","time":"11:14:37","code":"588170","name":"科创半导ETF","side":"买入","qty":1800,"price":0.786,"amount":1414.8,"commission":5,"stampTax":0,"otherFeeDisplayed":0,"net":-1419.8,"cash":7808.09},
+    {"date":"2026-12-02","time":"09:30:02","code":"002197","name":"证通电子","side":"买入","qty":100,"price":9.35,"amount":935,"commission":5,"stampTax":0,"otherFeeDisplayed":0,"net":-940,"cash":6868.09},
+    {"date":"2026-12-02","time":"09:36:23","code":"002197","name":"证通电子","side":"买入","qty":100,"price":9.45,"amount":945,"commission":5,"stampTax":0,"otherFeeDisplayed":0,"net":-950,"cash":5918.09},
+    {"date":"2026-12-02","time":"10:27:06","code":"588170","name":"科创半导ETF","side":"买入","qty":700,"price":0.789,"amount":552.3,"commission":5,"stampTax":0,"otherFeeDisplayed":0,"net":-557.3,"cash":5360.79},
+    {"date":"2026-12-02","time":"10:42:20","code":"000889","name":"中嘉博创","side":"买入","qty":200,"price":5.07,"amount":1014,"commission":5,"stampTax":0,"otherFeeDisplayed":0,"net":-1019,"cash":4341.79}
+  ],
+  "snapshot": {"date":"2026-12-03","dateConfirmedByUser":true,"cash":243.32,"availableCash":243.32,"withdrawableCash":243.32,"frozenCash":0,"marketValue":9730,"totalAssets":9973.32,"displayedHoldingPnl":-217,"displayedDayPnl":-600,"displayedDayRate":-5.67,"holdings":[{"code":"002197","name":"证通电子","qty":1000,"actualQty":1000,"availableQty":0,"frozenQty":1000,"costPrice":9.947,"price":9.73,"marketValue":9730,"displayedPnl":-217,"displayedReturnPct":-2.18,"displayedDayPnl":-600,"displayedDayReturnPct":-5.81,"displayedPositionPct":97.56,"todayBuyQty":null}],"note":"当日买入列右侧截断，不反推；冻结原因、逐笔成本构成及当天账户盈亏算法待核"}
+}

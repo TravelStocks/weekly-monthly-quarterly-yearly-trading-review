@@ -1,0 +1,830 @@
+{
+  "date": "2026-12-04",
+  "status": "partial-trades",
+  "reason": "周五持股不动、现金及无额外资金变动经本人确认；按周五真实收盘价完成全周账户估值，12/2 10:42后至12/3逐笔仍缺。",
+  "tradeCount": 9,
+  "priorTradeCount": 9,
+  "additionalPriorFridayCount": 6,
+  "visibleFees": {
+    "commission": 45,
+    "stampTax": 4.83,
+    "total": 49.92,
+    "note": "仅9笔可见本周成交的费用；发生额与成交额之差为准，与所列佣金和印花税合计的0.09元差额不擅自命名为具体费种，不含缺失成交费用"
+  },
+  "closed": [
+    {
+      "code": "603960",
+      "name": "克来机电",
+      "start": "2026-11-26",
+      "end": "2026-11-30",
+      "qty": 400,
+      "buyCount": 4,
+      "sellCount": 2,
+      "cost": 8546.08,
+      "proceeds": 9631.08,
+      "netPnl": 1085,
+      "returnPct": 12.695879280325006,
+      "openingMark": 9004,
+      "priorFloatingPnl": 457.92,
+      "thisWeekContribution": 627.08,
+      "basis": "整轮含费收益跨周；本周贡献只取净回款减11/27已列持仓市值，不重复计上周浮盈"
+    },
+    {
+      "code": "588170",
+      "name": "科创半导ETF",
+      "start": "2026-11-27",
+      "end": "2026-11-30",
+      "qty": 800,
+      "buyCount": 1,
+      "sellCount": 1,
+      "cost": 579.4,
+      "proceeds": 627.8,
+      "netPnl": 48.4,
+      "returnPct": 8.353469105971701,
+      "openingMark": 591.2,
+      "priorFloatingPnl": 11.8,
+      "thisWeekContribution": 36.6,
+      "basis": "整轮含费收益跨周；本周贡献只取净回款减11/27已列持仓市值，不重复计上周浮盈"
+    }
+  ],
+  "closedPnl": 1133.4,
+  "thisWeekClosedContribution": 663.68,
+  "snapshot": {
+    "date": "2026-12-03",
+    "dateConfirmedByUser": true,
+    "cash": 243.32,
+    "availableCash": 243.32,
+    "withdrawableCash": 243.32,
+    "frozenCash": 0,
+    "marketValue": 9730,
+    "totalAssets": 9973.32,
+    "displayedHoldingPnl": -217,
+    "displayedDayPnl": -600,
+    "displayedDayRate": -5.67,
+    "holdings": [
+      {
+        "code": "002197",
+        "name": "证通电子",
+        "qty": 1000,
+        "actualQty": 1000,
+        "availableQty": 0,
+        "frozenQty": 1000,
+        "costPrice": 9.947,
+        "price": 9.73,
+        "marketValue": 9730,
+        "displayedPnl": -217,
+        "displayedReturnPct": -2.18,
+        "displayedDayPnl": -600,
+        "displayedDayReturnPct": -5.81,
+        "displayedPositionPct": 97.56,
+        "todayBuyQty": null
+      }
+    ],
+    "note": "当日买入列右侧截断，不反推；冻结原因、逐笔成本构成及当天账户盈亏算法待核"
+  },
+  "visibleHoldingsAfterLastFill": [
+    {
+      "code": "588170",
+      "name": "科创半导ETF",
+      "qty": 3800,
+      "cost": 3014.3,
+      "buyCount": 3
+    },
+    {
+      "code": "002197",
+      "name": "证通电子",
+      "qty": 200,
+      "cost": 1890,
+      "buyCount": 2
+    },
+    {
+      "code": "000889",
+      "name": "中嘉博创",
+      "qty": 200,
+      "cost": 1019,
+      "buyCount": 1
+    }
+  ],
+  "missingMovements": [
+    {
+      "code": "588170",
+      "name": "科创半导ETF",
+      "fromQty": 3800,
+      "toQty": 0,
+      "netQty": -3800,
+      "status": "截至周四持仓不再显示；卖出次数、时点、价格、费用待补"
+    },
+    {
+      "code": "000889",
+      "name": "中嘉博创",
+      "fromQty": 200,
+      "toQty": 0,
+      "netQty": -200,
+      "status": "截至周四持仓不再显示；卖出次数、时点、价格、费用待补"
+    },
+    {
+      "code": "002197",
+      "name": "证通电子",
+      "fromQty": 200,
+      "toQty": 1000,
+      "netQty": 800,
+      "status": "净增加800股，不等同仅有一笔800股买入；完整增减仓路径待补"
+    }
+  ],
+  "partialAccount": {
+    "opening": {
+      "date": "2026-11-27",
+      "equity": 9613.41
+    },
+    "pnl": 749.91,
+    "returnPct": 7.800665944758416,
+    "endingEquity": 10363.32,
+    "endingPosition": 97.65210376597462,
+    "averagePosition": null,
+    "coveredThrough": "2026-12-04",
+    "equityStatus": "周五确认不变仓，按收盘价估值",
+    "basis": "周五持股不动、现金及无额外资金变动经本人确认；按周五真实收盘价完成全周账户估值，12/2 10:42后至12/3逐笔仍缺。",
+    "days": [
+      {
+        "date": "2026-11-30",
+        "cash": 10265.09,
+        "marketValue": 0,
+        "equity": 10265.09,
+        "pnl": 651.68,
+        "returnPct": 6.778864107533122,
+        "position": 0,
+        "finalized": true,
+        "basis": "按可见全部卖清及后续现金链衔接，无漏单前提；余额末位由净发生额算出并由12/1余额核对"
+      },
+      {
+        "date": "2026-12-01",
+        "cash": 7808.09,
+        "marketValue": 2408.7,
+        "equity": 10216.79,
+        "pnl": -48.3,
+        "position": 23.57589810498209,
+        "finalized": false,
+        "basis": "按可见成交后持仓与真实15:00五分钟收盘价估值，前提为当日没有未展示成交；非券商已核日收益，需补完整交割核对",
+        "positions": [
+          {
+            "code": "588170",
+            "qty": 3100,
+            "close": 0.777
+          }
+        ],
+        "returnPct": -0.4705268049281508,
+        "estimate": true
+      },
+      {
+        "date": "2026-12-02",
+        "cash": 4341.79,
+        "marketValue": 6113.8,
+        "equity": 10455.59,
+        "pnl": 238.8,
+        "position": 58.47398377327344,
+        "finalized": false,
+        "basis": "按可见成交后持仓与真实15:00五分钟收盘价估值，前提为当日没有未展示成交；非券商已核日收益，需补完整交割核对",
+        "positions": [
+          {
+            "code": "588170",
+            "qty": 3800,
+            "close": 0.801
+          },
+          {
+            "code": "002197",
+            "qty": 200,
+            "close": 10.33
+          },
+          {
+            "code": "000889",
+            "qty": 200,
+            "close": 5.02
+          }
+        ],
+        "returnPct": 2.3373290436624394,
+        "estimate": true
+      },
+      {
+        "date": "2026-12-03",
+        "cash": 243.32,
+        "marketValue": 9730,
+        "equity": 9973.32,
+        "pnl": -482.27,
+        "position": 97.56029085600382,
+        "displayedDayPnl": -600,
+        "displayedDayRate": -5.67,
+        "finalized": false,
+        "basis": "收盘资产已确认；日收益按周三条件估值至周四截图权益差计算，仍依赖周三持仓无漏单。截图显示-600/-5.67%单列，不能与权益差混同",
+        "returnPct": -4.612556536742551,
+        "estimate": true
+      },
+      {
+        "date": "2026-12-04",
+        "cash": 243.32,
+        "marketValue": 10120,
+        "equity": 10363.32,
+        "pnl": 390,
+        "returnPct": 3.910433035338283,
+        "position": 97.65210376597462,
+        "finalized": true,
+        "estimate": false,
+        "basis": "本人确认周五持股不动、现金243.32元且无额外资金变动；按真实15:00收盘价估值，并非新增券商持仓截图。此前缺失逐笔仍待补。"
+      }
+    ],
+    "estimatedAveragePosition": 55.45245530004679,
+    "rankDailyExtremes": false
+  },
+  "reconciliation": {
+    "priorAssetGap": 12,
+    "mondayClosedContribution": 663.68,
+    "mondayAccountChange": 651.68,
+    "gapExplanation": "两只跨周标的本周贡献663.68元，账户周一增值651.68元，相差12元沿用上周截图市值差异，不虚构费用或出入金。",
+    "cashGapFromLastVisibleFill": -4098.47,
+    "cashGapExplanation": "4341.79元至243.32元净减少4098.47元，只有汇总差额；不能分摊为缺失逐笔价格或费用。",
+    "thursdayEstimatedPnl": -482.27,
+    "thursdayDisplayGap": 117.73,
+    "thursdayGapExplanation": "周四条件权益变化与截图日盈亏差117.73元；未补逐笔与券商算法前，不将差额归因于费用、现金流或漏单中的任一项。",
+    "displayArithmetic": {
+      "previousClose": 10.33,
+      "currentClose": 9.73,
+      "currentQty": 1000,
+      "markChange": -600,
+      "impliedHoldingDayRate": -5.808325266214909,
+      "impliedAccountDisplayRate": -5.674660371576761,
+      "note": "1000股×(9.73−10.33)=−600元，数值上与截图日盈亏一致；仅为显示字段算术核对，不证明券商实际算法，不证明这1000股全是隔夜持仓，更不替代含日内买卖的账户收益。"
+    }
+  },
+  "risk": {
+    "status": "pending-complete-nav",
+    "displayedDayLossPct": 5.67,
+    "note": "截图单日显示亏5.67%需重点核查，但与当周单位净值高点回撤不是同一口径。缺周二/三收盘及盘中NAV，不能捏造首次触线时点，也不能用本周仍盈利证明未触线。",
+    "concentration": "周四证通电子占总资产97.56%，属于高度集中；是否符合当时模式、天时及预设预算待本人逐笔理由核验，不能因阶段盈利宣布合规。"
+  },
+  "priorFridaySupplement": {
+    "scope": "仅用于当前周成本衔接；尚未重建旧周、历史模式审计及盈亏专题",
+    "trueViewPnl": 144.04,
+    "changhuaPnl": -62.63,
+    "oldEquityGapResolved": false
+  },
+  "charts": {
+    "status": "available",
+    "codes": [
+      "603960",
+      "588170",
+      "002197",
+      "000889"
+    ],
+    "note": "缺真实五分钟数据时保留待补，不使用学习示意图替代行情，不补造周四成交标记",
+    "coverage": "chart-coverage.json",
+    "results": [
+      {
+        "code": "603960",
+        "status": "available",
+        "count": 192,
+        "first": "2026-11-30 09:35:00",
+        "last": "2026-12-03 15:00:00",
+        "source": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sh603960&scale=5&ma=no&datalen=1023"
+      },
+      {
+        "code": "588170",
+        "status": "available",
+        "count": 192,
+        "first": "2026-11-30 09:35:00",
+        "last": "2026-12-03 15:00:00",
+        "source": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sh588170&scale=5&ma=no&datalen=1023"
+      },
+      {
+        "code": "002197",
+        "status": "available",
+        "count": 192,
+        "first": "2026-11-30 09:35:00",
+        "last": "2026-12-03 15:00:00",
+        "source": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sz002197&scale=5&ma=no&datalen=1023"
+      },
+      {
+        "code": "000889",
+        "status": "available",
+        "count": 192,
+        "first": "2026-11-30 09:35:00",
+        "last": "2026-12-03 15:00:00",
+        "source": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sz000889&scale=5&ma=no&datalen=1023"
+      }
+    ]
+  },
+  "lessonsSource": "reflection-intake-2026-12-03.json",
+  "themeRhythmPage": "../theme-rhythm.html",
+  "publication": {
+    "status": "web-review",
+    "fridayComplete": true,
+    "accountValuationComplete": true,
+    "statementComplete": false
+  },
+  "friday": {
+    "date": "2026-12-04",
+    "source": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sz002197&scale=5&ma=no&datalen=100",
+    "retrievedAt": "2026-12-04T15:02:52.426Z",
+    "quoteTime": "2026-12-04 15:00:00",
+    "code": "002197",
+    "name": "证通电子",
+    "close": 10.12,
+    "qty": 1000,
+    "cash": 243.32,
+    "marketValue": 10120,
+    "equity": 10363.32,
+    "dayPnl": 390,
+    "dayRate": 3.910433035338283,
+    "weekPnl": 749.91,
+    "weekRate": 7.800665944758416,
+    "position": 97.65210376597462,
+    "holdingPnlEstimate": 173,
+    "holdingCostBasis": 9.947,
+    "noTradesConfirmed": true,
+    "noExternalFlowsConfirmed": true,
+    "tradeCount": 0,
+    "basis": "本人确认周五持股不动、现金243.32元且无额外资金变动；按真实15:00收盘价估值，并非新增券商持仓截图。此前缺失逐笔仍待补。",
+    "bars": [
+      {
+        "day": "2026-12-04 09:35:00",
+        "open": 10,
+        "high": 10.29,
+        "low": 9.7,
+        "close": 10.08,
+        "volume": 57176218
+      },
+      {
+        "day": "2026-12-04 09:40:00",
+        "open": 10.09,
+        "high": 10.2,
+        "low": 9.92,
+        "close": 10.08,
+        "volume": 17002184
+      },
+      {
+        "day": "2026-12-04 09:45:00",
+        "open": 10.08,
+        "high": 10.5,
+        "low": 10.05,
+        "close": 10.38,
+        "volume": 27940115
+      },
+      {
+        "day": "2026-12-04 09:50:00",
+        "open": 10.38,
+        "high": 10.41,
+        "low": 10.2,
+        "close": 10.3,
+        "volume": 11075520
+      },
+      {
+        "day": "2026-12-04 09:55:00",
+        "open": 10.3,
+        "high": 10.35,
+        "low": 10.22,
+        "close": 10.33,
+        "volume": 9234080
+      },
+      {
+        "day": "2026-12-04 10:00:00",
+        "open": 10.33,
+        "high": 10.42,
+        "low": 10.26,
+        "close": 10.31,
+        "volume": 6750500
+      },
+      {
+        "day": "2026-12-04 10:05:00",
+        "open": 10.3,
+        "high": 10.45,
+        "low": 10.27,
+        "close": 10.36,
+        "volume": 5725000
+      },
+      {
+        "day": "2026-12-04 10:10:00",
+        "open": 10.36,
+        "high": 10.42,
+        "low": 10.25,
+        "close": 10.31,
+        "volume": 3931900
+      },
+      {
+        "day": "2026-12-04 10:15:00",
+        "open": 10.3,
+        "high": 10.45,
+        "low": 10.3,
+        "close": 10.36,
+        "volume": 4440276
+      },
+      {
+        "day": "2026-12-04 10:20:00",
+        "open": 10.36,
+        "high": 10.38,
+        "low": 10.27,
+        "close": 10.3,
+        "volume": 3175160
+      },
+      {
+        "day": "2026-12-04 10:25:00",
+        "open": 10.31,
+        "high": 10.34,
+        "low": 10.16,
+        "close": 10.17,
+        "volume": 3947400
+      },
+      {
+        "day": "2026-12-04 10:30:00",
+        "open": 10.17,
+        "high": 10.29,
+        "low": 10.15,
+        "close": 10.17,
+        "volume": 4223800
+      },
+      {
+        "day": "2026-12-04 10:35:00",
+        "open": 10.18,
+        "high": 10.18,
+        "low": 9.95,
+        "close": 10.04,
+        "volume": 8886300
+      },
+      {
+        "day": "2026-12-04 10:40:00",
+        "open": 10.04,
+        "high": 10.14,
+        "low": 9.95,
+        "close": 10.08,
+        "volume": 4699846
+      },
+      {
+        "day": "2026-12-04 10:45:00",
+        "open": 10.08,
+        "high": 10.21,
+        "low": 10.06,
+        "close": 10.08,
+        "volume": 2811700
+      },
+      {
+        "day": "2026-12-04 10:50:00",
+        "open": 10.08,
+        "high": 10.27,
+        "low": 10.07,
+        "close": 10.22,
+        "volume": 2607654
+      },
+      {
+        "day": "2026-12-04 10:55:00",
+        "open": 10.22,
+        "high": 10.26,
+        "low": 10.1,
+        "close": 10.17,
+        "volume": 1433046
+      },
+      {
+        "day": "2026-12-04 11:00:00",
+        "open": 10.17,
+        "high": 10.22,
+        "low": 10.11,
+        "close": 10.11,
+        "volume": 1352200
+      },
+      {
+        "day": "2026-12-04 11:05:00",
+        "open": 10.11,
+        "high": 10.18,
+        "low": 10.1,
+        "close": 10.14,
+        "volume": 1683600
+      },
+      {
+        "day": "2026-12-04 11:10:00",
+        "open": 10.14,
+        "high": 10.2,
+        "low": 10.11,
+        "close": 10.16,
+        "volume": 1346720
+      },
+      {
+        "day": "2026-12-04 11:15:00",
+        "open": 10.17,
+        "high": 10.17,
+        "low": 10.11,
+        "close": 10.12,
+        "volume": 952480
+      },
+      {
+        "day": "2026-12-04 11:20:00",
+        "open": 10.11,
+        "high": 10.12,
+        "low": 10,
+        "close": 10.09,
+        "volume": 2082100
+      },
+      {
+        "day": "2026-12-04 11:25:00",
+        "open": 10.09,
+        "high": 10.1,
+        "low": 10.02,
+        "close": 10.04,
+        "volume": 1114600
+      },
+      {
+        "day": "2026-12-04 11:30:00",
+        "open": 10.04,
+        "high": 10.15,
+        "low": 10,
+        "close": 10.14,
+        "volume": 1998880
+      },
+      {
+        "day": "2026-12-04 13:05:00",
+        "open": 10.15,
+        "high": 10.3,
+        "low": 10.08,
+        "close": 10.29,
+        "volume": 3427880
+      },
+      {
+        "day": "2026-12-04 13:10:00",
+        "open": 10.29,
+        "high": 10.32,
+        "low": 10.2,
+        "close": 10.27,
+        "volume": 2594400
+      },
+      {
+        "day": "2026-12-04 13:15:00",
+        "open": 10.27,
+        "high": 10.27,
+        "low": 10.19,
+        "close": 10.21,
+        "volume": 1451000
+      },
+      {
+        "day": "2026-12-04 13:20:00",
+        "open": 10.22,
+        "high": 10.22,
+        "low": 10.1,
+        "close": 10.21,
+        "volume": 1238100
+      },
+      {
+        "day": "2026-12-04 13:25:00",
+        "open": 10.2,
+        "high": 10.29,
+        "low": 10.18,
+        "close": 10.27,
+        "volume": 1543600
+      },
+      {
+        "day": "2026-12-04 13:30:00",
+        "open": 10.26,
+        "high": 10.28,
+        "low": 10.19,
+        "close": 10.2,
+        "volume": 1201700
+      },
+      {
+        "day": "2026-12-04 13:35:00",
+        "open": 10.2,
+        "high": 10.2,
+        "low": 10.12,
+        "close": 10.19,
+        "volume": 1379900
+      },
+      {
+        "day": "2026-12-04 13:40:00",
+        "open": 10.18,
+        "high": 10.21,
+        "low": 10.14,
+        "close": 10.14,
+        "volume": 1131900
+      },
+      {
+        "day": "2026-12-04 13:45:00",
+        "open": 10.14,
+        "high": 10.16,
+        "low": 10.08,
+        "close": 10.1,
+        "volume": 1505000
+      },
+      {
+        "day": "2026-12-04 13:50:00",
+        "open": 10.09,
+        "high": 10.17,
+        "low": 10.09,
+        "close": 10.17,
+        "volume": 957700
+      },
+      {
+        "day": "2026-12-04 13:55:00",
+        "open": 10.17,
+        "high": 10.27,
+        "low": 10.14,
+        "close": 10.26,
+        "volume": 1742800
+      },
+      {
+        "day": "2026-12-04 14:00:00",
+        "open": 10.26,
+        "high": 10.3,
+        "low": 10.2,
+        "close": 10.24,
+        "volume": 2440000
+      },
+      {
+        "day": "2026-12-04 14:05:00",
+        "open": 10.22,
+        "high": 10.23,
+        "low": 10.13,
+        "close": 10.23,
+        "volume": 919053
+      },
+      {
+        "day": "2026-12-04 14:10:00",
+        "open": 10.22,
+        "high": 10.26,
+        "low": 10.21,
+        "close": 10.22,
+        "volume": 1480100
+      },
+      {
+        "day": "2026-12-04 14:15:00",
+        "open": 10.21,
+        "high": 10.27,
+        "low": 10.2,
+        "close": 10.27,
+        "volume": 1193500
+      },
+      {
+        "day": "2026-12-04 14:20:00",
+        "open": 10.27,
+        "high": 10.45,
+        "low": 10.26,
+        "close": 10.39,
+        "volume": 5068600
+      },
+      {
+        "day": "2026-12-04 14:25:00",
+        "open": 10.39,
+        "high": 10.39,
+        "low": 10.3,
+        "close": 10.33,
+        "volume": 1876000
+      },
+      {
+        "day": "2026-12-04 14:30:00",
+        "open": 10.34,
+        "high": 10.37,
+        "low": 10.3,
+        "close": 10.33,
+        "volume": 1653100
+      },
+      {
+        "day": "2026-12-04 14:35:00",
+        "open": 10.32,
+        "high": 10.33,
+        "low": 10.21,
+        "close": 10.21,
+        "volume": 1804600
+      },
+      {
+        "day": "2026-12-04 14:40:00",
+        "open": 10.21,
+        "high": 10.25,
+        "low": 10.2,
+        "close": 10.2,
+        "volume": 1863700
+      },
+      {
+        "day": "2026-12-04 14:45:00",
+        "open": 10.21,
+        "high": 10.22,
+        "low": 10.1,
+        "close": 10.19,
+        "volume": 2532047
+      },
+      {
+        "day": "2026-12-04 14:50:00",
+        "open": 10.19,
+        "high": 10.2,
+        "low": 10.13,
+        "close": 10.13,
+        "volume": 2186300
+      },
+      {
+        "day": "2026-12-04 14:55:00",
+        "open": 10.13,
+        "high": 10.17,
+        "low": 10.1,
+        "close": 10.15,
+        "volume": 4028106
+      },
+      {
+        "day": "2026-12-04 15:00:00",
+        "open": 10.15,
+        "high": 10.16,
+        "low": 10.12,
+        "close": 10.12,
+        "volume": 5588894
+      }
+    ],
+    "crossCheck": {
+      "source": "https://qt.gtimg.cn/q=sz002197",
+      "quoteTime": "20261204161445",
+      "close": 10.12,
+      "previousClose": 9.73,
+      "matched": true
+    }
+  },
+  "thursdayAccount": {
+    "opening": {
+      "date": "2026-11-27",
+      "equity": 9613.41
+    },
+    "pnl": 359.91,
+    "returnPct": 3.74383283351069,
+    "endingEquity": 9973.32,
+    "endingPosition": 97.56029085600382,
+    "averagePosition": null,
+    "coveredThrough": "2026-12-03",
+    "equityStatus": "周四收盘截图（本人确认）",
+    "basis": "11/27账户总资产9613.41元至12/3收盘9973.32元，无额外资金变动经本人确认；阶段收益非完整周收益。周二三按可见成交与真实收盘估值，完整性待核；周四权益差为条件估算。平均仓位仅有四日条件估算，不作已核全周均值。上周12元资产衔接差异原样保留。",
+    "days": [
+      {
+        "date": "2026-11-30",
+        "cash": 10265.09,
+        "marketValue": 0,
+        "equity": 10265.09,
+        "pnl": 651.68,
+        "returnPct": 6.778864107533122,
+        "position": 0,
+        "finalized": true,
+        "basis": "按可见全部卖清及后续现金链衔接，无漏单前提；余额末位由净发生额算出并由12/1余额核对"
+      },
+      {
+        "date": "2026-12-01",
+        "cash": 7808.09,
+        "marketValue": 2408.7,
+        "equity": 10216.79,
+        "pnl": -48.3,
+        "position": 23.57589810498209,
+        "finalized": false,
+        "basis": "按可见成交后持仓与真实15:00五分钟收盘价估值，前提为当日没有未展示成交；非券商已核日收益，需补完整交割核对",
+        "positions": [
+          {
+            "code": "588170",
+            "qty": 3100,
+            "close": 0.777
+          }
+        ],
+        "returnPct": -0.4705268049281508,
+        "estimate": true
+      },
+      {
+        "date": "2026-12-02",
+        "cash": 4341.79,
+        "marketValue": 6113.8,
+        "equity": 10455.59,
+        "pnl": 238.8,
+        "position": 58.47398377327344,
+        "finalized": false,
+        "basis": "按可见成交后持仓与真实15:00五分钟收盘价估值，前提为当日没有未展示成交；非券商已核日收益，需补完整交割核对",
+        "positions": [
+          {
+            "code": "588170",
+            "qty": 3800,
+            "close": 0.801
+          },
+          {
+            "code": "002197",
+            "qty": 200,
+            "close": 10.33
+          },
+          {
+            "code": "000889",
+            "qty": 200,
+            "close": 5.02
+          }
+        ],
+        "returnPct": 2.3373290436624394,
+        "estimate": true
+      },
+      {
+        "date": "2026-12-03",
+        "cash": 243.32,
+        "marketValue": 9730,
+        "equity": 9973.32,
+        "pnl": -482.27,
+        "position": 97.56029085600382,
+        "displayedDayPnl": -600,
+        "displayedDayRate": -5.67,
+        "finalized": false,
+        "basis": "收盘资产已确认；日收益按周三条件估值至周四截图权益差计算，仍依赖周三持仓无漏单。截图显示-600/-5.67%单列，不能与权益差混同",
+        "returnPct": -4.612556536742551,
+        "estimate": true
+      }
+    ],
+    "estimatedAveragePosition": 44.90254318356484,
+    "rankDailyExtremes": false
+  }
+}

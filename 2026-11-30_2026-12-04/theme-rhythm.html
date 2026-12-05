@@ -1,0 +1,1444 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>主线的题材节奏</title>
+<style>
+:root{
+  --ink:#1c2530;
+  --muted:#607083;
+  --line:#dce3e9;
+  --paper:#ffffff;
+  --wash:#f4f6f8;
+  --blue:#2456c5;
+  --blue-bg:#eef4ff;
+  --red:#b42318;
+  --red-bg:#fff3f2;
+  --amber:#946000;
+  --amber-bg:#fff9e8;
+  --amber-line:#e4cf9c;
+  --green:#087f63;
+  --green-bg:#edf9f5;
+  --slate-bg:#f6f8fa;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--wash);
+  color:var(--ink);
+  font:15px/1.7 "Microsoft YaHei","PingFang SC","Helvetica Neue",Arial,sans-serif;
+  letter-spacing:0;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:var(--blue);text-decoration-thickness:1px;text-underline-offset:2px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+h1,h2,h3,h4{line-height:1.35;margin:0;color:var(--ink)}
+p{margin:8px 0;color:var(--muted)}
+
+/* Layout: compact weekly-review paper on gray wash */
+.review-shell{
+  max-width:1400px;
+  margin:0 auto;
+  padding:20px;
+  display:grid;
+  grid-template-columns:220px minmax(0,1fr);
+  gap:22px;
+  align-items:start;
+}
+.side{
+  position:sticky;
+  top:18px;
+  padding:14px 0;
+}
+.side-title{
+  font-size:17px;
+  font-weight:700;
+  margin:0 0 8px;
+  padding:0 10px;
+}
+.side-back{
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px 12px;
+  padding:0 10px 10px;
+  margin-bottom:8px;
+  border-bottom:1px solid var(--line);
+  font-size:13px;
+}
+.side nav a{
+  display:block;
+  padding:7px 10px;
+  font-size:13px;
+  line-height:1.45;
+  color:#4b5b6d;
+  text-decoration:none;
+  border-left:2px solid transparent;
+  border-radius:0 4px 4px 0;
+}
+.side nav a:hover{
+  background:#e8eef3;
+  color:var(--ink);
+  border-left-color:var(--red);
+}
+.side nav .nav-sub{
+  padding-left:18px;
+  font-size:12.5px;
+  color:var(--muted);
+}
+.side-meta{
+  margin-top:12px;
+  padding:10px;
+  font-size:12px;
+  color:var(--muted);
+  border-top:1px solid var(--line);
+  line-height:1.55;
+}
+
+.review-page{
+  min-width:0;
+  background:var(--paper);
+  border:1px solid var(--line);
+}
+
+/* Compact header (no oversized hero card) */
+.page-head{
+  border-top:4px solid var(--blue);
+  padding:22px 28px 18px;
+  border-bottom:1px solid var(--line);
+  background:var(--paper);
+}
+.eyebrow-row{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:8px 12px;
+  margin-bottom:8px;
+  font-size:12px;
+}
+.eyebrow{font-weight:700;color:var(--red)}
+.draft-pill{
+  display:inline-block;
+  padding:2px 8px;
+  border:1px solid var(--amber-line);
+  border-radius:4px;
+  background:var(--amber-bg);
+  color:var(--amber);
+  font-weight:700;
+}
+.page-head h1{
+  font-size:28px;
+  margin:4px 0 8px;
+}
+.page-lead{
+  color:var(--ink);
+  font-size:14.5px;
+  margin:0 0 12px;
+}
+.meta-strip{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px 16px;
+  padding-top:10px;
+  border-top:1px solid var(--line);
+  font-size:12.5px;
+  color:var(--muted);
+}
+.meta-strip strong{color:var(--ink)}
+
+/* Layer tags */
+.tag{
+  display:inline-flex;
+  align-items:center;
+  padding:1px 7px;
+  border-radius:4px;
+  font-size:12px;
+  font-weight:700;
+  line-height:1.5;
+  vertical-align:middle;
+  white-space:nowrap;
+}
+.tag-source{background:var(--blue-bg);color:#1d459c;border:1px solid #cad9f7}
+.tag-self{background:var(--green-bg);color:#0b6650;border:1px solid #bce4d8}
+.tag-pending{background:var(--amber-bg);color:#7a4f00;border:1px solid var(--amber-line)}
+.tag-risk{background:var(--red-bg);color:var(--red);border:1px solid #f3c4c0}
+
+/* Content panels */
+.panel{
+  padding:24px 28px;
+  border-bottom:1px solid var(--line);
+  scroll-margin-top:12px;
+}
+.panel:last-of-type{border-bottom:0}
+.panel-head{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:8px 14px;
+  margin-bottom:12px;
+}
+.panel h2{font-size:21px}
+.panel h3{font-size:17px;margin-top:18px;margin-bottom:8px}
+
+/* Boundary & discrepancy alert grid */
+.callout-risk{
+  border-left:4px solid var(--red);
+  background:var(--red-bg);
+  padding:11px 14px;
+  margin:0 0 14px;
+  color:var(--ink);
+  font-size:14px;
+}
+.callout-amber{
+  border-left:3px solid var(--amber);
+  background:var(--amber-bg);
+  padding:10px 14px;
+  margin:10px 0 14px;
+  color:var(--ink);
+  font-size:13.5px;
+}
+.diff-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+  margin:12px 0 14px;
+}
+.diff-card{
+  border:1px solid var(--line);
+  border-top:2px solid var(--amber);
+  background:var(--slate-bg);
+  padding:12px 14px;
+}
+.diff-card h3{
+  margin:0 0 6px;
+  font-size:14.5px;
+  color:var(--ink);
+}
+.diff-card p{
+  margin:0;
+  font-size:13.5px;
+  color:#3c4a5a;
+}
+.boundary-list{
+  margin:10px 0 0;
+  padding-left:20px;
+  font-size:13.5px;
+  color:#3c4a5a;
+}
+.boundary-list li{margin:6px 0}
+
+/* Image gallery groups */
+.group-block{
+  padding-top:18px;
+  margin-top:18px;
+  border-top:1px solid var(--line);
+  scroll-margin-top:12px;
+}
+.group-block:first-of-type{
+  padding-top:4px;
+  margin-top:8px;
+  border-top:0;
+}
+.group-head{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:6px 12px;
+  margin-bottom:10px;
+}
+.group-head h3{
+  margin:0;
+  font-size:17px;
+}
+.group-count{
+  font-size:12.5px;
+  color:var(--muted);
+  font-variant-numeric:tabular-nums;
+}
+.fig-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:16px;
+}
+.fig-grid.single{
+  grid-template-columns:minmax(0,780px);
+}
+.fig-card{
+  margin:0;
+  border:1px solid var(--line);
+  background:var(--paper);
+  display:flex;
+  flex-direction:column;
+  min-width:0;
+}
+.fig-bar{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:6px 10px;
+  padding:9px 12px;
+  background:var(--slate-bg);
+  border-bottom:1px solid var(--line);
+}
+.fig-title-wrap{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  min-width:0;
+}
+.fig-num{
+  display:inline-block;
+  padding:1px 7px;
+  border-radius:3px;
+  background:#1c2530;
+  color:#fff;
+  font-size:12px;
+  font-weight:700;
+  font-variant-numeric:tabular-nums;
+  flex-shrink:0;
+}
+.fig-title{
+  font-size:14px;
+  font-weight:700;
+  color:var(--ink);
+}
+.fig-actions{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  font-size:12px;
+  flex-shrink:0;
+}
+.fig-actions a{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:44px;
+  min-width:44px;
+  padding:0 8px;
+}
+.fig-link{
+  display:block;
+  position:relative;
+  background:#fafbfc;
+  cursor:zoom-in;
+  text-decoration:none;
+}
+.fig-link img{
+  display:block;
+  width:100%;
+  height:auto;
+  max-width:100%;
+  background:#fff;
+}
+.fig-zoom-hint{
+  position:absolute;
+  right:8px;
+  bottom:8px;
+  padding:2px 7px;
+  border-radius:3px;
+  background:rgba(28,37,48,0.78);
+  color:#fff;
+  font-size:11.5px;
+  line-height:1.4;
+  pointer-events:none;
+}
+.fig-cap{
+  padding:10px 12px 12px;
+  border-top:1px solid var(--line);
+  font-size:13.5px;
+  color:#3c4a5a;
+  line-height:1.6;
+}
+.fig-cap p{margin:0 0 6px;color:#3c4a5a}
+.fig-cap p:last-child{margin-bottom:0}
+.fig-meta{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:6px 10px;
+  font-size:12px;
+  color:var(--muted);
+  margin-top:6px;
+}
+.fig-file{
+  font-family:Consolas,"Courier New",monospace;
+  font-size:11.5px;
+  color:#6c7b8c;
+  overflow-wrap:anywhere;
+}
+
+/* Six reflections */
+.thesis-box{
+  border:1px solid var(--line);
+  border-left:4px solid var(--green);
+  background:#fbfdfc;
+  padding:12px 15px;
+  margin:10px 0 14px;
+}
+.thesis-box p{margin:4px 0;color:var(--ink);font-size:14px}
+.lesson-list{
+  list-style:none;
+  margin:12px 0 0;
+  padding:0;
+}
+.lesson-item{
+  padding:16px 0;
+  border-top:1px solid var(--line);
+}
+.lesson-item:first-child{border-top:0;padding-top:6px}
+.lesson-item h3{
+  margin:0 0 8px;
+  font-size:17px;
+  color:var(--ink);
+}
+.lesson-core{
+  color:var(--ink);
+  font-weight:700;
+  background:var(--slate-bg);
+  border-left:3px solid var(--blue);
+  padding:8px 12px;
+  margin:8px 0 10px;
+  font-size:14.5px;
+}
+.lesson-rows{
+  display:grid;
+  gap:6px;
+  font-size:14px;
+}
+.lesson-rows p{margin:0;color:#3c4a5a}
+.lesson-rows strong{color:var(--ink)}
+
+/* Tables */
+.table-wrap{
+  overflow-x:auto;
+  max-width:100%;
+  border:1px solid var(--line);
+  border-radius:4px;
+  margin:12px 0 14px;
+}
+table{
+  width:100%;
+  border-collapse:collapse;
+  min-width:680px;
+  font-size:13.5px;
+}
+th,td{
+  padding:10px 12px;
+  text-align:left;
+  vertical-align:top;
+  border-bottom:1px solid var(--line);
+}
+th{
+  background:var(--slate-bg);
+  color:#485869;
+  font-weight:700;
+  white-space:nowrap;
+}
+tr:last-child td{border-bottom:0}
+td{color:#2c3947}
+
+/* Five-day relative sequence strip */
+.seq-grid{
+  display:grid;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  gap:10px;
+  margin:10px 0 14px;
+}
+.seq-step{
+  border:1px solid var(--line);
+  background:var(--slate-bg);
+  padding:10px 11px;
+}
+.seq-day{
+  font-size:12px;
+  font-weight:700;
+  color:var(--blue);
+  margin-bottom:4px;
+}
+.seq-label{
+  font-size:13.5px;
+  font-weight:700;
+  color:var(--ink);
+  margin-bottom:4px;
+}
+.seq-date{
+  font-size:12px;
+  color:var(--amber);
+}
+
+/* Todos */
+.todo-list{
+  list-style:none;
+  padding:0;
+  margin:10px 0 0;
+}
+.todo-list li{
+  display:flex;
+  align-items:flex-start;
+  gap:10px;
+  padding:9px 0;
+  border-top:1px solid var(--line);
+  font-size:13.5px;
+  color:#3c4a5a;
+}
+.todo-list li:first-child{border-top:0}
+.todo-status{
+  flex-shrink:0;
+  font-size:11.5px;
+  font-weight:700;
+  padding:1px 7px;
+  border-radius:3px;
+  margin-top:2px;
+}
+.todo-partial{background:var(--blue-bg);color:#1d459c;border:1px solid #cad9f7}
+.todo-pending{background:var(--amber-bg);color:#7a4f00;border:1px solid var(--amber-line)}
+
+/* Footer */
+.page-footer{
+  padding:18px 28px 22px;
+  background:var(--slate-bg);
+  border-top:1px solid var(--line);
+  font-size:12.5px;
+  color:var(--muted);
+}
+.page-footer p{margin:4px 0;font-size:12.5px}
+
+/* Lightbox modal for original image viewing */
+.lightbox{
+  position:fixed;
+  inset:0;
+  z-index:1000;
+  background:rgba(15,23,32,0.88);
+  display:none;
+  flex-direction:column;
+  padding:16px;
+}
+.lightbox.is-open{display:flex}
+.lb-bar{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  color:#fff;
+  padding:6px 4px 12px;
+  max-width:1320px;
+  width:100%;
+  margin:0 auto;
+}
+.lb-title{
+  font-size:14.5px;
+  font-weight:700;
+  min-width:0;
+}
+.lb-controls{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  flex-shrink:0;
+}
+.lb-btn{
+  appearance:none;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:44px;
+  min-width:44px;
+  border:1px solid rgba(255,255,255,0.28);
+  background:rgba(255,255,255,0.12);
+  color:#fff;
+  padding:8px 14px;
+  border-radius:4px;
+  font-size:13px;
+  cursor:pointer;
+  text-decoration:none;
+  line-height:1.4;
+}
+.lb-btn:hover{background:rgba(255,255,255,0.24)}
+.lb-stage{
+  flex:1;
+  min-height:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:auto;
+}
+.lb-stage img{
+  max-width:100%;
+  max-height:calc(100vh - 150px);
+  width:auto;
+  height:auto;
+  background:#fff;
+  box-shadow:0 8px 30px rgba(0,0,0,0.45);
+}
+.lb-cap{
+  max-width:1320px;
+  width:100%;
+  margin:10px auto 0;
+  padding-top:8px;
+  border-top:1px solid rgba(255,255,255,0.18);
+  color:#dde5ee;
+  font-size:13px;
+  line-height:1.55;
+}
+
+@media(max-width:1040px){
+  .review-shell{grid-template-columns:180px minmax(0,1fr);padding:14px;gap:14px}
+  .seq-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:720px){
+  .review-shell{display:block;padding:8px}
+  .side{
+    position:static;
+    padding:8px 0 10px;
+    margin-bottom:8px;
+    background:var(--paper);
+    border:1px solid var(--line);
+  }
+  .side-title{font-size:15px;margin-bottom:4px}
+  .side-back{padding:0 10px 8px;margin-bottom:6px;font-size:12.5px}
+  .side nav{
+    display:flex;
+    gap:4px;
+    overflow-x:auto;
+    padding:0 8px;
+    -webkit-overflow-scrolling:touch;
+  }
+  .side nav a,.side nav .nav-sub{
+    white-space:nowrap;
+    padding:8px 10px;
+    border-left:0;
+    border-bottom:2px solid transparent;
+    border-radius:4px;
+    background:var(--slate-bg);
+    min-height:44px;
+    display:inline-flex;
+    align-items:center;
+    font-size:12.5px;
+  }
+  .side-meta{display:none}
+  .page-head,.panel,.page-footer{padding:16px 14px}
+  .page-head h1{font-size:23px}
+  .panel h2{font-size:19px}
+  .diff-grid,.fig-grid,.fig-grid.single,.seq-grid{grid-template-columns:1fr}
+  .fig-bar{padding:8px 10px}
+  .lightbox{padding:10px}
+  .lb-stage img{max-height:calc(100vh - 175px)}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<div class="review-shell">
+  <aside class="side" aria-label="页面导航">
+    <div class="side-title">主线的题材节奏</div>
+    <div class="side-back">
+      <a href="../weekly-trading-review/index.html">周度归档</a>
+      <a href="../index.html">总览首页</a>
+    </div>
+    <nav>
+      <a href="#three-screen">三屏联动与龙头优先</a>
+      <a href="#boundaries">口径差异与边界</a>
+      <a href="#gallery">12张原图素材</a>
+      <a class="nav-sub" href="#group-framework">五阶段框架（图12）</a>
+      <a class="nav-sub" href="#group-definitions">分化与分歧（图11/6/1/5）</a>
+      <a class="nav-sub" href="#group-dec02">12月2日案例（图10/9）</a>
+      <a class="nav-sub" href="#group-dec03">12月3日案例（图8/7/4）</a>
+      <a class="nav-sub" href="#group-takeaways">讲解要点回顾（图3）</a>
+      <a class="nav-sub" href="#group-timeline">主线题材节奏表（图2）</a>
+      <a href="#core-lessons">本人六条反思</a>
+      <a href="#decision-matrix">状态矩阵与五日假说</a>
+      <a href="#pending-todos">待核名录与待办</a>
+    </nav>
+    <div class="side-meta">
+      <div><strong>周区间：</strong>11/30–12/04</div>
+      <div><strong>收录日期：</strong>2026-12-03</div>
+      <div><strong>状态：</strong>本周学习专题 · 部分逐笔待补</div>
+      <div><strong>交割事实：</strong><a href="index.html">已见9笔，周四明细待补</a></div>
+    </div>
+  </aside>
+
+  <main class="review-page">
+    <header class="page-head" id="top">
+      <div class="eyebrow-row">
+        <span class="eyebrow">2026-11-30 至 2026-12-04 · 独立本地素材模块</span>
+        <span class="draft-pill">本周学习专题 · 部分逐笔待补</span>
+      </div>
+      <h1>主线的题材节奏</h1>
+      <p class="page-lead">整合本周追加的 12 张学习原图与 12 月 3 日六点反思，用于复盘题材节奏中的分化低吸、分歧后回流与核心减仓节点。页面严格区分<strong>来源图例</strong>、<strong>本人反思</strong>与<strong>待核边界</strong>，绝非新增交易模式或放宽风控。</p>
+      <div class="meta-strip">
+        <span><strong>接收日期：</strong>2026-12-03</span>
+        <span><strong>原图素材：</strong>12 张（含图 01 与图 05 近重复完整保留）</span>
+        <span><strong>分层标识：</strong><span class="tag tag-source">来源图例</span> <span class="tag tag-self">本人反思</span> <span class="tag tag-pending">待核与边界</span></span>
+        <span><strong>账户与交割：</strong><a href="index.html">截至12月3日阶段复盘</a>，学习图不作为成交依据</span>
+      </div>
+    </header>
+
+    <section class="panel" id="three-screen">
+      <div class="panel-head">
+        <h2>关键执行要领：三屏联动，龙头优先</h2>
+        <span class="tag tag-self">本人追加 · 12月3日</span>
+      </div>
+      <p><strong>操作上必须同时看三个屏幕：一个看龙头，一个看题材梯队，一个看准备操作的核心前排。</strong></p>
+      <ul class="boundary-list">
+        <li><strong>第一屏看龙头：</strong>一字强度、开板放量、承接与回封，判断龙头是否给出计划内买点。</li>
+        <li><strong>第二屏看题材梯队：</strong>前排跟随、梯队完整性、回流与负反馈，确认龙头的强度是否传导到板块。</li>
+        <li><strong>第三屏看目标核心前排：</strong>辨识度、主动性与回踩承接，分清主动走强和被动跟随。</li>
+      </ul>
+      <div class="lesson-core">本人要领：操作发生在核心前排和龙头。龙头给机会，一定不做核心；龙头不给机会，低吸核心前排。</div>
+      <p><strong>执行顺序：</strong>龙头有符合既定模式、买点和风控的机会，新增买入优先龙头；龙头不给可执行机会，才在题材状态支持、核心有辨识度和主动性、承接有效时研究低吸。两边都不满足，就不做。</p>
+      <p><span class="tag tag-pending">整理边界</span> 龙头开板不等于自动买点，龙头转弱或封不住也不是改买核心的理由。“不做核心”是新增买入的优先级，不自动要求无条件清仓已有核心，也不构成强制换票或加仓许可。三屏观察项为整理说明，既有仓位与风控约束不变。</p>
+      <p><a href="data/three-screen-source-2026-12-03.txt">本次追加原话</a></p>
+    </section>
+
+    <!-- 1. Boundaries & Discrepancies -->
+    <section class="panel" id="boundaries">
+      <div class="panel-head">
+        <h2>口径差异特别提醒与使用边界</h2>
+        <span class="tag tag-pending">待核与边界 · 先定口径再看图</span>
+      </div>
+
+      <div class="callout-risk">
+        <strong>材料边界：</strong>本模块收录学习截图与本人反思，<strong>实际交割另见本周阶段复盘，不从学习图推造成交、盈亏或仓位</strong>；不构成新增交易模式，不放宽既有当周单位净值高点回撤 5%、月度警戒与单票/总仓风控红线。
+      </div>
+
+      <div class="diff-grid">
+        <article class="diff-card">
+          <h3>1. 12/1、12/2 阶段命名不同（并列保留）</h3>
+          <p>图 02 题材节奏表将 <strong>12 月 1 日</strong>算力记为“大分歧”，本人口述五日路径第三天称“分化”；第三方讲解将 <strong>12 月 2 日</strong>称“分化”，题材表称“强回流”，本人称“分歧后回流”。待核具体观察时段、龙头与板块层级，不强行改写为已经一致。</p>
+        </article>
+        <article class="diff-card">
+          <h3>2. “全天封死” vs “开盘开板”（对照阅读）</h3>
+          <p>图 07 使用“全天封死”作概括性描述，图 08 又记录“开盘砸开后回封”。<strong>不能将全天概括当作逐分钟从未开板的证明</strong>，需结合盘中分时与开板回封过程核验。</p>
+        </article>
+        <article class="diff-card">
+          <h3>3. 图内“分化必有回流”不作保证</h3>
+          <p>“分化必有回流”“换手越充分越容易走趋势”仅为讲解原图观点，<strong>尚非本账户验证的必然规律或收益保证</strong>。任何低吸仍须独立核验辨识度、主动性、有效承接、题材预期与失效条件。</p>
+        </article>
+        <article class="diff-card">
+          <h3>4. 匿名不猜票 &amp; 图内涨幅不等于本人收益</h3>
+          <p>图内出现的常某、华某、神某、润某<strong>严格保留匿名，不猜证券代码</strong>。图片不是已独立核实的行情或本人交割，图内标注涨跌幅仅属材料标的示例，不等于本人盈亏或成交位置。</p>
+        </article>
+      </div>
+
+      <ul class="boundary-list">
+        <li><strong>模式与风控不放宽：</strong>前排核心不自动等于龙头，也不自动获得现有三主模式（主升连板、龙头二波、抱团龙）资格；龙头分歧时的独立参与条件，与非龙头核心冲高减仓必须分开执行，已有风险约束不因学习截图而放宽。</li>
+        <li><strong>来源归属与原图完整性：</strong>11 张讲解截图可见“来去由心”水印，另 1 张（图 02）为用户提供的题材节奏表；原始视频链接、完整上下文及口述“游新”与画面作者的对应关系仍待核。图 01 与图 05 主题近重复但按 12 张全部保留；图 02 边缘存在截断，不补造未显示的表格内容。</li>
+      </ul>
+    </section>
+
+    <!-- 2. 12 Original Images Grouped -->
+    <section class="panel" id="gallery">
+      <div class="panel-head">
+        <h2>12 张学习原图素材（按主题分组 · 点击查看原图）</h2>
+        <span class="tag tag-source">来源图例 · 保留水印、编号与原始风险提示</span>
+      </div>
+      <p>按主题归档全部 12 张原图，保留原始编号 <strong>图 01 至图 12</strong>、出处水印与原文风险提示。</p>
+
+      <!-- Group 1: framework [12] -->
+      <div class="group-block" id="group-framework">
+        <div class="group-head">
+          <h3>一、五阶段框架</h3>
+          <span class="group-count">共 1 张：图 12</span>
+        </div>
+        <div class="fig-grid single">
+          <figure class="fig-card" data-img-index="0">
+            <div class="fig-bar">
+              <div class="fig-title-wrap">
+                <span class="fig-num">图 12</span>
+                <span class="fig-title">主线题材运行的五个观察阶段</span>
+              </div>
+              <div class="fig-actions">
+                <span class="tag tag-source">来源图例</span>
+                <a href="assets/mainline-theme-rhythm/12.jpg" target="_blank" rel="noopener">原图 ↗</a>
+              </div>
+            </div>
+            <a class="fig-link" href="assets/mainline-theme-rhythm/12.jpg" target="_blank" rel="noopener" data-lightbox-idx="0">
+              <img src="assets/mainline-theme-rhythm/12.jpg" alt="图 12：主线题材运行的五个观察阶段">
+              <span class="fig-zoom-hint">点击放大原图</span>
+            </a>
+            <figcaption class="fig-cap">
+              <p>启动、高潮、分化、分歧、退潮或二波。用于整理状态转换，不机械对应固定交易天数。</p>
+              <div class="fig-meta">
+                <span>类型：第三方讲解截图</span>
+              </div>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <!-- Group 2: definitions [11, 6, 1, 5] -->
+      <div class="group-block" id="group-definitions">
+        <div class="group-head">
+          <h3>二、分化与分歧：定义和对照</h3>
+          <span class="group-count">共 4 张：图 11 · 图 06 · 图 01 · 图 05（含图 01/05 近重复保留）</span>
+        </div>
+        <div class="fig-grid">
+          <figure class="fig-card" data-img-index="1">
+            <div class="fig-bar">
+              <div class="fig-title-wrap">
+                <span class="fig-num">图 11</span>
+                <span class="fig-title">分化：资金向容量与弹性核心聚焦</span>
+              </div>
+              <div class="fig-actions">
+                <span class="tag tag-source">来源图例</span>
+                <a href="assets/mainline-theme-rhythm/11.jpg" target="_blank" rel="noopener">原图 ↗</a>
+              </div>
+            </div>
+            <a class="fig-link" href="assets/mainline-theme-rhythm/11.jpg" target="_blank" rel="noopener" data-lightbox-idx="1">
+              <img src="assets/mainline-theme-rhythm/11.jpg" alt="图 11：分化：资金向容量与弹性核心聚焦">
+              <span class="fig-zoom-hint">点击放大原图</span>
+            </a>
+            <figcaption class="fig-cap">
+              <p>保留讲解关于龙头强度、核心回踩的框架；“分化必有回流”仅是原图表述，不作为收益或回流保证。</p>
+              <div class="fig-meta">
+                <span>类型：第三方讲解截图</span>
+              </div>
+            </figcaption>
+          </figure>
+
+          <figure class="fig-card" data-img-index="2">
+            <div class="fig-bar">
+              <div class="fig-title-wrap">
+                <span class="fig-num">图 06</span>
+                <span class="fig-title">分化与分歧的三层对照</span>
+              </div>
+              <div class="fig-actions">
+                <span class="tag tag-source">来源图例</span>
+                <a href="assets/mainline-theme-rhythm/06.jpg" target="_blank" rel="noopener">原图 ↗</a>
+              </div>
+            </div>
+            <a class="fig-link" href="assets/mainline-theme-rhythm/06.jpg" target="_blank" rel="noopener" data-lightbox-idx="2">
+              <img src="assets/mainline-theme-rhythm/06.jpg" alt="图 06：分化与分歧的三层对照">
+              <span class="fig-zoom-hint">点击放大原图</span>
+            </a>
+            <figcaption class="fig-cap">
+              <p>分别看龙头、板块和操作：一字强度与开板换手、核心聚焦与集体波动、承接低吸与后排拉升减仓。</p>
+              <div class="fig-meta">
+                <span>类型：第三方讲解截图</span>
+              </div>
+            </figcaption>
+          </figure>
+
+          <figure class="fig-card" data-img-index="3">
+            <div class="fig-bar">
+              <div class="fig-title-wrap">
+                <span class="fig-num">图 01</span>
+                <span class="fig-title">盯住龙头：封板与开板的判断锚</span>
+              </div>
+              <div class="fig-actions">
+                <span class="tag tag-source">来源图例</span>
+                <a href="assets/mainline-theme-rhythm/01.jpg" target="_blank" rel="noopener">原图 ↗</a>
+              </div>
+            </div>
+            <a class="fig-link" href="assets/mainline-theme-rhythm/01.jpg" target="_blank" rel="noopener" data-lightbox-idx="3">
+              <img src="assets/mainline-theme-rhythm/01.jpg" alt="图 01：盯住龙头：封板与开板的判断锚">
+              <span class="fig-zoom-hint">点击放大原图</span>
+            </a>
+            <figcaption class="fig-cap">
+              <p>讲解以龙头封板、开板换手区分观察状态；同主题另一原始画面见<strong>图 05</strong>（近重复双图完整保留）。</p>
+              <div class="fig-meta">
+                <span>类型：第三方讲解截图</span>
+                <span class="tag tag-pending">与图 05 近重复保留</span>
+              </div>
+            </figcaption>
+          </figure>
+
+          <figure class="fig-card" data-img-index="4">
+            <div class="fig-bar">
+              <div class="fig-title-wrap">
+                <span class="fig-num">图 05</span>
+                <span class="fig-title">盯住龙头：另一原始画面</span>
+              </div>
+              <div class="fig-actions">
+                <span class="tag tag-source">来源图例</span>
+                <a href="assets/mainline-theme-rhythm/05.jpg" target="_blank" rel="noopener">原图 ↗</a>
+              </div>
+            </div>
+            <a class="fig-link" href="assets/mainline-theme-rhythm/05.jpg" target="_blank" rel="noopener" data-lightbox-idx="4">
+              <img src="assets/mainline-theme-rhythm/05.jpg" alt="图 05：盯住龙头：另一原始画面">
+              <span class="fig-zoom-hint">点击放大原图</span>
+            </a>
+            <figcaption class="fig-cap">
+              <p>与<strong>图 01</strong>主题相同，按用户提供的 12 张完整保留，不删除相近素材。</p>
+              <div class="fig-meta">
+                <span>类型：第三方讲解截图</span>
+                <span class="tag tag-pending">与图 01 近重复保留</span>
+              </div>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <!-- Group 3: dec02 [10, 9] -->
+      <div class="group-block" id="group-dec02">
+        <div class="group-head">
+          <h3>三、12月2日案例：龙头强度与核心回踩</h3>
+          <span class="group-count">共 2 张：图 10 · 图 09</span>
+        </div>
+        <div class="callout-amber">
+          <strong>口径提醒：</strong>12 月 2 日讲解称“分化”，图 02 题材表称“强回流”，本人反思称“分歧后回流”；图内匿名标的保留匿名，事后上涨不证明盘前具备确定性或本人在图示位置成交。
+        </div>
+        <div class="fig-grid">
+          <figure class="fig-card" data-img-index="5">
+            <div class="fig-bar">
+              <div class="fig-title-wrap">
+                <span class="fig-num">图 10</span>
+                <span class="fig-title">12月2日龙头持续一字案例</span>
+              </div>
+              <div class="fig-actions">
+                <span class="tag tag-source">来源图例</span>
+                <a href="assets/mainline-theme-rhythm/10.jpg" target="_blank" rel="noopener">原图 ↗</a>
+              </div>
+            </div>
+            <a class="fig-link" href="assets/mainline-theme-rhythm/10.jpg" target="_blank" rel="noopener" data-lightbox-idx="5">
+              <img src="assets/mainline-theme-rhythm/10.jpg" alt="图 10：12月2日龙头持续一字案例">
+              <span class="fig-zoom-hint">点击放大原图</span>
+            </a>
+            <figcaption class="fig-cap">
+              <p>讲解以匿名龙头日K与消息催化解释高度，消息时点及实际行情尚未独立核验。</p>
+              <div class="fig-meta">
+                <span>类型：第三方讲解截图</span>
+              </div>
+            </figcaption>
+          </figure>
+
+          <figure class="fig-card" data-img-index="6">
+            <div class="fig-bar">
+              <div class="fig-title-wrap">
+                <span class="fig-num">图 09</span>
+                <span class="fig-title">12月2日容量与弹性核心案例</span>
+              </div>
+              <div class="fig-actions">
+                <span class="tag tag-source">来源图例</span>
+                <a href="assets/mainline-theme-rhythm/09.jpg" target="_blank" rel="noopener">原图 ↗</a>
+              </div>
+            </div>
+            <a class="fig-link" href="assets/mainline-theme-rhythm/09.jpg" target="_blank" rel="noopener" data-lightbox-idx="6">
+              <img src="assets/mainline-theme-rhythm/09.jpg" alt="图 09：12月2日容量与弹性核心案例">
+              <span class="fig-zoom-hint">点击放大原图</span>
+            </a>
+            <figcaption class="fig-cap">
+              <p>讲解回看核心回踩与当日表现。事后上涨不证明盘前已具备确定性，也不证明本人在图示位置成交。</p>
+              <div class="fig-meta">
+                <span>类型：第三方讲解截图</span>
+              </div>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <!-- Group 4: dec03 [8, 7, 4] -->
+      <div class="group-block" id="group-dec03">
+        <div class="group-head">
+          <h3>四、12月3日案例：开板检验与核心减仓</h3>
+          <span class="group-count">共 3 张：图 08 · 图 07 · 图 04</span>
+        </div>
+        <div class="callout-amber">
+          <strong>口径提醒：</strong>图 07 使用“全天封死”的概括，图 08 又记录“开盘砸开后回封”，两图必须对照阅读；图 07 展示的收益比例为匿名材料涨跌幅，不是本人盈亏。
+        </div>
+        <div class="fig-grid">
+          <figure class="fig-card" data-img-index="7">
+            <div class="fig-bar">
+              <div class="fig-title-wrap">
+                <span class="fig-num">图 08</span>
+                <span class="fig-title">12月3日开板放量：重新检验承接</span>
+              </div>
+              <div class="fig-actions">
+                <span class="tag tag-source">来源图例</span>
+                <a href="assets/mainline-theme-rhythm/08.jpg" target="_blank" rel="noopener">原图 ↗</a>
+              </div>
+            </div>
+            <a class="fig-link" href="assets/mainline-theme-rhythm/08.jpg" target="_blank" rel="noopener" data-lightbox-idx="7">
+              <img src="assets/mainline-theme-rhythm/08.jpg" alt="图 08：12月3日开板放量：重新检验承接">
+              <span class="fig-zoom-hint">点击放大原图</span>
+            </a>
+            <figcaption class="fig-cap">
+              <p>原图记录匿名龙头开盘开板后回封，强调不能把分化低吸方法无条件套在分歧后排。</p>
+              <div class="fig-meta">
+                <span>类型：第三方讲解截图</span>
+              </div>
+            </figcaption>
+          </figure>
+
+          <figure class="fig-card" data-img-index="8">
+            <div class="fig-bar">
+              <div class="fig-title-wrap">
+                <span class="fig-num">图 07</span>
+                <span class="fig-title">12月3日前排与后排分时对照</span>
+              </div>
+              <div class="fig-actions">
+                <span class="tag tag-source">来源图例</span>
+                <a href="assets/mainline-theme-rhythm/07.jpg" target="_blank" rel="noopener">原图 ↗</a>
+              </div>
+            </div>
+            <a class="fig-link" href="assets/mainline-theme-rhythm/07.jpg" target="_blank" rel="noopener" data-lightbox-idx="8">
+              <img src="assets/mainline-theme-rhythm/07.jpg" alt="图 07：12月3日前排与后排分时对照">
+              <span class="fig-zoom-hint">点击放大原图</span>
+            </a>
+            <figcaption class="fig-cap">
+              <p>匿名分时展示前排强势与后排回流后回落；图内收益为材料中的标的涨跌幅，不是本人盈亏。“全天封死”的概括需与<strong>图 08</strong>开盘开板记录对照。</p>
+              <div class="fig-meta">
+                <span>类型：第三方讲解截图</span>
+                <span class="tag tag-pending">全天封死 vs 开盘开板</span>
+              </div>
+            </figcaption>
+          </figure>
+
+          <figure class="fig-card" data-img-index="9">
+            <div class="fig-bar">
+              <div class="fig-title-wrap">
+                <span class="fig-num">图 04</span>
+                <span class="fig-title">分歧后的两条路径</span>
+              </div>
+              <div class="fig-actions">
+                <span class="tag tag-source">来源图例</span>
+                <a href="assets/mainline-theme-rhythm/04.jpg" target="_blank" rel="noopener">原图 ↗</a>
+              </div>
+            </div>
+            <a class="fig-link" href="assets/mainline-theme-rhythm/04.jpg" target="_blank" rel="noopener" data-lightbox-idx="9">
+              <img src="assets/mainline-theme-rhythm/04.jpg" alt="图 04：分歧后的两条路径">
+              <span class="fig-zoom-hint">点击放大原图</span>
+            </a>
+            <figcaption class="fig-cap">
+              <p>原图对照换手回封后的延续与封不回、承接破位后的退潮防守；均为条件路径而非保证。</p>
+              <div class="fig-meta">
+                <span>类型：第三方讲解截图</span>
+              </div>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <!-- Group 5: takeaways [3] -->
+      <div class="group-block" id="group-takeaways">
+        <div class="group-head">
+          <h3>五、讲解要点回顾</h3>
+          <span class="group-count">共 1 张：图 03</span>
+        </div>
+        <div class="fig-grid single">
+          <figure class="fig-card" data-img-index="10">
+            <div class="fig-bar">
+              <div class="fig-title-wrap">
+                <span class="fig-num">图 03</span>
+                <span class="fig-title">三句回顾：分化、分歧与前排</span>
+              </div>
+              <div class="fig-actions">
+                <span class="tag tag-source">来源图例</span>
+                <a href="assets/mainline-theme-rhythm/03.jpg" target="_blank" rel="noopener">原图 ↗</a>
+              </div>
+            </div>
+            <a class="fig-link" href="assets/mainline-theme-rhythm/03.jpg" target="_blank" rel="noopener" data-lightbox-idx="10">
+              <img src="assets/mainline-theme-rhythm/03.jpg" alt="图 03：三句回顾：分化、分歧与前排">
+              <span class="fig-zoom-hint">点击放大原图</span>
+            </a>
+            <figcaption class="fig-cap">
+              <p>原图概括分化低吸核心、分歧后排减仓、只盯前排不恋战；具体执行条件与风控边界另见下方“本人六条核心反思”。</p>
+              <div class="fig-meta">
+                <span>类型：第三方讲解截图</span>
+              </div>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <!-- Group 6: timeline [2] -->
+      <div class="group-block" id="group-timeline">
+        <div class="group-head">
+          <h3>六、主线题材节奏表</h3>
+          <span class="group-count">共 1 张：图 02</span>
+        </div>
+        <div class="fig-grid single">
+          <figure class="fig-card" data-img-index="11">
+            <div class="fig-bar">
+              <div class="fig-title-wrap">
+                <span class="fig-num">图 02</span>
+                <span class="fig-title">11月26日至12月3日题材节奏表</span>
+              </div>
+              <div class="fig-actions">
+                <span class="tag tag-source">来源图例</span>
+                <a href="assets/mainline-theme-rhythm/02.jpg" target="_blank" rel="noopener">原图 ↗</a>
+              </div>
+            </div>
+            <a class="fig-link" href="assets/mainline-theme-rhythm/02.jpg" target="_blank" rel="noopener" data-lightbox-idx="11">
+              <img src="assets/mainline-theme-rhythm/02.jpg" alt="图 02：11月26日至12月3日题材节奏表">
+              <span class="fig-zoom-hint">点击放大原图</span>
+            </a>
+            <figcaption class="fig-cap">
+              <p>可见消费、芯片、光刻、算力与部分 PCB 记录；算力 12 月 1 日大分歧、12 月 2 日强回流、12 月 3 日大分歧。保留原表命名，不替代个人逐笔；图片边缘存在截断，不补造未显示的表格内容。</p>
+              <div class="fig-meta">
+                <span>类型：用户提供的题材节奏表截图</span>
+                <span class="tag tag-pending">边缘截断 · 不补造未显示项</span>
+              </div>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Six Core Reflections -->
+    <section class="panel" id="core-lessons">
+      <div class="panel-head">
+        <h2>本人六条核心反思（锚定龙头节奏，分清分化低吸、回流参与与分歧减仓）</h2>
+        <span class="tag tag-self">本人反思 · 12月3日口述整理</span>
+      </div>
+
+      <div class="thesis-box">
+        <p><span class="tag tag-self">本人核心命题</span> 永远以龙头的节奏来定义板块的节奏。分化尽量吸核心；分歧接修复、龙头继续一字时低吸核心；龙头放量分歧给出机会时，买只考虑龙头，非龙头核心冲高减仓。</p>
+        <p><span class="tag tag-pending">待核与编辑边界</span> 保留本人框架，暂作为<strong>待检验的条件化交易假说</strong>：以龙头为首要观察锚，但须同题材前排、梯队、板块广度与量能交叉验证。龙头一字、开板或单次回封，不单独证明整个板块的状态。本人自评回流日买点尚可，但减仓时机与仓位配置待核；以下绝非新增模式、放宽风控或本周最终交割结论。</p>
+      </div>
+
+      <ol class="lesson-list">
+        <li class="lesson-item">
+          <h3>一、先锚定龙头，再用前排和梯队确认板块处于分化、分歧还是回流</h3>
+          <div class="lesson-core">核心要领：观察龙头是否继续一字、开板放量、承接回封，同时看其强度是否传导到其他核心；不要只给全天贴一个静态标签。</div>
+          <div class="lesson-rows">
+            <p><span class="tag tag-self">本人依据</span> 本人以常山北明等前排的封板、断板、回封先后解释华为题材节奏，强调龙头是节奏观察锚。</p>
+            <p><strong>下次动作：</strong>复盘按竞价、开盘、盘中转折和收盘分段记录龙头状态，再核前排数量、梯队反馈与板块强弱，允许一天从分歧转为回流。</p>
+            <p><span class="tag tag-pending">待核边界</span> 实际日期、当时谁是唯一龙头、开板时间与板块同步变化待行情核验。</p>
+          </div>
+        </li>
+
+        <li class="lesson-item">
+          <h3>二、分化日研究主动前排的承接低吸，低价不是参与资格</h3>
+          <div class="lesson-core">核心要领：龙头仍强、少数前排继续一致、其他前排开始松动时，关注有辨识度和主动性的核心承接，不把所有下跌票都当作机会。</div>
+          <div class="lesson-rows">
+            <p><span class="tag tag-self">本人依据</span> 本人描述连续高强度后，仍有 2 至 4 个核心保持一字或快速上板，而其他前排开始断板，认为这属于分化观察窗口。</p>
+            <p><strong>下次动作：</strong>候选逐票写明<strong>核心地位、主动性、有效承接、预计回流空间和失效条件</strong>；买不到不降级到被动跟风，也不为成交而追价。本人说“大概率吸不到”指成交机会可能不给，并非已经统计出低胜率。</p>
+            <p><span class="tag tag-pending">待核边界</span> 该低吸属于已有主升龙、二波或抱团模式中的哪一类，还是新研究分支，尚待明确；前排排名靠前不等于已经符合模式，绝非新增模式。</p>
+          </div>
+        </li>
+
+        <li class="lesson-item">
+          <h3>三、分歧后回流是另一种状态，确认修复不能只靠龙头顶一字</h3>
+          <div class="lesson-core">核心要领：把分歧预期与实际回流分开；消息、龙头强度、前排主动回拉及梯队修复共同验证，才研究回流日的核心参与。</div>
+          <div class="lesson-rows">
+            <p><span class="tag tag-self">本人依据</span> 本人认为华为题材第四天竞价先弱，随后在消息刺激下转强，部分核心回板，因此应记录为“分歧后回流”，而非单纯分歧日；本人自评当日参与节奏尚可。</p>
+            <p><strong>下次动作：</strong>记录消息公开时间、前排回拉和回封时间、实际买入时间，核对修复证据是否先于下单；盘中未出现的收盘结果不能倒作买前理由。</p>
+            <p><span class="tag tag-pending">待核边界</span> “大仓位低吸”是本人本次观点，<strong>不自动提升预算或放宽风控</strong>；具体加仓许可仍服从既有风控、环境、模式资格、承接与最大损失预算。</p>
+          </div>
+        </li>
+
+        <li class="lesson-item">
+          <h3>四、真正分歧时，龙头的回封机会与非龙头核心的减仓机会要分开</h3>
+          <div class="lesson-core">核心要领：非龙头核心低开后若随龙头开板、拉升或回封而冲高，要警惕只是被动修复，不把减仓窗口当作继续加仓的信号。</div>
+          <div class="lesson-rows">
+            <p><span class="tag tag-self">本人依据</span> 本人认为自己没有处理好核心随龙头拉升时的减仓点；龙头回封后，高位核心仍可能冲高回落、缺乏继续上冲动力。</p>
+            <p><strong>下次动作：</strong>预案分别列龙头与非龙头核心：前者只有形成计划内放量承接、弱转强确认才讨论参与；后者重点观察冲高减仓与失效退出，不因龙头封住就继续加仓。</p>
+            <p><span class="tag tag-pending">待核边界</span> 本人所说“分歧日全是卖点”按非龙头核心的存量仓理解，与同段“只买龙头”分开；没有反抽或先触及既定失效条件时，不把等冲高变成拖延止损。</p>
+          </div>
+        </li>
+
+        <li class="lesson-item">
+          <h3>五、强强弱强弱是本轮待核路径，不是第三天、第四天的固定公式</h3>
+          <div class="lesson-core">核心要领：研究状态转换，不机械按天数交易；尾盘接回也必须重新满足独立条件，不能自动撤销白天减仓决定。</div>
+          <div class="lesson-rows">
+            <p><span class="tag tag-self">本人依据</span> 本人将华为这一轮概括为启动高潮、续强、分化、分歧后回流、再次分歧，并提出分歧冲高减仓后尾盘再接、博弈后续回流的想法。</p>
+            <p><strong>下次动作：</strong>保留五阶段路径逐日检验，另找没有按此顺序运行的反例；尾盘再接仅列待验证研究分支，不写成每次分歧日必做的动作。</p>
+            <p><span class="tag tag-pending">待核边界</span> “第四天一定分歧、回流后隔天必分歧、龙头不会开板、核心必被带起”等绝对表述只保留在原文，暂不作为固定规则。</p>
+          </div>
+        </li>
+
+        <li class="lesson-item">
+          <h3>六、把机器人与华为两轮放在同一时间轴，重点核减仓时机和仓位配置</h3>
+          <div class="lesson-core">核心要领：区分看懂回流节点、实际买点合格、仓位合适和退出执行四件事，不能用其中一项替代其余三项。</div>
+          <div class="lesson-rows">
+            <p><span class="tag tag-self">本人依据</span> 本人自评弱转强、分歧接回流的参与日做得尚可，但<strong>仓位没打好</strong>；非龙头核心低开后跟随龙头拉升时的<strong>减仓没有处理好</strong>。</p>
+            <p><strong>下次动作：</strong>专项复盘并排呈现指数与情绪、题材强度及梯队、龙头与前排分时/5 分钟 K 线、本人逐笔与仓位，再逐时点判断当时可见信号。</p>
+            <p><span class="tag tag-pending">待核边界</span> “仓位没打好”暂不解释为仓位不足，也不解释为过重；待本人补充实际投入、加仓时点和理由。个人交割证据补齐前，不先宣布本周整体操作正确。</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- 4. Decision Matrix & Five-Day Sequence -->
+    <section class="panel" id="decision-matrix">
+      <div class="panel-head">
+        <h2>状态对照矩阵与五日相对路径假说</h2>
+        <span class="tag tag-pending">待核假说 · 不作自动执行指令</span>
+      </div>
+      <p>以下对照表汇总本人反思中的四个观察状态与操作分离原则，仅作复盘检验框架，不替代盘前既有风控门禁。</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>观察状态</th>
+              <th>龙头表现</th>
+              <th>板块与梯队</th>
+              <th>非龙头核心动作</th>
+              <th>龙头动作</th>
+              <th>核验边界</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>分化观察</strong></td>
+              <td>仍强或一字</td>
+              <td>少数核心强，部分前排开始松动</td>
+              <td>仅研究主动核心承接低吸，不捡被动后排</td>
+              <td>无可执行买点时不强求</td>
+              <td>本人框架，需联合验证</td>
+            </tr>
+            <tr>
+              <td><strong>分歧后回流确认</strong></td>
+              <td>强度保持或恢复</td>
+              <td>前排主动回拉、梯队修复，有可见跟随</td>
+              <td>研究计划内核心参与；一字信号单独不足以放行或重仓</td>
+              <td>有独立标准买点再评估</td>
+              <td>需验证信号在下单之前出现</td>
+            </tr>
+            <tr>
+              <td><strong>真正分歧</strong></td>
+              <td>开板放量，承接与回封待检验</td>
+              <td>核心断板或负反馈扩散，回流不足</td>
+              <td>冲高优先减仓，不把被动拉升当加仓；失效先处理</td>
+              <td>本人只考虑龙头，但必须有计划内右侧承接与风控许可，否则不买</td>
+              <td>不把龙头开板单独等同整个板块大分歧</td>
+            </tr>
+            <tr>
+              <td><strong>尾盘再接研究</strong></td>
+              <td>需重新核定</td>
+              <td>需独立的新回流证据及剩余空间</td>
+              <td>不自动接回，不按天数预定次日必修复</td>
+              <td>独立检查，不沿用日内早先许可</td>
+              <td>待验证，不列默认执行动作</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>本人概括的五日相对路径（华为/算力题材边界待核）</h3>
+      <p>按本人口述保留相对天数，<strong>实际对应交易日、行情与个人交割均待核</strong>，口述中的“今天、第四天、第五天”不据此补成实际成交日期。</p>
+      <div class="seq-grid">
+        <div class="seq-step">
+          <div class="seq-day">相对第 1 天</div>
+          <div class="seq-label">启动高潮</div>
+          <div class="seq-date">实际日期：待核</div>
+        </div>
+        <div class="seq-step">
+          <div class="seq-day">相对第 2 天</div>
+          <div class="seq-label">续强</div>
+          <div class="seq-date">实际日期：待核</div>
+        </div>
+        <div class="seq-step">
+          <div class="seq-day">相对第 3 天</div>
+          <div class="seq-label">分化</div>
+          <div class="seq-date">实际日期：待核</div>
+        </div>
+        <div class="seq-step">
+          <div class="seq-day">相对第 4 天</div>
+          <div class="seq-label">竞价分歧，消息刺激后回流转强</div>
+          <div class="seq-date">实际日期：待核</div>
+        </div>
+        <div class="seq-step">
+          <div class="seq-day">相对第 5 天</div>
+          <div class="seq-label">再次分歧，核心冲高减仓观察</div>
+          <div class="seq-date">实际日期：待核</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Pending Names & Todos -->
+    <section class="panel" id="pending-todos">
+      <div class="panel-head">
+        <h2>待核名录、后续待办与发布门禁</h2>
+        <span class="tag tag-pending">周四逐笔与周五待补</span>
+      </div>
+
+      <h3>口述异名与来源称谓待核</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>口述原文</th>
+              <th>暂记确认</th>
+              <th>核验备注（不改原文、不猜代码、不并入交割）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>华盛天成</td>
+              <td>待核</td>
+              <td>新增图 02 题材表显示“华胜天成”，作为候选字形依据；是否对应口述与本人交易仍待核，不改原文。</td>
+            </tr>
+            <tr>
+              <td>正通电子 / 中龙电子</td>
+              <td>待核</td>
+              <td>新增图 02 题材表显示“证通电子”，作为候选字形依据；不据此认定两个口述异名为同一标的，不猜代码、不并入交割。</td>
+            </tr>
+            <tr>
+              <td>常山北明 / 长城北明</td>
+              <td>常山北明（本人多次明确提及）</td>
+              <td>“长城北明”是否同一票口误待核；不据此生成实际交易。</td>
+            </tr>
+            <tr>
+              <td>游新</td>
+              <td>待核</td>
+              <td>11 张讲解截图可见“来去由心”水印；口述“游新”与画面作者是否同一人及原始完整视频链接仍待核，仅记录本人学习转述。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>本周后续核验待办（6 项）</h3>
+      <ul class="todo-list">
+        <li>
+          <span class="todo-status todo-partial">部分完成</span>
+          <span>已收 12 张原图并归入“主线的题材节奏”；继续核讲解来源与口述称谓，补完整上下文，并对照 12 月 1 日 / 2 日不同阶段命名及全天封死与开盘开板的差异。</span>
+        </li>
+        <li>
+          <span class="todo-status todo-pending">待补</span>
+          <span>核华为与机器人各自起止日期、消息时点、核心名单及口述异名；大业类比单列，不强配日期。</span>
+        </li>
+        <li>
+          <span class="todo-status todo-pending">待补</span>
+          <span>并排复核指数/情绪、题材强度与梯队、龙头及前排量价，按盘中时间记录分化、分歧与回流，避免仅按收盘命名。</span>
+        </li>
+        <li>
+          <span class="todo-status todo-pending">待补</span>
+          <span>补本周逐笔交割、权益与仓位，将核心的每次买入、加仓、减仓对齐买前已出现的信号；未提供的不推造。</span>
+        </li>
+        <li>
+          <span class="todo-status todo-pending">待补</span>
+          <span>澄清非龙头主动核心参与属于哪一个现有模式、与被动跟风及切换的边界；补大仓位条件与失效预算，不能自行放宽纪律。</span>
+        </li>
+        <li>
+          <span class="todo-status todo-pending">待补</span>
+          <span>找龙头一字但板块不回流、龙头回封但核心冲高回落、回流未持续、尾盘接回失败的反例，与成功样本一起看。</span>
+        </li>
+      </ul>
+    </section>
+
+    <footer class="page-footer">
+      <p><strong>当前进度：</strong><a href="index.html">本周交割复盘</a>已核算至12月4日收盘：周五持股不动，全周收益749.91元、收益率7.80%，期末估值资产10,363.32元。已见9笔本周成交，12月2日10:42之后至12月3日收盘的逐笔仍待补。总手册及每日规则未改动。</p>
+      <p><strong>本地材料索引：</strong>
+        <a href="data/theme-rhythm-images-2026-12-03.json">12 张原图清单</a> ·
+        <a href="data/reflection-intake-2026-12-03.json">本周六条反思整理稿</a> ·
+        <a href="data/reflection-source-2026-12-03.txt">12 月 3 日反思口述原文</a>
+      </p>
+    </footer>
+  </main>
+</div>
+
+<!-- Self-contained original image lightbox -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="原图预览" hidden>
+  <div class="lb-bar">
+    <div class="lb-title" id="lb-title"></div>
+    <div class="lb-controls">
+      <button type="button" class="lb-btn" id="lb-prev">← 上一张</button>
+      <button type="button" class="lb-btn" id="lb-next">下一张 →</button>
+      <a class="lb-btn" id="lb-open" href="#" target="_blank" rel="noopener">新标签打开原图 ↗</a>
+      <button type="button" class="lb-btn" id="lb-close" aria-label="关闭原图" title="关闭原图">×</button>
+    </div>
+  </div>
+  <div class="lb-stage" id="lb-stage">
+    <img id="lb-img" alt="">
+  </div>
+  <div class="lb-cap" id="lb-cap"></div>
+</div>
+
+<script>
+(function(){
+  var items = Array.prototype.slice.call(document.querySelectorAll('.fig-card')).map(function(card){
+    var img = card.querySelector('img');
+    var num = (card.querySelector('.fig-num') || {}).textContent || '';
+    var title = (card.querySelector('.fig-title') || {}).textContent || '';
+    var capP = card.querySelector('.fig-cap p');
+    return {
+      src: img ? img.getAttribute('src') : '',
+      label: num + ' · ' + title,
+      caption: capP ? capP.textContent : ''
+    };
+  });
+  var box = document.getElementById('lightbox');
+  var lbImg = document.getElementById('lb-img');
+  var lbTitle = document.getElementById('lb-title');
+  var lbCap = document.getElementById('lb-cap');
+  var lbOpen = document.getElementById('lb-open');
+  var prevBtn = document.getElementById('lb-prev');
+  var nextBtn = document.getElementById('lb-next');
+  var closeBtn = document.getElementById('lb-close');
+  var focusables = [prevBtn, nextBtn, lbOpen, closeBtn];
+  var current = 0;
+  var lastTrigger = null;
+
+  function render(idx){
+    current = (idx + items.length) % items.length;
+    var item = items[current];
+    lbImg.src = item.src;
+    lbImg.alt = item.label;
+    lbTitle.textContent = item.label + ' (' + (current + 1) + ' / ' + items.length + ')';
+    lbCap.textContent = item.caption;
+    lbOpen.href = item.src;
+  }
+  function openBox(idx, trigger){
+    lastTrigger = trigger || document.activeElement;
+    render(idx);
+    box.hidden = false;
+    box.classList.add('is-open');
+    document.body.style.overflow = 'hidden';
+    closeBtn.focus();
+  }
+  function closeBox(){
+    box.classList.remove('is-open');
+    box.hidden = true;
+    lbImg.removeAttribute('src');
+    lbImg.alt = '';
+    document.body.style.overflow = '';
+    if (lastTrigger && typeof lastTrigger.focus === 'function') {
+      lastTrigger.focus();
+    }
+    lastTrigger = null;
+  }
+
+  Array.prototype.slice.call(document.querySelectorAll('[data-lightbox-idx]')).forEach(function(link){
+    link.addEventListener('click', function(e){
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+      e.preventDefault();
+      openBox(parseInt(link.getAttribute('data-lightbox-idx'), 10) || 0, link);
+    });
+  });
+
+  prevBtn.addEventListener('click', function(){ render(current - 1); });
+  nextBtn.addEventListener('click', function(){ render(current + 1); });
+  closeBtn.addEventListener('click', closeBox);
+  document.getElementById('lb-stage').addEventListener('click', function(e){
+    if (e.target === this) closeBox();
+  });
+  document.addEventListener('keydown', function(e){
+    if (!box.classList.contains('is-open')) return;
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      closeBox();
+    } else if (e.key === 'ArrowLeft') {
+      render(current - 1);
+    } else if (e.key === 'ArrowRight') {
+      render(current + 1);
+    } else if (e.key === 'Tab') {
+      var first = focusables[0];
+      var last = focusables[focusables.length - 1];
+      if (e.shiftKey) {
+        if (document.activeElement === first || focusables.indexOf(document.activeElement) === -1) {
+          e.preventDefault();
+          last.focus();
+        }
+      } else {
+        if (document.activeElement === last || focusables.indexOf(document.activeElement) === -1) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    }
+  });
+})();
+</script>
+</body>
+</html>

@@ -54,7 +54,7 @@ for(const folder of recentFolders){
   const pnl=legacy?a.weekPnl:a.pnl,rate=legacy?a.weekRate:partialWeek?a.returnPct:(a.weeklyReturnPct??a.dailyRateSum);
   assert([pnl,rate,a.endingEquity].every(Number.isFinite)&& (Number.isFinite(a.averagePosition)||(partialWeek&&a.averagePosition===null)),`Unsupported account summary: ${folder}`);
   const days=a.days;assert(days?.length,`Missing daily account: ${folder}`);
-  const comparableDays=days.filter(d=>d.finalized!==false&&Number.isFinite(d.pnl));
+  const comparableDays=a.rankDailyExtremes===false?[]:days.filter(d=>d.finalized!==false&&Number.isFinite(d.pnl));
   const best=comparableDays.reduce((x,y)=>!x||y.pnl>x.pnl?y:x,null),worst=comparableDays.reduce((x,y)=>!x||y.pnl<x.pnl?y:x,null);
   weeks.push({label:folder.slice(5,10).replace('-','.')+'-'+folder.slice(16).replace('-','.')+(days.length>5?'（合并）':''),href:`../${folder}/`,
     pnl,equity:a.endingEquity,equityLabel:a.endingEquity.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}),

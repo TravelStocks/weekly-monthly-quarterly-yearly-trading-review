@@ -1,0 +1,38 @@
+{
+  "title": "主线的题材节奏",
+  "receivedAt": "2026-12-03",
+  "scope": "本周反思素材补充，保留12张原图；不据截图生成个人成交、收益或新增仓位许可。当前为本地草稿，尚未发布。",
+  "reflection": "reflection-intake-2026-12-03.json",
+  "preview": "../theme-rhythm.html",
+  "attribution": "11张讲解截图可见来去由心水印，另1张为用户提供的题材节奏表。原始视频链接、完整上下文及口述游新与画面作者的对应关系待核。原图保留水印与风险提示。",
+  "groups": [
+    {"id": "framework", "title": "五阶段框架", "imageIds": [12]},
+    {"id": "definitions", "title": "分化与分歧：定义和对照", "imageIds": [11, 6, 1, 5]},
+    {"id": "dec02", "title": "12月2日案例：龙头强度与核心回踩", "imageIds": [10, 9]},
+    {"id": "dec03", "title": "12月3日案例：开板检验与核心减仓", "imageIds": [8, 7, 4]},
+    {"id": "takeaways", "title": "讲解要点回顾", "imageIds": [3]},
+    {"id": "timeline", "title": "主线题材节奏表", "imageIds": [2]}
+  ],
+  "boundaries": [
+    "图片是用户提供的学习材料，不是已独立核实的行情或本人交割。图内涨跌幅不等于本人收益；常某、华某、神某、润某保留匿名，不猜证券代码。",
+    "阶段口径并列保留：题材表把12月1日算力记为大分歧，口述五日路径第三天称分化；讲解把12月2日称分化，题材表称强回流，本人称分歧后回流。待核具体观察时段、龙头与板块层级，不改写为已经一致。",
+    "图7使用全天封死的概括，图8又记录开盘砸开后回封。不能将全天概括当成逐分钟从未开板的证明。",
+    "分化必有回流、换手越充分越容易走趋势等是讲解原图观点，尚非本账户验证的必然规律；低吸仍须核辨识度、主动性、有效承接、题材预期及失效条件。",
+    "前排核心不自动等于龙头，也不自动获得现有三主模式资格。龙头分歧时的独立参与条件，与非龙头核心冲高减仓分开；已有风险约束不因学习截图而放宽。",
+    "图1与图5为同一主题的不同画面，按用户提供的12张全部保留。图2边缘存在截断，不补造未显示的表格内容。"
+  ],
+  "images": [
+    {"id": 1, "src": "assets/mainline-theme-rhythm/01.jpg", "title": "盯住龙头：封板与开板的判断锚", "caption": "讲解以龙头封板、开板换手区分观察状态；同主题另一画面见图5。", "sourceType": "第三方讲解截图", "originalFile": "codex-clipboard-375d2187-5863-4872-88bc-e723e0d8e603.jpg"},
+    {"id": 2, "src": "assets/mainline-theme-rhythm/02.jpg", "title": "11月26日至12月3日题材节奏表", "caption": "可见消费、芯片、光刻、算力与部分PCB记录；算力12月1日大分歧、12月2日强回流、12月3日大分歧。保留原表命名，不替代个人逐笔。", "sourceType": "用户提供的题材节奏表截图", "originalFile": "codex-clipboard-13cdd42d-7ea1-49ba-9b45-7e6393a683d8.jpg"},
+    {"id": 3, "src": "assets/mainline-theme-rhythm/03.jpg", "title": "三句回顾：分化、分歧与前排", "caption": "原图概括分化低吸核心、分歧后排减仓、只盯前排不恋战；执行条件另见本人反思。", "sourceType": "第三方讲解截图", "originalFile": "codex-clipboard-e6256481-2553-45de-b30b-2a065e24b752.jpg"},
+    {"id": 4, "src": "assets/mainline-theme-rhythm/04.jpg", "title": "分歧后的两条路径", "caption": "原图对照换手回封后的延续与封不回、承接破位后的退潮防守；均为条件路径而非保证。", "sourceType": "第三方讲解截图", "originalFile": "codex-clipboard-c2556d70-1d45-4444-8fd9-47f7d0dc787d.jpg"},
+    {"id": 5, "src": "assets/mainline-theme-rhythm/05.jpg", "title": "盯住龙头：另一原始画面", "caption": "与图1主题相同，完整保留，不删除相近素材。", "sourceType": "第三方讲解截图", "originalFile": "codex-clipboard-6b5f9978-ab85-4460-92d5-f5b91e7c7914.jpg"},
+    {"id": 6, "src": "assets/mainline-theme-rhythm/06.jpg", "title": "分化与分歧的三层对照", "caption": "分别看龙头、板块和操作：一字强度与开板换手、核心聚焦与集体波动、承接低吸与后排拉升减仓。", "sourceType": "第三方讲解截图", "originalFile": "codex-clipboard-113b20d3-6ed1-47a8-84a3-90024e6834eb.jpg"},
+    {"id": 7, "src": "assets/mainline-theme-rhythm/07.jpg", "title": "12月3日前排与后排分时对照", "caption": "匿名分时展示前排强势与后排回流后回落；图内收益为材料中的标的涨跌幅，不是本人盈亏。全天封死的概括需与图8开盘开板记录对照。", "sourceType": "第三方讲解截图", "originalFile": "codex-clipboard-d0542ca1-5fb3-4b09-823c-b52ebe3fffbd.jpg"},
+    {"id": 8, "src": "assets/mainline-theme-rhythm/08.jpg", "title": "12月3日开板放量：重新检验承接", "caption": "原图记录匿名龙头开盘开板后回封，强调不能把分化低吸方法无条件套在分歧后排。", "sourceType": "第三方讲解截图", "originalFile": "codex-clipboard-548bc771-6cae-43f0-8482-a0e247fa5883.jpg"},
+    {"id": 9, "src": "assets/mainline-theme-rhythm/09.jpg", "title": "12月2日容量与弹性核心案例", "caption": "讲解回看核心回踩与当日表现。事后上涨不证明盘前已具备确定性，也不证明本人在图示位置成交。", "sourceType": "第三方讲解截图", "originalFile": "codex-clipboard-7e632564-cab8-4bbe-a26d-eb7092877e2b.jpg"},
+    {"id": 10, "src": "assets/mainline-theme-rhythm/10.jpg", "title": "12月2日龙头持续一字案例", "caption": "讲解以匿名龙头日K与消息催化解释高度，消息时点及实际行情尚未独立核验。", "sourceType": "第三方讲解截图", "originalFile": "codex-clipboard-7b00270b-10e8-42d1-b9d1-4b9d632c1cd2.jpg"},
+    {"id": 11, "src": "assets/mainline-theme-rhythm/11.jpg", "title": "分化：资金向容量与弹性核心聚焦", "caption": "保留讲解关于龙头强度、核心回踩的框架；分化必有回流仅是原图表述，不作为收益或回流保证。", "sourceType": "第三方讲解截图", "originalFile": "codex-clipboard-2a6b7f94-e59c-474b-8a82-ced72f643315.jpg"},
+    {"id": 12, "src": "assets/mainline-theme-rhythm/12.jpg", "title": "主线题材运行的五个观察阶段", "caption": "启动、高潮、分化、分歧、退潮或二波。用于整理状态转换，不机械对应固定交易天数。", "sourceType": "第三方讲解截图", "originalFile": "codex-clipboard-9fb92b66-5f08-4250-b899-5fdb1effdeba.jpg"}
+  ]
+}
