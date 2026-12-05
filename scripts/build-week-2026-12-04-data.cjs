@@ -71,7 +71,7 @@ const summary = {
   priorFridaySupplement:{scope:'仅用于当前周成本衔接；尚未重建旧周、历史模式审计及盈亏专题',trueViewPnl:144.04,changhuaPnl:-62.63,oldEquityGapResolved:false},
   charts:{status:'pending',codes:['603960','588170','002197','000889'],note:'缺真实五分钟数据时保留待补，不使用学习示意图替代行情，不补造周四成交标记'},
   lessonsSource:'reflection-intake-2026-12-03.json',themeRhythmPage:'../theme-rhythm.html',
-  publication:{status:'local-draft',fridayComplete:false}
+  publication:{status:'web-review',fridayComplete:false}
 };
 assert.equal(summary.closedPnl, 1133.4);
 assert.equal(summary.thisWeekClosedContribution, 663.68);
