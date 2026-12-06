@@ -1,0 +1,22 @@
+const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict'),cp=require('node:child_process');
+const root=path.resolve(__dirname,'..'),week='2026-11-30_2026-12-04';
+const read=f=>fs.readFileSync(path.join(root,f),'utf8').replace(/\r\n/g,'\n');
+const before=f=>cp.execFileSync('git',['-c','safe.directory='+root.replaceAll('\\','/'),'show','2e8dc66:'+f],{cwd:root,encoding:'utf8',maxBuffer:10000000}).replace(/\r\n/g,'\n');
+const intake=JSON.parse(read(week+'/data/reflection-intake-2026-12-03.json')),old=JSON.parse(before(week+'/data/reflection-intake-2026-12-03.json'));
+const r=JSON.parse(read(week+'/data/reflection-cycle-2026-12-06.json'));
+assert.equal(intake.coreLessons.length,14);assert.deepEqual(intake.coreLessons.slice(0,13),old.coreLessons);assert.equal(intake.lessonPolicy.maximum,null);
+assert.equal(r.financialValuesChanged,false);assert.equal(r.tradeRowsCreated,false);assert.equal(r.manualOrDailyRulesChanged,false);
+assert.equal(r.cases.length,3);assert.equal(r.pending.length,6);
+assert(read(week+'/data/'+r.source).includes('补涨300'));assert(r.chipLearning.attribution.includes('转述'));
+for(const f of ['input.json','summary.json','friday-2026-12-04.json','603960-5m.json','588170-5m.json','002197-5m.json','000889-5m.json','nav-five-minute-review-2026-12-06.json','nav-quote-check-2026-12-06.json','reflection-execution-2026-12-06.json','reflection-mainline-2026-12-06.json','reflection-divergence-2026-12-06.json'])assert.equal(read(week+'/data/'+f),before(week+'/data/'+f),f);
+assert.equal(read('weekly-trading-review/overview-data.json'),before('weekly-trading-review/overview-data.json'));
+const html=read(week+'/index.html'),prev=before(week+'/index.html');
+assert.deepEqual(html.match(/<svg\b[\s\S]*?<\/svg>/g),prev.match(/<svg\b[\s\S]*?<\/svg>/g));
+const section=(text,id)=>text.match(new RegExp('<section[^>]*id="'+id+'"[^>]*>[\\s\\S]*?</section>'))?.[0];
+for(const id of ['trading-discipline','friday-valuation','account-stage','closed-pnl','trades','mainline-return-review','divergence-exit-review','execution-review','screen-setup-review']){assert(section(html,id));assert.equal(section(html,id),section(prev,id),id);}
+const added=section(html,'cycle-turnover-review');assert(added);
+for(const token of ['大业','襄阳','常山','半放量','二周期','龙头二波','七八','补涨300','学习','reflection-cycle-source-2026-12-06.txt'])assert(added.includes(token),token);
+for(const item of intake.coreLessons)assert(html.includes(item.title),item.title);
+for(const f of ['index.html','weekly-trading-review/index.html'])assert(read(f).includes('十四点心得'),f);
+assert.equal((html.match(/<circle\b/g)||[]).length,16);
+console.log('PASS: 14 lessons; source hypotheses separated from verified facts; previous 13 lessons, all financial evidence, charts and trade tables unchanged.');
