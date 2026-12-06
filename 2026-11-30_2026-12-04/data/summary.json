@@ -1,54 +1,101 @@
 {
   "date": "2026-12-04",
-  "status": "partial-trades",
-  "reason": "周五持股不动、现金及无额外资金变动经本人确认；按周五真实收盘价完成全周账户估值，12/2 10:42后至12/3逐笔仍缺。",
-  "tradeCount": 9,
+  "status": "complete-trades-account-valued",
+  "reason": "本周16笔交割已齐，周五零成交及无资金变动经本人确认；账户收盘估值完整，独立口径疑点继续保留。",
+  "tradeCount": 16,
   "priorTradeCount": 9,
   "additionalPriorFridayCount": 6,
   "visibleFees": {
-    "commission": 45,
-    "stampTax": 4.83,
-    "total": 49.92,
-    "note": "仅9笔可见本周成交的费用；发生额与成交额之差为准，与所列佣金和印花税合计的0.09元差额不擅自命名为具体费种，不含缺失成交费用"
+    "commission": 80,
+    "stampTax": 5.3,
+    "total": 85.39,
+    "unclassifiedDifference": 0.09,
+    "note": "本周16笔费用按发生额核算85.39元；佣金80、印花税5.30，其余0.09未单列名称，不猜费种"
   },
   "closed": [
     {
       "code": "603960",
       "name": "克来机电",
-      "start": "2026-11-26",
-      "end": "2026-11-30",
       "qty": 400,
-      "buyCount": 4,
-      "sellCount": 2,
+      "boughtQty": 400,
       "cost": 8546.08,
       "proceeds": 9631.08,
+      "buyCount": 4,
+      "sellCount": 2,
+      "start": "2026-11-26",
+      "openingMark": 9004,
+      "crossWeek": true,
+      "roundId": "603960-2026-11-26-2026-11-30",
+      "end": "2026-11-30",
       "netPnl": 1085,
       "returnPct": 12.695879280325006,
-      "openingMark": 9004,
       "priorFloatingPnl": 457.92,
       "thisWeekContribution": 627.08,
-      "basis": "整轮含费收益跨周；本周贡献只取净回款减11/27已列持仓市值，不重复计上周浮盈"
+      "basis": "跨周整轮含费收益与本周贡献分列；本周贡献为净回款减11/27列示市值"
     },
     {
       "code": "588170",
       "name": "科创半导ETF",
-      "start": "2026-11-27",
-      "end": "2026-11-30",
       "qty": 800,
-      "buyCount": 1,
-      "sellCount": 1,
+      "boughtQty": 800,
       "cost": 579.4,
       "proceeds": 627.8,
+      "buyCount": 1,
+      "sellCount": 1,
+      "start": "2026-11-27",
+      "openingMark": 591.2,
+      "crossWeek": true,
+      "roundId": "588170-2026-11-27-2026-11-30",
+      "end": "2026-11-30",
       "netPnl": 48.4,
       "returnPct": 8.353469105971701,
-      "openingMark": 591.2,
       "priorFloatingPnl": 11.8,
       "thisWeekContribution": 36.6,
-      "basis": "整轮含费收益跨周；本周贡献只取净回款减11/27已列持仓市值，不重复计上周浮盈"
+      "basis": "跨周整轮含费收益与本周贡献分列；本周贡献为净回款减11/27列示市值"
+    },
+    {
+      "code": "588170",
+      "name": "科创半导ETF",
+      "qty": 3800,
+      "boughtQty": 3800,
+      "cost": 3014.3,
+      "proceeds": 3016,
+      "buyCount": 3,
+      "sellCount": 1,
+      "start": "2026-12-01",
+      "openingMark": 0,
+      "crossWeek": false,
+      "roundId": "588170-2026-12-01-2026-12-03",
+      "end": "2026-12-03",
+      "netPnl": 1.7,
+      "returnPct": 0.056397836977062354,
+      "priorFloatingPnl": 0,
+      "thisWeekContribution": 1.7,
+      "basis": "本周内完整闭环，含费净回款减含费买入成本"
+    },
+    {
+      "code": "000889",
+      "name": "中嘉博创",
+      "qty": 200,
+      "boughtQty": 200,
+      "cost": 1019,
+      "proceeds": 942.53,
+      "buyCount": 1,
+      "sellCount": 1,
+      "start": "2026-12-02",
+      "openingMark": 0,
+      "crossWeek": false,
+      "roundId": "000889-2026-12-02-2026-12-03",
+      "end": "2026-12-03",
+      "netPnl": -76.47,
+      "returnPct": -7.5044160942100095,
+      "priorFloatingPnl": 0,
+      "thisWeekContribution": -76.47,
+      "basis": "本周内完整闭环，含费净回款减含费买入成本"
     }
   ],
-  "closedPnl": 1133.4,
-  "thisWeekClosedContribution": 663.68,
+  "closedPnl": 1058.63,
+  "thisWeekClosedContribution": 588.91,
   "snapshot": {
     "date": "2026-12-03",
     "dateConfirmedByUser": true,
@@ -77,73 +124,162 @@
         "displayedDayPnl": -600,
         "displayedDayReturnPct": -5.81,
         "displayedPositionPct": 97.56,
-        "todayBuyQty": null
+        "todayBuyQty": null,
+        "verifiedTodayBuyQty": 800
       }
     ],
-    "note": "当日买入列右侧截断，不反推；冻结原因、逐笔成本构成及当天账户盈亏算法待核"
+    "note": "原图当日买入列截断，保留空值；最新交割另核当天买800股，1000股含费成本9947元。冻结原因及券商当天盈亏显示算法仍待核。"
+  },
+  "verifiedHolding": {
+    "code": "002197",
+    "qty": 1000,
+    "buyCount": 7,
+    "netCost": 9947,
+    "costPrice": 9.947,
+    "thursdayBuyCount": 5,
+    "thursdayBuyQty": 800,
+    "thursdayHoldingPnl": -217,
+    "fridayHoldingPnl": 173
   },
   "visibleHoldingsAfterLastFill": [
     {
+      "code": "002197",
+      "name": "证通电子",
+      "qty": 1000,
+      "boughtQty": 1000,
+      "cost": 9947,
+      "proceeds": 0,
+      "buyCount": 7,
+      "sellCount": 0,
+      "start": "2026-12-02",
+      "openingMark": 0,
+      "crossWeek": false
+    }
+  ],
+  "missingMovements": [],
+  "resolvedMovements": [
+    {
+      "date": "2026-12-03",
+      "time": "09:33:40",
+      "code": "002197",
+      "name": "证通电子",
+      "side": "买入",
+      "qty": 400,
+      "price": 9.99,
+      "amount": 3996,
+      "commission": 5,
+      "stampTax": 0,
+      "otherFeeDisplayed": 0,
+      "net": -4001,
+      "cash": 340.79
+    },
+    {
+      "date": "2026-12-03",
+      "time": "09:37:33",
       "code": "588170",
       "name": "科创半导ETF",
+      "side": "卖出",
       "qty": 3800,
-      "cost": 3014.3,
-      "buyCount": 3
+      "price": 0.795,
+      "amount": 3021,
+      "commission": 5,
+      "stampTax": 0,
+      "otherFeeDisplayed": 0,
+      "net": 3016,
+      "cash": 3356.79
     },
     {
+      "date": "2026-12-03",
+      "time": "09:38:26",
       "code": "002197",
       "name": "证通电子",
-      "qty": 200,
-      "cost": 1890,
-      "buyCount": 2
+      "side": "买入",
+      "qty": 100,
+      "price": 10.07,
+      "amount": 1007,
+      "commission": 5,
+      "stampTax": 0,
+      "otherFeeDisplayed": 0,
+      "net": -1012,
+      "cash": 2344.79
     },
     {
-      "code": "000889",
-      "name": "中嘉博创",
-      "qty": 200,
-      "cost": 1019,
-      "buyCount": 1
-    }
-  ],
-  "missingMovements": [
-    {
-      "code": "588170",
-      "name": "科创半导ETF",
-      "fromQty": 3800,
-      "toQty": 0,
-      "netQty": -3800,
-      "status": "截至周四持仓不再显示；卖出次数、时点、价格、费用待补"
-    },
-    {
-      "code": "000889",
-      "name": "中嘉博创",
-      "fromQty": 200,
-      "toQty": 0,
-      "netQty": -200,
-      "status": "截至周四持仓不再显示；卖出次数、时点、价格、费用待补"
-    },
-    {
+      "date": "2026-12-03",
+      "time": "09:38:50",
       "code": "002197",
       "name": "证通电子",
-      "fromQty": 200,
-      "toQty": 1000,
-      "netQty": 800,
-      "status": "净增加800股，不等同仅有一笔800股买入；完整增减仓路径待补"
+      "side": "买入",
+      "qty": 100,
+      "price": 10.02,
+      "amount": 1002,
+      "commission": 5,
+      "stampTax": 0,
+      "otherFeeDisplayed": 0,
+      "net": -1007,
+      "cash": 1337.79
+    },
+    {
+      "date": "2026-12-03",
+      "time": "09:39:48",
+      "code": "002197",
+      "name": "证通电子",
+      "side": "买入",
+      "qty": 100,
+      "price": 9.9,
+      "amount": 990,
+      "commission": 5,
+      "stampTax": 0,
+      "otherFeeDisplayed": 0,
+      "net": -995,
+      "cash": 342.79
+    },
+    {
+      "date": "2026-12-03",
+      "time": "09:51:01",
+      "code": "000889",
+      "name": "中嘉博创",
+      "side": "卖出",
+      "qty": 200,
+      "price": 4.74,
+      "amount": 948,
+      "commission": 5,
+      "stampTax": 0.47,
+      "otherFeeDisplayed": 0,
+      "net": 942.53,
+      "cash": 1285.32
+    },
+    {
+      "date": "2026-12-03",
+      "time": "09:54:09",
+      "code": "002197",
+      "name": "证通电子",
+      "side": "买入",
+      "qty": 100,
+      "price": 10.37,
+      "amount": 1037,
+      "commission": 5,
+      "stampTax": 0,
+      "otherFeeDisplayed": 0,
+      "net": -1042,
+      "cash": 243.32
     }
   ],
-  "partialAccount": {
+  "account": {
     "opening": {
       "date": "2026-11-27",
       "equity": 9613.41
     },
     "pnl": 749.91,
     "returnPct": 7.800665944758416,
+    "weeklyReturnPct": 7.800665944758416,
     "endingEquity": 10363.32,
-    "endingPosition": 97.65210376597462,
-    "averagePosition": null,
+    "endingPosition": 97.6521037659746,
+    "averagePosition": 55.45245530004679,
+    "estimatedAveragePosition": 55.45245530004679,
+    "averagePositionBasis": "5个交易日收盘仓位的算术平均，不是盘中时间加权仓位",
     "coveredThrough": "2026-12-04",
-    "equityStatus": "周五确认不变仓，按收盘价估值",
-    "basis": "周五持股不动、现金及无额外资金变动经本人确认；按周五真实收盘价完成全周账户估值，12/2 10:42后至12/3逐笔仍缺。",
+    "equityStatus": "完整交割重建，期末按确认持仓收盘估值",
+    "rankDailyExtremes": true,
     "days": [
       {
         "date": "2026-11-30",
@@ -153,8 +289,10 @@
         "pnl": 651.68,
         "returnPct": 6.778864107533122,
         "position": 0,
+        "positions": [],
         "finalized": true,
-        "basis": "按可见全部卖清及后续现金链衔接，无漏单前提；余额末位由净发生额算出并由12/1余额核对"
+        "estimate": false,
+        "basis": "按完整逐笔重建收盘数量与现金，持仓按真实15:00收盘价估值；属于账户权益核算，非券商日盈亏字段"
       },
       {
         "date": "2026-12-01",
@@ -162,9 +300,8 @@
         "marketValue": 2408.7,
         "equity": 10216.79,
         "pnl": -48.3,
-        "position": 23.57589810498209,
-        "finalized": false,
-        "basis": "按可见成交后持仓与真实15:00五分钟收盘价估值，前提为当日没有未展示成交；非券商已核日收益，需补完整交割核对",
+        "returnPct": -0.4705268049281508,
+        "position": 23.575898104982095,
         "positions": [
           {
             "code": "588170",
@@ -172,8 +309,9 @@
             "close": 0.777
           }
         ],
-        "returnPct": -0.4705268049281508,
-        "estimate": true
+        "finalized": true,
+        "estimate": true,
+        "basis": "按完整逐笔重建收盘数量与现金，持仓按真实15:00收盘价估值；属于账户权益核算，非券商日盈亏字段"
       },
       {
         "date": "2026-12-02",
@@ -181,9 +319,8 @@
         "marketValue": 6113.8,
         "equity": 10455.59,
         "pnl": 238.8,
-        "position": 58.47398377327344,
-        "finalized": false,
-        "basis": "按可见成交后持仓与真实15:00五分钟收盘价估值，前提为当日没有未展示成交；非券商已核日收益，需补完整交割核对",
+        "returnPct": 2.3373290436624394,
+        "position": 58.47398377327343,
         "positions": [
           {
             "code": "588170",
@@ -201,8 +338,9 @@
             "close": 5.02
           }
         ],
-        "returnPct": 2.3373290436624394,
-        "estimate": true
+        "finalized": true,
+        "estimate": true,
+        "basis": "按完整逐笔重建收盘数量与现金，持仓按真实15:00收盘价估值；属于账户权益核算，非券商日盈亏字段"
       },
       {
         "date": "2026-12-03",
@@ -210,13 +348,20 @@
         "marketValue": 9730,
         "equity": 9973.32,
         "pnl": -482.27,
-        "position": 97.56029085600382,
-        "displayedDayPnl": -600,
-        "displayedDayRate": -5.67,
-        "finalized": false,
-        "basis": "收盘资产已确认；日收益按周三条件估值至周四截图权益差计算，仍依赖周三持仓无漏单。截图显示-600/-5.67%单列，不能与权益差混同",
         "returnPct": -4.612556536742551,
-        "estimate": true
+        "position": 97.56029085600382,
+        "positions": [
+          {
+            "code": "002197",
+            "qty": 1000,
+            "close": 9.73
+          }
+        ],
+        "finalized": true,
+        "estimate": true,
+        "basis": "完整逐笔与周三真实收盘估值衔接至周四本人确认资产；账户日收益-482.27，与截图显示-600分列",
+        "displayedDayPnl": -600,
+        "displayedDayRate": -5.67
       },
       {
         "date": "2026-12-04",
@@ -224,100 +369,244 @@
         "marketValue": 10120,
         "equity": 10363.32,
         "pnl": 390,
-        "returnPct": 3.910433035338283,
-        "position": 97.65210376597462,
+        "returnPct": 3.91043303533829,
+        "position": 97.6521037659746,
+        "positions": [
+          {
+            "code": "002197",
+            "qty": 1000,
+            "close": 10.12
+          }
+        ],
+        "finalized": true,
+        "estimate": true,
+        "basis": "本人确认周五不变仓、现金不变且无资金流；按真实收盘价估值"
+      }
+    ],
+    "basis": "完整交割及本人确认无额外资金变动；现金逐笔衔接，持仓按真实收盘估值。11/27未解12元市值差保留，周内盘中单位净值高点仍待核。"
+  },
+  "partialAccount": {
+    "opening": {
+      "date": "2026-11-27",
+      "equity": 9613.41
+    },
+    "pnl": 749.91,
+    "returnPct": 7.800665944758416,
+    "weeklyReturnPct": 7.800665944758416,
+    "endingEquity": 10363.32,
+    "endingPosition": 97.6521037659746,
+    "averagePosition": 55.45245530004679,
+    "estimatedAveragePosition": 55.45245530004679,
+    "averagePositionBasis": "5个交易日收盘仓位的算术平均，不是盘中时间加权仓位",
+    "coveredThrough": "2026-12-04",
+    "equityStatus": "完整交割重建，期末按确认持仓收盘估值",
+    "rankDailyExtremes": true,
+    "days": [
+      {
+        "date": "2026-11-30",
+        "cash": 10265.09,
+        "marketValue": 0,
+        "equity": 10265.09,
+        "pnl": 651.68,
+        "returnPct": 6.778864107533122,
+        "position": 0,
+        "positions": [],
         "finalized": true,
         "estimate": false,
-        "basis": "本人确认周五持股不动、现金243.32元且无额外资金变动；按真实15:00收盘价估值，并非新增券商持仓截图。此前缺失逐笔仍待补。"
+        "basis": "按完整逐笔重建收盘数量与现金，持仓按真实15:00收盘价估值；属于账户权益核算，非券商日盈亏字段"
+      },
+      {
+        "date": "2026-12-01",
+        "cash": 7808.09,
+        "marketValue": 2408.7,
+        "equity": 10216.79,
+        "pnl": -48.3,
+        "returnPct": -0.4705268049281508,
+        "position": 23.575898104982095,
+        "positions": [
+          {
+            "code": "588170",
+            "qty": 3100,
+            "close": 0.777
+          }
+        ],
+        "finalized": true,
+        "estimate": true,
+        "basis": "按完整逐笔重建收盘数量与现金，持仓按真实15:00收盘价估值；属于账户权益核算，非券商日盈亏字段"
+      },
+      {
+        "date": "2026-12-02",
+        "cash": 4341.79,
+        "marketValue": 6113.8,
+        "equity": 10455.59,
+        "pnl": 238.8,
+        "returnPct": 2.3373290436624394,
+        "position": 58.47398377327343,
+        "positions": [
+          {
+            "code": "588170",
+            "qty": 3800,
+            "close": 0.801
+          },
+          {
+            "code": "002197",
+            "qty": 200,
+            "close": 10.33
+          },
+          {
+            "code": "000889",
+            "qty": 200,
+            "close": 5.02
+          }
+        ],
+        "finalized": true,
+        "estimate": true,
+        "basis": "按完整逐笔重建收盘数量与现金，持仓按真实15:00收盘价估值；属于账户权益核算，非券商日盈亏字段"
+      },
+      {
+        "date": "2026-12-03",
+        "cash": 243.32,
+        "marketValue": 9730,
+        "equity": 9973.32,
+        "pnl": -482.27,
+        "returnPct": -4.612556536742551,
+        "position": 97.56029085600382,
+        "positions": [
+          {
+            "code": "002197",
+            "qty": 1000,
+            "close": 9.73
+          }
+        ],
+        "finalized": true,
+        "estimate": true,
+        "basis": "完整逐笔与周三真实收盘估值衔接至周四本人确认资产；账户日收益-482.27，与截图显示-600分列",
+        "displayedDayPnl": -600,
+        "displayedDayRate": -5.67
+      },
+      {
+        "date": "2026-12-04",
+        "cash": 243.32,
+        "marketValue": 10120,
+        "equity": 10363.32,
+        "pnl": 390,
+        "returnPct": 3.91043303533829,
+        "position": 97.6521037659746,
+        "positions": [
+          {
+            "code": "002197",
+            "qty": 1000,
+            "close": 10.12
+          }
+        ],
+        "finalized": true,
+        "estimate": true,
+        "basis": "本人确认周五不变仓、现金不变且无资金流；按真实收盘价估值"
       }
     ],
-    "estimatedAveragePosition": 55.45245530004679,
-    "rankDailyExtremes": false
+    "basis": "完整交割及本人确认无额外资金变动；现金逐笔衔接，持仓按真实收盘估值。11/27未解12元市值差保留，周内盘中单位净值高点仍待核。"
   },
-  "reconciliation": {
-    "priorAssetGap": 12,
-    "mondayClosedContribution": 663.68,
-    "mondayAccountChange": 651.68,
-    "gapExplanation": "两只跨周标的本周贡献663.68元，账户周一增值651.68元，相差12元沿用上周截图市值差异，不虚构费用或出入金。",
-    "cashGapFromLastVisibleFill": -4098.47,
-    "cashGapExplanation": "4341.79元至243.32元净减少4098.47元，只有汇总差额；不能分摊为缺失逐笔价格或费用。",
-    "thursdayEstimatedPnl": -482.27,
-    "thursdayDisplayGap": 117.73,
-    "thursdayGapExplanation": "周四条件权益变化与截图日盈亏差117.73元；未补逐笔与券商算法前，不将差额归因于费用、现金流或漏单中的任一项。",
-    "displayArithmetic": {
-      "previousClose": 10.33,
-      "currentClose": 9.73,
-      "currentQty": 1000,
-      "markChange": -600,
-      "impliedHoldingDayRate": -5.808325266214909,
-      "impliedAccountDisplayRate": -5.674660371576761,
-      "note": "1000股×(9.73−10.33)=−600元，数值上与截图日盈亏一致；仅为显示字段算术核对，不证明券商实际算法，不证明这1000股全是隔夜持仓，更不替代含日内买卖的账户收益。"
-    }
-  },
-  "risk": {
-    "status": "pending-complete-nav",
-    "displayedDayLossPct": 5.67,
-    "note": "截图单日显示亏5.67%需重点核查，但与当周单位净值高点回撤不是同一口径。缺周二/三收盘及盘中NAV，不能捏造首次触线时点，也不能用本周仍盈利证明未触线。",
-    "concentration": "周四证通电子占总资产97.56%，属于高度集中；是否符合当时模式、天时及预设预算待本人逐笔理由核验，不能因阶段盈利宣布合规。"
-  },
-  "priorFridaySupplement": {
-    "scope": "仅用于当前周成本衔接；尚未重建旧周、历史模式审计及盈亏专题",
-    "trueViewPnl": 144.04,
-    "changhuaPnl": -62.63,
-    "oldEquityGapResolved": false
-  },
-  "charts": {
-    "status": "available",
-    "codes": [
-      "603960",
-      "588170",
-      "002197",
-      "000889"
-    ],
-    "note": "缺真实五分钟数据时保留待补，不使用学习示意图替代行情，不补造周四成交标记",
-    "coverage": "chart-coverage.json",
-    "results": [
+  "thursdayAccount": {
+    "opening": {
+      "date": "2026-11-27",
+      "equity": 9613.41
+    },
+    "pnl": 359.91,
+    "returnPct": 3.74383283351069,
+    "weeklyReturnPct": 3.74383283351069,
+    "endingEquity": 9973.32,
+    "endingPosition": 97.56029085600382,
+    "averagePosition": 44.90254318356483,
+    "estimatedAveragePosition": 44.90254318356483,
+    "averagePositionBasis": "4个交易日收盘仓位的算术平均，不是盘中时间加权仓位",
+    "coveredThrough": "2026-12-03",
+    "equityStatus": "完整交割重建，期末按确认持仓收盘估值",
+    "rankDailyExtremes": true,
+    "days": [
       {
-        "code": "603960",
-        "status": "available",
-        "count": 192,
-        "first": "2026-11-30 09:35:00",
-        "last": "2026-12-03 15:00:00",
-        "source": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sh603960&scale=5&ma=no&datalen=1023"
+        "date": "2026-11-30",
+        "cash": 10265.09,
+        "marketValue": 0,
+        "equity": 10265.09,
+        "pnl": 651.68,
+        "returnPct": 6.778864107533122,
+        "position": 0,
+        "positions": [],
+        "finalized": true,
+        "estimate": false,
+        "basis": "按完整逐笔重建收盘数量与现金，持仓按真实15:00收盘价估值；属于账户权益核算，非券商日盈亏字段"
       },
       {
-        "code": "588170",
-        "status": "available",
-        "count": 192,
-        "first": "2026-11-30 09:35:00",
-        "last": "2026-12-03 15:00:00",
-        "source": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sh588170&scale=5&ma=no&datalen=1023"
+        "date": "2026-12-01",
+        "cash": 7808.09,
+        "marketValue": 2408.7,
+        "equity": 10216.79,
+        "pnl": -48.3,
+        "returnPct": -0.4705268049281508,
+        "position": 23.575898104982095,
+        "positions": [
+          {
+            "code": "588170",
+            "qty": 3100,
+            "close": 0.777
+          }
+        ],
+        "finalized": true,
+        "estimate": true,
+        "basis": "按完整逐笔重建收盘数量与现金，持仓按真实15:00收盘价估值；属于账户权益核算，非券商日盈亏字段"
       },
       {
-        "code": "002197",
-        "status": "available",
-        "count": 192,
-        "first": "2026-11-30 09:35:00",
-        "last": "2026-12-03 15:00:00",
-        "source": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sz002197&scale=5&ma=no&datalen=1023"
+        "date": "2026-12-02",
+        "cash": 4341.79,
+        "marketValue": 6113.8,
+        "equity": 10455.59,
+        "pnl": 238.8,
+        "returnPct": 2.3373290436624394,
+        "position": 58.47398377327343,
+        "positions": [
+          {
+            "code": "588170",
+            "qty": 3800,
+            "close": 0.801
+          },
+          {
+            "code": "002197",
+            "qty": 200,
+            "close": 10.33
+          },
+          {
+            "code": "000889",
+            "qty": 200,
+            "close": 5.02
+          }
+        ],
+        "finalized": true,
+        "estimate": true,
+        "basis": "按完整逐笔重建收盘数量与现金，持仓按真实15:00收盘价估值；属于账户权益核算，非券商日盈亏字段"
       },
       {
-        "code": "000889",
-        "status": "available",
-        "count": 192,
-        "first": "2026-11-30 09:35:00",
-        "last": "2026-12-03 15:00:00",
-        "source": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sz000889&scale=5&ma=no&datalen=1023"
+        "date": "2026-12-03",
+        "cash": 243.32,
+        "marketValue": 9730,
+        "equity": 9973.32,
+        "pnl": -482.27,
+        "returnPct": -4.612556536742551,
+        "position": 97.56029085600382,
+        "positions": [
+          {
+            "code": "002197",
+            "qty": 1000,
+            "close": 9.73
+          }
+        ],
+        "finalized": true,
+        "estimate": true,
+        "basis": "完整逐笔与周三真实收盘估值衔接至周四本人确认资产；账户日收益-482.27，与截图显示-600分列",
+        "displayedDayPnl": -600,
+        "displayedDayRate": -5.67
       }
-    ]
-  },
-  "lessonsSource": "reflection-intake-2026-12-03.json",
-  "themeRhythmPage": "../theme-rhythm.html",
-  "publication": {
-    "status": "web-review",
-    "fridayComplete": true,
-    "accountValuationComplete": true,
-    "statementComplete": false
+    ],
+    "basis": "完整交割及本人确认无额外资金变动；现金逐笔衔接，持仓按真实收盘估值。11/27未解12元市值差保留，周内盘中单位净值高点仍待核。"
   },
   "friday": {
     "date": "2026-12-04",
@@ -341,7 +630,7 @@
     "noTradesConfirmed": true,
     "noExternalFlowsConfirmed": true,
     "tradeCount": 0,
-    "basis": "本人确认周五持股不动、现金243.32元且无额外资金变动；按真实15:00收盘价估值，并非新增券商持仓截图。此前缺失逐笔仍待补。",
+    "basis": "本人确认周五不变仓、现金243.32元且无额外资金变动；以真实收盘价估值，本周此前缺失7笔现已补齐。",
     "bars": [
       {
         "day": "2026-12-04 09:35:00",
@@ -736,95 +1025,119 @@
       "matched": true
     }
   },
-  "thursdayAccount": {
-    "opening": {
-      "date": "2026-11-27",
-      "equity": 9613.41
+  "reconciliation": {
+    "priorAssetGap": 12,
+    "mondayClosedContribution": 663.68,
+    "mondayAccountChange": 651.68,
+    "gapExplanation": "两只跨周标的周一贡献663.68元与账户增值651.68元相差12元，保留上周市值差异，不虚构费用或资金流。",
+    "cashGapFromLastVisibleFill": 0,
+    "historicalCashMovement": -4098.47,
+    "cashGapExplanation": "原4341.79至243.32的-4098.47元已由12/3七笔发生额逐笔解释，未解释现金差额为0。",
+    "thursdayEstimatedPnl": -482.27,
+    "thursdayAccountPnl": -482.27,
+    "thursdayDisplayGap": 117.73,
+    "thursdayDayBreakdown": {
+      "zhengtongOvernight200": -120,
+      "zhengtongNew800IncludingFees": -273,
+      "etfVsPreviousCloseIncludingFees": -27.8,
+      "zhongjiaVsPreviousCloseIncludingFees": -61.47
     },
-    "pnl": 359.91,
-    "returnPct": 3.74383283351069,
-    "endingEquity": 9973.32,
-    "endingPosition": 97.56029085600382,
-    "averagePosition": null,
-    "coveredThrough": "2026-12-03",
-    "equityStatus": "周四收盘截图（本人确认）",
-    "basis": "11/27账户总资产9613.41元至12/3收盘9973.32元，无额外资金变动经本人确认；阶段收益非完整周收益。周二三按可见成交与真实收盘估值，完整性待核；周四权益差为条件估算。平均仓位仅有四日条件估算，不作已核全周均值。上周12元资产衔接差异原样保留。",
-    "days": [
+    "thursdayGapExplanation": "完整逐笔重构账户日收益-482.27元；与截图-600相差117.73元，显示算法尚未核定，不将1000股全部当隔夜仓。",
+    "displayArithmetic": {
+      "previousClose": 10.33,
+      "currentClose": 9.73,
+      "currentQty": 1000,
+      "markChange": -600,
+      "impliedHoldingDayRate": -5.808325266214909,
+      "impliedAccountDisplayRate": -5.674660371576761,
+      "note": "1000×(9.73−10.33)=−600仅为显示算术吻合；已核200股隔夜、800股当日新买，不代表券商实际算法。"
+    },
+    "weeklyBridge": {
+      "closedContribution": 588.91,
+      "holdingPnl": 173,
+      "priorAssetGap": 12,
+      "accountPnl": 749.91
+    },
+    "resolved": [
+      "12/3七笔缺失交割及发生日期时间",
+      "4098.47元现金净变动的逐笔组成",
+      "证通1000股与9.947元含费成本",
+      "ETF新轮次和中嘉闭环盈亏",
+      "11/30卖出ETF后10265.09元余额由推算变为截图可见"
+    ],
+    "pending": [
+      "11/27列示持仓市值与账户市值相差12元",
+      "12/3冻结1000股、可用0股的券商字段含义：本次只新增800股，不能全部解释为当日买入",
+      "券商当日盈亏-600的实际显示算法",
+      "当周完整盘中单位净值高点及是否触发5%回撤，不能用收盘或全周盈利替代",
+      "0.09元未列明费用的具体名称"
+    ]
+  },
+  "risk": {
+    "status": "pending-complete-nav",
+    "displayedDayLossPct": 5.67,
+    "note": "已核收盘权益变化，仍缺完整盘中单位净值高点；单日截图-5.67%不等于周内高点回撤，不能伪造首次触线时点或用全周盈利证明未触线。",
+    "concentration": "证通周四仓位97.56%、周五97.65%；已核逐笔路径不等于仓位合规，事前预算与买入依据仍需复核。"
+  },
+  "priorFridaySupplement": {
+    "scope": "仅用于当前周成本衔接，不重建旧周和历史模式审计",
+    "trueViewPnl": 144.04,
+    "changhuaPnl": -62.63,
+    "oldEquityGapResolved": false
+  },
+  "charts": {
+    "status": "available",
+    "codes": [
+      "603960",
+      "588170",
+      "002197",
+      "000889"
+    ],
+    "coverage": "chart-coverage.json",
+    "results": [
       {
-        "date": "2026-11-30",
-        "cash": 10265.09,
-        "marketValue": 0,
-        "equity": 10265.09,
-        "pnl": 651.68,
-        "returnPct": 6.778864107533122,
-        "position": 0,
-        "finalized": true,
-        "basis": "按可见全部卖清及后续现金链衔接，无漏单前提；余额末位由净发生额算出并由12/1余额核对"
+        "code": "603960",
+        "status": "available",
+        "count": 192,
+        "first": "2026-11-30 09:35:00",
+        "last": "2026-12-03 15:00:00",
+        "source": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sh603960&scale=5&ma=no&datalen=1023"
       },
       {
-        "date": "2026-12-01",
-        "cash": 7808.09,
-        "marketValue": 2408.7,
-        "equity": 10216.79,
-        "pnl": -48.3,
-        "position": 23.57589810498209,
-        "finalized": false,
-        "basis": "按可见成交后持仓与真实15:00五分钟收盘价估值，前提为当日没有未展示成交；非券商已核日收益，需补完整交割核对",
-        "positions": [
-          {
-            "code": "588170",
-            "qty": 3100,
-            "close": 0.777
-          }
-        ],
-        "returnPct": -0.4705268049281508,
-        "estimate": true
+        "code": "588170",
+        "status": "available",
+        "count": 192,
+        "first": "2026-11-30 09:35:00",
+        "last": "2026-12-03 15:00:00",
+        "source": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sh588170&scale=5&ma=no&datalen=1023"
       },
       {
-        "date": "2026-12-02",
-        "cash": 4341.79,
-        "marketValue": 6113.8,
-        "equity": 10455.59,
-        "pnl": 238.8,
-        "position": 58.47398377327344,
-        "finalized": false,
-        "basis": "按可见成交后持仓与真实15:00五分钟收盘价估值，前提为当日没有未展示成交；非券商已核日收益，需补完整交割核对",
-        "positions": [
-          {
-            "code": "588170",
-            "qty": 3800,
-            "close": 0.801
-          },
-          {
-            "code": "002197",
-            "qty": 200,
-            "close": 10.33
-          },
-          {
-            "code": "000889",
-            "qty": 200,
-            "close": 5.02
-          }
-        ],
-        "returnPct": 2.3373290436624394,
-        "estimate": true
+        "code": "002197",
+        "status": "available",
+        "count": 192,
+        "first": "2026-11-30 09:35:00",
+        "last": "2026-12-03 15:00:00",
+        "source": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sz002197&scale=5&ma=no&datalen=1023"
       },
       {
-        "date": "2026-12-03",
-        "cash": 243.32,
-        "marketValue": 9730,
-        "equity": 9973.32,
-        "pnl": -482.27,
-        "position": 97.56029085600382,
-        "displayedDayPnl": -600,
-        "displayedDayRate": -5.67,
-        "finalized": false,
-        "basis": "收盘资产已确认；日收益按周三条件估值至周四截图权益差计算，仍依赖周三持仓无漏单。截图显示-600/-5.67%单列，不能与权益差混同",
-        "returnPct": -4.612556536742551,
-        "estimate": true
+        "code": "000889",
+        "status": "available",
+        "count": 192,
+        "first": "2026-11-30 09:35:00",
+        "last": "2026-12-03 15:00:00",
+        "source": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sz000889&scale=5&ma=no&datalen=1023"
       }
     ],
-    "estimatedAveragePosition": 44.90254318356484,
-    "rankDailyExtremes": false
+    "verifiedTradeMarkers": 16,
+    "note": "11/30至12/3四票真实5分钟OHLC标16笔已核成交；周五证通另列48根OHLC，零成交不标买卖。"
+  },
+  "lessonsSource": "reflection-intake-2026-12-03.json",
+  "themeRhythmPage": "../theme-rhythm.html",
+  "publication": {
+    "status": "web-review",
+    "fridayComplete": true,
+    "accountValuationComplete": true,
+    "statementComplete": true,
+    "allIssuesResolved": false
   }
 }

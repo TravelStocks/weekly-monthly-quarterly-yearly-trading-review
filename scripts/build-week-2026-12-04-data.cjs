@@ -4,6 +4,10 @@ const assert = require('node:assert/strict');
 const root = path.resolve(__dirname, '..');
 const dir = path.join(root, '2026-11-30_2026-12-04/data');
 const input = JSON.parse(fs.readFileSync(path.join(dir, 'input.json'), 'utf8'));
+if (input.coverage.statementComplete) {
+  require('./build-week-2026-12-04-complete.cjs');
+  return;
+}
 const cents = n => Math.round(n * 100);
 const sum = (rows, key) => rows.reduce((n, t) => n + cents(t[key]), 0) / 100;
 const cashCheck = (rows, opening) => {

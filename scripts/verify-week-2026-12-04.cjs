@@ -2,6 +2,7 @@ const fs=require('node:fs'),path=require('node:path'),assert=require('node:asser
 const root=path.resolve(__dirname,'..'),folder='2026-11-30_2026-12-04';
 const read=f=>fs.readFileSync(path.join(root,f),'utf8');
 const input=JSON.parse(read(folder+'/data/input.json')),s=JSON.parse(read(folder+'/data/summary.json'));
+if(input.coverage.statementComplete){require('./verify-week-2026-12-04-complete.cjs');return;}
 const a=s.thursdayAccount||s.partialAccount,cents=n=>Math.round(n*100);
 assert.equal(input.trades.length,9);assert.equal(input.priorTrades.length,9);
 assert.equal(s.visibleFees.commission,45);assert.equal(s.visibleFees.stampTax,4.83);assert.equal(s.visibleFees.total,49.92);

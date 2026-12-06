@@ -30,7 +30,9 @@ assert(fs.existsSync(path.join(root, week, 'data', source.source)));
 assert(source.case.holdings.find(item => item.code === '002197').role.includes('不能写成跟风股'));
 const baseline = file => execFileSync('git', ['-c', `safe.directory=${root.replaceAll('\\', '/')}`, 'show', `HEAD:${file}`], {cwd: root});
 const normalized = value => value.toString('utf8').replace(/\r\n/g, '\n');
+const proseOnly = process.argv.includes('--prose-only');
 // A prose-only supplement must not alter account evidence, trade records or charts.
+if(proseOnly){
 for (const file of ['input.json', 'summary.json', 'friday-2026-12-04.json', '603960-5m.json', '588170-5m.json', '002197-5m.json', '000889-5m.json']) {
   const relative = `${week}/data/${file}`;
   assert(fs.readFileSync(path.join(root, relative)).equals(baseline(relative)), `Financial source changed: ${file}`);
@@ -38,10 +40,11 @@ for (const file of ['input.json', 'summary.json', 'friday-2026-12-04.json', '603
 for (const relative of ['index.html', 'weekly-trading-review/index.html', 'weekly-trading-review/overview-data.json', 'assets/trading-discipline.html']) {
   assert.equal(normalized(fs.readFileSync(path.join(root, relative))), normalized(baseline(relative)), `Unrelated surface changed: ${relative}`);
 }
+}
 if (!process.argv.includes('--data-only')) {
   const html = read(`${week}/index.html`);
   const charts = text => text.match(/<svg\b[\s\S]*?<\/svg>/g) || [];
-  assert.deepEqual(charts(html), charts(baseline(`${week}/index.html`).toString('utf8')), 'Price charts or trade markers changed');
+  if(proseOnly)assert.deepEqual(charts(html), charts(baseline(`${week}/index.html`).toString('utf8')), 'Price charts or trade markers changed');
   assert(html.includes('id="initiative-review"'));
   assert(html.includes('href="#initiative-review"'));
   assert(html.includes('reflection-supplement-2026-12-06.json'));
@@ -60,4 +63,4 @@ if (!process.argv.includes('--data-only')) {
   assert(html.includes('大业股份'));
   for (const lesson of intake.coreLessons) assert(html.includes(lesson.title), `Missing standalone lesson: ${lesson.title}`);
 }
-console.log('PASS: nine independent lessons, corrected Daye name, explicit evidence boundaries; financial sources, hubs, rules and charts unchanged.');
+console.log('PASS: nine independent lessons, corrected Daye name and explicit evidence boundaries'+(proseOnly?'; prose-only financial invariance verified.':'.'));

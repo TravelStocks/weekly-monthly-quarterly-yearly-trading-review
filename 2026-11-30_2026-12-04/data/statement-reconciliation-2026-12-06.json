@@ -1,0 +1,37 @@
+{
+  "receivedAt": "2026-12-06",
+  "source": "codex-clipboard-f1058c82-6c70-4cc7-958c-d676e1d19f8c.png",
+  "privacy": "仅转录脱敏成交字段，不复制原图、合同编号或成交编号到网页",
+  "scope": "最新交割已并入本周输入与汇总；与旧输入按日期时间代码方向匹配，重复行不重复计算。核实成交不等于所有风控与显示口径问题已解决。",
+  "coverage": {"filterFrom": "2026-11-27", "filterThrough": "2026-12-05", "visibleRows": 22, "priorFridayRows": 6, "currentWeekRows": 16, "previouslyRecordedCurrentWeekRows": 9, "newCurrentWeekRows": 7, "latestFill": "2026-12-03 09:54:09", "fridayNoTrades": "本人此前已确认12月4日持股不动，无额外资金变动"},
+  "overlapCheck": {"rows": 15, "result": "旧11/27六笔及本周前九笔可见数值一致；11/30ETF卖后现金原图截断，本图完整显示10265.09，与旧推算一致"},
+  "cashConfirmation": {"date": "2026-11-30", "time": "13:11:57", "code": "588170", "cash": 10265.09, "previousStatus": "cash为空，cashDerived为10265.09", "newStatus": "新截图完整可见"},
+  "newTrades": [
+    {"date":"2026-12-03","time":"09:33:40","code":"002197","name":"证通电子","side":"买入","qty":400,"price":9.99,"amount":3996,"commission":5,"stampTax":0,"otherFeeDisplayed":0,"net":-4001,"cash":340.79},
+    {"date":"2026-12-03","time":"09:37:33","code":"588170","name":"科创半导ETF","side":"卖出","qty":3800,"price":0.795,"amount":3021,"commission":5,"stampTax":0,"otherFeeDisplayed":0,"net":3016,"cash":3356.79},
+    {"date":"2026-12-03","time":"09:38:26","code":"002197","name":"证通电子","side":"买入","qty":100,"price":10.07,"amount":1007,"commission":5,"stampTax":0,"otherFeeDisplayed":0,"net":-1012,"cash":2344.79},
+    {"date":"2026-12-03","time":"09:38:50","code":"002197","name":"证通电子","side":"买入","qty":100,"price":10.02,"amount":1002,"commission":5,"stampTax":0,"otherFeeDisplayed":0,"net":-1007,"cash":1337.79},
+    {"date":"2026-12-03","time":"09:39:48","code":"002197","name":"证通电子","side":"买入","qty":100,"price":9.9,"amount":990,"commission":5,"stampTax":0,"otherFeeDisplayed":0,"net":-995,"cash":342.79},
+    {"date":"2026-12-03","time":"09:51:01","code":"000889","name":"中嘉博创","side":"卖出","qty":200,"price":4.74,"amount":948,"commission":5,"stampTax":0.47,"otherFeeDisplayed":0,"net":942.53,"cash":1285.32},
+    {"date":"2026-12-03","time":"09:54:09","code":"002197","name":"证通电子","side":"买入","qty":100,"price":10.37,"amount":1037,"commission":5,"stampTax":0,"otherFeeDisplayed":0,"net":-1042,"cash":243.32}
+  ],
+  "reconciled": {
+    "newTradeNetCash": -4098.47,
+    "cashBefore": 4341.79,
+    "cashAfter": 243.32,
+    "weeklyFees": {"commission": 80, "stampTax": 5.3, "unclassifiedDifference": 0.09, "totalFromNetCash": 85.39, "note": "其他费显示为0，但发生额与列示费用合计仍差0.09元，沿用已见11/30两笔卖出差额，不猜费种"},
+    "zhengtong": {"code":"002197","qty":1000,"buyCount":7,"thursdayBuyCount":5,"thursdayBuyQty":800,"grossCost":9912,"commission":35,"netCost":9947,"netCostPerShare":9.947,"thursdayHoldingPnl":-217,"fridayHoldingPnl":173},
+    "newEtfRound": {"code":"588170","start":"2026-12-01","end":"2026-12-03","qty":3800,"cost":3014.3,"proceeds":3016,"netPnl":1.7,"note":"与11/27至11/30的800份旧轮次分开核算"},
+    "zhongjiaRound": {"code":"000889","start":"2026-12-02","end":"2026-12-03","qty":200,"cost":1019,"proceeds":942.53,"netPnl":-76.47},
+    "allClosedRoundsPnl": 1058.63,
+    "thisWeekClosedContribution": 588.91,
+    "thursdayDayPnl": -482.27,
+    "thursdayDayBreakdown": {"zhengtongOvernight200":-120,"zhengtongNew800IncludingFees":-273,"etfVsPreviousCloseIncludingFees":-27.8,"zhongjiaVsPreviousCloseIncludingFees":-61.47},
+    "thursdayDisplay": {"screenshotPnl":-600,"accountEquityPnl":-482.27,"difference":117.73,"note":"新成交可重构-482.27元账户权益变化。1000×(9.73-10.33)=-600仅与截图算术一致，不证明券商算法；其中800股为当日新买，不能把1000股都当隔夜仓。"},
+    "weeklyPnl": 749.91,
+    "endingEquity": 10363.32,
+    "weeklyBridge": "本周闭环贡献588.91 + 期末持仓浮盈173 - 上周未解市值差12 = 749.91；整轮已实现1058.63含跨周利润，不能直接与本周账户收益混用"
+  },
+  "resolved": ["12/3七笔缺失交割及发生日期时间", "4098.47元现金净变动的逐笔组成", "证通1000股与9.947元含费成本", "ETF新轮次和中嘉闭环盈亏", "11/30卖出ETF后10265.09元余额由推算变为截图可见"],
+  "stillPending": ["11/27列示持仓市值与账户市值相差12元", "12/3冻结1000股、可用0股的券商字段含义：本次只新增800股，不能全部解释为当日买入", "券商当日盈亏-600的实际显示算法", "当周完整盘中单位净值高点及是否触发5%回撤，不能用收盘或全周盈利替代", "0.09元未列明费用的具体名称"]
+}
