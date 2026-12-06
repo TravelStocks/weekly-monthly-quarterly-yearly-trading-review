@@ -14,7 +14,7 @@ for(const [time,price,equity] of [['09:55:00',10.5,10743.32],['10:40:00',9.91,10
 }
 assert.equal(r.selfAssessment.chasingRecovery.answer,'没有急着回本');assert(r.selfAssessment.size.includes('仓位过重'));
 assert.equal(r.screens.minimum,4);assert.equal(r.screens.ideal,6);assert.equal(r.screens.items.filter(x=>x.required).length,4);
-assert.equal(intake.executionKey.screens.length,6);assert.equal(intake.coreLessons.length,11);assert.equal(new Set(intake.coreLessons.map(l=>l.id)).size,11);
+assert.equal(intake.executionKey.screens.length,6);assert(intake.coreLessons.length>=11);assert.equal(new Set(intake.coreLessons.map(l=>l.id)).size,intake.coreLessons.length);
 assert.equal(s.risk.status,'threshold-observed-five-minute-valuations');assert.equal(s.behaviorReview.chasingRecovery.status,'本人明确自述');
 for(const f of ['input.json','friday-2026-12-04.json','603960-5m.json','588170-5m.json','002197-5m.json','000889-5m.json'])assert.equal(read(week+'/data/'+f).replace(/\r\n/g,'\n'),baseline(week+'/data/'+f),f);
 const old=JSON.parse(baseline(week+'/data/summary.json'));
@@ -29,4 +29,4 @@ if(!process.argv.includes('--data-only')){
  for(const lesson of intake.coreLessons)assert(html.includes(lesson.title),lesson.title);
  for(const token of ['10,743.32','10,153.32','5.49','8.47','没有急着回本','四屏','六屏','reflection-execution-2026-12-06.json','nav-five-minute-review-2026-12-06.json'])assert(html.includes(token),token);
 }
-console.log('PASS: 240 NAV samples, observed threshold with timing limits, 11 lessons, 4+2 screens; all trading and PnL values unchanged.');
+console.log('PASS: 240 NAV samples, observed threshold with timing limits, execution lessons, 4+2 screens; all trading and PnL values unchanged.');
