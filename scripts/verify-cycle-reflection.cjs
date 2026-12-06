@@ -8,6 +8,9 @@ assert.equal(intake.coreLessons.length,14);assert.deepEqual(intake.coreLessons.s
 assert.equal(r.financialValuesChanged,false);assert.equal(r.tradeRowsCreated,false);assert.equal(r.manualOrDailyRulesChanged,false);
 assert.equal(r.cases.length,3);assert.equal(r.pending.length,6);
 assert(read(week+'/data/'+r.source).includes('补涨300'));assert(r.chipLearning.attribution.includes('转述'));
+assert.equal(r.confirmedWording[0].canonical,'补涨三板龙');assert.equal(r.confirmedWording[0].status,'本人明确确认');
+assert(!r.unresolvedWording.some(x=>x.raw==='补涨300'));assert(!r.pending.some(x=>x.includes('补涨300')));
+assert(read(week+'/data/'+r.source).includes('本人后续明确更正'));
 for(const f of ['input.json','summary.json','friday-2026-12-04.json','603960-5m.json','588170-5m.json','002197-5m.json','000889-5m.json','nav-five-minute-review-2026-12-06.json','nav-quote-check-2026-12-06.json','reflection-execution-2026-12-06.json','reflection-mainline-2026-12-06.json','reflection-divergence-2026-12-06.json'])assert.equal(read(week+'/data/'+f),before(week+'/data/'+f),f);
 assert.equal(read('weekly-trading-review/overview-data.json'),before('weekly-trading-review/overview-data.json'));
 const html=read(week+'/index.html'),prev=before(week+'/index.html');
@@ -16,6 +19,8 @@ const section=(text,id)=>text.match(new RegExp('<section[^>]*id="'+id+'"[^>]*>[\
 for(const id of ['trading-discipline','friday-valuation','account-stage','closed-pnl','trades','mainline-return-review','divergence-exit-review','execution-review','screen-setup-review']){assert(section(html,id));assert.equal(section(html,id),section(prev,id),id);}
 const added=section(html,'cycle-turnover-review');assert(added);
 for(const token of ['大业','襄阳','常山','半放量','二周期','龙头二波','七八','补涨300','学习','reflection-cycle-source-2026-12-06.txt'])assert(added.includes(token),token);
+assert(added.includes('补涨三板龙'));
+for(const stale of ['含义已询问本人','已询问本人待澄清','确认“补涨300”含义','补涨300暂留原话'])assert(!html.includes(stale),stale);
 for(const item of intake.coreLessons)assert(html.includes(item.title),item.title);
 for(const f of ['index.html','weekly-trading-review/index.html'])assert(read(f).includes('十四点心得'),f);
 assert.equal((html.match(/<circle\b/g)||[]).length,16);
