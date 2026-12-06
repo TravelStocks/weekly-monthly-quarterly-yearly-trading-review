@@ -1,0 +1,27 @@
+{
+  "recordedAt": "2026-12-06",
+  "reviewPeriod": "2026-11-30_2026-12-04",
+  "title": "对流盘学习：先确认对流关系，低吸主线核心，龙头深杀禁入",
+  "original": "做对流盘一定要先确定好谁跟谁对流，然后在对流结束的时候分歧低吸主线核心标的，不能追高。如果龙头都猛然炸板下杀很深，那就是退潮而不是分歧，这种时候一定不能做。这个也加到最新的周交割复盘里面去，这是对流盘的学习内容。",
+  "sourceType": "本人学习心得及13张第三方教学截图",
+  "lessons": ["先识别并核验两方向的阶段性对流关系，不事后随意配对。", "等资金偏向变化与主线核心承接共同出现，只做合格核心回踩低吸，不追高。", "龙头猛烈炸板深杀时按本人退潮风险纪律取消该低吸预案，不以资金对流为理由继续买入。"],
+  "boundary": "不把单次炸板必然退潮、资金恒定60份、固定三天节奏、低点2%或必有回流作为已验证规律或新增执行阈值。旧仓退出与新买分开审核，现行风控不变。",
+  "factsUnchanged": "不改变本周成交、账户金额、收益率、持仓及行情标点；本次只更新本周复盘，不同步总手册或每日页面。",
+  "pending": ["原视频链接与案例年份、具体日期", "图中省略的证券全名和真实同轴行情", "对流方向、阶段转折及核心承接的当时证据", "原图资金箭头与阶段文字的对应关系"],
+  "groups": ["概念：资金争夺与对流模型", "同轴案例：海外算力与华为国产链", "执行：先定关系，再等核心回踩", "边界：退潮禁入，节奏与利润垫不作保证"],
+  "images": [
+    {"path":"assets/counterflow-learning/01.png","group":0,"sourceAttachment":"codex-clipboard-2a1fb936-4153-440d-aa52-d36e5a8f2c39.png","caption":"图1 · 一个方向不能永久占据资金的教学模型；60份是示意，不是真实资金统计。"},
+    {"path":"assets/counterflow-learning/02.png","group":0,"sourceAttachment":"codex-clipboard-5498cafe-50ab-4f40-ae72-f7fa5315c80f.png","caption":"图2 · 方向A向方向B切换的示意；资金不离场是模型假设，不推广为市场事实。"},
+    {"path":"assets/counterflow-learning/03.png","group":0,"sourceAttachment":"codex-clipboard-bb557daf-90ba-4f68-b9f3-d145f9b8e517.png","caption":"图3 · 原材料对对流盘的定义：一进一出的反手切换。"},
+    {"path":"assets/counterflow-learning/04.png","group":1,"sourceAttachment":"codex-clipboard-c2d875c7-bf1e-4834-a08c-7ae48d5ec0bd.png","caption":"图4 · 两个方向早盘强弱对照。顶部资金箭头与后续回流阶段需结合原视频核验。"},
+    {"path":"assets/counterflow-learning/05.png","group":1,"sourceAttachment":"codex-clipboard-bcbf5e42-1bb4-433f-9888-7094045e12ca.png","caption":"图5 · 原材料所示资金偏向反转；10点是案例标注，不是固定交易时点。"},
+    {"path":"assets/counterflow-learning/06.png","group":1,"sourceAttachment":"codex-clipboard-128cff21-0200-4f7c-bf77-e3f3e038f933.png","caption":"图6 · 同一时间轴的强弱剪刀差；价格反向仅为观察线索，不单独证明资金直接转移。"},
+    {"path":"assets/counterflow-learning/07.png","group":2,"sourceAttachment":"codex-clipboard-699f8a0e-650f-4962-8580-20d0e144cda8.png","caption":"图7 · 追高一边、在另一边低点恐慌的教学对照。谁强卖谁、谁弱买谁不作为机械口令。"},
+    {"path":"assets/counterflow-learning/08.png","group":2,"sourceAttachment":"codex-clipboard-6a79f0e2-500a-4ee8-a7d5-62490bdd0745.png","caption":"图8 · 先写盘前对流关系；海外与国产链并非永久、必然对流。"},
+    {"path":"assets/counterflow-learning/09.png","group":2,"sourceAttachment":"codex-clipboard-51f35f15-671b-4877-8594-b20ba103c5e3.png","caption":"图9 · 聚焦确认核心而非跟风；原图的回流抢筹描述不保证个股收益。"},
+    {"path":"assets/counterflow-learning/10.png","group":2,"sourceAttachment":"codex-clipboard-52fa4656-93c7-40cf-9fc2-5b6d3f3ecdca.png","caption":"图10 · 核心分歧回踩、不追高潮。低点上方2%只保留为材料表述，不新增本人规则。"},
+    {"path":"assets/counterflow-learning/11.png","group":3,"sourceAttachment":"codex-clipboard-3321715c-069d-478e-9969-0b1b00e55068.png","caption":"图11 · 龙头猛烈炸板深杀与一字支撑对照；本人此情景禁入，不用普通分歧解释强烈负反馈。"},
+    {"path":"assets/counterflow-learning/12.png","group":3,"sourceAttachment":"codex-clipboard-1ec58d3f-9f71-41ef-bf4e-c1e4ee63c8ce.png","caption":"图12 · 三天节奏与利润垫为教学案例；11-30、12-01及今日是课件标签，年份与案例日期待核，不认定为本周实盘。不设第三天必回流，不以浮盈替代退出纪律。"},
+    {"path":"assets/counterflow-learning/13.png","group":3,"sourceAttachment":"codex-clipboard-0e9a619d-228c-4a7e-9900-0bff3d5228d4.png","caption":"图13 · 原材料总结；必有回流、大肉自然拿住等绝对化表述不作为本页结论。"}
+  ]
+}
