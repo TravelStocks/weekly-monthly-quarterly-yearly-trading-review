@@ -1,6 +1,7 @@
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 const root=path.resolve(__dirname,'..'),folder='2026-11-30_2026-12-04';
 const s=JSON.parse(fs.readFileSync(path.join(root,folder,'data/summary.json'),'utf8')),a=s.partialAccount;
+if(s.publication.statementComplete){require('./link-week-2026-12-04-complete.cjs');return;}
 const money=n=>n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
 const friday=!!s.friday;
 const tiles=`<div class="mini-grid"><span>阶段收益（至12/3）<b class="is-profit">+${money(a.pnl)}</b></span><span>阶段收益率<b class="is-profit">+${a.returnPct.toFixed(2)}%</b></span><span>周四总资产<b>${money(a.endingEquity)}</b></span><span>本周已见逐笔<b>${s.tradeCount} 笔</b></span><span>周四仓位<b>${a.endingPosition.toFixed(2)}%</b></span><span>全周平均仓位<b>待周五及缺单</b></span></div>`;
