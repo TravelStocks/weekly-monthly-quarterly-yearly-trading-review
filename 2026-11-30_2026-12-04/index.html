@@ -51,6 +51,10 @@ details.sub-panel summary{cursor:pointer;font-weight:700;color:#1c2530;font-size
 .resolved-box li{margin:5px 0;font-size:14px;color:#1c2530}
 .screen-grid-4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}
 .screen-badge-opt{display:inline-block;padding:1px 7px;border-radius:3px;background:#607083;color:#fff;font-size:11.5px;font-weight:700;margin-right:6px}
+.kelai-case-chart-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid #dce3e9;border-radius:6px;background:#fff;padding:8px;margin:10px 0}
+.kelai-case-chart{display:block;width:100%;min-width:960px;height:auto}
+.kelai-case-chart-meta{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;font-size:13px;color:#526274;margin:4px 0 10px}
+.kelai-case-daily-table td:first-child,.kelai-case-trades-table td:nth-child(2),.kelai-case-trades-table td:nth-child(3){white-space:nowrap}
 @media(max-width:780px){.screen-grid,.screen-grid-4,.init-grid-2,.init-grid-3{grid-template-columns:1fr}}
 </style>
 </head>
@@ -61,7 +65,7 @@ details.sub-panel summary{cursor:pointer;font-weight:700;color:#1c2530;font-size
     <a href="../weekly-trading-review/index.html">返回周度归档</a>
     <nav>
       <a href="#preflight">风控提醒与盘前三问</a>
-      <a href="#core-lessons">四屏执行与十四点心得</a>
+      <a href="#core-lessons">四屏执行与十七点心得</a>
       <a href="#initiative-review">12/06 弃子争先复盘</a>
       <a href="#theme-priority-review">12/06 舍小就大复盘</a>
       <a href="#two-day-strength-review">12/06 连续两天高强度题材</a>
@@ -70,6 +74,9 @@ details.sub-panel summary{cursor:pointer;font-weight:700;color:#1c2530;font-size
       <a href="#mainline-return-review">12/06 强回流与相对先手</a>
       <a href="#divergence-exit-review">12/06 分歧回封与减仓窗口</a>
       <a href="#cycle-turnover-review">12/06 主线一二周期与换手</a>
+      <a href="#reversal-boundary-review">12/06 反包边界与条件例外</a>
+      <a href="#kelai-case-review">12/06 克来机电跨周典型案例</a>
+      <a href="#next-day-linkage-review">12/06 三者联动预案与常山对照</a>
       <a href="#friday-valuation">周五结算与收盘持仓</a>
 <a href="#account-stage">账户阶段表与勾稽</a>
       <a href="#closed-pnl">跨周闭环与本周贡献</a>
@@ -127,8 +134,8 @@ details.sub-panel summary{cursor:pointer;font-weight:700;color:#1c2530;font-size
     
 <section class="panel" id="friday-valuation"><h2>周五持股不动：全周账户结算</h2><p>本人确认12月4日无买卖、证通电子仍为1,000股，现金243.32元且无额外资金变动。新浪15:00收盘与腾讯行情交叉核对均为10.12元；以下为持仓估值，不冒充券商新截图。</p><div class="table-wrap"><table><thead><tr><th>项目</th><th>计算</th><th>结果</th></tr></thead><tbody><tr><td>周五市值</td><td>1,000 × 10.12</td><td>10,120.00元</td></tr><tr><td>期末总资产</td><td>10,120.00 + 243.32</td><td><b>10,363.32元</b></td></tr><tr><td>周五账户收益</td><td>1,000 × (10.12 − 9.73)</td><td class="is-profit"><b>+390.00元 / +3.91%</b></td></tr><tr><td>全周账户收益</td><td>10,363.32 − 9,613.41</td><td class="is-profit"><b>+749.91元 / +7.80%</b></td></tr><tr><td>期末持仓浮盈估算</td><td>1,000 × (10.12 − 9.947)</td><td class="is-profit">+173.00元</td></tr><tr><td>期末仓位</td><td>10,120.00 / 10,363.32</td><td>97.65%</td></tr></tbody></table></div><p class="notice">本周 16 笔逐笔交割现已补齐（含 12/03 补齐 7 笔），周五零成交与无额外资金变动已由本人确认；周五可用股数、冻结股数未提供新截图，不沿用周四冻结状态。五分钟采样已观察到 ≥5% 高点回撤；真实峰值及实际首次触线仍待核，不用全周盈利证明合规。</p><h3>证通电子周五真实五分钟K线</h3><p>48根真实OHLC，时间为交易所北京时间。周五零成交已确认，不添加买卖标记。</p><div class="chart"><svg viewBox="0 0 820 250" role="img" aria-label="证通电子12月4日真实五分钟K线，持股不动无成交标记"><rect width="820" height="250" fill="white"/><line x1="58" x2="800" y1="215" y2="215" stroke="#e7edf2"/><text x="50" y="219" text-anchor="end" font-size="12" fill="#607083">9.65</text><line x1="58" x2="800" y1="168.7499999999998" y2="168.7499999999998" stroke="#e7edf2"/><text x="50" y="172.7499999999998" text-anchor="end" font-size="12" fill="#607083">9.88</text><line x1="58" x2="800" y1="122.5" y2="122.5" stroke="#e7edf2"/><text x="50" y="126.5" text-anchor="end" font-size="12" fill="#607083">10.10</text><line x1="58" x2="800" y1="76.25000000000018" y2="76.25000000000018" stroke="#e7edf2"/><text x="50" y="80.25000000000018" text-anchor="end" font-size="12" fill="#607083">10.32</text><line x1="58" x2="800" y1="30" y2="30" stroke="#e7edf2"/><text x="50" y="34" text-anchor="end" font-size="12" fill="#607083">10.55</text><g class="ohlc-candle"><title>2026-12-04 09:35:00 开10 高10.29 低9.7 收10.08</title><line x1="65.72916666666667" x2="65.72916666666667" y1="83.44444444444463" y2="204.7222222222221" stroke="#cf2e23"/><rect x="61.72916666666667" y="126.61111111111101" width="8" height="16.444444444444414" fill="#cf2e23"/></g><g class="ohlc-candle"><title>2026-12-04 09:40:00 开10.09 高10.2 低9.92 收10.08</title><line x1="81.1875" x2="81.1875" y1="101.94444444444457" y2="159.49999999999986" stroke="#087f63"/><rect x="77.1875" y="124.5555555555555" width="8" height="2.0555555555555145" fill="#087f63"/></g><g class="ohlc-candle"><title>2026-12-04 09:45:00 开10.08 高10.5 低10.05 收10.38</title><line x1="96.64583333333334" x2="96.64583333333334" y1="40.2777777777779" y2="132.77777777777754" stroke="#cf2e23"/><rect x="92.64583333333334" y="64.94444444444434" width="8" height="61.66666666666667" fill="#cf2e23"/></g><g class="ohlc-candle"><title>2026-12-04 09:50:00 开10.38 高10.41 低10.2 收10.3</title><line x1="112.10416666666666" x2="112.10416666666666" y1="58.77777777777783" y2="101.94444444444457" stroke="#087f63"/><rect x="108.10416666666666" y="64.94444444444434" width="8" height="16.44444444444443" fill="#087f63"/></g><g class="ohlc-candle"><title>2026-12-04 09:55:00 开10.3 高10.35 低10.22 收10.33</title><line x1="127.5625" x2="127.5625" y1="71.11111111111123" y2="97.83333333333319" stroke="#cf2e23"/><rect x="123.5625" y="75.22222222222226" width="8" height="6.166666666666515" fill="#cf2e23"/></g><g class="ohlc-candle"><title>2026-12-04 10:00:00 开10.33 高10.42 低10.26 收10.31</title><line x1="143.02083333333331" x2="143.02083333333331" y1="56.722222222222314" y2="89.61111111111116" stroke="#087f63"/><rect x="139.02083333333331" y="75.22222222222226" width="8" height="4.111111111111001" fill="#087f63"/></g><g class="ohlc-candle"><title>2026-12-04 10:05:00 开10.3 高10.45 低10.27 收10.36</title><line x1="158.47916666666669" x2="158.47916666666669" y1="50.5555555555558" y2="87.55555555555566" stroke="#cf2e23"/><rect x="154.47916666666669" y="69.05555555555573" width="8" height="12.333333333333044" fill="#cf2e23"/></g><g class="ohlc-candle"><title>2026-12-04 10:10:00 开10.36 高10.42 低10.25 收10.31</title><line x1="173.9375" x2="173.9375" y1="56.722222222222314" y2="91.66666666666666" stroke="#087f63"/><rect x="169.9375" y="69.05555555555573" width="8" height="10.27777777777753" fill="#087f63"/></g><g class="ohlc-candle"><title>2026-12-04 10:15:00 开10.3 高10.45 低10.3 收10.36</title><line x1="189.39583333333334" x2="189.39583333333334" y1="50.5555555555558" y2="81.38888888888877" stroke="#cf2e23"/><rect x="185.39583333333334" y="69.05555555555573" width="8" height="12.333333333333044" fill="#cf2e23"/></g><g class="ohlc-candle"><title>2026-12-04 10:20:00 开10.36 高10.38 低10.27 收10.3</title><line x1="204.85416666666666" x2="204.85416666666666" y1="64.94444444444434" y2="87.55555555555566" stroke="#087f63"/><rect x="200.85416666666666" y="69.05555555555573" width="8" height="12.333333333333044" fill="#087f63"/></g><g class="ohlc-candle"><title>2026-12-04 10:25:00 开10.31 高10.34 低10.16 收10.17</title><line x1="220.3125" x2="220.3125" y1="73.16666666666674" y2="110.1666666666666" stroke="#087f63"/><rect x="216.3125" y="79.33333333333326" width="8" height="28.77777777777783" fill="#087f63"/></g><g class="ohlc-candle"><title>2026-12-04 10:30:00 开10.17 高10.29 低10.15 收10.17</title><line x1="235.77083333333334" x2="235.77083333333334" y1="83.44444444444463" y2="112.2222222222221" stroke="#cf2e23"/><rect x="231.77083333333334" y="108.11111111111109" width="8" height="1" fill="#cf2e23"/></g><g class="ohlc-candle"><title>2026-12-04 10:35:00 开10.18 高10.18 低9.95 收10.04</title><line x1="251.22916666666666" x2="251.22916666666666" y1="106.05555555555559" y2="153.33333333333331" stroke="#087f63"/><rect x="247.22916666666666" y="106.05555555555559" width="8" height="28.777777777777843" fill="#087f63"/></g><g class="ohlc-candle"><title>2026-12-04 10:40:00 开10.04 高10.14 低9.95 收10.08</title><line x1="266.6875" x2="266.6875" y1="114.27777777777762" y2="153.33333333333331" stroke="#cf2e23"/><rect x="262.6875" y="126.61111111111101" width="8" height="8.222222222222413" fill="#cf2e23"/></g><g class="ohlc-candle"><title>2026-12-04 10:45:00 开10.08 高10.21 低10.06 收10.08</title><line x1="282.14583333333337" x2="282.14583333333337" y1="99.88888888888869" y2="130.72222222222203" stroke="#cf2e23"/><rect x="278.14583333333337" y="126.61111111111101" width="8" height="1" fill="#cf2e23"/></g><g class="ohlc-candle"><title>2026-12-04 10:50:00 开10.08 高10.27 低10.07 收10.22</title><line x1="297.60416666666663" x2="297.60416666666663" y1="87.55555555555566" y2="128.66666666666652" stroke="#cf2e23"/><rect x="293.60416666666663" y="97.83333333333319" width="8" height="28.77777777777783" fill="#cf2e23"/></g><g class="ohlc-candle"><title>2026-12-04 10:55:00 开10.22 高10.26 低10.1 收10.17</title><line x1="313.0625" x2="313.0625" y1="89.61111111111116" y2="122.5" stroke="#087f63"/><rect x="309.0625" y="97.83333333333319" width="8" height="10.2777777777779" fill="#087f63"/></g><g class="ohlc-candle"><title>2026-12-04 11:00:00 开10.17 高10.22 低10.11 收10.11</title><line x1="328.5208333333333" x2="328.5208333333333" y1="97.83333333333319" y2="120.4444444444445" stroke="#087f63"/><rect x="324.5208333333333" y="108.11111111111109" width="8" height="12.333333333333414" fill="#087f63"/></g><g class="ohlc-candle"><title>2026-12-04 11:05:00 开10.11 高10.18 低10.1 收10.14</title><line x1="343.9791666666667" x2="343.9791666666667" y1="106.05555555555559" y2="122.5" stroke="#cf2e23"/><rect x="339.9791666666667" y="114.27777777777762" width="8" height="6.166666666666885" fill="#cf2e23"/></g><g class="ohlc-candle"><title>2026-12-04 11:10:00 开10.14 高10.2 低10.11 收10.16</title><line x1="359.4375" x2="359.4375" y1="101.94444444444457" y2="120.4444444444445" stroke="#cf2e23"/><rect x="355.4375" y="110.1666666666666" width="8" height="4.111111111111015" fill="#cf2e23"/></g><g class="ohlc-candle"><title>2026-12-04 11:15:00 开10.17 高10.17 低10.11 收10.12</title><line x1="374.8958333333333" x2="374.8958333333333" y1="108.11111111111109" y2="120.4444444444445" stroke="#087f63"/><rect x="370.8958333333333" y="108.11111111111109" width="8" height="10.2777777777779" fill="#087f63"/></g><g class="ohlc-candle"><title>2026-12-04 11:20:00 开10.11 高10.12 低10 收10.09</title><line x1="390.3541666666667" x2="390.3541666666667" y1="118.38888888888899" y2="143.05555555555543" stroke="#087f63"/><rect x="386.3541666666667" y="120.4444444444445" width="8" height="4.111111111111001" fill="#087f63"/></g><g class="ohlc-candle"><title>2026-12-04 11:25:00 开10.09 高10.1 低10.02 收10.04</title><line x1="405.8125" x2="405.8125" y1="122.5" y2="138.94444444444443" stroke="#087f63"/><rect x="401.8125" y="124.5555555555555" width="8" height="10.277777777777928" fill="#087f63"/></g><g class="ohlc-candle"><title>2026-12-04 11:30:00 开10.04 高10.15 低10 收10.14</title><line x1="421.2708333333333" x2="421.2708333333333" y1="112.2222222222221" y2="143.05555555555543" stroke="#cf2e23"/><rect x="417.2708333333333" y="114.27777777777762" width="8" height="20.555555555555813" fill="#cf2e23"/></g><g class="ohlc-candle"><title>2026-12-04 13:05:00 开10.15 高10.3 低10.08 收10.29</title><line x1="436.7291666666667" x2="436.7291666666667" y1="81.38888888888877" y2="126.61111111111101" stroke="#cf2e23"/><rect x="432.7291666666667" y="83.44444444444463" width="8" height="28.777777777777473" fill="#cf2e23"/></g><g class="ohlc-candle"><title>2026-12-04 13:10:00 开10.29 高10.32 低10.2 收10.27</title><line x1="452.1875" x2="452.1875" y1="77.27777777777774" y2="101.94444444444457" stroke="#087f63"/><rect x="448.1875" y="83.44444444444463" width="8" height="4.111111111111029" fill="#087f63"/></g><g class="ohlc-candle"><title>2026-12-04 13:15:00 开10.27 高10.27 低10.19 收10.21</title><line x1="467.6458333333333" x2="467.6458333333333" y1="87.55555555555566" y2="104.00000000000007" stroke="#087f63"/><rect x="463.6458333333333" y="87.55555555555566" width="8" height="12.33333333333303" fill="#087f63"/></g><g class="ohlc-candle"><title>2026-12-04 13:20:00 开10.22 高10.22 低10.1 收10.21</title><line x1="483.1041666666667" x2="483.1041666666667" y1="97.83333333333319" y2="122.5" stroke="#087f63"/><rect x="479.1041666666667" y="97.83333333333319" width="8" height="2.0555555555555003" fill="#087f63"/></g><g class="ohlc-candle"><title>2026-12-04 13:25:00 开10.2 高10.29 低10.18 收10.27</title><line x1="498.5625" x2="498.5625" y1="83.44444444444463" y2="106.05555555555559" stroke="#cf2e23"/><rect x="494.5625" y="87.55555555555566" width="8" height="14.388888888888914" fill="#cf2e23"/></g><g class="ohlc-candle"><title>2026-12-04 13:30:00 开10.26 高10.28 低10.19 收10.2</title><line x1="514.0208333333333" x2="514.0208333333333" y1="85.50000000000014" y2="104.00000000000007" stroke="#087f63"/><rect x="510.02083333333326" y="89.61111111111116" width="8" height="12.333333333333414" fill="#087f63"/></g><g class="ohlc-candle"><title>2026-12-04 13:35:00 开10.2 高10.2 低10.12 收10.19</title><line x1="529.4791666666667" x2="529.4791666666667" y1="101.94444444444457" y2="118.38888888888899" stroke="#087f63"/><rect x="525.4791666666667" y="101.94444444444457" width="8" height="2.0555555555555003" fill="#087f63"/></g><g class="ohlc-candle"><title>2026-12-04 13:40:00 开10.18 高10.21 低10.14 收10.14</title><line x1="544.9375" x2="544.9375" y1="99.88888888888869" y2="114.27777777777762" stroke="#087f63"/><rect x="540.9375" y="106.05555555555559" width="8" height="8.22222222222203" fill="#087f63"/></g><g class="ohlc-candle"><title>2026-12-04 13:45:00 开10.14 高10.16 低10.08 收10.1</title><line x1="560.3958333333333" x2="560.3958333333333" y1="110.1666666666666" y2="126.61111111111101" stroke="#087f63"/><rect x="556.3958333333333" y="114.27777777777762" width="8" height="8.222222222222385" fill="#087f63"/></g><g class="ohlc-candle"><title>2026-12-04 13:50:00 开10.09 高10.17 低10.09 收10.17</title><line x1="575.8541666666666" x2="575.8541666666666" y1="108.11111111111109" y2="124.5555555555555" stroke="#cf2e23"/><rect x="571.8541666666666" y="108.11111111111109" width="8" height="16.444444444444414" fill="#cf2e23"/></g><g class="ohlc-candle"><title>2026-12-04 13:55:00 开10.17 高10.27 低10.14 收10.26</title><line x1="591.3125" x2="591.3125" y1="87.55555555555566" y2="114.27777777777762" stroke="#cf2e23"/><rect x="587.3125" y="89.61111111111116" width="8" height="18.49999999999993" fill="#cf2e23"/></g><g class="ohlc-candle"><title>2026-12-04 14:00:00 开10.26 高10.3 低10.2 收10.24</title><line x1="606.7708333333334" x2="606.7708333333334" y1="81.38888888888877" y2="101.94444444444457" stroke="#087f63"/><rect x="602.7708333333334" y="89.61111111111116" width="8" height="4.111111111111015" fill="#087f63"/></g><g class="ohlc-candle"><title>2026-12-04 14:05:00 开10.22 高10.23 低10.13 收10.23</title><line x1="622.2291666666666" x2="622.2291666666666" y1="95.77777777777767" y2="116.33333333333312" stroke="#cf2e23"/><rect x="618.2291666666666" y="95.77777777777767" width="8" height="2.0555555555555145" fill="#cf2e23"/></g><g class="ohlc-candle"><title>2026-12-04 14:10:00 开10.22 高10.26 低10.21 收10.22</title><line x1="637.6875" x2="637.6875" y1="89.61111111111116" y2="99.88888888888869" stroke="#cf2e23"/><rect x="633.6875" y="97.83333333333319" width="8" height="1" fill="#cf2e23"/></g><g class="ohlc-candle"><title>2026-12-04 14:15:00 开10.21 高10.27 低10.2 收10.27</title><line x1="653.1458333333334" x2="653.1458333333334" y1="87.55555555555566" y2="101.94444444444457" stroke="#cf2e23"/><rect x="649.1458333333334" y="87.55555555555566" width="8" height="12.33333333333303" fill="#cf2e23"/></g><g class="ohlc-candle"><title>2026-12-04 14:20:00 开10.27 高10.45 低10.26 收10.39</title><line x1="668.6041666666666" x2="668.6041666666666" y1="50.5555555555558" y2="89.61111111111116" stroke="#cf2e23"/><rect x="664.6041666666666" y="62.888888888888836" width="8" height="24.66666666666682" fill="#cf2e23"/></g><g class="ohlc-candle"><title>2026-12-04 14:25:00 开10.39 高10.39 低10.3 收10.33</title><line x1="684.0625" x2="684.0625" y1="62.888888888888836" y2="81.38888888888877" stroke="#087f63"/><rect x="680.0625" y="62.888888888888836" width="8" height="12.333333333333421" fill="#087f63"/></g><g class="ohlc-candle"><title>2026-12-04 14:30:00 开10.34 高10.37 低10.3 收10.33</title><line x1="699.5208333333334" x2="699.5208333333334" y1="67.00000000000023" y2="81.38888888888877" stroke="#087f63"/><rect x="695.5208333333334" y="73.16666666666674" width="8" height="2.0555555555555145" fill="#087f63"/></g><g class="ohlc-candle"><title>2026-12-04 14:35:00 开10.32 高10.33 低10.21 收10.21</title><line x1="714.9791666666666" x2="714.9791666666666" y1="75.22222222222226" y2="99.88888888888869" stroke="#087f63"/><rect x="710.9791666666666" y="77.27777777777774" width="8" height="22.611111111110944" fill="#087f63"/></g><g class="ohlc-candle"><title>2026-12-04 14:40:00 开10.21 高10.25 低10.2 收10.2</title><line x1="730.4375" x2="730.4375" y1="91.66666666666666" y2="101.94444444444457" stroke="#087f63"/><rect x="726.4375" y="99.88888888888869" width="8" height="2.055555555555884" fill="#087f63"/></g><g class="ohlc-candle"><title>2026-12-04 14:45:00 开10.21 高10.22 低10.1 收10.19</title><line x1="745.8958333333334" x2="745.8958333333334" y1="97.83333333333319" y2="122.5" stroke="#087f63"/><rect x="741.8958333333334" y="99.88888888888869" width="8" height="4.111111111111384" fill="#087f63"/></g><g class="ohlc-candle"><title>2026-12-04 14:50:00 开10.19 高10.2 低10.13 收10.13</title><line x1="761.3541666666666" x2="761.3541666666666" y1="101.94444444444457" y2="116.33333333333312" stroke="#087f63"/><rect x="757.3541666666666" y="104.00000000000007" width="8" height="12.333333333333044" fill="#087f63"/></g><g class="ohlc-candle"><title>2026-12-04 14:55:00 开10.13 高10.17 低10.1 收10.15</title><line x1="776.8125" x2="776.8125" y1="108.11111111111109" y2="122.5" stroke="#cf2e23"/><rect x="772.8125" y="112.2222222222221" width="8" height="4.111111111111015" fill="#cf2e23"/></g><g class="ohlc-candle"><title>2026-12-04 15:00:00 开10.15 高10.16 低10.12 收10.12</title><line x1="792.2708333333334" x2="792.2708333333334" y1="110.1666666666666" y2="118.38888888888899" stroke="#087f63"/><rect x="788.2708333333334" y="112.2222222222221" width="8" height="6.166666666666885" fill="#087f63"/></g><text x="65.72916666666667" y="238" text-anchor="middle" font-size="12" fill="#607083">09:35</text><text x="235.77083333333334" y="238" text-anchor="middle" font-size="12" fill="#607083">10:30</text><text x="421.2708333333333" y="238" text-anchor="middle" font-size="12" fill="#607083">11:30</text><text x="606.7708333333334" y="238" text-anchor="middle" font-size="12" fill="#607083">14:00</text><text x="792.2708333333334" y="238" text-anchor="middle" font-size="12" fill="#607083">15:00</text></svg></div><p class="muted">来源：<a href="data/friday-2026-12-04.json">周五行情与持仓核算依据</a>、<a href="data/statement-reconciliation-2026-12-06.json">交割核对与账目勾稽稿</a>。五日平均仓位 55.45% 为 5 个交易日收盘仓位的算术平均，不是盘中时间加权均仓。</p></section>
 <section class="panel" id="core-lessons">
-      <h2>本周十四点核心心得与四屏执行要领</h2>
-      <p>先看执行质量，再看阶段盈亏。以下完整保留 12 月 3 日反思前六点（第 6 点已结合 12/06 仓位与买点自评细化），并将 12 月 6 日“弃子争先”“舍小就大”“连续两天高强度题材”“核心买点与仓位自评”“四屏起步、六屏完善”“题材级别、强回流双重验证与相对先手”“分歧日龙头回封与非龙头核心减仓窗口”“主线一二周期、分歧换手与退潮信号”独立列为第 7 至 14 点，共十四点核心心得；现行看盘配置已由 12/03 历史三屏升级为最少四屏、理想六屏，逐条区分核心要领、本人依据、下次动作与待核边界，不以盈利证明操作正确，亦不以学习结论替代风控。</p>
+      <h2>本周十七点核心心得与四屏执行要领</h2>
+      <p>先看执行质量，再看阶段盈亏。以下完整保留 12 月 3 日反思前六点（第 6 点已结合 12/06 仓位与买点自评细化），并将 12 月 6 日“弃子争先”“舍小就大”“连续两天高强度题材”“核心买点与仓位自评”“四屏起步、六屏完善”“题材级别、强回流双重验证与相对先手”“分歧日龙头回封与非龙头核心减仓窗口”“主线一二周期、分歧换手与退潮信号”“普通反包回避与条件例外”“克来机电跨周典型案例”“大盘题材个股三者联动预案”独立列为第 7 至 17 点，共十七点核心心得；现行看盘配置已由 12/03 历史三屏升级为最少四屏、理想六屏，逐条区分核心要领、本人依据、下次动作与待核边界，不以盈利证明操作正确，亦不以学习结论替代风控。</p>
 
       <div class="exec-box" id="execution-key">
         <h3>核心执行要领 · 四屏起步、六屏完善；龙头优先，核心买点与仓位单独审核</h3>
@@ -259,6 +266,24 @@ details.sub-panel summary{cursor:pointer;font-weight:700;color:#1c2530;font-size
 <p><b>本周依据：</b>本人对比大业五板半放量与六板更大分歧、襄阳承接机器人后续主升阶段，并以连续两天弱而无强回流作为降低预期的提醒。</p>
 <p><b>下次动作：</b>分别记录板数、题材运行日与实际交易日；按当时量价、梯队和消息时间复盘。连续走弱降低预期，没有符合条件且确认地位的补涨三板龙就不做，不能为预想的次日溢价跳过买点和风控。</p>
 <p class="muted"><b>待核与边界：</b>日期、量够的基准、监管与消息、均线及异动口径仍待核；两天弱必结束、次日必有七八点溢价及散户主力收益区间均非已验证规律。二周期不自动等同龙头二波；补涨300已由本人明确更正为补涨三板龙，不是任意第三板都能做。（<a href="#cycle-turnover-review">查看《主线一二周期与换手》独立详述 →</a>）</p>
+</li><li>
+<h3>十五、普通反包优先回避，龙头二波与平台突破仍需独立资格和仓位审查</h3>
+<p class="lesson-focus"><strong>核心要领：本人以全筑股份、文投控股提醒反包后再加速风险，倾向少做或不做普通反包；形态反包、平台突破不等于龙头地位。</strong></p>
+<p><b>本周依据：</b>本人提出二波、抱团龙连续三板及以上加速时倾向兑现，北纬两个板退出为个人回忆；全筑与文投已另行查找公开行情窗口。</p>
+<p><b>下次动作：</b>先确认是否属于已有模式、地位是否确认，再查加速计数、压力和退出条件。条件例外不等于放行任何反包，不新增平台突破模式或仓位额度。</p>
+<p class="muted"><b>待核与边界：</b>这是本人收紧倾向，不自动改总手册。全筑近期窗口已定位；文投有多个候选，不擅自选轮次。三板不是固定30%收益，北纬轮次及反包第三板与连续三板加速口径仍待核。（<a href="#reversal-boundary-review">查看《反包边界与条件例外》独立详述 →</a>）</p>
+</li><li>
+<h3>十六、把克来机电做成跨周典型案例：交割、行情与操作自评分列</h3>
+<p class="lesson-focus"><strong>核心要领：本人已确认案例为2026年11月23日至30日；以真实建仓、三笔加仓、两笔退出复盘节奏，不把盈利自动认定为所有买点合规。</strong></p>
+<p><b>本周依据：</b>本人积极评价建仓、加仓、清仓出局及七个点左右兑现，认为避开后续下跌值得保留。六笔交割闭环净收益1,085.00元，与现有账目一致。</p>
+<p><b>下次动作：</b>并排看336根跨周五分钟K线、六笔成交和逐日阶段自评；分别检查11/27早盘两笔与午后13:02:48买入前的信号，不把早盘单写成午后回流单。</p>
+<p class="muted"><b>待核与边界：</b>两笔卖出相对前收约+7.15%与+7.06%；日内最高24.58在卖出后的14:45五分钟K线。12/1收盘较前收约-9.99%，良性断板不保证次日只跌1%至2%。题材阶段、板数和指数共振仍待核。（<a href="#kelai-case-review">查看《克来机电跨周典型案例》独立详述 →</a>）</p>
+</li><li>
+<h3>十七、明日预案联看大盘、题材和个股，先写触发与失效再执行</h3>
+<p class="lesson-focus"><strong>核心要领：同时评估大盘与情绪、题材梯队及回流强度、个股地位与压力异动，不用单一回封或预想溢价替代完整判断。</strong></p>
+<p><b>本周依据：</b>本人将克来强回流与退出对照常山北明，强调大盘题材反推龙头、明日分歧预期及监管压力对买卖点的重要性。</p>
+<p><b>下次动作：</b>盘前分别写走强、分歧、走弱情景，并明确可观察信号、失效条件、可卖数量、既定预算及退出安排；盘中只执行已获得证据且符合风控的情景。</p>
+<p class="muted"><b>待核与边界：</b>常山一字数量、六板首次放量及12/4状态仍待行情核验；同段10月4号保留口误待核。连续两天分歧必结束、回流次日必有溢价不是保证，不能据此自动开仓、换票或加仓。（<a href="#next-day-linkage-review">查看《三者联动预案与常山对照》独立详述 →</a>）</p>
 </li>
       </ol>
     </section>
@@ -777,6 +802,183 @@ details.sub-panel summary{cursor:pointer;font-weight:700;color:#1c2530;font-size
         <li>补筹码学习材料出处，并收集连续两天弱后恢复、放量回封后继续走弱等反例。</li>
       </ol>
       <p class="muted">材料索引：<a href="data/reflection-cycle-2026-12-06.json">12月6日周期换手整理稿</a> · <a href="data/reflection-cycle-source-2026-12-06.txt">周期换手口述原文</a></p>
+    </section>
+
+    <!-- 3J. 2026-12-06 Supplement: 反包边界与条件例外 -->
+    <section class="panel" id="reversal-boundary-review">
+      <div class="init-meta">
+        <span class="init-tag">2026-12-06 独立复盘 · 第 15 点详述</span>
+        <span class="status-badge">本人风险收紧倾向与公开行情核查 · 不自动改总手册或覆写历史归因</span>
+      </div>
+      <h2>反包边界：普通反包回避、条件例外与全筑/文投案例核查</h2>
+      <p><b>归属与边界：</b>本段依据 <a href="data/reflection-kelai-2026-12-06.json">12月6日克来与反包整理稿</a>、<a href="data/reversal-cases-2026-12-06.json">反包案例行情与公告研究稿</a> 与 <a href="data/reflection-kelai-source-2026-12-06.txt">克来与反包口述原文</a> 整理，对应本周核心心得的独立第 15 点；属本人个人收紧倾向，不自动改写总手册或既有退出规则。</p>
+
+      <div class="exec-quote">核心边界：原话同时出现“反包不能做”与“龙头二波或平台突破且轻仓的条件例外”，按<b>普通反包优先回避、已有模式条件候选审查</b>分别保留。反包外形或平台突破本身不证明龙头地位，不新增“平台突破”为新模式，也不把任意反包放进龙头二波。</div>
+
+      <h3>一、回避倾向、条件例外与加速计数边界</h3>
+      <div class="init-case">
+        <ul>
+          <li><b>普通反包回避与条件例外：</b>本人以全筑股份、文投控股作为反包风险提醒，倾向少做或不做普通反包，尤其反包后三板以上的加速；认为龙头二波或平台突破仅在符合既有模式归属、确认地位、独立买点与仓位审查时研究，且仓位不能重（不补具体仓位百分比，不新增模式或额度）。</li>
+          <li><b>加速退出倾向与计数口径分离：</b>本人提出龙头二波、抱团龙出现三板及以上加速时倾向兑现退出，并回忆北纬两个板就退出。须区分<b>“反包后的第三板”与“连续三板加速”并非同一个计数口径</b>，具体起算方式仍待核；板数不直接等于固定 30% 收益（不将三板机械换算为 30%）；北纬所指轮次待核，不覆写历史北纬交割或归因。</li>
+          <li><b>规则效力边界：</b>本段记录本次个人收紧倾向，<b>不自动修改总手册或既有风控退出规则</b>，亦不以少量负例推导所有反包必亏。</li>
+        </ul>
+      </div>
+
+      <h3>二、全筑股份与文投控股公开行情与公告核查（按本人要求自行查找）</h3>
+      <div class="init-grid-2">
+        <div class="init-card init-def">
+          <h4>1. 全筑股份（603030）· 已定位窗口 2026-11-17 至 2026-12-04</h4>
+          <p><b>日线与停复牌事实：</b>11/17 至 11/19 三次涨停（收盘 1.94 → 2.13 → 2.34）后，11/20 收 2.11、11/23 收 2.15；11/24 收 2.37 越过 11/19 前高 2.34，随后 <b>11/24 至 11/30 连续五个交易日涨停</b>至 3.48 元（10 个交易日 8 次涨停）。<b>12/01 起停牌核查，12/04 复牌</b>开高低收均为 3.13 元，相对停牌前收盘约 <b class="is-loss">−10.06%</b>。</p>
+          <p class="muted"><b>公开公告与边界：</b>见<a href="https://static.cninfo.com.cn/finalpage/2026-12-01/1225698171.PDF" target="_blank" rel="noopener">全筑股份停牌核查公告</a>、<a href="https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12739423&amp;stockid=603030" target="_blank" rel="noopener">全筑股份复牌暨风险提示公告</a>。公告仅证明相关日期、异动与停复牌事实，不将公告风险提示等同反包形态定义；该研究窗口与近期描述相符，具体形态定义仍为分析判断，非本人新增逐字确认。</p>
+        </div>
+        <div class="init-card init-def">
+          <h4>2. 文投控股（600715）· 2026-11-02 至 2026-12-04 多组候选</h4>
+          <p><b>实盘与候选分列：</b>本人已归档实盘为 <b>11/04 买入 800 股（2.71 元）、11/05 卖出 800 股（2.33 元）</b>，不能与后续反包观察混同。行情另有三组候选：① 11/02 地天式反弹、11/03 续板、11/04 冲高未封；② <b>11/09 至 11/11 走强后 11/12 断板（换手 37.66%），11/13、11/16 再涨停，11/17 至 11/19 连续大跌</b>；③ <b>11/24 与 11/30 单板反弹后次日快速回落</b>。</p>
+          <p class="muted"><b>公开公告与边界：</b>见<a href="https://static.cninfo.com.cn/finalpage/2026-11-11/1225665987.PDF" target="_blank" rel="noopener">文投控股11月11日异动公告</a>、<a href="https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12706260" target="_blank" rel="noopener">文投控股11月14日异动公告</a>。多组窗口均已查明，<b>不可强行认定本人此次口述指向哪一轮</b>，保留候选待核，不新增交易或改写历史亏损归因。</p>
+        </div>
+      </div>
+      <p class="muted">材料索引：<a href="data/reflection-kelai-2026-12-06.json">12月6日克来与反包整理稿</a> · <a href="data/reversal-cases-2026-12-06.json">反包案例行情与公告研究稿</a> · <a href="data/reflection-kelai-source-2026-12-06.txt">克来与反包口述原文</a></p>
+    </section>
+
+    <!-- 3K. 2026-12-06 Supplement: 克来机电跨周典型案例 -->
+    <section class="panel" id="kelai-case-review">
+      <div class="init-meta">
+        <span class="init-tag">2026-12-06 独立复盘 · 第 16 点详述</span>
+        <span class="status-badge">本人已确认日期 2026-11-23 至 11-30 · 交割/行情/自评三列分开</span>
+      </div>
+      <h2>克来机电（603960）跨周典型案例：交割、五分钟行情与自评核对</h2>
+      <p><b>时间确认与口径声明：</b>本人已明确确认口述“23 至 30 号”即 <b>2026 年 11 月 23 日至 30 日</b>（年月不再待核）；实际跨周交割为 11/26 初始建仓 1 笔、11/27 加仓 3 笔、11/30 卖出 2 笔，合计 6 笔闭环净收益 <b class="is-profit">+1,085.00 元</b>（与跨周闭环表一致）。下方行情图覆盖 11/23 至 12/01 共 <b>336 根真实五分钟 K 线</b>，关键三时点已由<a href="data/kelai-quote-check-2026-12-06.json">克来关键时点同源复核稿</a>向同一公开行情源重抓校验一致（属同来源复核，非第二独立数据源）。</p>
+
+      <h3>一、克来机电跨周五分钟 K 线与 6 笔真实成交图（11/23–12/01，336 根 OHLC）</h3>
+      <div class="kelai-case-chart-wrap">
+        <img class="kelai-case-chart" src="data/kelai-case-2026-12-06.svg" alt="克来机电 2026年11月23日至12月1日 336根五分钟K线与6笔真实成交图" loading="lazy">
+      </div>
+      <div class="kelai-case-chart-meta">
+        <span>336 根五分钟 K 线与 6 笔真实成交，编号与下表逐笔对应。</span>
+        <a href="data/kelai-case-2026-12-06.svg" target="_blank" rel="noopener">新窗口直接打开克来案例原图 →</a>
+      </div>
+
+      <h3>二、逐日对照：本人阶段回忆 vs 实际行情事实（11/23–12/01）</h3>
+      <div class="table-wrap">
+        <table class="kelai-case-daily-table">
+          <thead>
+            <tr>
+              <th>日期</th>
+              <th>本人阶段回忆（非已核盘面定性）</th>
+              <th>实际开/高/低/收（元）</th>
+              <th>日涨跌幅</th>
+              <th>已核交割笔数</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>2026-11-23</td><td>题材启动爆发（一字）</td><td>15.37 / 15.37 / 15.37 / 15.37</td><td>—</td><td>0 笔</td></tr>
+            <tr><td>2026-11-24</td><td>续强（一字）</td><td>16.91 / 16.91 / 16.91 / 16.91</td><td class="is-profit">+10.02%</td><td>0 笔</td></tr>
+            <tr><td>2026-11-25</td><td>分化、龙头一字</td><td>18.60 / 18.60 / 18.60 / 18.60</td><td class="is-profit">+9.99%</td><td>0 笔</td></tr>
+            <tr><td>2026-11-26</td><td>开板放量分歧、弱回流</td><td>20.20 / 20.46 / 19.24 / 20.46</td><td class="is-profit">+10.00%</td><td>买 1 笔（09:38:57）</td></tr>
+            <tr><td>2026-11-27</td><td>共振大盘与题材强回流，5 进 6</td><td>21.11 / 22.51 / 20.26 / 22.51</td><td class="is-profit">+10.02%</td><td>买 3 笔（早盘 2 + 午后 1）</td></tr>
+            <tr><td>2026-11-30</td><td>良性断板、爆量与异动压力下兑现</td><td>22.51 / 24.58 / 22.00 / 23.63</td><td class="is-profit">+4.98%</td><td>卖 2 笔（11:24 / 11:29）</td></tr>
+            <tr><td>2026-12-01</td><td>盘前大盘分歧预期，卖出后股价下跌</td><td>21.27 / 21.95 / 21.27 / 21.27</td><td class="is-loss">−9.99%</td><td>0 笔（克来已清仓）</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>三、克来机电跨周 6 笔真实交割明细（专题案例表，勿重复计入本周 16 笔主表）</h3>
+      <p class="notice"><b>口径提醒：</b>本表汇总克来机电跨周完整闭环 6 笔交割（其中前 4 笔为前周 11/26–11/27 买入，后 2 笔已计入本周 11/30 主表 16 笔成交），仅作本案例独立复盘对照，<b>不改变本周 16 笔主表行数及全周账户收益 749.91 元</b>。</p>
+      <div class="table-wrap kelai-case-trades-wrap" id="kelai-case-trades">
+        <table class="kelai-case-trades-table">
+          <thead>
+            <tr>
+              <th>编号</th>
+              <th>日期</th>
+              <th>时间</th>
+              <th>方向</th>
+              <th>数量</th>
+              <th>成交价</th>
+              <th>成交金额</th>
+              <th>净现金流（含费）</th>
+              <th>操作后持股</th>
+              <th>累计净额</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>#1</td><td>2026-11-26</td><td>09:38:57</td><td class="is-profit">买入（初始建仓）</td><td>100</td><td>20.46</td><td>2,046.00</td><td>−2,051.02</td><td>100</td><td>−2,051.02</td></tr>
+            <tr><td>#2</td><td>2026-11-27</td><td>09:30:21</td><td class="is-profit">买入（早盘加仓）</td><td>100</td><td>21.71</td><td>2,171.00</td><td>−2,176.02</td><td>200</td><td>−4,227.04</td></tr>
+            <tr><td>#3</td><td>2026-11-27</td><td>09:36:30</td><td class="is-profit">买入（早盘加仓）</td><td>100</td><td>21.07</td><td>2,107.00</td><td>−2,112.02</td><td>300</td><td>−6,339.06</td></tr>
+            <tr><td>#4</td><td>2026-11-27</td><td>13:02:48</td><td class="is-profit">买入（午后加仓）</td><td>100</td><td>22.02</td><td>2,202.00</td><td>−2,207.02</td><td>400</td><td>−8,546.08</td></tr>
+            <tr><td>#5</td><td>2026-11-30</td><td>11:24:11</td><td>卖出（<span class="is-profit">+7.15%</span>）</td><td>300</td><td>24.12</td><td>7,236.00</td><td>+7,227.31</td><td>100</td><td>−1,318.77</td></tr>
+            <tr><td>#6</td><td>2026-11-30</td><td>11:29:55</td><td>卖出（<span class="is-profit">+7.06%</span>）</td><td>100</td><td>24.10</td><td>2,410.00</td><td>+2,403.77</td><td>0</td><td class="is-profit"><b>+1,085.00</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="muted">闭环汇总：买入含费总成本 <b>8,546.08 元</b> · 卖出净回款 <b>9,631.08 元</b> · 跨周闭环净盈亏 <b class="is-profit">+1,085.00 元</b> · 加权卖价 <b>24.115 元</b>（相对 11/27 收盘 22.51 元约 <b>+7.13%</b>）。</p>
+
+      <h3>四、本人正向自评与五项客观事实核对（事实、预期、结果三列分开）</h3>
+      <div class="exec-box">
+        <p style="margin-top:0;color:#1c2530;font-size:14px"><b>保留本人积极自评：</b>本人评价本轮克来机电是经典的建仓、加仓、清仓出局案例，买卖点执行较好、七个点左右兑现并避开次日下跌（保留其“操作完全正确”“逃顶逃得很经典”原话）；<b>但不将正向自评或盈利结果直接等同于全面合规的审计结论</b>。</p>
+        <ul style="margin:6px 0 0;padding-left:20px;font-size:14px;color:#1c2530">
+          <li style="margin:5px 0"><b>核对 1（四步表述 vs 实际 6 笔）：</b>交割可确认 1 笔初始建仓、3 笔加仓、2 笔卖出；“清仓”与“出局”是最终持仓归零状态，不另虚构第 4 类独立成交步骤。</li>
+          <li style="margin:5px 0"><b>核对 2（11/27 早盘两笔 ≠ 午后回流单）：</b>11/27 含 09:30:21、09:36:30 两笔早盘买入及 13:02:48 一笔午后买入；<b>早盘两笔不能称为午后回流确认单</b>，仅 13:02:48 位于午后回流时段，且五分钟 K 线不能单独证明每笔下单前的完整盘面信号与盘前预算。</li>
+          <li style="margin:5px 0"><b>核对 3（七个点左右兑现）：</b>两笔卖出价格 24.12 / 24.10 元相对 11/27 前收 22.51 元分别为 <b>+7.15%</b> 与 <b>+7.06%</b>，与回忆一致。</li>
+          <li style="margin:5px 0"><b>核对 4（避开下跌 vs 非当日最高）：</b>在 12/01 下跌前退出成立；但 11/30 日内最高价 <b>24.58 元出现在 14:45 五分钟 K 线</b>，晚于 11:24 / 11:29 两次卖出，不是卖在当日最高点。</li>
+          <li style="margin:5px 0"><b>核对 5（良性断板次日跌幅纠偏）：</b>即便将 11/30 归为良性断板，12/01 实际收盘 21.27 元较前收 23.63 元仍跌约 <b class="is-loss">−9.99%</b>，不能把“龙头抗跌、最多小绿盘负一负二”当作风险上限。</li>
+        </ul>
+      </div>
+      <p class="muted">材料索引：<a href="data/kelai-case-2026-12-06.json">克来机电案例核算数据</a> · <a href="data/kelai-case-2026-12-06.svg">克来跨周案例原图</a> · <a href="data/kelai-quote-check-2026-12-06.json">克来关键时点同源复核稿</a> · <a href="data/reflection-kelai-2026-12-06.json">12月6日克来与反包整理稿</a></p>
+    </section>
+
+    <!-- 3L. 2026-12-06 Supplement: 三者联动预案与常山类比对照 -->
+    <section class="panel" id="next-day-linkage-review">
+      <div class="init-meta">
+        <span class="init-tag">2026-12-06 独立复盘 · 第 17 点详述</span>
+        <span class="status-badge">盘前情景预案框架与风险边界 · 不以事后结果倒填计划</span>
+      </div>
+      <h2>明日预案：大盘、题材与个股三者联动及常山北明对照</h2>
+      <p><b>归属与边界：</b>本段依据 <a href="data/reflection-kelai-2026-12-06.json">12月6日克来与反包整理稿</a> 与 <a href="data/reflection-kelai-source-2026-12-06.txt">克来与反包口述原文</a> 整理，对应本周核心心得的独立第 17 点；三者共振是盘前情景观察框架，不保证次日收益，亦不放宽现行风控。</p>
+
+      <h3>一、盘前三条情景预案轴（先写触发与失效，盘中验证再执行）</h3>
+      <div class="init-grid-3">
+        <div class="init-card init-def">
+          <h4>1. 大盘与情绪</h4>
+          <p>观察指数量能、情绪强弱、与主线的共振或背离；盘前分别写明走强、分歧、走弱三类应对情景。</p>
+        </div>
+        <div class="init-card init-def">
+          <h4>2. 题材与梯队</h4>
+          <p>观察启动、续强、分化、分歧、强弱回流与梯队响应；<b>分化不自动计作分歧</b>，连续走弱降低预期但不机械宣布结束。</p>
+        </div>
+        <div class="init-card init-def">
+          <h4>3. 个股与约束</h4>
+          <p>核确认地位、开板量能、回封质量、承接、压力位与异动风险；分别写明触发条件、失效条件、可卖数量、既定仓位预算与退出安排。</p>
+        </div>
+      </div>
+      <p class="muted"><b>执行约束：</b>不用事后回流倒填盘前计划；不把“没到压力位或异动线”当作风险已消失；“回流半路参与”是本人偏好，仍须信号先于下单出现，不能只因回封就自动开仓、换票或加仓。</p>
+
+      <h3>二、常山北明类比对照与口述日期留痕</h3>
+      <div class="init-case">
+        <ul>
+          <li><b>本人节奏类比：</b>本人描述常山北明连续四个一字后六板首次充分放量，并以 11/27 启动、11/30 续强、12/01 分化、12/02 分歧后强回流、12/03 首次大分歧、12/04 分歧延续解释先手机会与退出观察。</li>
+          <li><b>待核边界与口误留痕：</b>四个一字数量、六板首次放量、12/04 良性断板及压力异动等均须实际行情和公告核验；<b>本段仅作节奏类比，不是本人实际买入常山北明的交割记录</b>。原文同段将<b>“12月4号”与“10月4号”</b>并列提及，保留日期口误待核，不据此生成 10 月案例；“板上最好买点”仅个人判断，不保证成交、回封或次日溢价。</li>
+        </ul>
+      </div>
+
+      <h3>三、三条绝对化口述的风险纠偏</h3>
+      <div class="exec-box">
+        <ul style="margin:0;padding-left:20px;font-size:14px;color:#1c2530">
+          <li style="margin:5px 0"><b>“良性断板第二天最多小绿盘负一负二”：</b>不能作为跌幅上限或抗跌保证。良性须事前定义，次日仍可能大幅下跌；本地克来机电 11/30 至 12/01 收盘跌幅约 <b>−9.99%</b>，不得以龙头身份推导抗跌保证。</li>
+          <li style="margin:5px 0"><b>“六板一定有定位、七板一定有溢价、你肯定要上”：</b>保留为个人预期，不作为必赚或必须买入规则；6 至 8 板仍属高位，既有模式、盘前计划及更严风控优先。</li>
+          <li style="margin:5px 0"><b>“连续两天分歧题材一定结束、连续两天强一定有持续性”：</b>区分分化与分歧后仍须明确量化/盘面观察指标，仅作为降预期或进一步验证信号，不写成确定性规律。</li>
+        </ul>
+      </div>
+
+      <h3>四、本轮专题待核清单（6 项）</h3>
+      <ol class="init-todos">
+        <li>克来年月已确认为 2026 年 11 月 23 至 30 日；继续核题材阶段与板数，补指数及梯队同轴证据。</li>
+        <li>核 11/26 及 11/27 各笔买前信号和盘前预算，不把 11/27 早盘两笔混作午后回流单。</li>
+        <li>全筑已定位 11/17 至 12/04，文投已查明多个反包候选窗口，具体引用哪一轮及北纬所指轮次仍待核；澄清反包第三板与连续三板加速的计数口径。</li>
+        <li>核监管异动、压力位与盘前大盘分歧预期的当时证据，不用事后结果倒填。</li>
+        <li>核常山一字数量、六板首次放量及 12/04 状态，澄清同段“10月4号”口误。</li>
+        <li>核风险规则收紧倾向的适用模式与退出条件，不自动改写总手册。</li>
+      </ol>
+      <p class="muted">材料索引：<a href="data/reflection-kelai-2026-12-06.json">12月6日克来与反包整理稿</a> · <a href="data/reflection-kelai-source-2026-12-06.txt">克来与反包口述原文</a> · <a href="data/reversal-cases-2026-12-06.json">反包案例行情与公告研究稿</a></p>
     </section>
 
     <!-- 4. Account Stage Table & Reconciliation -->
@@ -1420,7 +1622,7 @@ details.sub-panel summary{cursor:pointer;font-weight:700;color:#1c2530;font-size
       </div>
       <p>本周已收的 12 月 3 日反思口述、历史三屏联动执行要领（<a href="data/three-screen-source-2026-12-03.txt">12月3日三屏历史原文</a>）与 12 张题材节奏原图已单独沉淀在独立本地素材模块，点击下方链接查阅原图与口径差异提醒：</p>
       <p><a class="module-btn" href="theme-rhythm.html">查看《主线的题材节奏》（12/03 原图12张 · 口径差异 · 当日六条反思） →</a></p>
-      <p><b>2026-12-06 补充反思与核对材料索引：</b>已独立列出<a href="#initiative-review">《弃子争先》</a>（第 7 点）、<a href="#theme-priority-review">《舍小就大》</a>（第 8 点）、<a href="#two-day-strength-review">《连续两天高强度题材》</a>（第 9 点）、<a href="#execution-review">《买点仓位与回撤核验》</a>（第 10 点）、<a href="#screen-setup-review">《四屏起步、六屏完善》</a>（第 11 点）、<a href="#mainline-return-review">《强回流与相对先手》</a>（第 12 点）、<a href="#divergence-exit-review">《分歧回封与减仓窗口》</a>（第 13 点）与<a href="#cycle-turnover-review">《主线一二周期与换手》</a>（第 14 点），材料见 <a href="data/reflection-supplement-2026-12-06.json">反思整理稿</a>、<a href="data/reflection-source-2026-12-06.txt">口述原文</a>、<a href="data/reflection-theme-priority-2026-12-06.json">题材级别整理稿</a>、<a href="data/reflection-two-day-strength-2026-12-06.json">连续两天高强度题材整理稿</a>、<a href="data/reflection-execution-2026-12-06.json">执行自评与四屏整理稿</a>、<a href="data/reflection-execution-source-2026-12-06.txt">执行自评口述原文</a>、<a href="data/reflection-mainline-2026-12-06.json">主线强回流整理稿</a>、<a href="data/reflection-mainline-source-2026-12-06.txt">主线强回流口述原文</a>、<a href="data/reflection-divergence-2026-12-06.json">分歧减仓整理稿</a>、<a href="data/reflection-divergence-source-2026-12-06.txt">分歧减仓口述原文</a>、<a href="data/reflection-cycle-2026-12-06.json">周期换手整理稿</a>、<a href="data/reflection-cycle-source-2026-12-06.txt">周期换手口述原文</a>、<a href="data/nav-five-minute-review-2026-12-06.json">五分钟净值回撤核算稿</a> 与 <a href="data/statement-reconciliation-2026-12-06.json">交割核对与账目勾稽稿</a>。</p>
+      <p><b>2026-12-06 补充反思与核对材料索引：</b>已独立列出<a href="#initiative-review">《弃子争先》</a>（第 7 点）、<a href="#theme-priority-review">《舍小就大》</a>（第 8 点）、<a href="#two-day-strength-review">《连续两天高强度题材》</a>（第 9 点）、<a href="#execution-review">《买点仓位与回撤核验》</a>（第 10 点）、<a href="#screen-setup-review">《四屏起步、六屏完善》</a>（第 11 点）、<a href="#mainline-return-review">《强回流与相对先手》</a>（第 12 点）、<a href="#divergence-exit-review">《分歧回封与减仓窗口》</a>（第 13 点）、<a href="#cycle-turnover-review">《主线一二周期与换手》</a>（第 14 点）、<a href="#reversal-boundary-review">《反包边界与条件例外》</a>（第 15 点）、<a href="#kelai-case-review">《克来机电跨周典型案例》</a>（第 16 点）与<a href="#next-day-linkage-review">《三者联动预案与常山对照》</a>（第 17 点），材料见 <a href="data/reflection-supplement-2026-12-06.json">反思整理稿</a>、<a href="data/reflection-source-2026-12-06.txt">口述原文</a>、<a href="data/reflection-theme-priority-2026-12-06.json">题材级别整理稿</a>、<a href="data/reflection-two-day-strength-2026-12-06.json">连续两天高强度题材整理稿</a>、<a href="data/reflection-execution-2026-12-06.json">执行自评与四屏整理稿</a>、<a href="data/reflection-execution-source-2026-12-06.txt">执行自评口述原文</a>、<a href="data/reflection-mainline-2026-12-06.json">主线强回流整理稿</a>、<a href="data/reflection-mainline-source-2026-12-06.txt">主线强回流口述原文</a>、<a href="data/reflection-divergence-2026-12-06.json">分歧减仓整理稿</a>、<a href="data/reflection-divergence-source-2026-12-06.txt">分歧减仓口述原文</a>、<a href="data/reflection-cycle-2026-12-06.json">周期换手整理稿</a>、<a href="data/reflection-cycle-source-2026-12-06.txt">周期换手口述原文</a>、<a href="data/reflection-kelai-2026-12-06.json">克来与反包整理稿</a>、<a href="data/reflection-kelai-source-2026-12-06.txt">克来与反包口述原文</a>、<a href="data/reversal-cases-2026-12-06.json">反包案例行情与公告研究稿</a>、<a href="data/kelai-case-2026-12-06.json">克来机电案例核算数据</a>、<a href="data/kelai-case-2026-12-06.svg">克来跨周案例原图</a>、<a href="data/kelai-quote-check-2026-12-06.json">克来关键时点同源复核稿</a>、<a href="data/nav-five-minute-review-2026-12-06.json">五分钟净值回撤核算稿</a> 与 <a href="data/statement-reconciliation-2026-12-06.json">交割核对与账目勾稽稿</a>。</p>
     </section>
 
     <!-- 10. Resolved Items & Still-Pending Checklist -->
@@ -1435,6 +1637,7 @@ details.sub-panel summary{cursor:pointer;font-weight:700;color:#1c2530;font-size
           <li><b>两轮新增闭环含费盈亏：</b>科创半导 ETF 新轮（12/01–12/03，3,800 份）含费净盈亏 <b class="is-profit">+1.70</b> 元；中嘉博创（12/02–12/03，200 股）含费净亏 <b class="is-loss">−76.47</b> 元；4 轮整轮合计 +1,058.63 元、本周贡献 +588.91 元。</li>
           <li><b>11/30 卖出 ETF 后 10,265.09 元余额：</b>新交割截图完整清晰显示 10265.090，由原推算升级为完整可见核实。</li>
           <li><b>本人执行自评、看盘配置与口述称谓确认：</b>本人已明确自述<b>没有急着回本</b>，明确承认证通电子早盘分歧买点不好、非龙头核心仓位过重，现行看盘配置明确更新为最少四屏、理想六屏；并明确确认口述“600/700”指<b>六板/七板</b>、“补涨300”指<b>补涨三板龙</b>（不指创业板；保留原话留痕，不是任意第三板都能做）。</li>
+          <li><b>克来机电案例日期确认与全筑/文投行情定位：</b>本人明确确认克来机电口述“23 至 30 号”即 <b>2026 年 11 月 23 日至 30 日</b>（年月不再待核）；已查明克来跨周 6 笔闭环（+1,085.00 元，336 根 5m 行情）、全筑股份 2026-11-17 至 12-04（五连板及 12/01 停牌、12/04 复牌 −10.06%）与文投控股本人 11/04–11/05 实盘及后续多组候选窗口。</li>
         </ul>
       </div>
 
@@ -1449,11 +1652,12 @@ details.sub-panel summary{cursor:pointer;font-weight:700;color:#1c2530;font-size
         <li><b>主线强回流与相对先手待核案例（第 12 点）：</b>核验华为第 3 至 5 日实际日期、消息时点与分化回流证据；核验常山北明六板首次放量、七板压制与当时可成交机会；按事前信息整理核心前排名单（不按事后涨幅倒排）；验证强回流两类证据是否先于下单并纳入反例；明确非龙头核心分支的既有模式归属、买点与预算。</li>
         <li><b>分歧日龙头回封与非龙头核心减仓待核项（第 13 点）：</b>将龙头开板、下杀、回封与各核心及后排反弹时间并排核验，不凭同时上涨断言因果；按当时信号区分被动修复与主动持续回流并保留回封后核心继续走强的反例；核验具体减仓窗口、可卖数量与原定保护条件（未补成交不生成卖点标记）。</li>
         <li><b>主线一二周期、分歧换手与退潮信号待核项（第 14 点，6 项）：</b>① 确认襄阳 23 至 30 号年份月份并统一板数、交易日与题材运行日三轴；② 核大业五六板量价、上板时刻、监管函与消息公开时点并补常山对照样本；③ 核襄阳五板辨识度、同身位竞争结束证据及 29 断板/30 后续状态；④ 核永臻候选归属，澄清达芬奇开、65进6、很多很少等含糊口述；⑤ 核均线类型、压力与异动口径、次日溢价基准与实际可成交性；⑥ 补筹码学习材料出处，并收集连续两天弱后恢复、放量回封后走弱等反例。</li>
+        <li><b>反包边界、克来机电案例与三者联动待核项（第 15–17 点，6 项）：</b>① 克来年月已确认，继续核题材阶段、板数并补指数及梯队同轴证据；② 核 11/26 及 11/27 各笔买前信号与盘前预算（不把早盘两笔混作午后回流单）；③ 全筑已定位 11/17–12/04，文投多个反包窗口具体引用哪一轮及北纬所指轮次待核，澄清反包第三板与连续三板加速计数；④ 核监管异动、压力位与盘前大盘分歧预期的当时证据；⑤ 核常山一字数量、六板放量及 12/04 状态，澄清同段“10月4号”口误；⑥ 核风险规则收紧倾向的适用模式与退出条件（不自动改写总手册）。</li>
       </ol>
     </section>
 
     <footer>
-      <p><b>数据口径声明：</b>本页为2026-11-30至2026-12-04周度交割复盘，本周 16 笔逐笔已齐、周五零成交按确认持仓和真实收盘价估值，已核事实与独立待核项分列。历史周报及总手册未改动；核算依据见<a href="data/summary.json">账户汇总</a>、<a href="data/input.json">脱敏原始输入</a>、<a href="data/statement-reconciliation-2026-12-06.json">交割核对稿</a>与<a href="data/nav-five-minute-review-2026-12-06.json">五分钟净值回撤核算稿</a>，12/06 补充反思见<a href="data/reflection-supplement-2026-12-06.json">反思整理稿</a>、<a href="data/reflection-source-2026-12-06.txt">口述原文</a>、<a href="data/reflection-theme-priority-2026-12-06.json">题材级别整理稿</a>、<a href="data/reflection-two-day-strength-2026-12-06.json">连续两天高强度题材整理稿</a>、<a href="data/reflection-execution-2026-12-06.json">执行自评与四屏整理稿</a>、<a href="data/reflection-execution-source-2026-12-06.txt">执行自评口述原文</a>、<a href="data/reflection-mainline-2026-12-06.json">主线强回流整理稿</a>、<a href="data/reflection-mainline-source-2026-12-06.txt">主线强回流口述原文</a>、<a href="data/reflection-divergence-2026-12-06.json">分歧减仓整理稿</a>、<a href="data/reflection-divergence-source-2026-12-06.txt">分歧减仓口述原文</a>、<a href="data/reflection-cycle-2026-12-06.json">周期换手整理稿</a>、<a href="data/reflection-cycle-source-2026-12-06.txt">周期换手口述原文</a>与<a href="data/three-screen-source-2026-12-03.txt">12月3日三屏历史原文</a>，不含合同编号。</p>
+      <p><b>数据口径声明：</b>本页为2026-11-30至2026-12-04周度交割复盘，本周 16 笔逐笔已齐、周五零成交按确认持仓和真实收盘价估值，已核事实与独立待核项分列。历史周报及总手册未改动；核算依据见<a href="data/summary.json">账户汇总</a>、<a href="data/input.json">脱敏原始输入</a>、<a href="data/statement-reconciliation-2026-12-06.json">交割核对稿</a>与<a href="data/nav-five-minute-review-2026-12-06.json">五分钟净值回撤核算稿</a>，12/06 补充反思见<a href="data/reflection-supplement-2026-12-06.json">反思整理稿</a>、<a href="data/reflection-source-2026-12-06.txt">口述原文</a>、<a href="data/reflection-theme-priority-2026-12-06.json">题材级别整理稿</a>、<a href="data/reflection-two-day-strength-2026-12-06.json">连续两天高强度题材整理稿</a>、<a href="data/reflection-execution-2026-12-06.json">执行自评与四屏整理稿</a>、<a href="data/reflection-execution-source-2026-12-06.txt">执行自评口述原文</a>、<a href="data/reflection-mainline-2026-12-06.json">主线强回流整理稿</a>、<a href="data/reflection-mainline-source-2026-12-06.txt">主线强回流口述原文</a>、<a href="data/reflection-divergence-2026-12-06.json">分歧减仓整理稿</a>、<a href="data/reflection-divergence-source-2026-12-06.txt">分歧减仓口述原文</a>、<a href="data/reflection-cycle-2026-12-06.json">周期换手整理稿</a>、<a href="data/reflection-cycle-source-2026-12-06.txt">周期换手口述原文</a>、<a href="data/reflection-kelai-2026-12-06.json">克来与反包整理稿</a>、<a href="data/reflection-kelai-source-2026-12-06.txt">克来与反包口述原文</a>、<a href="data/reversal-cases-2026-12-06.json">反包案例行情与公告研究稿</a>、<a href="data/kelai-case-2026-12-06.json">克来机电案例核算数据</a>、<a href="data/kelai-case-2026-12-06.svg">克来跨周案例原图</a>、<a href="data/kelai-quote-check-2026-12-06.json">克来关键时点同源复核稿</a>与<a href="data/three-screen-source-2026-12-03.txt">12月3日三屏历史原文</a>，不含合同编号。</p>
     </footer>
   </main>
 </div>

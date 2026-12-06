@@ -2,10 +2,11 @@
   "receivedAt": "2026-12-03",
   "week": {"start": "2026-11-30", "end": "2026-12-04", "basis": "按接收日期暂归本周；口述中的今天、第四天、第五天不据此补成实际成交日期"},
   "status": "reflection-draft-awaiting-trades-and-market-evidence",
-  "currentReport": {"page":"../index.html","status":"complete-trades-account-valued","note":"本周16笔交割已核齐，账户收益不变。12/6补充后共十四点心得；主线一二周期、分歧换手与退潮信号案例具体日期仍待核。补涨300已由本人明确更正为补涨三板龙，含义不再待核。六板/七板含义已由本人确认；五分钟估值已观察到超过5%回撤，精确首次触线与真实峰值仍待核。"},
+  "currentReport": {"page":"../index.html","status":"complete-trades-account-valued","note":"本周16笔交割已核齐，账户收益不变。12/6补充后共十七点心得，新增反包边界、克来跨周典型案例及三者联动预案。克来23至30号已确认为2026年11月；全筑近期窗口已定位，文投多个候选窗口分列。补涨三板龙与六板/七板含义已确认；五分钟估值已观察到超过5%回撤，精确首次触线与真实峰值仍待核。"},
   "scope": "收录本周二次反思与12月6日阅读补充；用户已要求更新发布网站，不更新总交易手册、每日流程、账户收益、资金曲线或历史模式审计",
   "source": "reflection-source-2026-12-03.txt",
-  "lessonPolicy": {"confirmedAt": "2026-12-06", "maximum": null, "note": "用户明确允许超过六点；按独立主题列出。本周新增主线周期与分歧换手案例，共十四点；不为数量限制遗漏要点。"},
+  "lessonPolicy": {"confirmedAt": "2026-12-06", "maximum": null, "note": "用户明确允许超过六点；按独立主题列出，共十七点；不为数量限制遗漏要点。"},
+  "kelaiSupplement":{"source":"reflection-kelai-2026-12-06.json","standaloneLessonIds":["reversal-boundary","kelai-execution-case","next-day-three-axis-plan"]},
   "cycleSupplement": {"source":"reflection-cycle-2026-12-06.json","standaloneLessonId":"mainline-cycle-turnover"},
   "divergenceSupplement": {"source":"reflection-divergence-2026-12-06.json","standaloneLessonId":"leader-reseal-core-exit"},
   "mainlineSupplement":{"source":"reflection-mainline-2026-12-06.json","standaloneLessonId":"mainline-return-initiative","confirmedWording":"600/700为六板/七板，本人已确认"},
@@ -164,6 +165,33 @@
       "verification":"日期、量够的基准、监管与消息、均线及异动口径仍待核；两天弱必结束、次日必有七八点溢价及散户主力收益区间均非已验证规律。二周期不自动等同龙头二波；补涨300已由本人明确更正为补涨三板龙，不是任意第三板都能做。",
       "source":"reflection-cycle-2026-12-06.json",
       "detailAnchor":"cycle-turnover-review"
+    },
+    {
+      "id":"reversal-boundary",
+      "title":"十五、普通反包优先回避，龙头二波与平台突破仍需独立资格和仓位审查",
+      "core":"本人以全筑股份、文投控股提醒反包后再加速风险，倾向少做或不做普通反包；形态反包、平台突破不等于龙头地位。",
+      "userEvidence":"本人提出二波、抱团龙连续三板及以上加速时倾向兑现，北纬两个板退出为个人回忆；全筑与文投已另行查找公开行情窗口。",
+      "nextAction":"先确认是否属于已有模式、地位是否确认，再查加速计数、压力和退出条件。条件例外不等于放行任何反包，不新增平台突破模式或仓位额度。",
+      "verification":"这是本人收紧倾向，不自动改总手册。全筑近期窗口已定位；文投有多个候选，不擅自选轮次。三板不是固定30%收益，北纬轮次及反包第三板与连续三板加速口径仍待核。",
+      "source":"reflection-kelai-2026-12-06.json","detailAnchor":"reversal-boundary-review"
+    },
+    {
+      "id":"kelai-execution-case",
+      "title":"十六、把克来机电做成跨周典型案例：交割、行情与操作自评分列",
+      "core":"本人已确认案例为2026年11月23日至30日；以真实建仓、三笔加仓、两笔退出复盘节奏，不把盈利自动认定为所有买点合规。",
+      "userEvidence":"本人积极评价建仓、加仓、清仓出局及七个点左右兑现，认为避开后续下跌值得保留。六笔交割闭环净收益1,085.00元，与现有账目一致。",
+      "nextAction":"并排看336根跨周五分钟K线、六笔成交和逐日阶段自评；分别检查11/27早盘两笔与午后13:02:48买入前的信号，不把早盘单写成午后回流单。",
+      "verification":"两笔卖出相对前收约+7.15%与+7.06%；日内最高24.58在卖出后的14:45五分钟K线。12/1收盘较前收约-9.99%，良性断板不保证次日只跌1%至2%。题材阶段、板数和指数共振仍待核。",
+      "source":"reflection-kelai-2026-12-06.json","detailAnchor":"kelai-case-review"
+    },
+    {
+      "id":"next-day-three-axis-plan",
+      "title":"十七、明日预案联看大盘、题材和个股，先写触发与失效再执行",
+      "core":"同时评估大盘与情绪、题材梯队及回流强度、个股地位与压力异动，不用单一回封或预想溢价替代完整判断。",
+      "userEvidence":"本人将克来强回流与退出对照常山北明，强调大盘题材反推龙头、明日分歧预期及监管压力对买卖点的重要性。",
+      "nextAction":"盘前分别写走强、分歧、走弱情景，并明确可观察信号、失效条件、可卖数量、既定预算及退出安排；盘中只执行已获得证据且符合风控的情景。",
+      "verification":"常山一字数量、六板首次放量及12/4状态仍待行情核验；同段10月4号保留口误待核。连续两天分歧必结束、回流次日必有溢价不是保证，不能据此自动开仓、换票或加仓。",
+      "source":"reflection-kelai-2026-12-06.json","detailAnchor":"next-day-linkage-review"
     }
   ],
   "decisionMatrix": [
