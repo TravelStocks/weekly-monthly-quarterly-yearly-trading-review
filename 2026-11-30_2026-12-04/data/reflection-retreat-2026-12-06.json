@@ -1,0 +1,24 @@
+{
+  "recordedAt": "2026-12-06",
+  "reviewPeriod": "2026-11-30_2026-12-04",
+  "title": "退潮期指南：不把短暂翘板试探当成反核成功",
+  "original": [
+    "这就是通过盘口和大单来直接判断是退潮而不是翘班反核，因为大单只做了三笔就结束了，根本不是翘班的动作，而是很小的资金在尝试翘班，并没有形成合力，所以从第四单开始就变成小单了，而不是千万的大单。资金看到翘班无望之后直接反手砸下来。",
+    "通过这个成交量也能看出来，如果要翘班反核，至少也要前几天的平均成交额的70%-80%吧，缩量表示空头出逃还是大于多头翘班，空头胜利所以不能去翘班。",
+    "重点监控出来的话，加上其他利空，一般就顶不住了。"
+  ],
+  "normalization": "正文将翘班统一整理为翘板，保留原话；图中亿、万对照按成交额而非股数成交量描述。",
+  "sourceType": "本人反思与四张第三方教学截图，非本人新增成交或已核行情",
+  "lessons": ["看大额接力、封单压力与价格承接的组合，不能只凭最初几笔认定反核合力。", "70%-80%为本人待验证的经验参考，须明确取样天数与同时间成交额口径。", "重点监控叠加利空时先核公开信息，风险与承接弱化并存时防守，不赌短暂拉升。"],
+  "discipline": "承接不能持续、封单重新压制时不新增这类翘板仓位；原有退出预案、T+1及其他更严风控不变。",
+  "imageReadings": {"firstThreeTenThousand": [4927.1, 8879.3, 2006.4], "nextThreeTenThousand": [571.3, 393.9, 253.7], "priorDailyHundredMillion": [62.84, 50.1], "intraday0953HundredMillion": 13.66, "referenceRangeInImageHundredMillion": [35, 40]},
+  "arithmeticOnly": {"twoDayMeanHundredMillion": 56.47, "mean70to80PercentHundredMillion": [39.529, 45.176], "note": "只核图内算术，不采用为交易阈值；盘中累计与前日全天不可直接同比。"},
+  "pending": ["原视频链接、案例年份及证券全名", "盘口分笔是否为聚合显示及软件大单统计口径", "70%-80%的样本天数、观察时点与失败样本", "重点监控、异动和减持公告及各自公开时间"],
+  "factsUnchanged": "仅更新本周学习内容；账户、成交、持仓、收益及原有行情标点不变，不同步总手册。",
+  "images": [
+    {"path":"assets/retreat-guide/01.png","sourceAttachment":"codex-clipboard-6e82b7f1-f0f5-468a-a5a0-f46b842f61c6.png","caption":"图1 · 开盘显示金额衰减与封单压力；前六笔为课件显示口径，不据此识别单一资金身份或真实动机。"},
+    {"path":"assets/retreat-guide/02.png","sourceAttachment":"codex-clipboard-7100923e-b548-4cb2-8d3e-bf43a57ed749.png","caption":"图2 · 09:30:45判断与09:51软件大单指标分时；后者不能充作前一时刻已知信息，12-01年份待核。"},
+    {"path":"assets/retreat-guide/03.png","sourceAttachment":"codex-clipboard-91180281-d780-4d6b-afa8-dece267ecf38.png","caption":"图3 · 前日全天成交额与09:53累计额的教学对照；7—8折的基准、时点需统一，潜在缺口不是已核卖盘数量。"},
+    {"path":"assets/retreat-guide/04.png","sourceAttachment":"codex-clipboard-d5c59658-affb-482e-8c3a-7762dd325e37.png","caption":"图4 · 原材料所称航发历史波段及监管利空叠加；222亿和相关事件仅为图中标注，证券、年份与公告待核。"}
+  ]
+}
