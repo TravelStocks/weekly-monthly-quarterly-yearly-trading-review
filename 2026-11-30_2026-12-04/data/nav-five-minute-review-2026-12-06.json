@@ -1,0 +1,4703 @@
+{
+  "status": "threshold-observed-in-five-minute-valuations",
+  "sourceType": "完整交割与已归档真实五分钟收盘价重建，不是券商净值截图",
+  "methodology": "周初权益为单位净值1，按发生额逐笔扣费并更新现金与数量；本人确认全周无额外资金流。各五分钟时点用各持仓同一时点收盘价估值，不拼接不同股票各自高低价、不插值。周初权益计入高点。",
+  "sourceFiles": [
+    {
+      "file": "input.json",
+      "sha256": "535d5aca79b5262cf5fa418e77aa4da97980da3461815caeac684b256a302e9a"
+    },
+    {
+      "file": "603960-5m.json",
+      "sha256": "ca868bb0f2e32e9925bf149e5613f52be3f2b6126ef049af4ca6fc4784cd9885"
+    },
+    {
+      "file": "588170-5m.json",
+      "sha256": "89e7d0d2fc3c2d3e600dc1a020e55471928615c1a995d756fc25147c19ef1529"
+    },
+    {
+      "file": "002197-5m.json",
+      "sha256": "e64c2e14a23fee0304e78061feea0d3133114d024ab6be00d58997af8fe86513"
+    },
+    {
+      "file": "000889-5m.json",
+      "sha256": "1367936fe54d9682c4d2508a62f2c576450effd54711845af7c1b4c247b25d47"
+    },
+    {
+      "file": "friday-2026-12-04.json",
+      "sha256": "42bba344e6deb9f4f65827832536f3d2bad140b457550bcd8da853f0d44b78b0"
+    },
+    {
+      "file": "nav-quote-check-2026-12-06.json",
+      "sha256": "cc41a17dd0b30d5ff367c00fce396e8fa0a16ecc4e37b5107e6f97606f9dd214"
+    }
+  ],
+  "quoteRecheck": {
+    "checkedOn": "2026-12-06",
+    "source": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sz002197&scale=5&ma=no&datalen=1023",
+    "method": "从原公开行情接口重新请求，提取三个五分钟收盘时点，与此前归档逐项核对；同源复核而非独立行情供应商交叉验证",
+    "result": "三个价格均一致",
+    "points": [
+      {
+        "day": "2026-12-03 09:55:00",
+        "close": 10.5
+      },
+      {
+        "day": "2026-12-03 10:40:00",
+        "close": 9.91
+      },
+      {
+        "day": "2026-12-03 14:45:00",
+        "close": 9.59
+      }
+    ]
+  },
+  "marketSources": [
+    {
+      "code": "603960",
+      "url": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sh603960&scale=5&ma=no&datalen=1023",
+      "retrievedAt": "2026-12-03T18:09:47.154Z"
+    },
+    {
+      "code": "588170",
+      "url": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sh588170&scale=5&ma=no&datalen=1023",
+      "retrievedAt": "2026-12-03T18:09:47.478Z"
+    },
+    {
+      "code": "002197",
+      "url": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sz002197&scale=5&ma=no&datalen=1023",
+      "retrievedAt": "2026-12-03T18:09:47.869Z"
+    },
+    {
+      "code": "000889",
+      "url": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sz000889&scale=5&ma=no&datalen=1023",
+      "retrievedAt": "2026-12-03T18:09:48.176Z"
+    }
+  ],
+  "sampleCount": 240,
+  "firstObservedAtOrAbove5": {
+    "time": "2026-12-03 10:40:00",
+    "cash": 243.32,
+    "positions": [
+      {
+        "code": "002197",
+        "qty": 1000,
+        "price": 9.91,
+        "marketValue": 9910
+      }
+    ],
+    "equity": 10153.32,
+    "unitNav": 1.0561621734639426,
+    "sampledPeak": 10743.32,
+    "sampledPeakTime": "2026-12-03 09:55:00",
+    "drawdownPct": 5.4917846624693345
+  },
+  "maximumObservedDrawdown": {
+    "time": "2026-12-03 14:45:00",
+    "cash": 243.32,
+    "positions": [
+      {
+        "code": "002197",
+        "qty": 1000,
+        "price": 9.59,
+        "marketValue": 9590
+      }
+    ],
+    "equity": 9833.32,
+    "unitNav": 1.0228753376793458,
+    "sampledPeak": 10743.32,
+    "sampledPeakTime": "2026-12-03 09:55:00",
+    "drawdownPct": 8.470379733639133
+  },
+  "boundary": "已知采样点已足以证明按本次估值口径存在至少5%的高点回撤；五分钟非逐笔净值，实际首次触线可能更早，真实最高净值与最大回撤仍不能据此精确确定。不能把10:40写成实际首次触线时刻。",
+  "tradeTiming": "本周最后一笔为12/03 09:54:09，早于首个观察到触线的五分钟采样点；不据此认定触线后加仓，也不能证明此前盘中从未触线。持有存量不自动等同新开仓。",
+  "closeOnly": {
+    "from": "2026-12-02 close",
+    "fromEquity": 10455.59,
+    "to": "2026-12-03 close",
+    "toEquity": 9973.32,
+    "drawdownPct": 4.612556536742551,
+    "note": "仅相邻收盘变化，不是盘中高点回撤"
+  },
+  "samples": [
+    {
+      "time": "2026-11-30 09:35:00",
+      "cash": 6.21,
+      "positions": [
+        {
+          "code": "588170",
+          "qty": 800,
+          "price": 0.772,
+          "marketValue": 617.6
+        },
+        {
+          "code": "603960",
+          "qty": 400,
+          "price": 23.1,
+          "marketValue": 9240
+        }
+      ],
+      "equity": 9863.81,
+      "unitNav": 1.026046949001447,
+      "sampledPeak": 9863.81,
+      "sampledPeakTime": "2026-11-30 09:35:00",
+      "drawdownPct": 0
+    },
+    {
+      "time": "2026-11-30 09:40:00",
+      "cash": 6.21,
+      "positions": [
+        {
+          "code": "588170",
+          "qty": 800,
+          "price": 0.752,
+          "marketValue": 601.6
+        },
+        {
+          "code": "603960",
+          "qty": 400,
+          "price": 22.56,
+          "marketValue": 9024
+        }
+      ],
+      "equity": 9631.81,
+      "unitNav": 1.0019139930576144,
+      "sampledPeak": 9863.81,
+      "sampledPeakTime": "2026-11-30 09:35:00",
+      "drawdownPct": 2.3520323282788302
+    },
+    {
+      "time": "2026-11-30 09:45:00",
+      "cash": 6.21,
+      "positions": [
+        {
+          "code": "588170",
+          "qty": 800,
+          "price": 0.744,
+          "marketValue": 595.2
+        },
+        {
+          "code": "603960",
+          "qty": 400,
+          "price": 22.84,
+          "marketValue": 9136
+        }
+      ],
+      "equity": 9737.41,
+      "unitNav": 1.0128986488665312,
+      "sampledPeak": 9863.81,
+      "sampledPeakTime": "2026-11-30 09:35:00",
+      "drawdownPct": 1.2814520960967468
+    },
+    {
+      "time": "2026-11-30 09:50:00",
+      "cash": 6.21,
+      "positions": [
+        {
+          "code": "588170",
+          "qty": 800,
+          "price": 0.769,
+          "marketValue": 615.2
+        },
+        {
+          "code": "603960",
+          "qty": 400,
+          "price": 22.99,
+          "marketValue": 9196
+        }
+      ],
+      "equity": 9817.41,
+      "unitNav": 1.0212203578126804,
+      "sampledPeak": 9863.81,
+      "sampledPeakTime": "2026-11-30 09:35:00",
+      "drawdownPct": 0.4704064656557705
+    },
+    {
+      "time": "2026-11-30 09:55:00",
+      "cash": 6.21,
+      "positions": [
+        {
+          "code": "588170",
+          "qty": 800,
+          "price": 0.774,
+          "marketValue": 619.2
+        },
+        {
+          "code": "603960",
+          "qty": 400,
+          "price": 23.35,
+          "marketValue": 9340
+        }
+      ],
+      "equity": 9965.41,
+      "unitNav": 1.0366155193630564,
+      "sampledPeak": 9965.41,
+      "sampledPeakTime": "2026-11-30 09:55:00",
+      "drawdownPct": 0
+    },
+    {
+      "time": "2026-11-30 10:00:00",
+      "cash": 6.21,
+      "positions": [
+        {
+          "code": "588170",
+          "qty": 800,
+          "price": 0.783,
+          "marketValue": 626.4
+        },
+        {
+          "code": "603960",
+          "qty": 400,
+          "price": 23.23,
+          "marketValue": 9292
+        }
+      ],
+      "equity": 9924.61,
+      "unitNav": 1.0323714478005204,
+      "sampledPeak": 9965.41,
+      "sampledPeakTime": "2026-11-30 09:55:00",
+      "drawdownPct": 0.4094161705338717
+    },
+    {
+      "time": "2026-11-30 10:05:00",
+      "cash": 6.21,
+      "positions": [
+        {
+          "code": "588170",
+          "qty": 800,
+          "price": 0.774,
+          "marketValue": 619.2
+        },
+        {
+          "code": "603960",
+          "qty": 400,
+          "price": 23.21,
+          "marketValue": 9284
+        }
+      ],
+      "equity": 9909.41,
+      "unitNav": 1.030790323100752,
+      "sampledPeak": 9965.41,
+      "sampledPeakTime": "2026-11-30 09:55:00",
+      "drawdownPct": 0.5619437634778679
+    },
+    {
+      "time": "2026-11-30 10:10:00",
+      "cash": 6.21,
+      "positions": [
+        {
+          "code": "588170",
+          "qty": 800,
+          "price": 0.77,
+          "marketValue": 616
+        },
+        {
+          "code": "603960",
+          "qty": 400,
+          "price": 23.08,
+          "marketValue": 9232
+        }
+      ],
+      "equity": 9854.21,
+      "unitNav": 1.025048343927909,
+      "sampledPeak": 9965.41,
+      "sampledPeakTime": "2026-11-30 09:55:00",
+      "drawdownPct": 1.115859758906057
+    },
+    {
+      "time": "2026-11-30 10:15:00",
+      "cash": 6.21,
+      "positions": [
+        {
+          "code": "588170",
+          "qty": 800,
+          "price": 0.766,
+          "marketValue": 612.8
+        },
+        {
+          "code": "603960",
+          "qty": 400,
+          "price": 23.3,
+          "marketValue": 9320
+        }
+      ],
+      "equity": 9939.01,
+      "unitNav": 1.0338693554108271,
+      "sampledPeak": 9965.41,
+      "sampledPeakTime": "2026-11-30 09:55:00",
+      "drawdownPct": 0.26491634563956534
+    },
+    {
+      "time": "2026-11-30 10:20:00",
+      "cash": 6.21,
+      "positions": [
+        {
+          "code": "588170",
+          "qty": 800,
+          "price": 0.763,
+          "marketValue": 610.4
+        },
+        {
+          "code": "603960",
+          "qty": 400,
+          "price": 23.57,
+          "marketValue": 9428
+        }
+      ],
+      "equity": 10044.61,
+      "unitNav": 1.0448540112197442,
+      "sampledPeak": 10044.61,
+      "sampledPeakTime": "2026-11-30 10:20:00",
+      "drawdownPct": 0
+    },
+    {
+      "time": "2026-11-30 10:25:00",
+      "cash": 6.21,
+      "positions": [
+        {
+          "code": "588170",
+          "qty": 800,
+          "price": 0.759,
+          "marketValue": 607.2
+        },
+        {
+          "code": "603960",
+          "qty": 400,
+          "price": 23.57,
+          "marketValue": 9428
+        }
+      ],
+      "equity": 10041.41,
+      "unitNav": 1.0445211428618981,
+      "sampledPeak": 10044.61,
+      "sampledPeakTime": "2026-11-30 10:20:00",
+      "drawdownPct": 0.03185788198845074
+    },
+    {
+      "time": "2026-11-30 10:30:00",
+      "cash": 6.21,
+      "positions": [
+        {
+          "code": "588170",
+          "qty": 800,
+          "price": 0.763,
+          "marketValue": 610.4
+        },
+        {
+          "code": "603960",
+          "qty": 400,
+          "price": 23.73,
+          "marketValue": 9492
+        }
+      ],
+      "equity": 10108.61,
+      "unitNav": 1.0515113783766634,
+      "sampledPeak": 10108.61,
+      "sampledPeakTime": "2026-11-30 10:30:00",
+      "drawdownPct": 0
+    },
+    {
+      "time": "2026-11-30 10:35:00",
+      "cash": 6.21,
+      "positions": [
+        {
+          "code": "588170",
+          "qty": 800,
+          "price": 0.756,
+          "marketValue": 604.8
+        },
+        {
+          "code": "603960",
+          "qty": 400,
+          "price": 23.49,
+          "marketValue": 9396
+        }
+      ],
+      "equity": 10007.01,
+      "unitNav": 1.040942808015054,
+      "sampledPeak": 10108.61,
+      "sampledPeakTime": "2026-11-30 10:30:00",
+      "drawdownPct": 1.0050837850109962
+    },
+    {
+      "time": "2026-11-30 10:40:00",
+      "cash": 6.21,
+      "positions": [
+        {
+          "code": "588170",
+          "qty": 800,
+          "price": 0.758,
+          "marketValue": 606.4
+        },
+        {
+          "code": "603960",
+          "qty": 400,
+          "price": 23.4,
+          "marketValue": 9360
+        }
+      ],
+      "equity": 9972.61,
+      "unitNav": 1.03736447316821,
+      "sampledPeak": 10108.61,
+      "sampledPeakTime": "2026-11-30 10:30:00",
+      "drawdownPct": 1.3453877437155093
+    },
+    {
+      "time": "2026-11-30 10:45:00",
+      "cash": 6.21,
+      "positions": [
+        {
+          "code": "588170",
+          "qty": 800,
+          "price": 0.76,
+          "marketValue": 608
+        },
+        {
+          "code": "603960",
+          "qty": 400,
+          "price": 23.69,
+          "marketValue": 9476
+        }
+      ],
+      "equity": 10090.21,
+      "unitNav": 1.0495973853190492,
+      "sampledPeak": 10108.61,
+      "sampledPeakTime": "2026-11-30 10:30:00",
+      "drawdownPct": 0.18202304767915845
+    },
+    {
+      "time": "2026-11-30 10:50:00",
+      "cash": 6.21,
+      "positions": [
+        {
+          "code": "588170",
+          "qty": 800,
+          "price": 0.762,
+          "marketValue": 609.6
+        },
+        {
+          "code": "603960",
+          "qty": 400,
+          "price": 23.95,
+          "marketValue": 9580
+        }
+      ],
+      "equity": 10195.81,
+      "unitNav": 1.060582041127966,
+      "sampledPeak": 10195.81,
+      "sampledPeakTime": "2026-11-30 10:50:00",
+      "drawdownPct": 0
+    },
+    {
+      "time": "2026-11-30 10:55:00",
+      "cash": 6.21,
+      "positions": [
+        {
+          "code": "588170",
+          "qty": 800,
+          "price": 0.769,
+          "marketValue": 615.2
+        },
+        {
+          "code": "603960",
+          "qty": 400,
+          "price": 24.36,
+          "marketValue": 9744
+        }
+      ],
+      "equity": 10365.41,
+      "unitNav": 1.0782240640938023,
+      "sampledPeak": 10365.41,
+      "sampledPeakTime": "2026-11-30 10:55:00",
+      "drawdownPct": 0
+    },
+    {
+      "time": "2026-11-30 11:00:00",
+      "cash": 6.21,
+      "positions": [
+        {
+          "code": "588170",
+          "qty": 800,
+          "price": 0.768,
+          "marketValue": 614.4
+        },
+        {
+          "code": "603960",
+          "qty": 400,
+          "price": 24.43,
+          "marketValue": 9772
+        }
+      ],
+      "equity": 10392.61,
+      "unitNav": 1.081053445135493,
+      "sampledPeak": 10392.61,
+      "sampledPeakTime": "2026-11-30 11:00:00",
+      "drawdownPct": 0
+    },
+    {
+      "time": "2026-11-30 11:05:00",
+      "cash": 6.21,
+      "positions": [
+        {
+          "code": "588170",
+          "qty": 800,
+          "price": 0.77,
+          "marketValue": 616
+        },
+        {
+          "code": "603960",
+          "qty": 400,
+          "price": 24.02,
+          "marketValue": 9608
+        }
+      ],
+      "equity": 10230.21,
+      "unitNav": 1.0641603759748102,
+      "sampledPeak": 10392.61,
+      "sampledPeakTime": "2026-11-30 11:00:00",
+      "drawdownPct": 1.5626488437456953
+    },
+    {
+      "time": "2026-11-30 11:10:00",
+      "cash": 6.21,
+      "positions": [
+        {
+          "code": "588170",
+          "qty": 800,
+          "price": 0.778,
+          "marketValue": 622.4
+        },
+        {
+          "code": "603960",
+          "qty": 400,
+          "price": 24,
+          "marketValue": 9600
+        }
+      ],
+      "equity": 10228.61,
+      "unitNav": 1.0639939417958872,
+      "sampledPeak": 10392.61,
+      "sampledPeakTime": "2026-11-30 11:00:00",
+      "drawdownPct": 1.578044398856493
+    },
+    {
+      "time": "2026-11-30 11:15:00",
+      "cash": 6.21,
+      "positions": [
+        {
+          "code": "588170",
+          "qty": 800,
+          "price": 0.786,
+          "marketValue": 628.8
+        },
+        {
+          "code": "603960",
+          "qty": 400,
+          "price": 23.8,
+          "marketValue": 9520
+        }
+      ],
+      "equity": 10155.01,
+      "unitNav": 1.05633796956543,
+      "sampledPeak": 10392.61,
+      "sampledPeakTime": "2026-11-30 11:00:00",
+      "drawdownPct": 2.2862399339530715
+    },
+    {
+      "time": "2026-11-30 11:20:00",
+      "cash": 6.21,
+      "positions": [
+        {
+          "code": "588170",
+          "qty": 800,
+          "price": 0.783,
+          "marketValue": 626.4
+        },
+        {
+          "code": "603960",
+          "qty": 400,
+          "price": 24.05,
+          "marketValue": 9620
+        }
+      ],
+      "equity": 10252.61,
+      "unitNav": 1.066490454479732,
+      "sampledPeak": 10392.61,
+      "sampledPeakTime": "2026-11-30 11:00:00",
+      "drawdownPct": 1.3471110721945734
+    },
+    {
+      "time": "2026-11-30 11:25:00",
+      "cash": 7233.52,
+      "positions": [
+        {
+          "code": "588170",
+          "qty": 800,
+          "price": 0.793,
+          "marketValue": 634.4
+        },
+        {
+          "code": "603960",
+          "qty": 100,
+          "price": 24.12,
+          "marketValue": 2412
+        }
+      ],
+      "equity": 10279.92,
+      "unitNav": 1.0693312778712236,
+      "sampledPeak": 10392.61,
+      "sampledPeakTime": "2026-11-30 11:00:00",
+      "drawdownPct": 1.084328190897188
+    },
+    {
+      "time": "2026-11-30 11:30:00",
+      "cash": 9637.29,
+      "positions": [
+        {
+          "code": "588170",
+          "qty": 800,
+          "price": 0.798,
+          "marketValue": 638.4
+        }
+      ],
+      "equity": 10275.69,
+      "unitNav": 1.068891267510696,
+      "sampledPeak": 10392.61,
+      "sampledPeakTime": "2026-11-30 11:00:00",
+      "drawdownPct": 1.1250301897213544
+    },
+    {
+      "time": "2026-11-30 13:05:00",
+      "cash": 9637.29,
+      "positions": [
+        {
+          "code": "588170",
+          "qty": 800,
+          "price": 0.8,
+          "marketValue": 640
+        }
+      ],
+      "equity": 10277.29,
+      "unitNav": 1.069057701689619,
+      "sampledPeak": 10392.61,
+      "sampledPeakTime": "2026-11-30 11:00:00",
+      "drawdownPct": 1.1096346346105568
+    },
+    {
+      "time": "2026-11-30 13:10:00",
+      "cash": 9637.29,
+      "positions": [
+        {
+          "code": "588170",
+          "qty": 800,
+          "price": 0.798,
+          "marketValue": 638.4
+        }
+      ],
+      "equity": 10275.69,
+      "unitNav": 1.068891267510696,
+      "sampledPeak": 10392.61,
+      "sampledPeakTime": "2026-11-30 11:00:00",
+      "drawdownPct": 1.1250301897213544
+    },
+    {
+      "time": "2026-11-30 13:15:00",
+      "cash": 10265.09,
+      "positions": [],
+      "equity": 10265.09,
+      "unitNav": 1.0677886410753312,
+      "sampledPeak": 10392.61,
+      "sampledPeakTime": "2026-11-30 11:00:00",
+      "drawdownPct": 1.2270257423303677
+    },
+    {
+      "time": "2026-11-30 13:20:00",
+      "cash": 10265.09,
+      "positions": [],
+      "equity": 10265.09,
+      "unitNav": 1.0677886410753312,
+      "sampledPeak": 10392.61,
+      "sampledPeakTime": "2026-11-30 11:00:00",
+      "drawdownPct": 1.2270257423303677
+    },
+    {
+      "time": "2026-11-30 13:25:00",
+      "cash": 10265.09,
+      "positions": [],
+      "equity": 10265.09,
+      "unitNav": 1.0677886410753312,
+      "sampledPeak": 10392.61,
+      "sampledPeakTime": "2026-11-30 11:00:00",
+      "drawdownPct": 1.2270257423303677
+    },
+    {
+      "time": "2026-11-30 13:30:00",
+      "cash": 10265.09,
+      "positions": [],
+      "equity": 10265.09,
+      "unitNav": 1.0677886410753312,
+      "sampledPeak": 10392.61,
+      "sampledPeakTime": "2026-11-30 11:00:00",
+      "drawdownPct": 1.2270257423303677
+    },
+    {
+      "time": "2026-11-30 13:35:00",
+      "cash": 10265.09,
+      "positions": [],
+      "equity": 10265.09,
+      "unitNav": 1.0677886410753312,
+      "sampledPeak": 10392.61,
+      "sampledPeakTime": "2026-11-30 11:00:00",
+      "drawdownPct": 1.2270257423303677
+    },
+    {
+      "time": "2026-11-30 13:40:00",
+      "cash": 10265.09,
+      "positions": [],
+      "equity": 10265.09,
+      "unitNav": 1.0677886410753312,
+      "sampledPeak": 10392.61,
+      "sampledPeakTime": "2026-11-30 11:00:00",
+      "drawdownPct": 1.2270257423303677
+    },
+    {
+      "time": "2026-11-30 13:45:00",
+      "cash": 10265.09,
+      "positions": [],
+      "equity": 10265.09,
+      "unitNav": 1.0677886410753312,
+      "sampledPeak": 10392.61,
+      "sampledPeakTime": "2026-11-30 11:00:00",
+      "drawdownPct": 1.2270257423303677
+    },
+    {
+      "time": "2026-11-30 13:50:00",
+      "cash": 10265.09,
+      "positions": [],
+      "equity": 10265.09,
+      "unitNav": 1.0677886410753312,
+      "sampledPeak": 10392.61,
+      "sampledPeakTime": "2026-11-30 11:00:00",
+      "drawdownPct": 1.2270257423303677
+    },
+    {
+      "time": "2026-11-30 13:55:00",
+      "cash": 10265.09,
+      "positions": [],
+      "equity": 10265.09,
+      "unitNav": 1.0677886410753312,
+      "sampledPeak": 10392.61,
+      "sampledPeakTime": "2026-11-30 11:00:00",
+      "drawdownPct": 1.2270257423303677
+    },
+    {
+      "time": "2026-11-30 14:00:00",
+      "cash": 10265.09,
+      "positions": [],
+      "equity": 10265.09,
+      "unitNav": 1.0677886410753312,
+      "sampledPeak": 10392.61,
+      "sampledPeakTime": "2026-11-30 11:00:00",
+      "drawdownPct": 1.2270257423303677
+    },
+    {
+      "time": "2026-11-30 14:05:00",
+      "cash": 10265.09,
+      "positions": [],
+      "equity": 10265.09,
+      "unitNav": 1.0677886410753312,
+      "sampledPeak": 10392.61,
+      "sampledPeakTime": "2026-11-30 11:00:00",
+      "drawdownPct": 1.2270257423303677
+    },
+    {
+      "time": "2026-11-30 14:10:00",
+      "cash": 10265.09,
+      "positions": [],
+      "equity": 10265.09,
+      "unitNav": 1.0677886410753312,
+      "sampledPeak": 10392.61,
+      "sampledPeakTime": "2026-11-30 11:00:00",
+      "drawdownPct": 1.2270257423303677
+    },
+    {
+      "time": "2026-11-30 14:15:00",
+      "cash": 10265.09,
+      "positions": [],
+      "equity": 10265.09,
+      "unitNav": 1.0677886410753312,
+      "sampledPeak": 10392.61,
+      "sampledPeakTime": "2026-11-30 11:00:00",
+      "drawdownPct": 1.2270257423303677
+    },
+    {
+      "time": "2026-11-30 14:20:00",
+      "cash": 10265.09,
+      "positions": [],
+      "equity": 10265.09,
+      "unitNav": 1.0677886410753312,
+      "sampledPeak": 10392.61,
+      "sampledPeakTime": "2026-11-30 11:00:00",
+      "drawdownPct": 1.2270257423303677
+    },
+    {
+      "time": "2026-11-30 14:25:00",
+      "cash": 10265.09,
+      "positions": [],
+      "equity": 10265.09,
+      "unitNav": 1.0677886410753312,
+      "sampledPeak": 10392.61,
+      "sampledPeakTime": "2026-11-30 11:00:00",
+      "drawdownPct": 1.2270257423303677
+    },
+    {
+      "time": "2026-11-30 14:30:00",
+      "cash": 10265.09,
+      "positions": [],
+      "equity": 10265.09,
+      "unitNav": 1.0677886410753312,
+      "sampledPeak": 10392.61,
+      "sampledPeakTime": "2026-11-30 11:00:00",
+      "drawdownPct": 1.2270257423303677
+    },
+    {
+      "time": "2026-11-30 14:35:00",
+      "cash": 10265.09,
+      "positions": [],
+      "equity": 10265.09,
+      "unitNav": 1.0677886410753312,
+      "sampledPeak": 10392.61,
+      "sampledPeakTime": "2026-11-30 11:00:00",
+      "drawdownPct": 1.2270257423303677
+    },
+    {
+      "time": "2026-11-30 14:40:00",
+      "cash": 10265.09,
+      "positions": [],
+      "equity": 10265.09,
+      "unitNav": 1.0677886410753312,
+      "sampledPeak": 10392.61,
+      "sampledPeakTime": "2026-11-30 11:00:00",
+      "drawdownPct": 1.2270257423303677
+    },
+    {
+      "time": "2026-11-30 14:45:00",
+      "cash": 10265.09,
+      "positions": [],
+      "equity": 10265.09,
+      "unitNav": 1.0677886410753312,
+      "sampledPeak": 10392.61,
+      "sampledPeakTime": "2026-11-30 11:00:00",
+      "drawdownPct": 1.2270257423303677
+    },
+    {
+      "time": "2026-11-30 14:50:00",
+      "cash": 10265.09,
+      "positions": [],
+      "equity": 10265.09,
+      "unitNav": 1.0677886410753312,
+      "sampledPeak": 10392.61,
+      "sampledPeakTime": "2026-11-30 11:00:00",
+      "drawdownPct": 1.2270257423303677
+    },
+    {
+      "time": "2026-11-30 14:55:00",
+      "cash": 10265.09,
+      "positions": [],
+      "equity": 10265.09,
+      "unitNav": 1.0677886410753312,
+      "sampledPeak": 10392.61,
+      "sampledPeakTime": "2026-11-30 11:00:00",
+      "drawdownPct": 1.2270257423303677
+    },
+    {
+      "time": "2026-11-30 15:00:00",
+      "cash": 10265.09,
+      "positions": [],
+      "equity": 10265.09,
+      "unitNav": 1.0677886410753312,
+      "sampledPeak": 10392.61,
+      "sampledPeakTime": "2026-11-30 11:00:00",
+      "drawdownPct": 1.2270257423303677
+    },
+    {
+      "time": "2026-12-01 09:35:00",
+      "cash": 10265.09,
+      "positions": [],
+      "equity": 10265.09,
+      "unitNav": 1.0677886410753312,
+      "sampledPeak": 10392.61,
+      "sampledPeakTime": "2026-11-30 11:00:00",
+      "drawdownPct": 1.2270257423303677
+    },
+    {
+      "time": "2026-12-01 09:40:00",
+      "cash": 9227.89,
+      "positions": [
+        {
+          "code": "588170",
+          "qty": 1300,
+          "price": 0.795,
+          "marketValue": 1033.5
+        }
+      ],
+      "equity": 10261.39,
+      "unitNav": 1.0674037620365717,
+      "sampledPeak": 10392.61,
+      "sampledPeakTime": "2026-11-30 11:00:00",
+      "drawdownPct": 1.2626279635240767
+    },
+    {
+      "time": "2026-12-01 09:45:00",
+      "cash": 9227.89,
+      "positions": [
+        {
+          "code": "588170",
+          "qty": 1300,
+          "price": 0.793,
+          "marketValue": 1030.9
+        }
+      ],
+      "equity": 10258.79,
+      "unitNav": 1.067133306495822,
+      "sampledPeak": 10392.61,
+      "sampledPeakTime": "2026-11-30 11:00:00",
+      "drawdownPct": 1.2876457405791242
+    },
+    {
+      "time": "2026-12-01 09:50:00",
+      "cash": 9227.89,
+      "positions": [
+        {
+          "code": "588170",
+          "qty": 1300,
+          "price": 0.786,
+          "marketValue": 1021.8
+        }
+      ],
+      "equity": 10249.69,
+      "unitNav": 1.0661867121031976,
+      "sampledPeak": 10392.61,
+      "sampledPeakTime": "2026-11-30 11:00:00",
+      "drawdownPct": 1.3752079602717737
+    },
+    {
+      "time": "2026-12-01 09:55:00",
+      "cash": 9227.89,
+      "positions": [
+        {
+          "code": "588170",
+          "qty": 1300,
+          "price": 0.786,
+          "marketValue": 1021.8
+        }
+      ],
+      "equity": 10249.69,
+      "unitNav": 1.0661867121031976,
+      "sampledPeak": 10392.61,
+      "sampledPeakTime": "2026-11-30 11:00:00",
+      "drawdownPct": 1.3752079602717737
+    },
+    {
+      "time": "2026-12-01 10:00:00",
+      "cash": 9227.89,
+      "positions": [
+        {
+          "code": "588170",
+          "qty": 1300,
+          "price": 0.788,
+          "marketValue": 1024.4
+        }
+      ],
+      "equity": 10252.29,
+      "unitNav": 1.0664571676439474,
+      "sampledPeak": 10392.61,
+      "sampledPeakTime": "2026-11-30 11:00:00",
+      "drawdownPct": 1.3501901832167262
+    },
+    {
+      "time": "2026-12-01 10:05:00",
+      "cash": 9227.89,
+      "positions": [
+        {
+          "code": "588170",
+          "qty": 1300,
+          "price": 0.794,
+          "marketValue": 1032.2
+        }
+      ],
+      "equity": 10260.09,
+      "unitNav": 1.067268534266197,
+      "sampledPeak": 10392.61,
+      "sampledPeakTime": "2026-11-30 11:00:00",
+      "drawdownPct": 1.275136852051606
+    },
+    {
+      "time": "2026-12-01 10:10:00",
+      "cash": 9227.89,
+      "positions": [
+        {
+          "code": "588170",
+          "qty": 1300,
+          "price": 0.794,
+          "marketValue": 1032.2
+        }
+      ],
+      "equity": 10260.09,
+      "unitNav": 1.067268534266197,
+      "sampledPeak": 10392.61,
+      "sampledPeakTime": "2026-11-30 11:00:00",
+      "drawdownPct": 1.275136852051606
+    },
+    {
+      "time": "2026-12-01 10:15:00",
+      "cash": 9227.89,
+      "positions": [
+        {
+          "code": "588170",
+          "qty": 1300,
+          "price": 0.796,
+          "marketValue": 1034.8
+        }
+      ],
+      "equity": 10262.69,
+      "unitNav": 1.0675389898069467,
+      "sampledPeak": 10392.61,
+      "sampledPeakTime": "2026-11-30 11:00:00",
+      "drawdownPct": 1.2501190749965585
+    },
+    {
+      "time": "2026-12-01 10:20:00",
+      "cash": 9227.89,
+      "positions": [
+        {
+          "code": "588170",
+          "qty": 1300,
+          "price": 0.791,
+          "marketValue": 1028.3
+        }
+      ],
+      "equity": 10256.19,
+      "unitNav": 1.0668628509550722,
+      "sampledPeak": 10392.61,
+      "sampledPeakTime": "2026-11-30 11:00:00",
+      "drawdownPct": 1.3126635176341606
+    },
+    {
+      "time": "2026-12-01 10:25:00",
+      "cash": 9227.89,
+      "positions": [
+        {
+          "code": "588170",
+          "qty": 1300,
+          "price": 0.789,
+          "marketValue": 1025.7
+        }
+      ],
+      "equity": 10253.59,
+      "unitNav": 1.0665923954143224,
+      "sampledPeak": 10392.61,
+      "sampledPeakTime": "2026-11-30 11:00:00",
+      "drawdownPct": 1.337681294689208
+    },
+    {
+      "time": "2026-12-01 10:30:00",
+      "cash": 9227.89,
+      "positions": [
+        {
+          "code": "588170",
+          "qty": 1300,
+          "price": 0.789,
+          "marketValue": 1025.7
+        }
+      ],
+      "equity": 10253.59,
+      "unitNav": 1.0665923954143224,
+      "sampledPeak": 10392.61,
+      "sampledPeakTime": "2026-11-30 11:00:00",
+      "drawdownPct": 1.337681294689208
+    },
+    {
+      "time": "2026-12-01 10:35:00",
+      "cash": 9227.89,
+      "positions": [
+        {
+          "code": "588170",
+          "qty": 1300,
+          "price": 0.792,
+          "marketValue": 1029.6
+        }
+      ],
+      "equity": 10257.49,
+      "unitNav": 1.0669980787254472,
+      "sampledPeak": 10392.61,
+      "sampledPeakTime": "2026-11-30 11:00:00",
+      "drawdownPct": 1.3001546291066424
+    },
+    {
+      "time": "2026-12-01 10:40:00",
+      "cash": 9227.89,
+      "positions": [
+        {
+          "code": "588170",
+          "qty": 1300,
+          "price": 0.792,
+          "marketValue": 1029.6
+        }
+      ],
+      "equity": 10257.49,
+      "unitNav": 1.0669980787254472,
+      "sampledPeak": 10392.61,
+      "sampledPeakTime": "2026-11-30 11:00:00",
+      "drawdownPct": 1.3001546291066424
+    },
+    {
+      "time": "2026-12-01 10:45:00",
+      "cash": 9227.89,
+      "positions": [
+        {
+          "code": "588170",
+          "qty": 1300,
+          "price": 0.79,
+          "marketValue": 1027
+        }
+      ],
+      "equity": 10254.89,
+      "unitNav": 1.0667276231846972,
+      "sampledPeak": 10392.61,
+      "sampledPeakTime": "2026-11-30 11:00:00",
+      "drawdownPct": 1.3251724061616899
+    },
+    {
+      "time": "2026-12-01 10:50:00",
+      "cash": 9227.89,
+      "positions": [
+        {
+          "code": "588170",
+          "qty": 1300,
+          "price": 0.797,
+          "marketValue": 1036.1
+        }
+      ],
+      "equity": 10263.99,
+      "unitNav": 1.0676742175773217,
+      "sampledPeak": 10392.61,
+      "sampledPeakTime": "2026-11-30 11:00:00",
+      "drawdownPct": 1.2376101864690403
+    },
+    {
+      "time": "2026-12-01 10:55:00",
+      "cash": 9227.89,
+      "positions": [
+        {
+          "code": "588170",
+          "qty": 1300,
+          "price": 0.793,
+          "marketValue": 1030.9
+        }
+      ],
+      "equity": 10258.79,
+      "unitNav": 1.067133306495822,
+      "sampledPeak": 10392.61,
+      "sampledPeakTime": "2026-11-30 11:00:00",
+      "drawdownPct": 1.2876457405791242
+    },
+    {
+      "time": "2026-12-01 11:00:00",
+      "cash": 9227.89,
+      "positions": [
+        {
+          "code": "588170",
+          "qty": 1300,
+          "price": 0.79,
+          "marketValue": 1027
+        }
+      ],
+      "equity": 10254.89,
+      "unitNav": 1.0667276231846972,
+      "sampledPeak": 10392.61,
+      "sampledPeakTime": "2026-11-30 11:00:00",
+      "drawdownPct": 1.3251724061616899
+    },
+    {
+      "time": "2026-12-01 11:05:00",
+      "cash": 9227.89,
+      "positions": [
+        {
+          "code": "588170",
+          "qty": 1300,
+          "price": 0.79,
+          "marketValue": 1027
+        }
+      ],
+      "equity": 10254.89,
+      "unitNav": 1.0667276231846972,
+      "sampledPeak": 10392.61,
+      "sampledPeakTime": "2026-11-30 11:00:00",
+      "drawdownPct": 1.3251724061616899
+    },
+    {
+      "time": "2026-12-01 11:10:00",
+      "cash": 9227.89,
+      "positions": [
+        {
+          "code": "588170",
+          "qty": 1300,
+          "price": 0.788,
+          "marketValue": 1024.4
+        }
+      ],
+      "equity": 10252.29,
+      "unitNav": 1.0664571676439474,
+      "sampledPeak": 10392.61,
+      "sampledPeakTime": "2026-11-30 11:00:00",
+      "drawdownPct": 1.3501901832167262
+    },
+    {
+      "time": "2026-12-01 11:15:00",
+      "cash": 7808.09,
+      "positions": [
+        {
+          "code": "588170",
+          "qty": 3100,
+          "price": 0.785,
+          "marketValue": 2433.5
+        }
+      ],
+      "equity": 10241.59,
+      "unitNav": 1.0653441390723999,
+      "sampledPeak": 10392.61,
+      "sampledPeakTime": "2026-11-30 11:00:00",
+      "drawdownPct": 1.4531479580201734
+    },
+    {
+      "time": "2026-12-01 11:20:00",
+      "cash": 7808.09,
+      "positions": [
+        {
+          "code": "588170",
+          "qty": 3100,
+          "price": 0.787,
+          "marketValue": 2439.7
+        }
+      ],
+      "equity": 10247.79,
+      "unitNav": 1.0659890715157265,
+      "sampledPeak": 10392.61,
+      "sampledPeakTime": "2026-11-30 11:00:00",
+      "drawdownPct": 1.3934901819658396
+    },
+    {
+      "time": "2026-12-01 11:25:00",
+      "cash": 7808.09,
+      "positions": [
+        {
+          "code": "588170",
+          "qty": 3100,
+          "price": 0.783,
+          "marketValue": 2427.3
+        }
+      ],
+      "equity": 10235.39,
+      "unitNav": 1.0646992066290732,
+      "sampledPeak": 10392.61,
+      "sampledPeakTime": "2026-11-30 11:00:00",
+      "drawdownPct": 1.512805734074496
+    },
+    {
+      "time": "2026-12-01 11:30:00",
+      "cash": 7808.09,
+      "positions": [
+        {
+          "code": "588170",
+          "qty": 3100,
+          "price": 0.781,
+          "marketValue": 2421.1
+        }
+      ],
+      "equity": 10229.19,
+      "unitNav": 1.0640542741857468,
+      "sampledPeak": 10392.61,
+      "sampledPeakTime": "2026-11-30 11:00:00",
+      "drawdownPct": 1.5724635101288298
+    },
+    {
+      "time": "2026-12-01 13:05:00",
+      "cash": 7808.09,
+      "positions": [
+        {
+          "code": "588170",
+          "qty": 3100,
+          "price": 0.778,
+          "marketValue": 2411.8
+        }
+      ],
+      "equity": 10219.89,
+      "unitNav": 1.063086875520757,
+      "sampledPeak": 10392.61,
+      "sampledPeakTime": "2026-11-30 11:00:00",
+      "drawdownPct": 1.6619501742103249
+    },
+    {
+      "time": "2026-12-01 13:10:00",
+      "cash": 7808.09,
+      "positions": [
+        {
+          "code": "588170",
+          "qty": 3100,
+          "price": 0.774,
+          "marketValue": 2399.4
+        }
+      ],
+      "equity": 10207.49,
+      "unitNav": 1.061797010634104,
+      "sampledPeak": 10392.61,
+      "sampledPeakTime": "2026-11-30 11:00:00",
+      "drawdownPct": 1.7812657263189924
+    },
+    {
+      "time": "2026-12-01 13:15:00",
+      "cash": 7808.09,
+      "positions": [
+        {
+          "code": "588170",
+          "qty": 3100,
+          "price": 0.776,
+          "marketValue": 2405.6
+        }
+      ],
+      "equity": 10213.69,
+      "unitNav": 1.0624419430774303,
+      "sampledPeak": 10392.61,
+      "sampledPeakTime": "2026-11-30 11:00:00",
+      "drawdownPct": 1.7216079502646586
+    },
+    {
+      "time": "2026-12-01 13:20:00",
+      "cash": 7808.09,
+      "positions": [
+        {
+          "code": "588170",
+          "qty": 3100,
+          "price": 0.773,
+          "marketValue": 2396.3
+        }
+      ],
+      "equity": 10204.39,
+      "unitNav": 1.0614745444124405,
+      "sampledPeak": 10392.61,
+      "sampledPeakTime": "2026-11-30 11:00:00",
+      "drawdownPct": 1.8110946143461537
+    },
+    {
+      "time": "2026-12-01 13:25:00",
+      "cash": 7808.09,
+      "positions": [
+        {
+          "code": "588170",
+          "qty": 3100,
+          "price": 0.772,
+          "marketValue": 2393.2
+        }
+      ],
+      "equity": 10201.29,
+      "unitNav": 1.0611520781907773,
+      "sampledPeak": 10392.61,
+      "sampledPeakTime": "2026-11-30 11:00:00",
+      "drawdownPct": 1.8409235023733261
+    },
+    {
+      "time": "2026-12-01 13:30:00",
+      "cash": 7808.09,
+      "positions": [
+        {
+          "code": "588170",
+          "qty": 3100,
+          "price": 0.777,
+          "marketValue": 2408.7
+        }
+      ],
+      "equity": 10216.79,
+      "unitNav": 1.0627644092990938,
+      "sampledPeak": 10392.61,
+      "sampledPeakTime": "2026-11-30 11:00:00",
+      "drawdownPct": 1.6917790622374973
+    },
+    {
+      "time": "2026-12-01 13:35:00",
+      "cash": 7808.09,
+      "positions": [
+        {
+          "code": "588170",
+          "qty": 3100,
+          "price": 0.781,
+          "marketValue": 2421.1
+        }
+      ],
+      "equity": 10229.19,
+      "unitNav": 1.0640542741857468,
+      "sampledPeak": 10392.61,
+      "sampledPeakTime": "2026-11-30 11:00:00",
+      "drawdownPct": 1.5724635101288298
+    },
+    {
+      "time": "2026-12-01 13:40:00",
+      "cash": 7808.09,
+      "positions": [
+        {
+          "code": "588170",
+          "qty": 3100,
+          "price": 0.78,
+          "marketValue": 2418
+        }
+      ],
+      "equity": 10226.09,
+      "unitNav": 1.0637318079640834,
+      "sampledPeak": 10392.61,
+      "sampledPeakTime": "2026-11-30 11:00:00",
+      "drawdownPct": 1.6022923981560022
+    },
+    {
+      "time": "2026-12-01 13:45:00",
+      "cash": 7808.09,
+      "positions": [
+        {
+          "code": "588170",
+          "qty": 3100,
+          "price": 0.786,
+          "marketValue": 2436.6
+        }
+      ],
+      "equity": 10244.69,
+      "unitNav": 1.065666605294063,
+      "sampledPeak": 10392.61,
+      "sampledPeakTime": "2026-11-30 11:00:00",
+      "drawdownPct": 1.423319069993001
+    },
+    {
+      "time": "2026-12-01 13:50:00",
+      "cash": 7808.09,
+      "positions": [
+        {
+          "code": "588170",
+          "qty": 3100,
+          "price": 0.786,
+          "marketValue": 2436.6
+        }
+      ],
+      "equity": 10244.69,
+      "unitNav": 1.065666605294063,
+      "sampledPeak": 10392.61,
+      "sampledPeakTime": "2026-11-30 11:00:00",
+      "drawdownPct": 1.423319069993001
+    },
+    {
+      "time": "2026-12-01 13:55:00",
+      "cash": 7808.09,
+      "positions": [
+        {
+          "code": "588170",
+          "qty": 3100,
+          "price": 0.783,
+          "marketValue": 2427.3
+        }
+      ],
+      "equity": 10235.39,
+      "unitNav": 1.0646992066290732,
+      "sampledPeak": 10392.61,
+      "sampledPeakTime": "2026-11-30 11:00:00",
+      "drawdownPct": 1.512805734074496
+    },
+    {
+      "time": "2026-12-01 14:00:00",
+      "cash": 7808.09,
+      "positions": [
+        {
+          "code": "588170",
+          "qty": 3100,
+          "price": 0.783,
+          "marketValue": 2427.3
+        }
+      ],
+      "equity": 10235.39,
+      "unitNav": 1.0646992066290732,
+      "sampledPeak": 10392.61,
+      "sampledPeakTime": "2026-11-30 11:00:00",
+      "drawdownPct": 1.512805734074496
+    },
+    {
+      "time": "2026-12-01 14:05:00",
+      "cash": 7808.09,
+      "positions": [
+        {
+          "code": "588170",
+          "qty": 3100,
+          "price": 0.781,
+          "marketValue": 2421.1
+        }
+      ],
+      "equity": 10229.19,
+      "unitNav": 1.0640542741857468,
+      "sampledPeak": 10392.61,
+      "sampledPeakTime": "2026-11-30 11:00:00",
+      "drawdownPct": 1.5724635101288298
+    },
+    {
+      "time": "2026-12-01 14:10:00",
+      "cash": 7808.09,
+      "positions": [
+        {
+          "code": "588170",
+          "qty": 3100,
+          "price": 0.788,
+          "marketValue": 2442.8
+        }
+      ],
+      "equity": 10250.89,
+      "unitNav": 1.0663115377373897,
+      "sampledPeak": 10392.61,
+      "sampledPeakTime": "2026-11-30 11:00:00",
+      "drawdownPct": 1.3636612939386783
+    },
+    {
+      "time": "2026-12-01 14:15:00",
+      "cash": 7808.09,
+      "positions": [
+        {
+          "code": "588170",
+          "qty": 3100,
+          "price": 0.787,
+          "marketValue": 2439.7
+        }
+      ],
+      "equity": 10247.79,
+      "unitNav": 1.0659890715157265,
+      "sampledPeak": 10392.61,
+      "sampledPeakTime": "2026-11-30 11:00:00",
+      "drawdownPct": 1.3934901819658396
+    },
+    {
+      "time": "2026-12-01 14:20:00",
+      "cash": 7808.09,
+      "positions": [
+        {
+          "code": "588170",
+          "qty": 3100,
+          "price": 0.783,
+          "marketValue": 2427.3
+        }
+      ],
+      "equity": 10235.39,
+      "unitNav": 1.0646992066290732,
+      "sampledPeak": 10392.61,
+      "sampledPeakTime": "2026-11-30 11:00:00",
+      "drawdownPct": 1.512805734074496
+    },
+    {
+      "time": "2026-12-01 14:25:00",
+      "cash": 7808.09,
+      "positions": [
+        {
+          "code": "588170",
+          "qty": 3100,
+          "price": 0.781,
+          "marketValue": 2421.1
+        }
+      ],
+      "equity": 10229.19,
+      "unitNav": 1.0640542741857468,
+      "sampledPeak": 10392.61,
+      "sampledPeakTime": "2026-11-30 11:00:00",
+      "drawdownPct": 1.5724635101288298
+    },
+    {
+      "time": "2026-12-01 14:30:00",
+      "cash": 7808.09,
+      "positions": [
+        {
+          "code": "588170",
+          "qty": 3100,
+          "price": 0.781,
+          "marketValue": 2421.1
+        }
+      ],
+      "equity": 10229.19,
+      "unitNav": 1.0640542741857468,
+      "sampledPeak": 10392.61,
+      "sampledPeakTime": "2026-11-30 11:00:00",
+      "drawdownPct": 1.5724635101288298
+    },
+    {
+      "time": "2026-12-01 14:35:00",
+      "cash": 7808.09,
+      "positions": [
+        {
+          "code": "588170",
+          "qty": 3100,
+          "price": 0.779,
+          "marketValue": 2414.9
+        }
+      ],
+      "equity": 10222.99,
+      "unitNav": 1.0634093417424202,
+      "sampledPeak": 10392.61,
+      "sampledPeakTime": "2026-11-30 11:00:00",
+      "drawdownPct": 1.6321212861831635
+    },
+    {
+      "time": "2026-12-01 14:40:00",
+      "cash": 7808.09,
+      "positions": [
+        {
+          "code": "588170",
+          "qty": 3100,
+          "price": 0.777,
+          "marketValue": 2408.7
+        }
+      ],
+      "equity": 10216.79,
+      "unitNav": 1.0627644092990938,
+      "sampledPeak": 10392.61,
+      "sampledPeakTime": "2026-11-30 11:00:00",
+      "drawdownPct": 1.6917790622374973
+    },
+    {
+      "time": "2026-12-01 14:45:00",
+      "cash": 7808.09,
+      "positions": [
+        {
+          "code": "588170",
+          "qty": 3100,
+          "price": 0.775,
+          "marketValue": 2402.5
+        }
+      ],
+      "equity": 10210.59,
+      "unitNav": 1.0621194768557671,
+      "sampledPeak": 10392.61,
+      "sampledPeakTime": "2026-11-30 11:00:00",
+      "drawdownPct": 1.75143683829182
+    },
+    {
+      "time": "2026-12-01 14:50:00",
+      "cash": 7808.09,
+      "positions": [
+        {
+          "code": "588170",
+          "qty": 3100,
+          "price": 0.78,
+          "marketValue": 2418
+        }
+      ],
+      "equity": 10226.09,
+      "unitNav": 1.0637318079640834,
+      "sampledPeak": 10392.61,
+      "sampledPeakTime": "2026-11-30 11:00:00",
+      "drawdownPct": 1.6022923981560022
+    },
+    {
+      "time": "2026-12-01 14:55:00",
+      "cash": 7808.09,
+      "positions": [
+        {
+          "code": "588170",
+          "qty": 3100,
+          "price": 0.78,
+          "marketValue": 2418
+        }
+      ],
+      "equity": 10226.09,
+      "unitNav": 1.0637318079640834,
+      "sampledPeak": 10392.61,
+      "sampledPeakTime": "2026-11-30 11:00:00",
+      "drawdownPct": 1.6022923981560022
+    },
+    {
+      "time": "2026-12-01 15:00:00",
+      "cash": 7808.09,
+      "positions": [
+        {
+          "code": "588170",
+          "qty": 3100,
+          "price": 0.777,
+          "marketValue": 2408.7
+        }
+      ],
+      "equity": 10216.79,
+      "unitNav": 1.0627644092990938,
+      "sampledPeak": 10392.61,
+      "sampledPeakTime": "2026-11-30 11:00:00",
+      "drawdownPct": 1.6917790622374973
+    },
+    {
+      "time": "2026-12-02 09:35:00",
+      "cash": 6868.09,
+      "positions": [
+        {
+          "code": "588170",
+          "qty": 3100,
+          "price": 0.79,
+          "marketValue": 2449
+        },
+        {
+          "code": "002197",
+          "qty": 100,
+          "price": 9.62,
+          "marketValue": 962
+        }
+      ],
+      "equity": 10279.09,
+      "unitNav": 1.0692449401409074,
+      "sampledPeak": 10392.61,
+      "sampledPeakTime": "2026-11-30 11:00:00",
+      "drawdownPct": 1.0923146351109136
+    },
+    {
+      "time": "2026-12-02 09:40:00",
+      "cash": 5918.09,
+      "positions": [
+        {
+          "code": "588170",
+          "qty": 3100,
+          "price": 0.797,
+          "marketValue": 2470.7
+        },
+        {
+          "code": "002197",
+          "qty": 200,
+          "price": 9.64,
+          "marketValue": 1928
+        }
+      ],
+      "equity": 10316.79,
+      "unitNav": 1.07316654548178,
+      "sampledPeak": 10392.61,
+      "sampledPeakTime": "2026-11-30 11:00:00",
+      "drawdownPct": 0.7295568678127973
+    },
+    {
+      "time": "2026-12-02 09:45:00",
+      "cash": 5918.09,
+      "positions": [
+        {
+          "code": "588170",
+          "qty": 3100,
+          "price": 0.799,
+          "marketValue": 2476.9
+        },
+        {
+          "code": "002197",
+          "qty": 200,
+          "price": 9.61,
+          "marketValue": 1922
+        }
+      ],
+      "equity": 10316.99,
+      "unitNav": 1.0731873497541455,
+      "sampledPeak": 10392.61,
+      "sampledPeakTime": "2026-11-30 11:00:00",
+      "drawdownPct": 0.7276324234239517
+    },
+    {
+      "time": "2026-12-02 09:50:00",
+      "cash": 5918.09,
+      "positions": [
+        {
+          "code": "588170",
+          "qty": 3100,
+          "price": 0.804,
+          "marketValue": 2492.4
+        },
+        {
+          "code": "002197",
+          "qty": 200,
+          "price": 9.58,
+          "marketValue": 1916
+        }
+      ],
+      "equity": 10326.49,
+      "unitNav": 1.0741755526915007,
+      "sampledPeak": 10392.61,
+      "sampledPeakTime": "2026-11-30 11:00:00",
+      "drawdownPct": 0.6362213149536111
+    },
+    {
+      "time": "2026-12-02 09:55:00",
+      "cash": 5918.09,
+      "positions": [
+        {
+          "code": "588170",
+          "qty": 3100,
+          "price": 0.793,
+          "marketValue": 2458.3
+        },
+        {
+          "code": "002197",
+          "qty": 200,
+          "price": 9.99,
+          "marketValue": 1998
+        }
+      ],
+      "equity": 10374.39,
+      "unitNav": 1.0791581759230076,
+      "sampledPeak": 10392.61,
+      "sampledPeakTime": "2026-11-30 11:00:00",
+      "drawdownPct": 0.17531688382418364
+    },
+    {
+      "time": "2026-12-02 10:00:00",
+      "cash": 5918.09,
+      "positions": [
+        {
+          "code": "588170",
+          "qty": 3100,
+          "price": 0.791,
+          "marketValue": 2452.1
+        },
+        {
+          "code": "002197",
+          "qty": 200,
+          "price": 9.93,
+          "marketValue": 1986
+        }
+      ],
+      "equity": 10356.19,
+      "unitNav": 1.0772649871377586,
+      "sampledPeak": 10392.61,
+      "sampledPeakTime": "2026-11-30 11:00:00",
+      "drawdownPct": 0.35044132320947163
+    },
+    {
+      "time": "2026-12-02 10:05:00",
+      "cash": 5918.09,
+      "positions": [
+        {
+          "code": "588170",
+          "qty": 3100,
+          "price": 0.795,
+          "marketValue": 2464.5
+        },
+        {
+          "code": "002197",
+          "qty": 200,
+          "price": 9.88,
+          "marketValue": 1976
+        }
+      ],
+      "equity": 10358.59,
+      "unitNav": 1.0775146384061431,
+      "sampledPeak": 10392.61,
+      "sampledPeakTime": "2026-11-30 11:00:00",
+      "drawdownPct": 0.3273479905432808
+    },
+    {
+      "time": "2026-12-02 10:10:00",
+      "cash": 5918.09,
+      "positions": [
+        {
+          "code": "588170",
+          "qty": 3100,
+          "price": 0.792,
+          "marketValue": 2455.2
+        },
+        {
+          "code": "002197",
+          "qty": 200,
+          "price": 9.93,
+          "marketValue": 1986
+        }
+      ],
+      "equity": 10359.29,
+      "unitNav": 1.0775874533594219,
+      "sampledPeak": 10392.61,
+      "sampledPeakTime": "2026-11-30 11:00:00",
+      "drawdownPct": 0.3206124351823103
+    },
+    {
+      "time": "2026-12-02 10:15:00",
+      "cash": 5918.09,
+      "positions": [
+        {
+          "code": "588170",
+          "qty": 3100,
+          "price": 0.789,
+          "marketValue": 2445.9
+        },
+        {
+          "code": "002197",
+          "qty": 200,
+          "price": 9.8,
+          "marketValue": 1960
+        }
+      ],
+      "equity": 10323.99,
+      "unitNav": 1.0739154992869335,
+      "sampledPeak": 10392.61,
+      "sampledPeakTime": "2026-11-30 11:00:00",
+      "drawdownPct": 0.6602768698142247
+    },
+    {
+      "time": "2026-12-02 10:20:00",
+      "cash": 5918.09,
+      "positions": [
+        {
+          "code": "588170",
+          "qty": 3100,
+          "price": 0.789,
+          "marketValue": 2445.9
+        },
+        {
+          "code": "002197",
+          "qty": 200,
+          "price": 9.89,
+          "marketValue": 1978
+        }
+      ],
+      "equity": 10341.99,
+      "unitNav": 1.0757878837998172,
+      "sampledPeak": 10392.61,
+      "sampledPeakTime": "2026-11-30 11:00:00",
+      "drawdownPct": 0.4870768748177823
+    },
+    {
+      "time": "2026-12-02 10:25:00",
+      "cash": 5918.09,
+      "positions": [
+        {
+          "code": "588170",
+          "qty": 3100,
+          "price": 0.785,
+          "marketValue": 2433.5
+        },
+        {
+          "code": "002197",
+          "qty": 200,
+          "price": 9.79,
+          "marketValue": 1958
+        }
+      ],
+      "equity": 10309.59,
+      "unitNav": 1.0724175916766268,
+      "sampledPeak": 10392.61,
+      "sampledPeakTime": "2026-11-30 11:00:00",
+      "drawdownPct": 0.7988368658113809
+    },
+    {
+      "time": "2026-12-02 10:30:00",
+      "cash": 5360.79,
+      "positions": [
+        {
+          "code": "588170",
+          "qty": 3800,
+          "price": 0.788,
+          "marketValue": 2994.4
+        },
+        {
+          "code": "002197",
+          "qty": 200,
+          "price": 9.98,
+          "marketValue": 1996
+        }
+      ],
+      "equity": 10351.19,
+      "unitNav": 1.0767448803286244,
+      "sampledPeak": 10392.61,
+      "sampledPeakTime": "2026-11-30 11:00:00",
+      "drawdownPct": 0.39855243293070997
+    },
+    {
+      "time": "2026-12-02 10:35:00",
+      "cash": 5360.79,
+      "positions": [
+        {
+          "code": "588170",
+          "qty": 3800,
+          "price": 0.787,
+          "marketValue": 2990.6
+        },
+        {
+          "code": "002197",
+          "qty": 200,
+          "price": 9.95,
+          "marketValue": 1990
+        }
+      ],
+      "equity": 10341.39,
+      "unitNav": 1.075725470982721,
+      "sampledPeak": 10392.61,
+      "sampledPeakTime": "2026-11-30 11:00:00",
+      "drawdownPct": 0.49285020798433
+    },
+    {
+      "time": "2026-12-02 10:40:00",
+      "cash": 5360.79,
+      "positions": [
+        {
+          "code": "588170",
+          "qty": 3800,
+          "price": 0.786,
+          "marketValue": 2986.8
+        },
+        {
+          "code": "002197",
+          "qty": 200,
+          "price": 9.89,
+          "marketValue": 1978
+        }
+      ],
+      "equity": 10325.59,
+      "unitNav": 1.0740819334658565,
+      "sampledPeak": 10392.61,
+      "sampledPeakTime": "2026-11-30 11:00:00",
+      "drawdownPct": 0.6448813147034271
+    },
+    {
+      "time": "2026-12-02 10:45:00",
+      "cash": 4341.79,
+      "positions": [
+        {
+          "code": "588170",
+          "qty": 3800,
+          "price": 0.79,
+          "marketValue": 3002
+        },
+        {
+          "code": "002197",
+          "qty": 200,
+          "price": 10.03,
+          "marketValue": 2006
+        },
+        {
+          "code": "000889",
+          "qty": 200,
+          "price": 5.1,
+          "marketValue": 1020
+        }
+      ],
+      "equity": 10369.79,
+      "unitNav": 1.078679677658604,
+      "sampledPeak": 10392.61,
+      "sampledPeakTime": "2026-11-30 11:00:00",
+      "drawdownPct": 0.2195791047677198
+    },
+    {
+      "time": "2026-12-02 10:50:00",
+      "cash": 4341.79,
+      "positions": [
+        {
+          "code": "588170",
+          "qty": 3800,
+          "price": 0.788,
+          "marketValue": 2994.4
+        },
+        {
+          "code": "002197",
+          "qty": 200,
+          "price": 10.04,
+          "marketValue": 2008
+        },
+        {
+          "code": "000889",
+          "qty": 200,
+          "price": 5.08,
+          "marketValue": 1016
+        }
+      ],
+      "equity": 10360.19,
+      "unitNav": 1.077681072585066,
+      "sampledPeak": 10392.61,
+      "sampledPeakTime": "2026-11-30 11:00:00",
+      "drawdownPct": 0.3119524354324832
+    },
+    {
+      "time": "2026-12-02 10:55:00",
+      "cash": 4341.79,
+      "positions": [
+        {
+          "code": "588170",
+          "qty": 3800,
+          "price": 0.785,
+          "marketValue": 2983
+        },
+        {
+          "code": "002197",
+          "qty": 200,
+          "price": 9.97,
+          "marketValue": 1994
+        },
+        {
+          "code": "000889",
+          "qty": 200,
+          "price": 5.07,
+          "marketValue": 1014
+        }
+      ],
+      "equity": 10332.79,
+      "unitNav": 1.07483088727101,
+      "sampledPeak": 10392.61,
+      "sampledPeakTime": "2026-11-30 11:00:00",
+      "drawdownPct": 0.5756013167048546
+    },
+    {
+      "time": "2026-12-02 11:00:00",
+      "cash": 4341.79,
+      "positions": [
+        {
+          "code": "588170",
+          "qty": 3800,
+          "price": 0.784,
+          "marketValue": 2979.2
+        },
+        {
+          "code": "002197",
+          "qty": 200,
+          "price": 9.93,
+          "marketValue": 1986
+        },
+        {
+          "code": "000889",
+          "qty": 200,
+          "price": 5.02,
+          "marketValue": 1004
+        }
+      ],
+      "equity": 10310.99,
+      "unitNav": 1.0725632215831844,
+      "sampledPeak": 10392.61,
+      "sampledPeakTime": "2026-11-30 11:00:00",
+      "drawdownPct": 0.7853657550894289
+    },
+    {
+      "time": "2026-12-02 11:05:00",
+      "cash": 4341.79,
+      "positions": [
+        {
+          "code": "588170",
+          "qty": 3800,
+          "price": 0.784,
+          "marketValue": 2979.2
+        },
+        {
+          "code": "002197",
+          "qty": 200,
+          "price": 9.92,
+          "marketValue": 1984
+        },
+        {
+          "code": "000889",
+          "qty": 200,
+          "price": 5.06,
+          "marketValue": 1012
+        }
+      ],
+      "equity": 10316.99,
+      "unitNav": 1.0731873497541455,
+      "sampledPeak": 10392.61,
+      "sampledPeakTime": "2026-11-30 11:00:00",
+      "drawdownPct": 0.7276324234239517
+    },
+    {
+      "time": "2026-12-02 11:10:00",
+      "cash": 4341.79,
+      "positions": [
+        {
+          "code": "588170",
+          "qty": 3800,
+          "price": 0.783,
+          "marketValue": 2975.4
+        },
+        {
+          "code": "002197",
+          "qty": 200,
+          "price": 9.94,
+          "marketValue": 1988
+        },
+        {
+          "code": "000889",
+          "qty": 200,
+          "price": 5.07,
+          "marketValue": 1014
+        }
+      ],
+      "equity": 10319.19,
+      "unitNav": 1.0734161967501645,
+      "sampledPeak": 10392.61,
+      "sampledPeakTime": "2026-11-30 11:00:00",
+      "drawdownPct": 0.7064635351466064
+    },
+    {
+      "time": "2026-12-02 11:15:00",
+      "cash": 4341.79,
+      "positions": [
+        {
+          "code": "588170",
+          "qty": 3800,
+          "price": 0.781,
+          "marketValue": 2967.8
+        },
+        {
+          "code": "002197",
+          "qty": 200,
+          "price": 9.97,
+          "marketValue": 1994
+        },
+        {
+          "code": "000889",
+          "qty": 200,
+          "price": 5.06,
+          "marketValue": 1012
+        }
+      ],
+      "equity": 10315.59,
+      "unitNav": 1.073041719847588,
+      "sampledPeak": 10392.61,
+      "sampledPeakTime": "2026-11-30 11:00:00",
+      "drawdownPct": 0.7411035341458927
+    },
+    {
+      "time": "2026-12-02 11:20:00",
+      "cash": 4341.79,
+      "positions": [
+        {
+          "code": "588170",
+          "qty": 3800,
+          "price": 0.784,
+          "marketValue": 2979.2
+        },
+        {
+          "code": "002197",
+          "qty": 200,
+          "price": 10.04,
+          "marketValue": 2008
+        },
+        {
+          "code": "000889",
+          "qty": 200,
+          "price": 5.06,
+          "marketValue": 1012
+        }
+      ],
+      "equity": 10340.99,
+      "unitNav": 1.0756838624379903,
+      "sampledPeak": 10392.61,
+      "sampledPeakTime": "2026-11-30 11:00:00",
+      "drawdownPct": 0.49669909676202106
+    },
+    {
+      "time": "2026-12-02 11:25:00",
+      "cash": 4341.79,
+      "positions": [
+        {
+          "code": "588170",
+          "qty": 3800,
+          "price": 0.788,
+          "marketValue": 2994.4
+        },
+        {
+          "code": "002197",
+          "qty": 200,
+          "price": 10.01,
+          "marketValue": 2002
+        },
+        {
+          "code": "000889",
+          "qty": 200,
+          "price": 5.07,
+          "marketValue": 1014
+        }
+      ],
+      "equity": 10352.19,
+      "unitNav": 1.0768489016904512,
+      "sampledPeak": 10392.61,
+      "sampledPeakTime": "2026-11-30 11:00:00",
+      "drawdownPct": 0.3889302109864601
+    },
+    {
+      "time": "2026-12-02 11:30:00",
+      "cash": 4341.79,
+      "positions": [
+        {
+          "code": "588170",
+          "qty": 3800,
+          "price": 0.796,
+          "marketValue": 3024.8
+        },
+        {
+          "code": "002197",
+          "qty": 200,
+          "price": 10.2,
+          "marketValue": 2040
+        },
+        {
+          "code": "000889",
+          "qty": 200,
+          "price": 5.11,
+          "marketValue": 1022
+        }
+      ],
+      "equity": 10428.59,
+      "unitNav": 1.0847961337340237,
+      "sampledPeak": 10428.59,
+      "sampledPeakTime": "2026-12-02 11:30:00",
+      "drawdownPct": 0
+    },
+    {
+      "time": "2026-12-02 13:05:00",
+      "cash": 4341.79,
+      "positions": [
+        {
+          "code": "588170",
+          "qty": 3800,
+          "price": 0.8,
+          "marketValue": 3040
+        },
+        {
+          "code": "002197",
+          "qty": 200,
+          "price": 10.14,
+          "marketValue": 2028
+        },
+        {
+          "code": "000889",
+          "qty": 200,
+          "price": 5.13,
+          "marketValue": 1026
+        }
+      ],
+      "equity": 10435.79,
+      "unitNav": 1.085545087539177,
+      "sampledPeak": 10435.79,
+      "sampledPeakTime": "2026-12-02 13:05:00",
+      "drawdownPct": 0
+    },
+    {
+      "time": "2026-12-02 13:10:00",
+      "cash": 4341.79,
+      "positions": [
+        {
+          "code": "588170",
+          "qty": 3800,
+          "price": 0.802,
+          "marketValue": 3047.6
+        },
+        {
+          "code": "002197",
+          "qty": 200,
+          "price": 10.16,
+          "marketValue": 2032
+        },
+        {
+          "code": "000889",
+          "qty": 200,
+          "price": 5.13,
+          "marketValue": 1026
+        }
+      ],
+      "equity": 10447.39,
+      "unitNav": 1.0867517353363687,
+      "sampledPeak": 10447.39,
+      "sampledPeakTime": "2026-12-02 13:10:00",
+      "drawdownPct": 0
+    },
+    {
+      "time": "2026-12-02 13:15:00",
+      "cash": 4341.79,
+      "positions": [
+        {
+          "code": "588170",
+          "qty": 3800,
+          "price": 0.81,
+          "marketValue": 3078
+        },
+        {
+          "code": "002197",
+          "qty": 200,
+          "price": 10.32,
+          "marketValue": 2064
+        },
+        {
+          "code": "000889",
+          "qty": 200,
+          "price": 5.3,
+          "marketValue": 1060
+        }
+      ],
+      "equity": 10543.79,
+      "unitNav": 1.0967793946164783,
+      "sampledPeak": 10543.79,
+      "sampledPeakTime": "2026-12-02 13:15:00",
+      "drawdownPct": 0
+    },
+    {
+      "time": "2026-12-02 13:20:00",
+      "cash": 4341.79,
+      "positions": [
+        {
+          "code": "588170",
+          "qty": 3800,
+          "price": 0.807,
+          "marketValue": 3066.6
+        },
+        {
+          "code": "002197",
+          "qty": 200,
+          "price": 10.33,
+          "marketValue": 2066
+        },
+        {
+          "code": "000889",
+          "qty": 200,
+          "price": 5.19,
+          "marketValue": 1038
+        }
+      ],
+      "equity": 10512.39,
+      "unitNav": 1.0935131238551148,
+      "sampledPeak": 10543.79,
+      "sampledPeakTime": "2026-12-02 13:15:00",
+      "drawdownPct": 0.2978056277676222
+    },
+    {
+      "time": "2026-12-02 13:25:00",
+      "cash": 4341.79,
+      "positions": [
+        {
+          "code": "588170",
+          "qty": 3800,
+          "price": 0.803,
+          "marketValue": 3051.4
+        },
+        {
+          "code": "002197",
+          "qty": 200,
+          "price": 10.32,
+          "marketValue": 2064
+        },
+        {
+          "code": "000889",
+          "qty": 200,
+          "price": 5.15,
+          "marketValue": 1030
+        }
+      ],
+      "equity": 10487.19,
+      "unitNav": 1.0908917855370779,
+      "sampledPeak": 10543.79,
+      "sampledPeakTime": "2026-12-02 13:15:00",
+      "drawdownPct": 0.5368088704346352
+    },
+    {
+      "time": "2026-12-02 13:30:00",
+      "cash": 4341.79,
+      "positions": [
+        {
+          "code": "588170",
+          "qty": 3800,
+          "price": 0.809,
+          "marketValue": 3074.2
+        },
+        {
+          "code": "002197",
+          "qty": 200,
+          "price": 10.33,
+          "marketValue": 2066
+        },
+        {
+          "code": "000889",
+          "qty": 200,
+          "price": 5.17,
+          "marketValue": 1034
+        }
+      ],
+      "equity": 10515.99,
+      "unitNav": 1.0938876007576916,
+      "sampledPeak": 10543.79,
+      "sampledPeakTime": "2026-12-02 13:15:00",
+      "drawdownPct": 0.2636623073866251
+    },
+    {
+      "time": "2026-12-02 13:35:00",
+      "cash": 4341.79,
+      "positions": [
+        {
+          "code": "588170",
+          "qty": 3800,
+          "price": 0.813,
+          "marketValue": 3089.4
+        },
+        {
+          "code": "002197",
+          "qty": 200,
+          "price": 10.33,
+          "marketValue": 2066
+        },
+        {
+          "code": "000889",
+          "qty": 200,
+          "price": 5.18,
+          "marketValue": 1036
+        }
+      ],
+      "equity": 10533.19,
+      "unitNav": 1.0956767681811137,
+      "sampledPeak": 10543.79,
+      "sampledPeakTime": "2026-12-02 13:15:00",
+      "drawdownPct": 0.1005331100107254
+    },
+    {
+      "time": "2026-12-02 13:40:00",
+      "cash": 4341.79,
+      "positions": [
+        {
+          "code": "588170",
+          "qty": 3800,
+          "price": 0.808,
+          "marketValue": 3070.4
+        },
+        {
+          "code": "002197",
+          "qty": 200,
+          "price": 10.33,
+          "marketValue": 2066
+        },
+        {
+          "code": "000889",
+          "qty": 200,
+          "price": 5.12,
+          "marketValue": 1024
+        }
+      ],
+      "equity": 10502.19,
+      "unitNav": 1.092452105964481,
+      "sampledPeak": 10543.79,
+      "sampledPeakTime": "2026-12-02 13:15:00",
+      "drawdownPct": 0.3945450355137936
+    },
+    {
+      "time": "2026-12-02 13:45:00",
+      "cash": 4341.79,
+      "positions": [
+        {
+          "code": "588170",
+          "qty": 3800,
+          "price": 0.805,
+          "marketValue": 3059
+        },
+        {
+          "code": "002197",
+          "qty": 200,
+          "price": 10.33,
+          "marketValue": 2066
+        },
+        {
+          "code": "000889",
+          "qty": 200,
+          "price": 5.1,
+          "marketValue": 1020
+        }
+      ],
+      "equity": 10486.79,
+      "unitNav": 1.090850176992347,
+      "sampledPeak": 10543.79,
+      "sampledPeakTime": "2026-12-02 13:15:00",
+      "drawdownPct": 0.5406025726991892
+    },
+    {
+      "time": "2026-12-02 13:50:00",
+      "cash": 4341.79,
+      "positions": [
+        {
+          "code": "588170",
+          "qty": 3800,
+          "price": 0.806,
+          "marketValue": 3062.8
+        },
+        {
+          "code": "002197",
+          "qty": 200,
+          "price": 10.33,
+          "marketValue": 2066
+        },
+        {
+          "code": "000889",
+          "qty": 200,
+          "price": 5.13,
+          "marketValue": 1026
+        }
+      ],
+      "equity": 10496.59,
+      "unitNav": 1.0918695863382504,
+      "sampledPeak": 10543.79,
+      "sampledPeakTime": "2026-12-02 13:15:00",
+      "drawdownPct": 0.4476568672175718
+    },
+    {
+      "time": "2026-12-02 13:55:00",
+      "cash": 4341.79,
+      "positions": [
+        {
+          "code": "588170",
+          "qty": 3800,
+          "price": 0.81,
+          "marketValue": 3078
+        },
+        {
+          "code": "002197",
+          "qty": 200,
+          "price": 10.33,
+          "marketValue": 2066
+        },
+        {
+          "code": "000889",
+          "qty": 200,
+          "price": 5.12,
+          "marketValue": 1024
+        }
+      ],
+      "equity": 10509.79,
+      "unitNav": 1.093242668314365,
+      "sampledPeak": 10543.79,
+      "sampledPeakTime": "2026-12-02 13:15:00",
+      "drawdownPct": 0.3224646924872343
+    },
+    {
+      "time": "2026-12-02 14:00:00",
+      "cash": 4341.79,
+      "positions": [
+        {
+          "code": "588170",
+          "qty": 3800,
+          "price": 0.808,
+          "marketValue": 3070.4
+        },
+        {
+          "code": "002197",
+          "qty": 200,
+          "price": 10.33,
+          "marketValue": 2066
+        },
+        {
+          "code": "000889",
+          "qty": 200,
+          "price": 5.13,
+          "marketValue": 1026
+        }
+      ],
+      "equity": 10504.19,
+      "unitNav": 1.0926601486881347,
+      "sampledPeak": 10543.79,
+      "sampledPeakTime": "2026-12-02 13:15:00",
+      "drawdownPct": 0.3755765241910125
+    },
+    {
+      "time": "2026-12-02 14:05:00",
+      "cash": 4341.79,
+      "positions": [
+        {
+          "code": "588170",
+          "qty": 3800,
+          "price": 0.806,
+          "marketValue": 3062.8
+        },
+        {
+          "code": "002197",
+          "qty": 200,
+          "price": 10.33,
+          "marketValue": 2066
+        },
+        {
+          "code": "000889",
+          "qty": 200,
+          "price": 5.11,
+          "marketValue": 1022
+        }
+      ],
+      "equity": 10492.59,
+      "unitNav": 1.091453500890943,
+      "sampledPeak": 10543.79,
+      "sampledPeakTime": "2026-12-02 13:15:00",
+      "drawdownPct": 0.485593889863134
+    },
+    {
+      "time": "2026-12-02 14:10:00",
+      "cash": 4341.79,
+      "positions": [
+        {
+          "code": "588170",
+          "qty": 3800,
+          "price": 0.804,
+          "marketValue": 3055.2
+        },
+        {
+          "code": "002197",
+          "qty": 200,
+          "price": 10.33,
+          "marketValue": 2066
+        },
+        {
+          "code": "000889",
+          "qty": 200,
+          "price": 5.09,
+          "marketValue": 1018
+        }
+      ],
+      "equity": 10480.99,
+      "unitNav": 1.0902468530937512,
+      "sampledPeak": 10543.79,
+      "sampledPeakTime": "2026-12-02 13:15:00",
+      "drawdownPct": 0.5956112555352444
+    },
+    {
+      "time": "2026-12-02 14:15:00",
+      "cash": 4341.79,
+      "positions": [
+        {
+          "code": "588170",
+          "qty": 3800,
+          "price": 0.803,
+          "marketValue": 3051.4
+        },
+        {
+          "code": "002197",
+          "qty": 200,
+          "price": 10.33,
+          "marketValue": 2066
+        },
+        {
+          "code": "000889",
+          "qty": 200,
+          "price": 5.1,
+          "marketValue": 1020
+        }
+      ],
+      "equity": 10479.19,
+      "unitNav": 1.090059614642463,
+      "sampledPeak": 10543.79,
+      "sampledPeakTime": "2026-12-02 13:15:00",
+      "drawdownPct": 0.6126829157257485
+    },
+    {
+      "time": "2026-12-02 14:20:00",
+      "cash": 4341.79,
+      "positions": [
+        {
+          "code": "588170",
+          "qty": 3800,
+          "price": 0.803,
+          "marketValue": 3051.4
+        },
+        {
+          "code": "002197",
+          "qty": 200,
+          "price": 10.33,
+          "marketValue": 2066
+        },
+        {
+          "code": "000889",
+          "qty": 200,
+          "price": 5.06,
+          "marketValue": 1012
+        }
+      ],
+      "equity": 10471.19,
+      "unitNav": 1.089227443747848,
+      "sampledPeak": 10543.79,
+      "sampledPeakTime": "2026-12-02 13:15:00",
+      "drawdownPct": 0.6885569610168618
+    },
+    {
+      "time": "2026-12-02 14:25:00",
+      "cash": 4341.79,
+      "positions": [
+        {
+          "code": "588170",
+          "qty": 3800,
+          "price": 0.807,
+          "marketValue": 3066.6
+        },
+        {
+          "code": "002197",
+          "qty": 200,
+          "price": 10.33,
+          "marketValue": 2066
+        },
+        {
+          "code": "000889",
+          "qty": 200,
+          "price": 5.08,
+          "marketValue": 1016
+        }
+      ],
+      "equity": 10490.39,
+      "unitNav": 1.091224653894924,
+      "sampledPeak": 10543.79,
+      "sampledPeakTime": "2026-12-02 13:15:00",
+      "drawdownPct": 0.5064592523181921
+    },
+    {
+      "time": "2026-12-02 14:30:00",
+      "cash": 4341.79,
+      "positions": [
+        {
+          "code": "588170",
+          "qty": 3800,
+          "price": 0.808,
+          "marketValue": 3070.4
+        },
+        {
+          "code": "002197",
+          "qty": 200,
+          "price": 10.33,
+          "marketValue": 2066
+        },
+        {
+          "code": "000889",
+          "qty": 200,
+          "price": 5.09,
+          "marketValue": 1018
+        }
+      ],
+      "equity": 10496.19,
+      "unitNav": 1.0918279777935196,
+      "sampledPeak": 10543.79,
+      "sampledPeakTime": "2026-12-02 13:15:00",
+      "drawdownPct": 0.4514505694821258
+    },
+    {
+      "time": "2026-12-02 14:35:00",
+      "cash": 4341.79,
+      "positions": [
+        {
+          "code": "588170",
+          "qty": 3800,
+          "price": 0.805,
+          "marketValue": 3059
+        },
+        {
+          "code": "002197",
+          "qty": 200,
+          "price": 10.33,
+          "marketValue": 2066
+        },
+        {
+          "code": "000889",
+          "qty": 200,
+          "price": 5.09,
+          "marketValue": 1018
+        }
+      ],
+      "equity": 10484.79,
+      "unitNav": 1.0906421342686934,
+      "sampledPeak": 10543.79,
+      "sampledPeakTime": "2026-12-02 13:15:00",
+      "drawdownPct": 0.5595710840219703
+    },
+    {
+      "time": "2026-12-02 14:40:00",
+      "cash": 4341.79,
+      "positions": [
+        {
+          "code": "588170",
+          "qty": 3800,
+          "price": 0.805,
+          "marketValue": 3059
+        },
+        {
+          "code": "002197",
+          "qty": 200,
+          "price": 10.33,
+          "marketValue": 2066
+        },
+        {
+          "code": "000889",
+          "qty": 200,
+          "price": 5.08,
+          "marketValue": 1016
+        }
+      ],
+      "equity": 10482.79,
+      "unitNav": 1.0904340915450397,
+      "sampledPeak": 10543.79,
+      "sampledPeakTime": "2026-12-02 13:15:00",
+      "drawdownPct": 0.5785395953447514
+    },
+    {
+      "time": "2026-12-02 14:45:00",
+      "cash": 4341.79,
+      "positions": [
+        {
+          "code": "588170",
+          "qty": 3800,
+          "price": 0.804,
+          "marketValue": 3055.2
+        },
+        {
+          "code": "002197",
+          "qty": 200,
+          "price": 10.33,
+          "marketValue": 2066
+        },
+        {
+          "code": "000889",
+          "qty": 200,
+          "price": 5.06,
+          "marketValue": 1012
+        }
+      ],
+      "equity": 10474.99,
+      "unitNav": 1.08962272492279,
+      "sampledPeak": 10543.79,
+      "sampledPeakTime": "2026-12-02 13:15:00",
+      "drawdownPct": 0.6525167895035877
+    },
+    {
+      "time": "2026-12-02 14:50:00",
+      "cash": 4341.79,
+      "positions": [
+        {
+          "code": "588170",
+          "qty": 3800,
+          "price": 0.801,
+          "marketValue": 3043.8
+        },
+        {
+          "code": "002197",
+          "qty": 200,
+          "price": 10.33,
+          "marketValue": 2066
+        },
+        {
+          "code": "000889",
+          "qty": 200,
+          "price": 5.01,
+          "marketValue": 1002
+        }
+      ],
+      "equity": 10453.59,
+      "unitNav": 1.0873966677796953,
+      "sampledPeak": 10543.79,
+      "sampledPeakTime": "2026-12-02 13:15:00",
+      "drawdownPct": 0.8554798606573155
+    },
+    {
+      "time": "2026-12-02 14:55:00",
+      "cash": 4341.79,
+      "positions": [
+        {
+          "code": "588170",
+          "qty": 3800,
+          "price": 0.801,
+          "marketValue": 3043.8
+        },
+        {
+          "code": "002197",
+          "qty": 200,
+          "price": 10.33,
+          "marketValue": 2066
+        },
+        {
+          "code": "000889",
+          "qty": 200,
+          "price": 5.02,
+          "marketValue": 1004
+        }
+      ],
+      "equity": 10455.59,
+      "unitNav": 1.087604710503349,
+      "sampledPeak": 10543.79,
+      "sampledPeakTime": "2026-12-02 13:15:00",
+      "drawdownPct": 0.8365113493345344
+    },
+    {
+      "time": "2026-12-02 15:00:00",
+      "cash": 4341.79,
+      "positions": [
+        {
+          "code": "588170",
+          "qty": 3800,
+          "price": 0.801,
+          "marketValue": 3043.8
+        },
+        {
+          "code": "002197",
+          "qty": 200,
+          "price": 10.33,
+          "marketValue": 2066
+        },
+        {
+          "code": "000889",
+          "qty": 200,
+          "price": 5.02,
+          "marketValue": 1004
+        }
+      ],
+      "equity": 10455.59,
+      "unitNav": 1.087604710503349,
+      "sampledPeak": 10543.79,
+      "sampledPeakTime": "2026-12-02 13:15:00",
+      "drawdownPct": 0.8365113493345344
+    },
+    {
+      "time": "2026-12-03 09:35:00",
+      "cash": 340.79,
+      "positions": [
+        {
+          "code": "588170",
+          "qty": 3800,
+          "price": 0.79,
+          "marketValue": 3002
+        },
+        {
+          "code": "002197",
+          "qty": 600,
+          "price": 10.19,
+          "marketValue": 6114
+        },
+        {
+          "code": "000889",
+          "qty": 200,
+          "price": 4.74,
+          "marketValue": 948
+        }
+      ],
+      "equity": 10404.79,
+      "unitNav": 1.0823204253225442,
+      "sampledPeak": 10543.79,
+      "sampledPeakTime": "2026-12-02 13:15:00",
+      "drawdownPct": 1.3183115369331144
+    },
+    {
+      "time": "2026-12-03 09:40:00",
+      "cash": 342.79,
+      "positions": [
+        {
+          "code": "002197",
+          "qty": 900,
+          "price": 9.98,
+          "marketValue": 8982
+        },
+        {
+          "code": "000889",
+          "qty": 200,
+          "price": 4.68,
+          "marketValue": 936
+        }
+      ],
+      "equity": 10260.79,
+      "unitNav": 1.0673413492194757,
+      "sampledPeak": 10543.79,
+      "sampledPeakTime": "2026-12-02 13:15:00",
+      "drawdownPct": 2.684044352173176
+    },
+    {
+      "time": "2026-12-03 09:45:00",
+      "cash": 342.79,
+      "positions": [
+        {
+          "code": "002197",
+          "qty": 900,
+          "price": 10.19,
+          "marketValue": 9171
+        },
+        {
+          "code": "000889",
+          "qty": 200,
+          "price": 4.72,
+          "marketValue": 944
+        }
+      ],
+      "equity": 10457.79,
+      "unitNav": 1.087833557499368,
+      "sampledPeak": 10543.79,
+      "sampledPeakTime": "2026-12-02 13:15:00",
+      "drawdownPct": 0.8156459868794763
+    },
+    {
+      "time": "2026-12-03 09:50:00",
+      "cash": 342.79,
+      "positions": [
+        {
+          "code": "002197",
+          "qty": 900,
+          "price": 10.34,
+          "marketValue": 9306
+        },
+        {
+          "code": "000889",
+          "qty": 200,
+          "price": 4.74,
+          "marketValue": 948
+        }
+      ],
+      "equity": 10596.79,
+      "unitNav": 1.1022925267933024,
+      "sampledPeak": 10596.79,
+      "sampledPeakTime": "2026-12-03 09:50:00",
+      "drawdownPct": 0
+    },
+    {
+      "time": "2026-12-03 09:55:00",
+      "cash": 243.32,
+      "positions": [
+        {
+          "code": "002197",
+          "qty": 1000,
+          "price": 10.5,
+          "marketValue": 10500
+        }
+      ],
+      "equity": 10743.32,
+      "unitNav": 1.1175347769417927,
+      "sampledPeak": 10743.32,
+      "sampledPeakTime": "2026-12-03 09:55:00",
+      "drawdownPct": 0
+    },
+    {
+      "time": "2026-12-03 10:00:00",
+      "cash": 243.32,
+      "positions": [
+        {
+          "code": "002197",
+          "qty": 1000,
+          "price": 10.2,
+          "marketValue": 10200
+        }
+      ],
+      "equity": 10443.32,
+      "unitNav": 1.0863283683937333,
+      "sampledPeak": 10743.32,
+      "sampledPeakTime": "2026-12-03 09:55:00",
+      "drawdownPct": 2.7924328792216957
+    },
+    {
+      "time": "2026-12-03 10:05:00",
+      "cash": 243.32,
+      "positions": [
+        {
+          "code": "002197",
+          "qty": 1000,
+          "price": 10.1,
+          "marketValue": 10100
+        }
+      ],
+      "equity": 10343.32,
+      "unitNav": 1.0759262322110468,
+      "sampledPeak": 10743.32,
+      "sampledPeakTime": "2026-12-03 09:55:00",
+      "drawdownPct": 3.7232438389622535
+    },
+    {
+      "time": "2026-12-03 10:10:00",
+      "cash": 243.32,
+      "positions": [
+        {
+          "code": "002197",
+          "qty": 1000,
+          "price": 10.14,
+          "marketValue": 10140
+        }
+      ],
+      "equity": 10383.32,
+      "unitNav": 1.0800870866841215,
+      "sampledPeak": 10743.32,
+      "sampledPeakTime": "2026-12-03 09:55:00",
+      "drawdownPct": 3.350919455066037
+    },
+    {
+      "time": "2026-12-03 10:15:00",
+      "cash": 243.32,
+      "positions": [
+        {
+          "code": "002197",
+          "qty": 1000,
+          "price": 10.1,
+          "marketValue": 10100
+        }
+      ],
+      "equity": 10343.32,
+      "unitNav": 1.0759262322110468,
+      "sampledPeak": 10743.32,
+      "sampledPeakTime": "2026-12-03 09:55:00",
+      "drawdownPct": 3.7232438389622535
+    },
+    {
+      "time": "2026-12-03 10:20:00",
+      "cash": 243.32,
+      "positions": [
+        {
+          "code": "002197",
+          "qty": 1000,
+          "price": 10.14,
+          "marketValue": 10140
+        }
+      ],
+      "equity": 10383.32,
+      "unitNav": 1.0800870866841215,
+      "sampledPeak": 10743.32,
+      "sampledPeakTime": "2026-12-03 09:55:00",
+      "drawdownPct": 3.350919455066037
+    },
+    {
+      "time": "2026-12-03 10:25:00",
+      "cash": 243.32,
+      "positions": [
+        {
+          "code": "002197",
+          "qty": 1000,
+          "price": 9.97,
+          "marketValue": 9970
+        }
+      ],
+      "equity": 10213.32,
+      "unitNav": 1.0624034551735544,
+      "sampledPeak": 10743.32,
+      "sampledPeakTime": "2026-12-03 09:55:00",
+      "drawdownPct": 4.933298086624993
+    },
+    {
+      "time": "2026-12-03 10:30:00",
+      "cash": 243.32,
+      "positions": [
+        {
+          "code": "002197",
+          "qty": 1000,
+          "price": 9.97,
+          "marketValue": 9970
+        }
+      ],
+      "equity": 10213.32,
+      "unitNav": 1.0624034551735544,
+      "sampledPeak": 10743.32,
+      "sampledPeakTime": "2026-12-03 09:55:00",
+      "drawdownPct": 4.933298086624993
+    },
+    {
+      "time": "2026-12-03 10:35:00",
+      "cash": 243.32,
+      "positions": [
+        {
+          "code": "002197",
+          "qty": 1000,
+          "price": 10,
+          "marketValue": 10000
+        }
+      ],
+      "equity": 10243.32,
+      "unitNav": 1.0655240960283603,
+      "sampledPeak": 10743.32,
+      "sampledPeakTime": "2026-12-03 09:55:00",
+      "drawdownPct": 4.6540547987028225
+    },
+    {
+      "time": "2026-12-03 10:40:00",
+      "cash": 243.32,
+      "positions": [
+        {
+          "code": "002197",
+          "qty": 1000,
+          "price": 9.91,
+          "marketValue": 9910
+        }
+      ],
+      "equity": 10153.32,
+      "unitNav": 1.0561621734639426,
+      "sampledPeak": 10743.32,
+      "sampledPeakTime": "2026-12-03 09:55:00",
+      "drawdownPct": 5.4917846624693345
+    },
+    {
+      "time": "2026-12-03 10:45:00",
+      "cash": 243.32,
+      "positions": [
+        {
+          "code": "002197",
+          "qty": 1000,
+          "price": 9.97,
+          "marketValue": 9970
+        }
+      ],
+      "equity": 10213.32,
+      "unitNav": 1.0624034551735544,
+      "sampledPeak": 10743.32,
+      "sampledPeakTime": "2026-12-03 09:55:00",
+      "drawdownPct": 4.933298086624993
+    },
+    {
+      "time": "2026-12-03 10:50:00",
+      "cash": 243.32,
+      "positions": [
+        {
+          "code": "002197",
+          "qty": 1000,
+          "price": 9.94,
+          "marketValue": 9940
+        }
+      ],
+      "equity": 10183.32,
+      "unitNav": 1.0592828143187485,
+      "sampledPeak": 10743.32,
+      "sampledPeakTime": "2026-12-03 09:55:00",
+      "drawdownPct": 5.212541374547164
+    },
+    {
+      "time": "2026-12-03 10:55:00",
+      "cash": 243.32,
+      "positions": [
+        {
+          "code": "002197",
+          "qty": 1000,
+          "price": 10.08,
+          "marketValue": 10080
+        }
+      ],
+      "equity": 10323.32,
+      "unitNav": 1.0738458049745097,
+      "sampledPeak": 10743.32,
+      "sampledPeakTime": "2026-12-03 09:55:00",
+      "drawdownPct": 3.9094060309103673
+    },
+    {
+      "time": "2026-12-03 11:00:00",
+      "cash": 243.32,
+      "positions": [
+        {
+          "code": "002197",
+          "qty": 1000,
+          "price": 10.02,
+          "marketValue": 10020
+        }
+      ],
+      "equity": 10263.32,
+      "unitNav": 1.0676045232648976,
+      "sampledPeak": 10743.32,
+      "sampledPeakTime": "2026-12-03 09:55:00",
+      "drawdownPct": 4.467892606754709
+    },
+    {
+      "time": "2026-12-03 11:05:00",
+      "cash": 243.32,
+      "positions": [
+        {
+          "code": "002197",
+          "qty": 1000,
+          "price": 9.97,
+          "marketValue": 9970
+        }
+      ],
+      "equity": 10213.32,
+      "unitNav": 1.0624034551735544,
+      "sampledPeak": 10743.32,
+      "sampledPeakTime": "2026-12-03 09:55:00",
+      "drawdownPct": 4.933298086624993
+    },
+    {
+      "time": "2026-12-03 11:10:00",
+      "cash": 243.32,
+      "positions": [
+        {
+          "code": "002197",
+          "qty": 1000,
+          "price": 9.99,
+          "marketValue": 9990
+        }
+      ],
+      "equity": 10233.32,
+      "unitNav": 1.0644838824100917,
+      "sampledPeak": 10743.32,
+      "sampledPeakTime": "2026-12-03 09:55:00",
+      "drawdownPct": 4.747135894676879
+    },
+    {
+      "time": "2026-12-03 11:15:00",
+      "cash": 243.32,
+      "positions": [
+        {
+          "code": "002197",
+          "qty": 1000,
+          "price": 10.03,
+          "marketValue": 10030
+        }
+      ],
+      "equity": 10273.32,
+      "unitNav": 1.0686447368831664,
+      "sampledPeak": 10743.32,
+      "sampledPeakTime": "2026-12-03 09:55:00",
+      "drawdownPct": 4.374811510780652
+    },
+    {
+      "time": "2026-12-03 11:20:00",
+      "cash": 243.32,
+      "positions": [
+        {
+          "code": "002197",
+          "qty": 1000,
+          "price": 10.14,
+          "marketValue": 10140
+        }
+      ],
+      "equity": 10383.32,
+      "unitNav": 1.0800870866841215,
+      "sampledPeak": 10743.32,
+      "sampledPeakTime": "2026-12-03 09:55:00",
+      "drawdownPct": 3.350919455066037
+    },
+    {
+      "time": "2026-12-03 11:25:00",
+      "cash": 243.32,
+      "positions": [
+        {
+          "code": "002197",
+          "qty": 1000,
+          "price": 10.06,
+          "marketValue": 10060
+        }
+      ],
+      "equity": 10303.32,
+      "unitNav": 1.0717653777379723,
+      "sampledPeak": 10743.32,
+      "sampledPeakTime": "2026-12-03 09:55:00",
+      "drawdownPct": 4.095568222858481
+    },
+    {
+      "time": "2026-12-03 11:30:00",
+      "cash": 243.32,
+      "positions": [
+        {
+          "code": "002197",
+          "qty": 1000,
+          "price": 10.06,
+          "marketValue": 10060
+        }
+      ],
+      "equity": 10303.32,
+      "unitNav": 1.0717653777379723,
+      "sampledPeak": 10743.32,
+      "sampledPeakTime": "2026-12-03 09:55:00",
+      "drawdownPct": 4.095568222858481
+    },
+    {
+      "time": "2026-12-03 13:05:00",
+      "cash": 243.32,
+      "positions": [
+        {
+          "code": "002197",
+          "qty": 1000,
+          "price": 9.93,
+          "marketValue": 9930
+        }
+      ],
+      "equity": 10173.32,
+      "unitNav": 1.05824260070048,
+      "sampledPeak": 10743.32,
+      "sampledPeakTime": "2026-12-03 09:55:00",
+      "drawdownPct": 5.305622470521221
+    },
+    {
+      "time": "2026-12-03 13:10:00",
+      "cash": 243.32,
+      "positions": [
+        {
+          "code": "002197",
+          "qty": 1000,
+          "price": 9.96,
+          "marketValue": 9960
+        }
+      ],
+      "equity": 10203.32,
+      "unitNav": 1.0613632415552858,
+      "sampledPeak": 10743.32,
+      "sampledPeakTime": "2026-12-03 09:55:00",
+      "drawdownPct": 5.02637918259905
+    },
+    {
+      "time": "2026-12-03 13:15:00",
+      "cash": 243.32,
+      "positions": [
+        {
+          "code": "002197",
+          "qty": 1000,
+          "price": 9.87,
+          "marketValue": 9870
+        }
+      ],
+      "equity": 10113.32,
+      "unitNav": 1.052001318990868,
+      "sampledPeak": 10743.32,
+      "sampledPeakTime": "2026-12-03 09:55:00",
+      "drawdownPct": 5.8641090463655505
+    },
+    {
+      "time": "2026-12-03 13:20:00",
+      "cash": 243.32,
+      "positions": [
+        {
+          "code": "002197",
+          "qty": 1000,
+          "price": 9.82,
+          "marketValue": 9820
+        }
+      ],
+      "equity": 10063.32,
+      "unitNav": 1.0468002508995247,
+      "sampledPeak": 10743.32,
+      "sampledPeakTime": "2026-12-03 09:55:00",
+      "drawdownPct": 6.329514526235835
+    },
+    {
+      "time": "2026-12-03 13:25:00",
+      "cash": 243.32,
+      "positions": [
+        {
+          "code": "002197",
+          "qty": 1000,
+          "price": 9.74,
+          "marketValue": 9740
+        }
+      ],
+      "equity": 9983.32,
+      "unitNav": 1.0384785419533755,
+      "sampledPeak": 10743.32,
+      "sampledPeakTime": "2026-12-03 09:55:00",
+      "drawdownPct": 7.07416329402829
+    },
+    {
+      "time": "2026-12-03 13:30:00",
+      "cash": 243.32,
+      "positions": [
+        {
+          "code": "002197",
+          "qty": 1000,
+          "price": 9.85,
+          "marketValue": 9850
+        }
+      ],
+      "equity": 10093.32,
+      "unitNav": 1.0499208917543306,
+      "sampledPeak": 10743.32,
+      "sampledPeakTime": "2026-12-03 09:55:00",
+      "drawdownPct": 6.050271238313664
+    },
+    {
+      "time": "2026-12-03 13:35:00",
+      "cash": 243.32,
+      "positions": [
+        {
+          "code": "002197",
+          "qty": 1000,
+          "price": 9.86,
+          "marketValue": 9860
+        }
+      ],
+      "equity": 10103.32,
+      "unitNav": 1.0509611053725993,
+      "sampledPeak": 10743.32,
+      "sampledPeakTime": "2026-12-03 09:55:00",
+      "drawdownPct": 5.957190142339607
+    },
+    {
+      "time": "2026-12-03 13:40:00",
+      "cash": 243.32,
+      "positions": [
+        {
+          "code": "002197",
+          "qty": 1000,
+          "price": 9.85,
+          "marketValue": 9850
+        }
+      ],
+      "equity": 10093.32,
+      "unitNav": 1.0499208917543306,
+      "sampledPeak": 10743.32,
+      "sampledPeakTime": "2026-12-03 09:55:00",
+      "drawdownPct": 6.050271238313664
+    },
+    {
+      "time": "2026-12-03 13:45:00",
+      "cash": 243.32,
+      "positions": [
+        {
+          "code": "002197",
+          "qty": 1000,
+          "price": 9.82,
+          "marketValue": 9820
+        }
+      ],
+      "equity": 10063.32,
+      "unitNav": 1.0468002508995247,
+      "sampledPeak": 10743.32,
+      "sampledPeakTime": "2026-12-03 09:55:00",
+      "drawdownPct": 6.329514526235835
+    },
+    {
+      "time": "2026-12-03 13:50:00",
+      "cash": 243.32,
+      "positions": [
+        {
+          "code": "002197",
+          "qty": 1000,
+          "price": 9.77,
+          "marketValue": 9770
+        }
+      ],
+      "equity": 10013.32,
+      "unitNav": 1.0415991828081814,
+      "sampledPeak": 10743.32,
+      "sampledPeakTime": "2026-12-03 09:55:00",
+      "drawdownPct": 6.7949200061061195
+    },
+    {
+      "time": "2026-12-03 13:55:00",
+      "cash": 243.32,
+      "positions": [
+        {
+          "code": "002197",
+          "qty": 1000,
+          "price": 9.7,
+          "marketValue": 9700
+        }
+      ],
+      "equity": 9943.32,
+      "unitNav": 1.034317687480301,
+      "sampledPeak": 10743.32,
+      "sampledPeakTime": "2026-12-03 09:55:00",
+      "drawdownPct": 7.446487677924518
+    },
+    {
+      "time": "2026-12-03 14:00:00",
+      "cash": 243.32,
+      "positions": [
+        {
+          "code": "002197",
+          "qty": 1000,
+          "price": 9.84,
+          "marketValue": 9840
+        }
+      ],
+      "equity": 10083.32,
+      "unitNav": 1.048880678136062,
+      "sampledPeak": 10743.32,
+      "sampledPeakTime": "2026-12-03 09:55:00",
+      "drawdownPct": 6.143352334287721
+    },
+    {
+      "time": "2026-12-03 14:05:00",
+      "cash": 243.32,
+      "positions": [
+        {
+          "code": "002197",
+          "qty": 1000,
+          "price": 9.83,
+          "marketValue": 9830
+        }
+      ],
+      "equity": 10073.32,
+      "unitNav": 1.0478404645177934,
+      "sampledPeak": 10743.32,
+      "sampledPeakTime": "2026-12-03 09:55:00",
+      "drawdownPct": 6.236433430261778
+    },
+    {
+      "time": "2026-12-03 14:10:00",
+      "cash": 243.32,
+      "positions": [
+        {
+          "code": "002197",
+          "qty": 1000,
+          "price": 9.84,
+          "marketValue": 9840
+        }
+      ],
+      "equity": 10083.32,
+      "unitNav": 1.048880678136062,
+      "sampledPeak": 10743.32,
+      "sampledPeakTime": "2026-12-03 09:55:00",
+      "drawdownPct": 6.143352334287721
+    },
+    {
+      "time": "2026-12-03 14:15:00",
+      "cash": 243.32,
+      "positions": [
+        {
+          "code": "002197",
+          "qty": 1000,
+          "price": 9.76,
+          "marketValue": 9760
+        }
+      ],
+      "equity": 10003.32,
+      "unitNav": 1.0405589691899129,
+      "sampledPeak": 10743.32,
+      "sampledPeakTime": "2026-12-03 09:55:00",
+      "drawdownPct": 6.888001102080176
+    },
+    {
+      "time": "2026-12-03 14:20:00",
+      "cash": 243.32,
+      "positions": [
+        {
+          "code": "002197",
+          "qty": 1000,
+          "price": 9.81,
+          "marketValue": 9810
+        }
+      ],
+      "equity": 10053.32,
+      "unitNav": 1.045760037281256,
+      "sampledPeak": 10743.32,
+      "sampledPeakTime": "2026-12-03 09:55:00",
+      "drawdownPct": 6.422595622209892
+    },
+    {
+      "time": "2026-12-03 14:25:00",
+      "cash": 243.32,
+      "positions": [
+        {
+          "code": "002197",
+          "qty": 1000,
+          "price": 9.78,
+          "marketValue": 9780
+        }
+      ],
+      "equity": 10023.32,
+      "unitNav": 1.0426393964264502,
+      "sampledPeak": 10743.32,
+      "sampledPeakTime": "2026-12-03 09:55:00",
+      "drawdownPct": 6.701838910132063
+    },
+    {
+      "time": "2026-12-03 14:30:00",
+      "cash": 243.32,
+      "positions": [
+        {
+          "code": "002197",
+          "qty": 1000,
+          "price": 9.76,
+          "marketValue": 9760
+        }
+      ],
+      "equity": 10003.32,
+      "unitNav": 1.0405589691899129,
+      "sampledPeak": 10743.32,
+      "sampledPeakTime": "2026-12-03 09:55:00",
+      "drawdownPct": 6.888001102080176
+    },
+    {
+      "time": "2026-12-03 14:35:00",
+      "cash": 243.32,
+      "positions": [
+        {
+          "code": "002197",
+          "qty": 1000,
+          "price": 9.6,
+          "marketValue": 9600
+        }
+      ],
+      "equity": 9843.32,
+      "unitNav": 1.0239155512976146,
+      "sampledPeak": 10743.32,
+      "sampledPeakTime": "2026-12-03 09:55:00",
+      "drawdownPct": 8.377298637665076
+    },
+    {
+      "time": "2026-12-03 14:40:00",
+      "cash": 243.32,
+      "positions": [
+        {
+          "code": "002197",
+          "qty": 1000,
+          "price": 9.62,
+          "marketValue": 9620
+        }
+      ],
+      "equity": 9863.32,
+      "unitNav": 1.0259959785341517,
+      "sampledPeak": 10743.32,
+      "sampledPeakTime": "2026-12-03 09:55:00",
+      "drawdownPct": 8.191136445716962
+    },
+    {
+      "time": "2026-12-03 14:45:00",
+      "cash": 243.32,
+      "positions": [
+        {
+          "code": "002197",
+          "qty": 1000,
+          "price": 9.59,
+          "marketValue": 9590
+        }
+      ],
+      "equity": 9833.32,
+      "unitNav": 1.0228753376793458,
+      "sampledPeak": 10743.32,
+      "sampledPeakTime": "2026-12-03 09:55:00",
+      "drawdownPct": 8.470379733639133
+    },
+    {
+      "time": "2026-12-03 14:50:00",
+      "cash": 243.32,
+      "positions": [
+        {
+          "code": "002197",
+          "qty": 1000,
+          "price": 9.63,
+          "marketValue": 9630
+        }
+      ],
+      "equity": 9873.32,
+      "unitNav": 1.0270361921524205,
+      "sampledPeak": 10743.32,
+      "sampledPeakTime": "2026-12-03 09:55:00",
+      "drawdownPct": 8.098055349742905
+    },
+    {
+      "time": "2026-12-03 14:55:00",
+      "cash": 243.32,
+      "positions": [
+        {
+          "code": "002197",
+          "qty": 1000,
+          "price": 9.62,
+          "marketValue": 9620
+        }
+      ],
+      "equity": 9863.32,
+      "unitNav": 1.0259959785341517,
+      "sampledPeak": 10743.32,
+      "sampledPeakTime": "2026-12-03 09:55:00",
+      "drawdownPct": 8.191136445716962
+    },
+    {
+      "time": "2026-12-03 15:00:00",
+      "cash": 243.32,
+      "positions": [
+        {
+          "code": "002197",
+          "qty": 1000,
+          "price": 9.73,
+          "marketValue": 9730
+        }
+      ],
+      "equity": 9973.32,
+      "unitNav": 1.037438328335107,
+      "sampledPeak": 10743.32,
+      "sampledPeakTime": "2026-12-03 09:55:00",
+      "drawdownPct": 7.167244390002347
+    },
+    {
+      "time": "2026-12-04 09:35:00",
+      "cash": 243.32,
+      "positions": [
+        {
+          "code": "002197",
+          "qty": 1000,
+          "price": 10.08,
+          "marketValue": 10080
+        }
+      ],
+      "equity": 10323.32,
+      "unitNav": 1.0738458049745097,
+      "sampledPeak": 10743.32,
+      "sampledPeakTime": "2026-12-03 09:55:00",
+      "drawdownPct": 3.9094060309103673
+    },
+    {
+      "time": "2026-12-04 09:40:00",
+      "cash": 243.32,
+      "positions": [
+        {
+          "code": "002197",
+          "qty": 1000,
+          "price": 10.08,
+          "marketValue": 10080
+        }
+      ],
+      "equity": 10323.32,
+      "unitNav": 1.0738458049745097,
+      "sampledPeak": 10743.32,
+      "sampledPeakTime": "2026-12-03 09:55:00",
+      "drawdownPct": 3.9094060309103673
+    },
+    {
+      "time": "2026-12-04 09:45:00",
+      "cash": 243.32,
+      "positions": [
+        {
+          "code": "002197",
+          "qty": 1000,
+          "price": 10.38,
+          "marketValue": 10380
+        }
+      ],
+      "equity": 10623.32,
+      "unitNav": 1.105052213522569,
+      "sampledPeak": 10743.32,
+      "sampledPeakTime": "2026-12-03 09:55:00",
+      "drawdownPct": 1.1169731516886827
+    },
+    {
+      "time": "2026-12-04 09:50:00",
+      "cash": 243.32,
+      "positions": [
+        {
+          "code": "002197",
+          "qty": 1000,
+          "price": 10.3,
+          "marketValue": 10300
+        }
+      ],
+      "equity": 10543.32,
+      "unitNav": 1.0967305045764197,
+      "sampledPeak": 10743.32,
+      "sampledPeakTime": "2026-12-03 09:55:00",
+      "drawdownPct": 1.8616219194811268
+    },
+    {
+      "time": "2026-12-04 09:55:00",
+      "cash": 243.32,
+      "positions": [
+        {
+          "code": "002197",
+          "qty": 1000,
+          "price": 10.33,
+          "marketValue": 10330
+        }
+      ],
+      "equity": 10573.32,
+      "unitNav": 1.0998511454312259,
+      "sampledPeak": 10743.32,
+      "sampledPeakTime": "2026-12-03 09:55:00",
+      "drawdownPct": 1.582378631558956
+    },
+    {
+      "time": "2026-12-04 10:00:00",
+      "cash": 243.32,
+      "positions": [
+        {
+          "code": "002197",
+          "qty": 1000,
+          "price": 10.31,
+          "marketValue": 10310
+        }
+      ],
+      "equity": 10553.32,
+      "unitNav": 1.0977707181946885,
+      "sampledPeak": 10743.32,
+      "sampledPeakTime": "2026-12-03 09:55:00",
+      "drawdownPct": 1.7685408235070699
+    },
+    {
+      "time": "2026-12-04 10:05:00",
+      "cash": 243.32,
+      "positions": [
+        {
+          "code": "002197",
+          "qty": 1000,
+          "price": 10.36,
+          "marketValue": 10360
+        }
+      ],
+      "equity": 10603.32,
+      "unitNav": 1.1029717862860318,
+      "sampledPeak": 10743.32,
+      "sampledPeakTime": "2026-12-03 09:55:00",
+      "drawdownPct": 1.3031353436367854
+    },
+    {
+      "time": "2026-12-04 10:10:00",
+      "cash": 243.32,
+      "positions": [
+        {
+          "code": "002197",
+          "qty": 1000,
+          "price": 10.31,
+          "marketValue": 10310
+        }
+      ],
+      "equity": 10553.32,
+      "unitNav": 1.0977707181946885,
+      "sampledPeak": 10743.32,
+      "sampledPeakTime": "2026-12-03 09:55:00",
+      "drawdownPct": 1.7685408235070699
+    },
+    {
+      "time": "2026-12-04 10:15:00",
+      "cash": 243.32,
+      "positions": [
+        {
+          "code": "002197",
+          "qty": 1000,
+          "price": 10.36,
+          "marketValue": 10360
+        }
+      ],
+      "equity": 10603.32,
+      "unitNav": 1.1029717862860318,
+      "sampledPeak": 10743.32,
+      "sampledPeakTime": "2026-12-03 09:55:00",
+      "drawdownPct": 1.3031353436367854
+    },
+    {
+      "time": "2026-12-04 10:20:00",
+      "cash": 243.32,
+      "positions": [
+        {
+          "code": "002197",
+          "qty": 1000,
+          "price": 10.3,
+          "marketValue": 10300
+        }
+      ],
+      "equity": 10543.32,
+      "unitNav": 1.0967305045764197,
+      "sampledPeak": 10743.32,
+      "sampledPeakTime": "2026-12-03 09:55:00",
+      "drawdownPct": 1.8616219194811268
+    },
+    {
+      "time": "2026-12-04 10:25:00",
+      "cash": 243.32,
+      "positions": [
+        {
+          "code": "002197",
+          "qty": 1000,
+          "price": 10.17,
+          "marketValue": 10170
+        }
+      ],
+      "equity": 10413.32,
+      "unitNav": 1.0832077275389274,
+      "sampledPeak": 10743.32,
+      "sampledPeakTime": "2026-12-03 09:55:00",
+      "drawdownPct": 3.0716761671438664
+    },
+    {
+      "time": "2026-12-04 10:30:00",
+      "cash": 243.32,
+      "positions": [
+        {
+          "code": "002197",
+          "qty": 1000,
+          "price": 10.17,
+          "marketValue": 10170
+        }
+      ],
+      "equity": 10413.32,
+      "unitNav": 1.0832077275389274,
+      "sampledPeak": 10743.32,
+      "sampledPeakTime": "2026-12-03 09:55:00",
+      "drawdownPct": 3.0716761671438664
+    },
+    {
+      "time": "2026-12-04 10:35:00",
+      "cash": 243.32,
+      "positions": [
+        {
+          "code": "002197",
+          "qty": 1000,
+          "price": 10.04,
+          "marketValue": 10040
+        }
+      ],
+      "equity": 10283.32,
+      "unitNav": 1.069684950501435,
+      "sampledPeak": 10743.32,
+      "sampledPeakTime": "2026-12-03 09:55:00",
+      "drawdownPct": 4.281730414806595
+    },
+    {
+      "time": "2026-12-04 10:40:00",
+      "cash": 243.32,
+      "positions": [
+        {
+          "code": "002197",
+          "qty": 1000,
+          "price": 10.08,
+          "marketValue": 10080
+        }
+      ],
+      "equity": 10323.32,
+      "unitNav": 1.0738458049745097,
+      "sampledPeak": 10743.32,
+      "sampledPeakTime": "2026-12-03 09:55:00",
+      "drawdownPct": 3.9094060309103673
+    },
+    {
+      "time": "2026-12-04 10:45:00",
+      "cash": 243.32,
+      "positions": [
+        {
+          "code": "002197",
+          "qty": 1000,
+          "price": 10.08,
+          "marketValue": 10080
+        }
+      ],
+      "equity": 10323.32,
+      "unitNav": 1.0738458049745097,
+      "sampledPeak": 10743.32,
+      "sampledPeakTime": "2026-12-03 09:55:00",
+      "drawdownPct": 3.9094060309103673
+    },
+    {
+      "time": "2026-12-04 10:50:00",
+      "cash": 243.32,
+      "positions": [
+        {
+          "code": "002197",
+          "qty": 1000,
+          "price": 10.22,
+          "marketValue": 10220
+        }
+      ],
+      "equity": 10463.32,
+      "unitNav": 1.0884087956302706,
+      "sampledPeak": 10743.32,
+      "sampledPeakTime": "2026-12-03 09:55:00",
+      "drawdownPct": 2.606270687273582
+    },
+    {
+      "time": "2026-12-04 10:55:00",
+      "cash": 243.32,
+      "positions": [
+        {
+          "code": "002197",
+          "qty": 1000,
+          "price": 10.17,
+          "marketValue": 10170
+        }
+      ],
+      "equity": 10413.32,
+      "unitNav": 1.0832077275389274,
+      "sampledPeak": 10743.32,
+      "sampledPeakTime": "2026-12-03 09:55:00",
+      "drawdownPct": 3.0716761671438664
+    },
+    {
+      "time": "2026-12-04 11:00:00",
+      "cash": 243.32,
+      "positions": [
+        {
+          "code": "002197",
+          "qty": 1000,
+          "price": 10.11,
+          "marketValue": 10110
+        }
+      ],
+      "equity": 10353.32,
+      "unitNav": 1.0769664458293156,
+      "sampledPeak": 10743.32,
+      "sampledPeakTime": "2026-12-03 09:55:00",
+      "drawdownPct": 3.6301627429881966
+    },
+    {
+      "time": "2026-12-04 11:05:00",
+      "cash": 243.32,
+      "positions": [
+        {
+          "code": "002197",
+          "qty": 1000,
+          "price": 10.14,
+          "marketValue": 10140
+        }
+      ],
+      "equity": 10383.32,
+      "unitNav": 1.0800870866841215,
+      "sampledPeak": 10743.32,
+      "sampledPeakTime": "2026-12-03 09:55:00",
+      "drawdownPct": 3.350919455066037
+    },
+    {
+      "time": "2026-12-04 11:10:00",
+      "cash": 243.32,
+      "positions": [
+        {
+          "code": "002197",
+          "qty": 1000,
+          "price": 10.16,
+          "marketValue": 10160
+        }
+      ],
+      "equity": 10403.32,
+      "unitNav": 1.0821675139206588,
+      "sampledPeak": 10743.32,
+      "sampledPeakTime": "2026-12-03 09:55:00",
+      "drawdownPct": 3.1647572631179233
+    },
+    {
+      "time": "2026-12-04 11:15:00",
+      "cash": 243.32,
+      "positions": [
+        {
+          "code": "002197",
+          "qty": 1000,
+          "price": 10.12,
+          "marketValue": 10120
+        }
+      ],
+      "equity": 10363.32,
+      "unitNav": 1.0780066594475841,
+      "sampledPeak": 10743.32,
+      "sampledPeakTime": "2026-12-03 09:55:00",
+      "drawdownPct": 3.5370816470141397
+    },
+    {
+      "time": "2026-12-04 11:20:00",
+      "cash": 243.32,
+      "positions": [
+        {
+          "code": "002197",
+          "qty": 1000,
+          "price": 10.09,
+          "marketValue": 10090
+        }
+      ],
+      "equity": 10333.32,
+      "unitNav": 1.0748860185927782,
+      "sampledPeak": 10743.32,
+      "sampledPeakTime": "2026-12-03 09:55:00",
+      "drawdownPct": 3.8163249349363104
+    },
+    {
+      "time": "2026-12-04 11:25:00",
+      "cash": 243.32,
+      "positions": [
+        {
+          "code": "002197",
+          "qty": 1000,
+          "price": 10.04,
+          "marketValue": 10040
+        }
+      ],
+      "equity": 10283.32,
+      "unitNav": 1.069684950501435,
+      "sampledPeak": 10743.32,
+      "sampledPeakTime": "2026-12-03 09:55:00",
+      "drawdownPct": 4.281730414806595
+    },
+    {
+      "time": "2026-12-04 11:30:00",
+      "cash": 243.32,
+      "positions": [
+        {
+          "code": "002197",
+          "qty": 1000,
+          "price": 10.14,
+          "marketValue": 10140
+        }
+      ],
+      "equity": 10383.32,
+      "unitNav": 1.0800870866841215,
+      "sampledPeak": 10743.32,
+      "sampledPeakTime": "2026-12-03 09:55:00",
+      "drawdownPct": 3.350919455066037
+    },
+    {
+      "time": "2026-12-04 13:05:00",
+      "cash": 243.32,
+      "positions": [
+        {
+          "code": "002197",
+          "qty": 1000,
+          "price": 10.29,
+          "marketValue": 10290
+        }
+      ],
+      "equity": 10533.32,
+      "unitNav": 1.0956902909581512,
+      "sampledPeak": 10743.32,
+      "sampledPeakTime": "2026-12-03 09:55:00",
+      "drawdownPct": 1.9547030154551837
+    },
+    {
+      "time": "2026-12-04 13:10:00",
+      "cash": 243.32,
+      "positions": [
+        {
+          "code": "002197",
+          "qty": 1000,
+          "price": 10.27,
+          "marketValue": 10270
+        }
+      ],
+      "equity": 10513.32,
+      "unitNav": 1.0936098637216138,
+      "sampledPeak": 10743.32,
+      "sampledPeakTime": "2026-12-03 09:55:00",
+      "drawdownPct": 2.1408652074032974
+    },
+    {
+      "time": "2026-12-04 13:15:00",
+      "cash": 243.32,
+      "positions": [
+        {
+          "code": "002197",
+          "qty": 1000,
+          "price": 10.21,
+          "marketValue": 10210
+        }
+      ],
+      "equity": 10453.32,
+      "unitNav": 1.087368582012002,
+      "sampledPeak": 10743.32,
+      "sampledPeakTime": "2026-12-03 09:55:00",
+      "drawdownPct": 2.699351783247639
+    },
+    {
+      "time": "2026-12-04 13:20:00",
+      "cash": 243.32,
+      "positions": [
+        {
+          "code": "002197",
+          "qty": 1000,
+          "price": 10.21,
+          "marketValue": 10210
+        }
+      ],
+      "equity": 10453.32,
+      "unitNav": 1.087368582012002,
+      "sampledPeak": 10743.32,
+      "sampledPeakTime": "2026-12-03 09:55:00",
+      "drawdownPct": 2.699351783247639
+    },
+    {
+      "time": "2026-12-04 13:25:00",
+      "cash": 243.32,
+      "positions": [
+        {
+          "code": "002197",
+          "qty": 1000,
+          "price": 10.27,
+          "marketValue": 10270
+        }
+      ],
+      "equity": 10513.32,
+      "unitNav": 1.0936098637216138,
+      "sampledPeak": 10743.32,
+      "sampledPeakTime": "2026-12-03 09:55:00",
+      "drawdownPct": 2.1408652074032974
+    },
+    {
+      "time": "2026-12-04 13:30:00",
+      "cash": 243.32,
+      "positions": [
+        {
+          "code": "002197",
+          "qty": 1000,
+          "price": 10.2,
+          "marketValue": 10200
+        }
+      ],
+      "equity": 10443.32,
+      "unitNav": 1.0863283683937333,
+      "sampledPeak": 10743.32,
+      "sampledPeakTime": "2026-12-03 09:55:00",
+      "drawdownPct": 2.7924328792216957
+    },
+    {
+      "time": "2026-12-04 13:35:00",
+      "cash": 243.32,
+      "positions": [
+        {
+          "code": "002197",
+          "qty": 1000,
+          "price": 10.19,
+          "marketValue": 10190
+        }
+      ],
+      "equity": 10433.32,
+      "unitNav": 1.0852881547754647,
+      "sampledPeak": 10743.32,
+      "sampledPeakTime": "2026-12-03 09:55:00",
+      "drawdownPct": 2.8855139751957526
+    },
+    {
+      "time": "2026-12-04 13:40:00",
+      "cash": 243.32,
+      "positions": [
+        {
+          "code": "002197",
+          "qty": 1000,
+          "price": 10.14,
+          "marketValue": 10140
+        }
+      ],
+      "equity": 10383.32,
+      "unitNav": 1.0800870866841215,
+      "sampledPeak": 10743.32,
+      "sampledPeakTime": "2026-12-03 09:55:00",
+      "drawdownPct": 3.350919455066037
+    },
+    {
+      "time": "2026-12-04 13:45:00",
+      "cash": 243.32,
+      "positions": [
+        {
+          "code": "002197",
+          "qty": 1000,
+          "price": 10.1,
+          "marketValue": 10100
+        }
+      ],
+      "equity": 10343.32,
+      "unitNav": 1.0759262322110468,
+      "sampledPeak": 10743.32,
+      "sampledPeakTime": "2026-12-03 09:55:00",
+      "drawdownPct": 3.7232438389622535
+    },
+    {
+      "time": "2026-12-04 13:50:00",
+      "cash": 243.32,
+      "positions": [
+        {
+          "code": "002197",
+          "qty": 1000,
+          "price": 10.17,
+          "marketValue": 10170
+        }
+      ],
+      "equity": 10413.32,
+      "unitNav": 1.0832077275389274,
+      "sampledPeak": 10743.32,
+      "sampledPeakTime": "2026-12-03 09:55:00",
+      "drawdownPct": 3.0716761671438664
+    },
+    {
+      "time": "2026-12-04 13:55:00",
+      "cash": 243.32,
+      "positions": [
+        {
+          "code": "002197",
+          "qty": 1000,
+          "price": 10.26,
+          "marketValue": 10260
+        }
+      ],
+      "equity": 10503.32,
+      "unitNav": 1.0925696501033453,
+      "sampledPeak": 10743.32,
+      "sampledPeakTime": "2026-12-03 09:55:00",
+      "drawdownPct": 2.2339463033773543
+    },
+    {
+      "time": "2026-12-04 14:00:00",
+      "cash": 243.32,
+      "positions": [
+        {
+          "code": "002197",
+          "qty": 1000,
+          "price": 10.24,
+          "marketValue": 10240
+        }
+      ],
+      "equity": 10483.32,
+      "unitNav": 1.090489222866808,
+      "sampledPeak": 10743.32,
+      "sampledPeakTime": "2026-12-03 09:55:00",
+      "drawdownPct": 2.420108495325468
+    },
+    {
+      "time": "2026-12-04 14:05:00",
+      "cash": 243.32,
+      "positions": [
+        {
+          "code": "002197",
+          "qty": 1000,
+          "price": 10.23,
+          "marketValue": 10230
+        }
+      ],
+      "equity": 10473.32,
+      "unitNav": 1.0894490092485394,
+      "sampledPeak": 10743.32,
+      "sampledPeakTime": "2026-12-03 09:55:00",
+      "drawdownPct": 2.513189591299525
+    },
+    {
+      "time": "2026-12-04 14:10:00",
+      "cash": 243.32,
+      "positions": [
+        {
+          "code": "002197",
+          "qty": 1000,
+          "price": 10.22,
+          "marketValue": 10220
+        }
+      ],
+      "equity": 10463.32,
+      "unitNav": 1.0884087956302706,
+      "sampledPeak": 10743.32,
+      "sampledPeakTime": "2026-12-03 09:55:00",
+      "drawdownPct": 2.606270687273582
+    },
+    {
+      "time": "2026-12-04 14:15:00",
+      "cash": 243.32,
+      "positions": [
+        {
+          "code": "002197",
+          "qty": 1000,
+          "price": 10.27,
+          "marketValue": 10270
+        }
+      ],
+      "equity": 10513.32,
+      "unitNav": 1.0936098637216138,
+      "sampledPeak": 10743.32,
+      "sampledPeakTime": "2026-12-03 09:55:00",
+      "drawdownPct": 2.1408652074032974
+    },
+    {
+      "time": "2026-12-04 14:20:00",
+      "cash": 243.32,
+      "positions": [
+        {
+          "code": "002197",
+          "qty": 1000,
+          "price": 10.39,
+          "marketValue": 10390
+        }
+      ],
+      "equity": 10633.32,
+      "unitNav": 1.1060924271408377,
+      "sampledPeak": 10743.32,
+      "sampledPeakTime": "2026-12-03 09:55:00",
+      "drawdownPct": 1.0238920557146258
+    },
+    {
+      "time": "2026-12-04 14:25:00",
+      "cash": 243.32,
+      "positions": [
+        {
+          "code": "002197",
+          "qty": 1000,
+          "price": 10.33,
+          "marketValue": 10330
+        }
+      ],
+      "equity": 10573.32,
+      "unitNav": 1.0998511454312259,
+      "sampledPeak": 10743.32,
+      "sampledPeakTime": "2026-12-03 09:55:00",
+      "drawdownPct": 1.582378631558956
+    },
+    {
+      "time": "2026-12-04 14:30:00",
+      "cash": 243.32,
+      "positions": [
+        {
+          "code": "002197",
+          "qty": 1000,
+          "price": 10.33,
+          "marketValue": 10330
+        }
+      ],
+      "equity": 10573.32,
+      "unitNav": 1.0998511454312259,
+      "sampledPeak": 10743.32,
+      "sampledPeakTime": "2026-12-03 09:55:00",
+      "drawdownPct": 1.582378631558956
+    },
+    {
+      "time": "2026-12-04 14:35:00",
+      "cash": 243.32,
+      "positions": [
+        {
+          "code": "002197",
+          "qty": 1000,
+          "price": 10.21,
+          "marketValue": 10210
+        }
+      ],
+      "equity": 10453.32,
+      "unitNav": 1.087368582012002,
+      "sampledPeak": 10743.32,
+      "sampledPeakTime": "2026-12-03 09:55:00",
+      "drawdownPct": 2.699351783247639
+    },
+    {
+      "time": "2026-12-04 14:40:00",
+      "cash": 243.32,
+      "positions": [
+        {
+          "code": "002197",
+          "qty": 1000,
+          "price": 10.2,
+          "marketValue": 10200
+        }
+      ],
+      "equity": 10443.32,
+      "unitNav": 1.0863283683937333,
+      "sampledPeak": 10743.32,
+      "sampledPeakTime": "2026-12-03 09:55:00",
+      "drawdownPct": 2.7924328792216957
+    },
+    {
+      "time": "2026-12-04 14:45:00",
+      "cash": 243.32,
+      "positions": [
+        {
+          "code": "002197",
+          "qty": 1000,
+          "price": 10.19,
+          "marketValue": 10190
+        }
+      ],
+      "equity": 10433.32,
+      "unitNav": 1.0852881547754647,
+      "sampledPeak": 10743.32,
+      "sampledPeakTime": "2026-12-03 09:55:00",
+      "drawdownPct": 2.8855139751957526
+    },
+    {
+      "time": "2026-12-04 14:50:00",
+      "cash": 243.32,
+      "positions": [
+        {
+          "code": "002197",
+          "qty": 1000,
+          "price": 10.13,
+          "marketValue": 10130
+        }
+      ],
+      "equity": 10373.32,
+      "unitNav": 1.079046873065853,
+      "sampledPeak": 10743.32,
+      "sampledPeakTime": "2026-12-03 09:55:00",
+      "drawdownPct": 3.444000551040083
+    },
+    {
+      "time": "2026-12-04 14:55:00",
+      "cash": 243.32,
+      "positions": [
+        {
+          "code": "002197",
+          "qty": 1000,
+          "price": 10.15,
+          "marketValue": 10150
+        }
+      ],
+      "equity": 10393.32,
+      "unitNav": 1.08112730030239,
+      "sampledPeak": 10743.32,
+      "sampledPeakTime": "2026-12-03 09:55:00",
+      "drawdownPct": 3.25783835909198
+    },
+    {
+      "time": "2026-12-04 15:00:00",
+      "cash": 243.32,
+      "positions": [
+        {
+          "code": "002197",
+          "qty": 1000,
+          "price": 10.12,
+          "marketValue": 10120
+        }
+      ],
+      "equity": 10363.32,
+      "unitNav": 1.0780066594475841,
+      "sampledPeak": 10743.32,
+      "sampledPeakTime": "2026-12-03 09:55:00",
+      "drawdownPct": 3.5370816470141397
+    }
+  ]
+}

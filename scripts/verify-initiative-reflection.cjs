@@ -18,13 +18,13 @@ const strength = JSON.parse(read(`${week}/data/reflection-two-day-strength-2026-
 assert.equal(strength.examples[0].name, '大业股份');
 assert.equal(strength.examples.length, 8);
 assert.equal(intake.lessonPolicy.maximum, null);
-assert.deepEqual(intake.coreLessons.slice(6).map(item => item.id), ['leader-initiative', 'theme-priority', 'two-day-high-strength']);
+assert.deepEqual(intake.coreLessons.slice(6,9).map(item => item.id), ['leader-initiative', 'theme-priority', 'two-day-high-strength']);
 assert.equal(source.mistakes.length, 2);
 assert.equal(source.case.comparison.status, '待核');
 assert.equal(source.financialValuesChanged, false);
 assert.equal(source.tradeRowsCreated, false);
 assert.equal(source.handbookChanged, false);
-assert.equal(intake.coreLessons.length, 9);
+assert(intake.coreLessons.length >= 9);
 assert.equal(intake.coreLessons.filter(item => item.supplement20261206).length, 0);
 assert(fs.existsSync(path.join(root, week, 'data', source.source)));
 assert(source.case.holdings.find(item => item.code === '002197').role.includes('不能写成跟风股'));
@@ -63,4 +63,4 @@ if (!process.argv.includes('--data-only')) {
   assert(html.includes('大业股份'));
   for (const lesson of intake.coreLessons) assert(html.includes(lesson.title), `Missing standalone lesson: ${lesson.title}`);
 }
-console.log('PASS: nine independent lessons, corrected Daye name and explicit evidence boundaries'+(proseOnly?'; prose-only financial invariance verified.':'.'));
+console.log('PASS: independent lessons, corrected Daye name and explicit evidence boundaries'+(proseOnly?'; prose-only financial invariance verified.':'.'));

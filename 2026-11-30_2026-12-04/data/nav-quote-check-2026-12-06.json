@@ -1,0 +1,11 @@
+{
+  "checkedOn": "2026-12-06",
+  "source": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sz002197&scale=5&ma=no&datalen=1023",
+  "method": "从原公开行情接口重新请求，提取三个五分钟收盘时点，与此前归档逐项核对；同源复核而非独立行情供应商交叉验证",
+  "result": "三个价格均一致",
+  "points": [
+    {"day":"2026-12-03 09:55:00","close":10.5},
+    {"day":"2026-12-03 10:40:00","close":9.91},
+    {"day":"2026-12-03 14:45:00","close":9.59}
+  ]
+}
