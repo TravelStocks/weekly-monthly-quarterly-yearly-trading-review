@@ -53,7 +53,7 @@ for(const code of s.charts.codes){
   }
 }
 const lessons=JSON.parse(read(folder+'/data/reflection-intake-2026-12-03.json'));
-assert.equal(lessons.coreLessons.length,6);assert.equal(lessons.executionKey.screens.length,3);
+assert.equal(lessons.coreLessons.length,9);assert.equal(lessons.lessonPolicy.maximum,null);assert.equal(lessons.executionKey.screens.length,3);
 const overview=JSON.parse(read('weekly-trading-review/overview-data.json'));
 assert.equal(overview.weeks.filter(w=>w.href===`../${folder}/`).length,1);
 assert.equal(overview.weeks.at(-1).pnl,s.partialAccount.pnl);assert.equal(overview.weeks.at(-1).provisional,true);
