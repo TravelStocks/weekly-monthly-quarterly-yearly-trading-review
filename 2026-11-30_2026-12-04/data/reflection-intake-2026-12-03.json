@@ -2,22 +2,29 @@
   "receivedAt": "2026-12-03",
   "week": {"start": "2026-11-30", "end": "2026-12-04", "basis": "按接收日期暂归本周；口述中的今天、第四天、第五天不据此补成实际成交日期"},
   "status": "reflection-draft-awaiting-trades-and-market-evidence",
-  "currentReport": {"page":"../index.html","status":"complete-trades-account-valued","note":"本周16笔交割已核齐，账户按本人确认的周五持仓与真实收盘价估值。12/6反思共九点；成交事实已核，信号先后、盘前预算与盘中净值高点等仍待核，账户结果见summary.json。"},
+  "currentReport": {"page":"../index.html","status":"complete-trades-account-valued","note":"本周16笔交割已核齐，账户收益不变。12/6补充后共十一点心得；无急于回本为本人明确自述，非龙头核心买点与仓位问题已获本人确认。五分钟估值采样已观察到超过5%的高点回撤，精确首次触线与真实峰值仍待核。"},
   "scope": "收录本周二次反思与12月6日阅读补充；用户已要求更新发布网站，不更新总交易手册、每日流程、账户收益、资金曲线或历史模式审计",
   "source": "reflection-source-2026-12-03.txt",
-  "lessonPolicy": {"confirmedAt": "2026-12-06", "maximum": null, "note": "用户明确允许超过六点；按独立主题列出，合并重复但不为数量遗漏要点。本周原六点加三条独立心得，共九点。"},
+  "lessonPolicy": {"confirmedAt": "2026-12-06", "maximum": null, "note": "用户明确允许超过六点；按独立主题列出。本周九点基础上独立补充核心买点与仓位、四屏至六屏配置，共十一点。"},
+  "executionSupplement": {"source":"reflection-execution-2026-12-06.json","valuationSource":"nav-five-minute-review-2026-12-06.json","standaloneLessonIds":["core-timing-size","four-six-screens"]},
   "themePrioritySupplement": {"source": "reflection-theme-priority-2026-12-06.json", "title": "舍小就大：先选主线级别，再争龙头先手", "standaloneLessonId": "theme-priority", "note": "独立第8点；中嘉跟风、证通核心为本人最新明确自评，量子科技按本段后述归轮动题材。"},
   "supplements": [{"date": "2026-12-06", "source": "reflection-supplement-2026-12-06.json", "title": "弃子争先：龙头先手与等反弹的执行代价", "standaloneLessonId": "leader-initiative"}, {"date": "2026-12-06", "source": "reflection-two-day-strength-2026-12-06.json", "title": "连续两天高强度题材", "standaloneLessonId": "two-day-high-strength"}],
   "attribution": "本人对本周交易及学习材料的转述；已追加12张学习截图，讲解图可见来去由心水印。口述游新与画面作者是否同一人、原始完整视频仍待核；截图不作为独立行情验证",
   "learningModule": {"title": "主线的题材节奏", "images": "theme-rhythm-images-2026-12-03.json", "preview": "../theme-rhythm.html", "originalImageCount": 12},
   "executionKey": {
-    "title": "三屏联动，龙头优先；龙头不给合格机会，再研究核心前排低吸",
-    "source": "three-screen-source-2026-12-03.txt",
-    "attribution": "2026-12-03本人追加的执行要领；观察项与条件边界为整理说明，不冒充本人逐字原话",
+    "title": "四屏起步、六屏完善；龙头优先，核心买点与仓位单独审核",
+    "source": "reflection-execution-source-2026-12-06.txt",
+    "attribution": "2026-12-06本人将三屏补充为最少四屏、理想六屏；观察项与边界为整理说明",
+    "minimumScreens": 4,
+    "idealScreens": 6,
+    "historicalSource": "three-screen-source-2026-12-03.txt",
     "screens": [
       {"screen": 1, "watch": "龙头", "checks": "是否一字封住、开板放量、承接有效、出现计划内弱转强买点"},
-      {"screen": 2, "watch": "题材梯队", "checks": "前排是否跟随、梯队是否完整、资金回流还是负反馈扩散，用于确认题材状态"},
-      {"screen": 3, "watch": "准备操作的核心前排", "checks": "辨识度、主动性、回踩承接及与龙头和题材的同步关系"}
+      {"screen": 2, "watch": "准备操作的核心前排", "checks": "辨识度、主动性、分歧释放、回踩承接及与龙头的相对表现"},
+      {"screen": 3, "watch": "题材梯队", "checks": "前排是否跟随、梯队是否完整、资金回流还是负反馈扩散"},
+      {"screen": 4, "watch": "短线核心标的、情绪与对流盘", "checks": "看其他短线核心与相对资金流向，国产算力与海外链为本人举例，不视为必然反向"},
+      {"screen": 5, "watch": "涨停、首板与一字补充", "checks": "扩展屏：观察题材是否有首板或一字补出，以及整体共振，可在四屏中切换查看"},
+      {"screen": 6, "watch": "大盘量能与防守方向", "checks": "扩展屏：观察大盘、国家队相关线索及防守方向，不从价格直接断言资金身份"}
     ],
     "userRule": "操作发生在核心前排和龙头，龙头给机会一定不做核心，龙头不给机会低吸核心前排！",
     "decision": "龙头出现符合既定模式、买点与风控的机会时，新增买入优先龙头，不转做非龙头核心；龙头不给可执行机会时，仅在题材状态支持、主动核心承接有效的情况下研究低吸，否则不做。",
@@ -73,14 +80,14 @@
       "core": "区分看懂回流节点、实际买点合格、仓位合适和退出执行四件事，不能用其中一项替代其余三项。",
       "userEvidence": "本人自评弱转强、分歧接回流的参与日做得尚可，但仓位没打好；非龙头核心低开后跟随龙头拉升时的减仓没有处理好。",
       "nextAction": "专项复盘并排呈现指数与情绪、题材强度及梯队、龙头与前排分时/5分钟K线、本人逐笔与仓位，再逐时点判断当时可见信号。",
-      "verification": "仓位没打好暂不解释为仓位不足，也不解释为过重；待本人补充投入、加仓时点和理由。研究结论待证据补齐，不先宣布本周整体操作正确。"
+      "verification": "12/6本人已明确非龙头核心仓位过重，且早盘分歧加仓时机不好；没有急着回本为本人自述。逐笔盘前预算和可见信号仍待核，不据此宣布整体操作合规。"
     },
     {
       "id": "leader-initiative",
       "title": "七、弃子争先：争取已确认龙头的合格先手，不为等反弹延误",
       "core": "先手是定龙后相对低位、风险可控的主动权，不是猜龙头或见开板就买。龙头给合格机会时优先龙头，不为等非龙头反弹错失买点；错过后不在高位重仓追补。",
       "userEvidence": "本人自评两个错误：常山北明首次给机会时未切入；等待原持仓反弹延误买点。最新明确中嘉博创为跟风、证通电子为非龙头核心，不混为一类。",
-      "nextAction": "三屏分别盯龙头、题材梯队、拟操作核心；旧持仓退出与龙头买入分别审核，核可卖数量、承接、模式及预算。有先手后按计划持有并保护，不因正常波动随意丢掉，也不拿利润垫覆盖失效条件。",
+      "nextAction": "现行最少四屏分别盯龙头、拟操作核心、题材梯队和短线情绪；旧持仓退出与龙头买入分别审核，核可卖数量、承接、模式及预算。有先手后按计划持有并保护，不拿利润垫覆盖失效条件。",
       "verification": "全仓转常山北明仅是本人事后设想，不新增满仓授权。8点对4点的日期与成本待核，不用事后涨幅证明买点；实际可成交机会与延误代价待同轴行情和完整交割。",
       "source": "reflection-supplement-2026-12-06.json",
       "detailAnchor": "initiative-review"
@@ -104,6 +111,26 @@
       "verification": "强两天不等于第三天必涨、必买或可重仓；无合格买点可以不做。近两个月不算难做保留为本人阶段体感，分别核看懂多少、抓住多少、承担多少回撤，不因结果盈利宣布操作全部正确。",
       "source": "reflection-two-day-strength-2026-12-06.json",
       "detailAnchor": "two-day-strength-review"
+    },
+    {
+      "id": "core-timing-size",
+      "title": "十、主线判断不替代买点与仓位：非龙头核心不在早盘分歧中重仓",
+      "core": "本人认为华为算力主线值得参与，但明确自评证通电子的早盘分歧买点不好、非龙头核心仓位过重；看对题材、选对地位、买对时点与用对仓位分开审核。",
+      "userEvidence": "本人明确表示没有急着回本；早盘优先研究龙头合格机会，核心倾向等午尾盘分歧释放后研究，核心仓位应轻于本次，不应全仓。",
+      "nextAction": "分别写龙头与核心的买前信号、承接、失效条件和仓位预算；午尾盘不是自动买点，龙头买不到不自动转买核心，仍服从既有模式与更严风控。",
+      "verification": "周五肯定上涨、换龙头会少亏多赚及龙头下跌核心必跌均作为本人预期或反事实假说，不写成保证。本人未触5%判断与五分钟估值已观察到触线的核算结果分列。",
+      "source": "reflection-execution-2026-12-06.json",
+      "detailAnchor": "execution-review"
+    },
+    {
+      "id": "four-six-screens",
+      "title": "十一、四屏起步、六屏完善：同时观察龙头、核心、梯队与情绪",
+      "core": "必备四类视图为龙头、拟操作核心前排、题材梯队、整个短线核心标的与情绪及对流盘；再扩展涨停结构和大盘量能、防守方向两类视图。",
+      "userEvidence": "本人将原三屏明确补充为至少四屏、最好六屏，并举例两部手机、一台iPad、一台笔记本；第五、第六类信息可切换查看。",
+      "nextAction": "四类核心视图固定分工，同时保留涨停首板与市场量能两个扩展观察入口；不把屏幕数、单个一字或单一情绪信号当作开仓许可。",
+      "verification": "国产算力与海外链的对流关系是本人案例，不推定必然反向；国家队行为须有可核证据，不从价格自行归因，也不要求购置设备。",
+      "source": "reflection-execution-2026-12-06.json",
+      "detailAnchor": "screen-setup-review"
     }
   ],
   "decisionMatrix": [

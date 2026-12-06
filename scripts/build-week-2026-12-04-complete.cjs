@@ -2,6 +2,8 @@ const fs=require('node:fs'),path=require('node:path'),assert=require('node:asser
 const dir=path.resolve(__dirname,'../2026-11-30_2026-12-04/data');
 const read=f=>JSON.parse(fs.readFileSync(path.join(dir,f),'utf8'));
 const input=read('input.json'),audit=read('statement-reconciliation-2026-12-06.json'),friday=read('friday-2026-12-04.json');
+require('./build-week-dec04-nav-samples.cjs');
+const navReview=read('nav-five-minute-review-2026-12-06.json'),executionReview=read('reflection-execution-2026-12-06.json');
 const cents=n=>Math.round(n*100),sum=(rows,key)=>rows.reduce((n,t)=>n+cents(t[key]),0)/100;
 assert(input.coverage.statementComplete&&friday.noTradesConfirmed&&friday.noExternalFlowsConfirmed);
 const trades=input.trades,closed=[],active={};
@@ -77,5 +79,14 @@ const summary={date:'2026-12-04',status:'complete-trades-account-valued',reason:
 assert.equal(closed.length,4);assert.equal(summary.closedPnl,1058.63);assert.equal(summary.thisWeekClosedContribution,588.91);
 assert.equal(account.pnl,749.91);assert.equal(account.endingEquity,10363.32);assert.equal(fees,85.39);
 assert.equal(days.reduce((n,d)=>n+cents(d.pnl),0),74991);
+summary.risk={...summary.risk,status:'threshold-observed-five-minute-valuations',valuationSource:'nav-five-minute-review-2026-12-06.json',
+ firstObservedAtOrAbove5:navReview.firstObservedAtOrAbove5.time,firstObservedDrawdownPct:navReview.firstObservedAtOrAbove5.drawdownPct,
+ maximumObservedDrawdownPct:navReview.maximumObservedDrawdown.drawdownPct,
+ userClaim:executionReview.riskReview.userClaim,note:executionReview.riskReview.finding+' '+navReview.boundary,
+ timingBoundary:navReview.tradeTiming,
+ concentration:'本人已明确非龙头核心早盘分歧买点不好、仓位过重；无急于回本为本人明确自述，不等于每笔预算或风控均合格。'};
+summary.behaviorReview={source:'reflection-execution-2026-12-06.json',chasingRecovery:executionReview.selfAssessment.chasingRecovery,
+ timing:executionReview.selfAssessment.timing,size:executionReview.selfAssessment.size};
+summary.reconciliation.pending=summary.reconciliation.pending.map(x=>x.includes('当周完整盘中单位净值')?'五分钟估值采样已观察到至少5%回撤；真实峰值、最大回撤与实际首次触线时刻仍待核':x);
 fs.writeFileSync(path.join(dir,'summary.json'),JSON.stringify(summary,null,2)+'\n');
 console.log(JSON.stringify({trades:trades.length,closedPnl:summary.closedPnl,contribution:summary.thisWeekClosedContribution,account,fees},null,2));

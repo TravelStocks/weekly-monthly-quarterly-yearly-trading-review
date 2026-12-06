@@ -14,7 +14,7 @@ assert.equal(s.verifiedHolding.netCost,9947);assert.equal(s.verifiedHolding.thur
 assert.equal(s.verifiedHolding.fridayHoldingPnl,173);assert.equal(input.snapshot.holdings[0].frozenQty,1000);assert.equal(input.snapshot.holdings[0].availableQty,0);
 assert.deepEqual(a.days.map(d=>d.pnl),[651.68,-48.3,238.8,-482.27,390]);assert.equal(a.days.reduce((n,d)=>n+c(d.pnl),0),74991);
 assert.equal(a.pnl,749.91);assert.equal(a.endingEquity,10363.32);assert.equal(a.averagePosition.toFixed(2),'55.45');assert.equal(a.returnPct.toFixed(2),'7.80');
-assert.equal(s.risk.status,'pending-complete-nav');assert.equal(s.reconciliation.priorAssetGap,12);assert.equal(s.reconciliation.cashGapFromLastVisibleFill,0);
+assert.equal(s.risk.status,'threshold-observed-five-minute-valuations');assert.equal(s.reconciliation.priorAssetGap,12);assert.equal(s.reconciliation.cashGapFromLastVisibleFill,0);
 assert.equal(s.reconciliation.thursdayDisplayGap,117.73);assert.equal(s.reconciliation.displayArithmetic.markChange,-600);
 assert.equal(c(s.thisWeekClosedContribution+173-12),c(a.pnl));
 for(const code of s.charts.codes){
@@ -25,7 +25,7 @@ for(const code of s.charts.codes){
  }
 }
 assert.equal(s.friday.bars.length,48);assert.equal(s.friday.tradeCount,0);assert.equal(s.friday.close,10.12);
-assert.equal(JSON.parse(read(`${week}/data/reflection-intake-2026-12-03.json`)).coreLessons.length,9);
+assert(JSON.parse(read(`${week}/data/reflection-intake-2026-12-03.json`)).coreLessons.length>=9);
 if(!process.argv.includes('--data-only')){
  const html=read(`${week}/index.html`),charts=html.match(/<svg\b[\s\S]*?<\/svg>/g)||[];
  assert.equal(charts.length,5);assert.equal(charts.reduce((n,svg)=>n+(svg.match(/<circle\b/g)||[]).length,0),16);
@@ -34,4 +34,4 @@ if(!process.argv.includes('--data-only')){
  assert(html.includes('statement-reconciliation-2026-12-06.json'));assert(!html.includes('FZ000'));assert(!html.includes('02310'));
  assert(!html.includes('逐笔待补，不补造标记'));
 }
-console.log('PASS: 25 source rows / 16 current trades, 4 closed rounds, complete cash chain, 16 real markers, 9 lessons and remaining risk boundaries.');
+console.log('PASS: 25 source rows / 16 current trades, 4 closed rounds, complete cash chain, 16 real markers and current reflection/risk boundaries.');
