@@ -4,7 +4,7 @@ const s=JSON.parse(fs.readFileSync(path.join(root,folder,'data/summary.json'),'u
 assert(s.publication.statementComplete);
 const money=n=>n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
 const tiles=`<div class="mini-grid"><span>全周账户收益<b class="is-profit">+${money(a.pnl)}</b></span><span>全周收益率<b class="is-profit">+${a.returnPct.toFixed(2)}%</b></span><span>周五估值资产<b>${money(a.endingEquity)}</b></span><span>完整交割<b>${s.tradeCount} 笔</b></span><span>周五仓位<b>${a.endingPosition.toFixed(2)}%</b></span><span>五日收盘平均仓位<b>${a.averagePosition.toFixed(2)}%</b></span></div>`;
-const note='本周16笔交割已核齐，周五不变仓、无额外资金变动由本人确认。四轮已平仓整轮净收益1,058.63元，本周闭环贡献588.91元；证通期末浮盈173.00元，保留上周12.00元市值差。费用85.39元；十四点心得收录主线一二周期、分歧换手与退潮信号案例，“补涨300”已确认更正为补涨三板龙；保留龙头与核心区别、强回流双重验证、买点仓位自评与四屏至六屏配置。五分钟估值已观察到超过5%的高点回撤，真实峰值和首次触线时刻仍待核，冻结性质及券商日盈亏算法等继续保留。平均仓位为五日收盘仓位算术平均，非盘中时间加权。';
+const note='本周16笔交割已核齐，周五不变仓、无额外资金变动由本人确认。四轮已平仓整轮净收益1,058.63元，本周闭环贡献588.91元；证通期末浮盈173.00元，保留上周12.00元市值差。费用85.39元；十七点心得新增反包边界、克来跨周六笔成交典型案例与大盘题材个股联动预案，保留补涨三板龙称谓确认与四屏至六屏配置。克来11月23至30日年月已确认，全筑近期窗口及文投多组候选已查。五分钟估值已观察到超过5%的高点回撤，真实峰值和首次触线时刻仍待核，冻结性质及券商日盈亏算法等继续保留。平均仓位为五日收盘仓位算术平均，非盘中时间加权。';
 const file=path.join(root,'weekly-trading-review/index.html');let hub=fs.readFileSync(file,'utf8');
 const card=`<a class="week-card latest-link" data-week="${folder}" href="../${folder}/"><div class="week-head"><h3>11.30–12.04</h3><span class="chip">16笔交割核齐 · 保留待核项</span></div>${tiles}<p>${note}</p></a>`;
 const cardPattern=new RegExp(`<a class="week-card[^\"]*" data-week="${folder}"[\\s\\S]*?</a>`,'g');
@@ -15,5 +15,5 @@ hub=hub.replace(/最新一期2026\.[^<]+/,'最新一期2026.11.30–12.04：16�
 hub=hub.replaceAll('查看本周阶段复盘','查看本周完整交割复盘');fs.writeFileSync(file,hub);
 const homeFile=path.join(root,'index.html');let home=fs.readFileSync(homeFile,'utf8');
 assert(home.includes('id="dec03-latest"'));
-home=home.replace(/<p id="dec03-latest">[\s\S]*?<\/p>/,`<p id="dec03-latest"><a href="./${folder}/">11.30–12.04完整交割复盘：16笔核齐，全周+749.91元（+7.80%），周五估值资产10,363.32元；十四点心得收录主线周期、分歧换手与退潮信号，补涨三板龙称谓已确认，保留四屏至六屏配置与盘中回撤采样核验</a></p>`);
+home=home.replace(/<p id="dec03-latest">[\s\S]*?<\/p>/,`<p id="dec03-latest"><a href="./${folder}/">11.30–12.04完整交割复盘：16笔核齐，全周+749.91元（+7.80%），周五估值资产10,363.32元；十七点心得新增反包边界、克来跨周典型案例与三者联动预案，保留补涨三板龙确认、四屏至六屏配置与盘中回撤采样核验</a></p>`);
 fs.writeFileSync(homeFile,home);console.log('Linked complete weekly statement; prior reports unchanged.');

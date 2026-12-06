@@ -1,0 +1,195 @@
+{
+  "title": "克来机电：跨周建仓、加仓与退出核对",
+  "confirmedDateRange": "2026-11-23至2026-11-30（本人确认）",
+  "chartRange": "2026-11-23至2026-12-01",
+  "sourceFiles": [
+    {
+      "file": "2026-11-23_2026-11-27/data/603960-5m.json",
+      "sha256": "3c6442bec2d1b7dd165da83c77de3fc5a5b6ae0fcbec0ad0e0c0bb1be3bdf24f"
+    },
+    {
+      "file": "2026-11-30_2026-12-04/data/603960-5m.json",
+      "sha256": "6937f958bcfaca560eb943d9a7430e7703c22e924cb0478fccbdd6adbef97a1f"
+    },
+    {
+      "file": "2026-11-30_2026-12-04/data/input.json",
+      "sha256": "0f1d45018ac94ecfb177115271b4695038fc7d04e50fd7a419934117a5934e77"
+    }
+  ],
+  "barCount": 336,
+  "daily": [
+    {
+      "date": "2026-11-23",
+      "open": 15.37,
+      "high": 15.37,
+      "low": 15.37,
+      "close": 15.37,
+      "volume": 2416300,
+      "returnPct": null
+    },
+    {
+      "date": "2026-11-24",
+      "open": 16.91,
+      "high": 16.91,
+      "low": 16.91,
+      "close": 16.91,
+      "volume": 1544900,
+      "returnPct": 10.01951854261549
+    },
+    {
+      "date": "2026-11-25",
+      "open": 18.6,
+      "high": 18.6,
+      "low": 18.6,
+      "close": 18.6,
+      "volume": 3825153,
+      "returnPct": 9.99408633944412
+    },
+    {
+      "date": "2026-11-26",
+      "open": 20.2,
+      "high": 20.46,
+      "low": 19.24,
+      "close": 20.46,
+      "volume": 64918452,
+      "returnPct": 9.999999999999986
+    },
+    {
+      "date": "2026-11-27",
+      "open": 21.11,
+      "high": 22.51,
+      "low": 20.26,
+      "close": 22.51,
+      "volume": 62350349,
+      "returnPct": 10.019550342131001
+    },
+    {
+      "date": "2026-11-30",
+      "open": 22.51,
+      "high": 24.58,
+      "low": 22,
+      "close": 23.63,
+      "volume": 73962434,
+      "returnPct": 4.975566414926691
+    },
+    {
+      "date": "2026-12-01",
+      "open": 21.27,
+      "high": 21.95,
+      "low": 21.27,
+      "close": 21.27,
+      "volume": 11548424,
+      "returnPct": -9.987304274227672
+    }
+  ],
+  "fills": [
+    {
+      "number": 1,
+      "date": "2026-11-26",
+      "time": "09:38:57",
+      "side": "买入",
+      "qty": 100,
+      "price": 20.46,
+      "amount": 2046,
+      "net": -2051.02,
+      "sharesAfter": 100,
+      "cumulativeNet": -2051.02
+    },
+    {
+      "number": 2,
+      "date": "2026-11-27",
+      "time": "09:30:21",
+      "side": "买入",
+      "qty": 100,
+      "price": 21.71,
+      "amount": 2171,
+      "net": -2176.02,
+      "sharesAfter": 200,
+      "cumulativeNet": -4227.04
+    },
+    {
+      "number": 3,
+      "date": "2026-11-27",
+      "time": "09:36:30",
+      "side": "买入",
+      "qty": 100,
+      "price": 21.07,
+      "amount": 2107,
+      "net": -2112.02,
+      "sharesAfter": 300,
+      "cumulativeNet": -6339.06
+    },
+    {
+      "number": 4,
+      "date": "2026-11-27",
+      "time": "13:02:48",
+      "side": "买入",
+      "qty": 100,
+      "price": 22.02,
+      "amount": 2202,
+      "net": -2207.02,
+      "sharesAfter": 400,
+      "cumulativeNet": -8546.08
+    },
+    {
+      "number": 5,
+      "date": "2026-11-30",
+      "time": "11:24:11",
+      "side": "卖出",
+      "qty": 300,
+      "price": 24.12,
+      "amount": 7236,
+      "net": 7227.31,
+      "sharesAfter": 100,
+      "cumulativeNet": -1318.77
+    },
+    {
+      "number": 6,
+      "date": "2026-11-30",
+      "time": "11:29:55",
+      "side": "卖出",
+      "qty": 100,
+      "price": 24.1,
+      "amount": 2410,
+      "net": 2403.77,
+      "sharesAfter": 0,
+      "cumulativeNet": 1085
+    }
+  ],
+  "buyCost": 8546.08,
+  "sellProceeds": 9631.08,
+  "pnl": 1085,
+  "sellWeightedPrice": 24.115,
+  "sellVsPreviousClosePct": 7.130164371390468,
+  "highAfterSale": {
+    "date": "2026-11-30",
+    "price": 24.58,
+    "barEndTime": "2026-11-30 14:45:00"
+  },
+  "nextDayReturnPct": -9.987304274227672,
+  "checks": [
+    {
+      "claim": "建仓、加仓、清仓出局",
+      "result": "交割为1笔初始建仓、3笔加仓、2笔卖出；清仓与出局是最终状态，不另虚构第4种成交。"
+    },
+    {
+      "claim": "回流半路再进去",
+      "result": "11/27有09:30:21、09:36:30两笔早盘买入及13:02:48午后买入，不能把三笔都称为午后回流确认单。"
+    },
+    {
+      "claim": "七个点左右兑现",
+      "result": "两笔卖出相对11/27收盘22.51约+7.15%和+7.06%，与该回忆一致。"
+    },
+    {
+      "claim": "经典逃顶",
+      "result": "在12/1下跌之前退出成立；11/30日内最高24.58出现在14:45五分钟K线，晚于卖出，不是当日最高点卖出。"
+    },
+    {
+      "claim": "良性断板次日最多负一负二",
+      "result": "不是风险上限。即使将11/30称为良性断板，12/1实际收盘较前收仍约-9.99%。"
+    }
+  ],
+  "quoteCheckSource": "kelai-quote-check-2026-12-06.json",
+  "quoteCheckType": "同一公开行情来源重新请求，不是第二独立数据源",
+  "boundary": "五分钟K线为区间汇总，不能证明精确首次触板或成交前完整信号；题材阶段、监管异动与大盘共振另待证据，不凭盈利认定全面合规。"
+}
