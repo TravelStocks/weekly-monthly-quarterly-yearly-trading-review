@@ -6,6 +6,7 @@
   "scope": "收录本周二次反思与12月6日阅读补充；用户已要求更新发布网站，不更新总交易手册、每日流程、账户收益、资金曲线或历史模式审计",
   "source": "reflection-source-2026-12-03.txt",
   "lessonPolicy": {"confirmedAt": "2026-12-06", "maximum": null, "note": "用户明确允许超过六点；按独立主题列出，共十七点；不为数量限制遗漏要点。"},
+  "coreDipSupplement":{"source":"reflection-core-dip-2026-12-06.json","lessonId":"differentiation-core-dip","detailAnchor":"core-dip-review","status":"本人已确认模式归属与买点边界，历史执行仍逐笔待核"},
   "kelaiSupplement":{"source":"reflection-kelai-2026-12-06.json","standaloneLessonIds":["reversal-boundary","kelai-execution-case","next-day-three-axis-plan"]},
   "cycleSupplement": {"source":"reflection-cycle-2026-12-06.json","standaloneLessonId":"mainline-cycle-turnover"},
   "divergenceSupplement": {"source":"reflection-divergence-2026-12-06.json","standaloneLessonId":"leader-reseal-core-exit"},
@@ -31,7 +32,7 @@
       {"screen": 6, "watch": "大盘量能与防守方向", "checks": "扩展屏：观察大盘、国家队相关线索及防守方向，不从价格直接断言资金身份"}
     ],
     "userRule": "操作发生在核心前排和龙头，龙头给机会一定不做核心，龙头不给机会低吸核心前排！",
-    "decision": "龙头出现符合既定模式、买点与风控的机会时，新增买入优先龙头，不转做非龙头核心；龙头不给可执行机会时，仅在题材状态支持、主动核心承接有效的情况下研究低吸，否则不做。",
+    "decision": "龙头出现符合既定模式、买点与风控的机会时，新增买入优先审核龙头。大级别题材持续且非龙头核心身份成立时，核心可按主线二之三：核心低吸独立审核；只低吸，不追高、不套龙头板上确认。存在龙头不等于禁止做核心，核心也不是错过龙头后的自动替代单。",
     "boundary": "龙头开板不等于自动获得买入许可；龙头转弱、封不住也不等于可以改买核心。此处不做核心指新增买入选择，不自动要求无条件清仓既有核心，更不是盘中强制换票、增加仓位或放宽风控。"
   },
   "headline": "锚定龙头节奏，分清分化低吸、回流参与与分歧减仓",
@@ -48,11 +49,13 @@
     },
     {
       "id": "differentiation-core-dip",
-      "title": "二、分化日研究主动前排的承接低吸，低价不是参与资格",
-      "core": "龙头仍强、少数前排继续一致、其他前排开始松动时，关注有辨识度和主动性的核心承接，不把所有下跌票都当作机会。",
+      "title": "二、主线二之三：核心低吸，只做大级别题材的确认核心",
+      "core": "大级别题材持续且非龙头核心身份成立时，独立审核回踩企稳与承接低吸；核心不追高、不用龙头的板上确认买法。龙头回封确认与核心低吸是两类买点，不能混用。",
       "userEvidence": "本人描述连续高强度后，仍有2至4个核心保持一字或快速上板，而其他前排开始断板，认为这属于分化观察窗口。",
-      "nextAction": "候选逐票写明核心地位、主动性、有效承接、预计回流空间和失效条件；买不到不降级到被动跟风，也不为成交而追价。本人说大概率吸不到指成交机会可能不给，并非已经统计出低胜率。",
-      "verification": "该低吸属于已有主升龙、二波或抱团模式中的哪一类，还是新研究分支，尚待明确；前排排名靠前不等于已经符合模式。"
+      "nextAction": "分别写龙头合格回封确认与核心回踩承接低吸预案。龙头给合格可执行机会时新增买入优先审核龙头；核心可在大级别题材下独立审核，不以买不到龙头为必要前提。中等天时右侧指承接确认，不等于打板；不为成交追价，不抄无承接底。",
+      "verification": "模式归属已由本人确认为主线二之三：核心低吸，不再待核；未新增仓位、比例或低吸阈值，现行风控不变。历史各笔买前信号、预算与失效条件仍待核，不倒推本周证通交易已经合规。",
+      "source": "reflection-core-dip-2026-12-06.json",
+      "detailAnchor": "core-dip-review"
     },
     {
       "id": "repair-confirmation",
@@ -223,7 +226,7 @@
     {"id": "date-and-name", "status": "pending", "task": "核华为与机器人各自起止日期、消息时点、核心名单及口述异名；大业类比单列，不强配日期"},
     {"id": "market-timeline", "status": "pending", "task": "并排复核指数/情绪、题材强度与梯队、龙头及前排量价，按盘中时间记录分化、分歧与回流，避免仅按收盘命名"},
     {"id": "execution-check", "status": "partial", "task": "本周16笔逐笔、每日收盘权益与仓位已核；继续将每次买入、加仓、减仓对齐买前已出现的信号与盘前预算，未提供的动机不推造"},
-    {"id": "risk-and-mode", "status": "pending", "task": "澄清非龙头主动核心参与属于哪一个现有模式、与被动跟风及切换的边界；补大仓位条件与失效预算，不能自行放宽纪律"},
+    {"id": "risk-and-mode", "status": "partial", "task": "已确认主线二之三：核心低吸，限定大级别题材确认核心、只低吸不追高不套龙头板上确认；仍待逐笔核买前信号、预算和失效条件，不新增仓位或豁免切换与风险门禁"},
     {"id": "counterexamples", "status": "pending", "task": "找龙头一字但板块不回流、龙头回封但核心冲高回落、回流未持续、尾盘接回失败的反例，与成功样本一起看"}
   ],
   "initialCapturePublishingGate": {
