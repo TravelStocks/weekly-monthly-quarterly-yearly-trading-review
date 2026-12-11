@@ -1,0 +1,18 @@
+{
+  "week": "2026-12-07_2026-12-11",
+  "status": "partial",
+  "coverage": "截图可见12月7日至10日，12月11日待补；完整性待最终交割确认",
+  "count": 9,
+  "buyCount": 6,
+  "sellCount": 3,
+  "buyAmount": 13970,
+  "sellAmount": 13811,
+  "turnover": 27781,
+  "cashFlow": -211.97,
+  "displayedFees": 51.9,
+  "cashImpliedFees": 52.97,
+  "accountProfit": null,
+  "accountReturn": null,
+  "endEquity": null,
+  "endHoldings": null
+}
