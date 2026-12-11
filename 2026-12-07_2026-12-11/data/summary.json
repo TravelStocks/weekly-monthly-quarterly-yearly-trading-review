@@ -1,7 +1,7 @@
 {
   "week": "2026-12-07_2026-12-11",
-  "status": "partial",
-  "coverage": "截图可见12月7日至10日，12月11日待补；完整性待最终交割确认",
+  "status": "partial-with-friday-snapshot",
+  "coverage": "12/7至12/10可见9笔逐笔交割；12/11补入2个标的卖出汇总及期末账户快照，周五逐笔与全周完整性待确认",
   "count": 9,
   "buyCount": 6,
   "sellCount": 3,
@@ -11,8 +11,114 @@
   "cashFlow": -211.97,
   "displayedFees": 51.9,
   "cashImpliedFees": 52.97,
-  "accountProfit": null,
-  "accountReturn": null,
-  "endEquity": null,
-  "endHoldings": null
+  "accountProfit": 513.59,
+  "accountReturn": 4.955844266123212,
+  "endEquity": 10876.91,
+  "endHoldings": [],
+  "turnoverCoverage": "12/7至12/10，不含周五未知成交额",
+  "countBasis": "已转录逐笔9笔，另有周五2个标的汇总；全周笔数未知",
+  "endPositionPct": 0,
+  "openingEquity": 10363.32,
+  "openingEquitySource": "../2026-11-30_2026-12-04/data/summary.json",
+  "equityChange": 513.59,
+  "externalCashFlow": 0,
+  "weeklyReturnBasis": "本人确认本周无额外资金变动；期初沿用12/4已归档权益10,363.32元，期末按12/11账户截图10,876.91元核算。逐笔差额仍独立待核。",
+  "fridaySnapshot": {
+    "date": "2026-12-11",
+    "dateBasis": "用户明确说明为周五；截图本身无日期",
+    "source": "用户账户与持仓截图人工转录，原图不公开",
+    "cash": 10876.91,
+    "availableCash": 10876.91,
+    "withdrawableCash": 10876.91,
+    "frozenCash": 0,
+    "marketValue": 0,
+    "totalAssets": 10876.91,
+    "positionPct": 0,
+    "displayedHoldingPnl": 336.57,
+    "displayedDayPnl": 39,
+    "displayedDayReturnPct": 0.36,
+    "rows": [
+      {
+        "code": "000158",
+        "name": "常山北明",
+        "qty": 0,
+        "todayBuyQty": 0,
+        "todaySellQty": 300,
+        "displayedPnl": 394.11,
+        "displayedDayPnl": 156,
+        "displayedDayReturnPct": 2.05,
+        "displayedMarketPrice": 23.82,
+        "sellPrice": null,
+        "sellTime": null,
+        "sellFees": null,
+        "fillCount": null
+      },
+      {
+        "code": "002261",
+        "name": "拓维信息",
+        "qty": 0,
+        "todayBuyQty": 0,
+        "todaySellQty": 100,
+        "displayedPnl": -57.54,
+        "displayedDayPnl": -117,
+        "displayedDayReturnPct": -3.66,
+        "displayedMarketPrice": 28.81,
+        "sellPrice": null,
+        "sellTime": null,
+        "sellFees": null,
+        "fillCount": null
+      }
+    ],
+    "note": "两行是按标的当日卖出汇总，不等于两笔成交。市价不是成交价；已清仓时软件保留的盈亏字段不是期末浮盈亏或全周收益。"
+  },
+  "contributionCheck": {
+    "status": "mixed-source-provisional",
+    "zhengtongWholeRound": 362.84,
+    "zhengtongThisWeek": 189.84,
+    "kl": -20.88,
+    "sichuan": 7.07,
+    "changshanDisplayed": 394.11,
+    "tuoweiDisplayed": -57.54,
+    "sum": 513.6,
+    "differenceToEquityChange": 0.01,
+    "note": "证通扣除上周期末已存在浮盈173元；常山、拓维按券商显示盈亏，费用未逐笔核实。"
+  },
+  "reconciliation": {
+    "displayedFeesVsCashFlow": 1.07,
+    "priorCashToThursdayBalance": 0.99,
+    "contributionToEquityChange": 0.01,
+    "note": "三项口径不同，不互相抵销、不擅自归为费用。"
+  },
+  "externalCashFlowConfirmedByUser": true,
+  "externalCashFlowConfirmation": "2026-12-11 用户确认：没有额外资金变动",
+  "account": {
+    "status": "ending-snapshot-confirmed",
+    "opening": {
+      "date": "2026-12-04",
+      "equity": 10363.32
+    },
+    "pnl": 513.59,
+    "returnPct": 4.955844266123212,
+    "weeklyReturnPct": 4.955844266123212,
+    "endingEquity": 10876.91,
+    "endingPosition": 0,
+    "averagePosition": null,
+    "coveredThrough": "2026-12-11",
+    "equityStatus": "周五账户截图，资金变动本人确认",
+    "rankDailyExtremes": false,
+    "days": [
+      {
+        "date": "2026-12-11",
+        "cash": 10876.91,
+        "marketValue": 0,
+        "equity": 10876.91,
+        "position": 0,
+        "displayedDayPnl": 39,
+        "displayedDayReturnPct": 0.36,
+        "positions": [],
+        "finalized": true
+      }
+    ],
+    "basis": "本人确认本周无额外资金变动；期初沿用12/4已归档权益10,363.32元，期末按12/11账户截图10,876.91元核算。逐笔差额仍独立待核。"
+  }
 }

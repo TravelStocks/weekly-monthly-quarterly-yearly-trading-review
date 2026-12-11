@@ -52,7 +52,7 @@ for(const folder of recentFolders){
   }
   const legacy=a.weekPnl!=null,conditional=a.status==='conditional-estimate';
   const pnl=legacy?a.weekPnl:a.pnl,rate=legacy?a.weekRate:partialWeek?a.returnPct:(a.weeklyReturnPct??a.dailyRateSum);
-  assert([pnl,rate,a.endingEquity].every(Number.isFinite)&& (Number.isFinite(a.averagePosition)||(partialWeek&&a.averagePosition===null)),`Unsupported account summary: ${folder}`);
+  assert([pnl,rate,a.endingEquity].every(Number.isFinite)&& (Number.isFinite(a.averagePosition)||((partialWeek||a.status==='ending-snapshot-confirmed')&&a.averagePosition===null)),`Unsupported account summary: ${folder}`);
   const days=a.days;assert(days?.length,`Missing daily account: ${folder}`);
   const comparableDays=a.rankDailyExtremes===false?[]:days.filter(d=>d.finalized!==false&&Number.isFinite(d.pnl));
   const best=comparableDays.reduce((x,y)=>!x||y.pnl>x.pnl?y:x,null),worst=comparableDays.reduce((x,y)=>!x||y.pnl<x.pnl?y:x,null);
@@ -145,17 +145,17 @@ function renderChart() {
   const amountLabels = amountPoints.map((point, index) => {
     const y = labelYs[index].amount;
     const fill = point.week.pnl >= 0 ? "#c2412d" : "#14845f";
-    return `<text x="${point.x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="middle" class="value-label amount-label" style="fill:${fill}">${money(point.week.pnl)}</text>`;
+    return `<text x="${point.x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${index===weeks.length-1?'end':'middle'}" class="value-label amount-label" style="fill:${fill}">${money(point.week.pnl)}</text>`;
   }).join("");
   const ddDots = ddPoints.map((point) => `<g><title>${point.week.label} 累计回撤 ${pct(point.week.drawdown)}</title><circle cx="${point.x.toFixed(1)}" cy="${point.y.toFixed(1)}" r="4.5" fill="#1d4ed8" stroke="#fff" stroke-width="2"></circle></g>`).join("");
   const ddLabels = ddPoints.map((point, index) => {
     const y = labelYs[index].drawdown;
-    return `<text x="${point.x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="middle" class="value-label cum-label">累${pct(point.week.drawdown)}</text>`;
+    return `<text x="${point.x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${index===weeks.length-1?'end':'middle'}" class="value-label cum-label">累${pct(point.week.drawdown)}</text>`;
   }).join("");
   const weekPctDots = weekPctPoints.map((point) => `<g><title>${point.week.label} 周收益率 ${pct(point.week.weekPct)}</title><circle cx="${point.x.toFixed(1)}" cy="${point.y.toFixed(1)}" r="4.5" fill="#d97706" stroke="#fff" stroke-width="2"></circle></g>`).join("");
   const weekPctLabels = weekPctPoints.map((point, index) => {
     const y = labelYs[index].rate;
-    return `<text x="${point.x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="middle" class="value-label week-label ${trendClass(point.week.weekPct)}">${pct(point.week.weekPct)}</text>`;
+    return `<text x="${point.x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${index===weeks.length-1?'end':'middle'}" class="value-label week-label ${trendClass(point.week.weekPct)}">${pct(point.week.weekPct)}</text>`;
   }).join("");
   const zeroY = yAmount(0);
 

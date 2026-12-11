@@ -1,6 +1,6 @@
 {
-  "periodCount": 29,
-  "archiveCount": 29,
+  "periodCount": 30,
+  "archiveCount": 30,
   "reflectionOnly": [],
   "incompleteReports": [
     {
@@ -9,9 +9,9 @@
       "reason": "账户结果按周五持仓核算；本人二次反思已补，华东两轮对比已建立；部分逐笔执行字段及12元核算差异待核。"
     }
   ],
-  "latest": "11.30-12.04",
-  "totalChange": -18574.67,
-  "latestDrawdown": -66.60009236821335,
+  "latest": "12.07-12.11",
+  "totalChange": -18061.08,
+  "latestDrawdown": -64.94484496095299,
   "maxDrawdown": -72.73822764542595,
   "weeks": [
     {
@@ -476,6 +476,24 @@
       "conditional": false,
       "weekPct": 7.800665944758416,
       "drawdown": -66.60009236821335
+    },
+    {
+      "label": "12.07-12.11",
+      "href": "../2026-12-07_2026-12-11/",
+      "pnl": 513.59,
+      "equity": 10876.91,
+      "equityLabel": "10,876.91",
+      "equityStatus": "周五账户截图，资金变动本人确认",
+      "equityNote": "本人确认本周无额外资金变动；期初沿用12/4已归档权益10,363.32元，期末按12/11账户截图10,876.91元核算。逐笔差额仍独立待核。",
+      "avgPosition": null,
+      "bestDay": "待核",
+      "worstDay": "待核",
+      "estimatedWeekPct": 4.955844266123212,
+      "weekPct": 4.955844266123212,
+      "rateBasis": "期初期末口径；无额外资金变动本人确认",
+      "source": "../2026-12-07_2026-12-11/data/summary.json",
+      "conditional": false,
+      "drawdown": -64.94484496095299
     }
   ]
 }

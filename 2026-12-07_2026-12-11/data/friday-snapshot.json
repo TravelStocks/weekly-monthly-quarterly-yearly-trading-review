@@ -1,0 +1,48 @@
+{
+  "date": "2026-12-11",
+  "dateBasis": "用户明确说明为周五；截图本身无日期",
+  "source": "用户账户与持仓截图人工转录，原图不公开",
+  "cash": 10876.91,
+  "availableCash": 10876.91,
+  "withdrawableCash": 10876.91,
+  "frozenCash": 0,
+  "marketValue": 0,
+  "totalAssets": 10876.91,
+  "positionPct": 0,
+  "displayedHoldingPnl": 336.57,
+  "displayedDayPnl": 39,
+  "displayedDayReturnPct": 0.36,
+  "rows": [
+    {
+      "code": "000158",
+      "name": "常山北明",
+      "qty": 0,
+      "todayBuyQty": 0,
+      "todaySellQty": 300,
+      "displayedPnl": 394.11,
+      "displayedDayPnl": 156,
+      "displayedDayReturnPct": 2.05,
+      "displayedMarketPrice": 23.82,
+      "sellPrice": null,
+      "sellTime": null,
+      "sellFees": null,
+      "fillCount": null
+    },
+    {
+      "code": "002261",
+      "name": "拓维信息",
+      "qty": 0,
+      "todayBuyQty": 0,
+      "todaySellQty": 100,
+      "displayedPnl": -57.54,
+      "displayedDayPnl": -117,
+      "displayedDayReturnPct": -3.66,
+      "displayedMarketPrice": 28.81,
+      "sellPrice": null,
+      "sellTime": null,
+      "sellFees": null,
+      "fillCount": null
+    }
+  ],
+  "note": "两行是按标的当日卖出汇总，不等于两笔成交。市价不是成交价；已清仓时软件保留的盈亏字段不是期末浮盈亏或全周收益。"
+}
