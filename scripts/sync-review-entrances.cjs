@@ -14,9 +14,10 @@ const signed = x => Number.isFinite(x) ? (x > 0 ? '+' : '') + x.toFixed(2) : '�
 const result = signed(last.pnl) + ' 元（' + signed(last.weekPct) + '%）';
 const friday = summary.fridaySnapshot;
 const partial = friday?.rows?.some(r => r.fillCount == null && r.todaySellQty > 0);
-const status = partial ? '逐笔待补' : '查看周报';
+const reflection = summary.reflection?.synopsis;
+const status = partial ? (reflection ? '反思已补 · 周五逐笔待补' : '逐笔待补') : '查看周报';
 const average = Number.isFinite(last.avgPosition) ? `平均收盘仓位 ${last.avgPosition.toFixed(2)}%。` : '';
-const detail = average + (partial ? `${summary.count} 笔逐笔交割，另有周五 ${friday.rows.length} 个标的卖出汇总。${friday.rows.map(r=>r.name+' '+r.todaySellQty+' 股').join('、')}，期末仓位 ${friday.positionPct.toFixed(2)}%。周五成交明细与操作反思待补。` : '成交明细、仓位和核算范围见当周交割复盘。');
+const detail = average + (partial ? `${summary.count} 笔逐笔交割，另有周五 ${friday.rows.length} 个标的卖出汇总。${friday.rows.map(r=>r.name+' '+r.todaySellQty+' 股').join('、')}，期末仓位 ${friday.positionPct.toFixed(2)}%。` : '') + (reflection ? '本周反思：'+reflection : '成交明细与核算范围见当周复盘。');
 const headline = `${label} · 全周账户收益 ${result}，期末总资产 ${last.equityLabel} 元。`;
 const audit = JSON.parse(read('mode-audit/data.json'));
 const days = JSON.parse(read('large-loss-review/calendar-data.json'));
@@ -97,7 +98,12 @@ for (const file of ['index.html', 'weekly-trading-review/index.html', 'monthly-q
       const card = html.match(firstCard)?.[0];
       assert.ok(card?.includes(`href="${last.href}"`), 'Missing latest weekly archive card');
       assert.ok(card.includes('<div class="mini-grid">'), 'Missing archive metrics');
-      update(firstCard, card.replace(/<div class="mini-grid">[\s\S]*?<\/div>/, `<div class="mini-grid">${grid}</div>`));
+      let latestCard = card.replace(/<div class="mini-grid">[\s\S]*?<\/div>/, `<div class="mini-grid">${grid}</div>`);
+      if (reflection) {
+        latestCard = latestCard.replace(/<span class="chip">[^<]*<\/span>/, `<span class="chip">${status}</span>`)
+          .replace(/<p>(?:<b>本周反思：<\/b>[^<]*<br>)?/, `<p><b>本周反思：</b>${reflection}<br>`);
+      }
+      update(firstCard, latestCard);
       update(/<a class="button secondary" href="[^"]+">进入上周交割[^<]*<\/a>/,`<a class="button secondary" href="${prev.href}">进入上周交割复盘</a>`);
       update(/<span>最新资料状态<\/span>[\s\S]*?<\/small>/,`<span>最新资料状态</span><strong>${status}</strong><small>逐笔与汇总分列</small>`);
       update(/<section class="panel"><span class="label">Latest Review<\/span>[\s\S]*?<\/section>/,`<section class="panel"><span class="label">Latest Review</span><h2>${label} · 账户核算</h2><p>${headline}${summary.weeklyReturnBasis || last.equityNote || ''}</p><a class="button" href="${link}">查看本周交割复盘</a></section>`);

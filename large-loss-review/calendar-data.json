@@ -15818,10 +15818,15 @@
       "tradeCount": 2,
       "summaryOnly": false,
       "source": "2026-12-07_2026-12-11/index.html",
-      "notes": [],
+      "notes": [
+        {
+          "text": "我在证通电子上急着兑现。10:30:12 卖清，11:29:26 买入常山北明 100 股。换到龙头和卖好原仓是两件事，前者不能替后者打分。",
+          "source": "2026-12-07_2026-12-11/index.html#day-7"
+        }
+      ],
       "relatedEpisodes": [],
       "summary": "收盘总资产 10,581.16 元，收盘仓位 22.42%。",
-      "assessment": "待归因",
+      "assessment": "本人周末复盘",
       "errors": [],
       "closingEquity": 10581.16,
       "closingPositionPct": 22.417201894688297
@@ -15856,10 +15861,15 @@
       "tradeCount": 2,
       "summaryOnly": false,
       "source": "2026-12-07_2026-12-11/index.html",
-      "notes": [],
+      "notes": [
+        {
+          "text": "早盘 31.30 元买入拓维信息 100 股，我认可这次低吸。下午又去做克来机电的反抽，注意力从主线分散了。",
+          "source": "2026-12-07_2026-12-11/index.html#day-8"
+        }
+      ],
       "relatedEpisodes": [],
       "summary": "收盘总资产 11,124.14 元，收盘仓位 69.86%。",
-      "assessment": "待归因",
+      "assessment": "本人周末复盘",
       "errors": [],
       "closingEquity": 11124.14,
       "closingPositionPct": 69.8570855814472
@@ -15886,10 +15896,15 @@
       "tradeCount": 1,
       "summaryOnly": false,
       "source": "2026-12-07_2026-12-11/index.html",
-      "notes": [],
+      "notes": [
+        {
+          "text": "拓维仍有浮盈，我没处理，午后又买入四川长虹。回看时更该问：核心的修复还能持续吗？我想过把注意力转回常山，但这天没有常山成交。",
+          "source": "2026-12-07_2026-12-11/index.html#day-9"
+        }
+      ],
       "relatedEpisodes": [],
       "summary": "收盘总资产 10,827.12 元，收盘仓位 85.39%。",
-      "assessment": "待归因",
+      "assessment": "本人周末复盘",
       "errors": [],
       "closingEquity": 10827.12,
       "closingPositionPct": 85.38743451628872
@@ -15932,10 +15947,15 @@
       "tradeCount": 4,
       "summaryOnly": false,
       "source": "2026-12-07_2026-12-11/index.html",
-      "notes": [],
+      "notes": [
+        {
+          "text": "卖掉克来和长虹，常山只买没卖。前一天留下的常山底仓只有 100 股，不能把加仓后的 300 股都当作当天可卖。长虹的冲板和回落，是我漏看的两次板块提示。",
+          "source": "2026-12-07_2026-12-11/index.html#day-10"
+        }
+      ],
       "relatedEpisodes": [],
       "summary": "收盘总资产 10,853.34 元，收盘仓位 99.70%。",
-      "assessment": "待归因",
+      "assessment": "本人周末复盘",
       "errors": [],
       "closingEquity": 10853.34,
       "closingPositionPct": 99.702027210057
@@ -15970,10 +15990,15 @@
       "tradeCount": null,
       "summaryOnly": true,
       "source": "2026-12-07_2026-12-11/index.html",
-      "notes": [],
+      "notes": [
+        {
+          "text": "我对常山的卖点不满意，但看到前排核心跌停、梯队转弱时，我把盘面按退潮处理。卖早和不再接回是两件事：前者值得改，后者不因错失一段上涨就推翻。常山和拓维均已清仓。",
+          "source": "2026-12-07_2026-12-11/index.html#day-11"
+        }
+      ],
       "relatedEpisodes": [],
       "summary": "收盘总资产 10,876.91 元，收盘仓位 0.00%。常山北明、拓维信息已清仓。",
-      "assessment": "待归因",
+      "assessment": "本人周末复盘",
       "errors": [],
       "closingEquity": 10876.91,
       "closingPositionPct": 0,
