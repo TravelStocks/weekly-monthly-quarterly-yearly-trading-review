@@ -257,7 +257,7 @@
   },
   "reflection": {
     "source": "本人周末口述整理",
-    "synopsis": "对照五天的预案与交割：证通冲势未断就卖，拓维回落却没卖，长虹没等回拉就买。补记主线后半程“一减三做”、反包次日验证与四段盯盘。",
+    "synopsis": "复盘证通卖早、拓维没卖与长虹买早。周四三线回放：前期看接力，中后段缩量急拉先看兑现；对流提示时段，龙头承接决定是否接回。",
     "study": {
       "anchor": "theme-cycle",
       "plan": "launch-plan",
@@ -326,6 +326,13 @@
         "url": "https://travelstocks.github.io/daily-trading-workbench/?date=2026-12-11",
         "anchor": "#day-11"
       }
-    ]
+    ],
+    "counterflow": {
+      "date": "2026-12-10",
+      "anchor": "counterflow",
+      "data": "data/rotation-1210.json",
+      "figures": 6,
+      "comparison": "科创50为科技参照，并非海外链ETF；以五分钟收盘比较，非实盘做T。"
+    }
   }
 }
