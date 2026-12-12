@@ -257,7 +257,7 @@
   },
   "reflection": {
     "source": "本人周末口述整理",
-    "synopsis": "证通卖早、拓维没卖、长虹买早。周四三线回放：震荡市看两边，出手聚焦主线龙头。等分歧有承接再低吸，拉升转弱减仓；不随意切换，不追高。",
+    "synopsis": "拓维是核心，回流也是它带的吗？对照常山、华胜、拓维、长虹和证通三天的分时，区分主动回流与被动跟随。震荡市聚焦主线，不两头追。",
     "rotationFocus": {
       "anchor": "rotation-focus",
       "date": "2026-12-10",
@@ -339,6 +339,11 @@
       "data": "data/rotation-1210.json",
       "figures": 6,
       "comparison": "科创50为科技参照，并非海外链ETF；以五分钟收盘比较，非实盘做T。"
+    },
+    "initiative": {
+      "anchor": "initiative",
+      "data": "data/initiative.json",
+      "basis": "本人口述与每日归档分列，角色按时段复盘"
     }
   }
 }
