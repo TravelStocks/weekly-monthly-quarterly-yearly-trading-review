@@ -1,0 +1,2943 @@
+{
+  "unit": "fen",
+  "initial": 1036332,
+  "results": [
+    {
+      "code": "000158",
+      "name": "常山北明",
+      "base": 200,
+      "lot": 100,
+      "runs": {
+        "转折 ±2%": {
+          "band": 2,
+          "slip": 0,
+          "stopFriday": false,
+          "halt": true,
+          "immediate": false,
+          "days": [
+            {
+              "date": "2026-12-07",
+              "ref": 2419,
+              "close": 2372,
+              "trades": [
+                {
+                  "side": "买",
+                  "signal": "09:45",
+                  "barEnd": "09:50",
+                  "trigger": 2342,
+                  "confirm": 2351,
+                  "open": 2351,
+                  "qty": 100,
+                  "fee": 500,
+                  "cash": 316932,
+                  "shares": 300
+                }
+              ],
+              "blocked": [],
+              "pair": null,
+              "cash": 316932,
+              "shares": 300,
+              "equity": 1028532,
+              "dayPnl": -7800,
+              "pnl": -7800,
+              "hold": -9400,
+              "extra": 1600
+            },
+            {
+              "date": "2026-12-08",
+              "ref": 2372,
+              "close": 2500,
+              "trades": [
+                {
+                  "side": "卖",
+                  "signal": "10:25",
+                  "barEnd": "10:30",
+                  "trigger": 2435,
+                  "confirm": 2404,
+                  "open": 2403,
+                  "qty": 100,
+                  "fee": 620,
+                  "cash": 556612,
+                  "shares": 200
+                }
+              ],
+              "blocked": [
+                "仓限"
+              ],
+              "pair": null,
+              "cash": 556612,
+              "shares": 200,
+              "equity": 1056612,
+              "dayPnl": 28080,
+              "pnl": 20280,
+              "hold": 16200,
+              "extra": 4080
+            },
+            {
+              "date": "2026-12-09",
+              "ref": 2500,
+              "close": 2525,
+              "trades": [
+                {
+                  "side": "买",
+                  "signal": "09:55",
+                  "barEnd": "10:00",
+                  "trigger": 2430,
+                  "confirm": 2457,
+                  "open": 2464,
+                  "qty": 100,
+                  "fee": 500,
+                  "cash": 309712,
+                  "shares": 300
+                }
+              ],
+              "blocked": [],
+              "pair": null,
+              "cash": 309712,
+              "shares": 300,
+              "equity": 1067212,
+              "dayPnl": 10600,
+              "pnl": 30880,
+              "hold": 21200,
+              "extra": 9680
+            },
+            {
+              "date": "2026-12-10",
+              "ref": 2525,
+              "close": 2540,
+              "trades": [
+                {
+                  "side": "卖",
+                  "signal": "09:45",
+                  "barEnd": "09:50",
+                  "trigger": 2684,
+                  "confirm": 2620,
+                  "open": 2620,
+                  "qty": 100,
+                  "fee": 631,
+                  "cash": 571081,
+                  "shares": 200
+                }
+              ],
+              "blocked": [
+                "越过零轴",
+                "禁买"
+              ],
+              "pair": null,
+              "cash": 571081,
+              "shares": 200,
+              "equity": 1079081,
+              "dayPnl": 11869,
+              "pnl": 42749,
+              "hold": 24200,
+              "extra": 18549
+            },
+            {
+              "date": "2026-12-11",
+              "ref": 2540,
+              "close": 2382,
+              "trades": [
+                {
+                  "side": "卖",
+                  "signal": "09:55",
+                  "barEnd": "10:00",
+                  "trigger": 2647,
+                  "confirm": 2611,
+                  "open": 2612,
+                  "qty": 100,
+                  "fee": 631,
+                  "cash": 831650,
+                  "shares": 100
+                }
+              ],
+              "blocked": [
+                "禁买"
+              ],
+              "pair": null,
+              "cash": 831650,
+              "shares": 100,
+              "equity": 1069850,
+              "dayPnl": -9231,
+              "pnl": 33518,
+              "hold": -7400,
+              "extra": 40918
+            }
+          ],
+          "fees": 2882,
+          "shares": 100,
+          "pnl": 33518,
+          "hold": -7400,
+          "extra": 40918,
+          "drawdown": 0.050076597973651715,
+          "stopped": "12-10 10:45",
+          "count": 0,
+          "spread": 0
+        },
+        "转折 ±2.5%": {
+          "band": 2.5,
+          "slip": 0,
+          "stopFriday": false,
+          "halt": true,
+          "immediate": false,
+          "days": [
+            {
+              "date": "2026-12-07",
+              "ref": 2419,
+              "close": 2372,
+              "trades": [
+                {
+                  "side": "买",
+                  "signal": "09:45",
+                  "barEnd": "09:50",
+                  "trigger": 2342,
+                  "confirm": 2351,
+                  "open": 2351,
+                  "qty": 100,
+                  "fee": 500,
+                  "cash": 316932,
+                  "shares": 300
+                }
+              ],
+              "blocked": [],
+              "pair": null,
+              "cash": 316932,
+              "shares": 300,
+              "equity": 1028532,
+              "dayPnl": -7800,
+              "pnl": -7800,
+              "hold": -9400,
+              "extra": 1600
+            },
+            {
+              "date": "2026-12-08",
+              "ref": 2372,
+              "close": 2500,
+              "trades": [
+                {
+                  "side": "卖",
+                  "signal": "10:25",
+                  "barEnd": "10:30",
+                  "trigger": 2435,
+                  "confirm": 2404,
+                  "open": 2403,
+                  "qty": 100,
+                  "fee": 620,
+                  "cash": 556612,
+                  "shares": 200
+                }
+              ],
+              "blocked": [
+                "仓限"
+              ],
+              "pair": null,
+              "cash": 556612,
+              "shares": 200,
+              "equity": 1056612,
+              "dayPnl": 28080,
+              "pnl": 20280,
+              "hold": 16200,
+              "extra": 4080
+            },
+            {
+              "date": "2026-12-09",
+              "ref": 2500,
+              "close": 2525,
+              "trades": [
+                {
+                  "side": "买",
+                  "signal": "09:55",
+                  "barEnd": "10:00",
+                  "trigger": 2430,
+                  "confirm": 2457,
+                  "open": 2464,
+                  "qty": 100,
+                  "fee": 500,
+                  "cash": 309712,
+                  "shares": 300
+                }
+              ],
+              "blocked": [],
+              "pair": null,
+              "cash": 309712,
+              "shares": 300,
+              "equity": 1067212,
+              "dayPnl": 10600,
+              "pnl": 30880,
+              "hold": 21200,
+              "extra": 9680
+            },
+            {
+              "date": "2026-12-10",
+              "ref": 2525,
+              "close": 2540,
+              "trades": [
+                {
+                  "side": "卖",
+                  "signal": "09:45",
+                  "barEnd": "09:50",
+                  "trigger": 2684,
+                  "confirm": 2620,
+                  "open": 2620,
+                  "qty": 100,
+                  "fee": 631,
+                  "cash": 571081,
+                  "shares": 200
+                }
+              ],
+              "blocked": [
+                "禁买"
+              ],
+              "pair": null,
+              "cash": 571081,
+              "shares": 200,
+              "equity": 1079081,
+              "dayPnl": 11869,
+              "pnl": 42749,
+              "hold": 24200,
+              "extra": 18549
+            },
+            {
+              "date": "2026-12-11",
+              "ref": 2540,
+              "close": 2382,
+              "trades": [
+                {
+                  "side": "卖",
+                  "signal": "09:55",
+                  "barEnd": "10:00",
+                  "trigger": 2647,
+                  "confirm": 2611,
+                  "open": 2612,
+                  "qty": 100,
+                  "fee": 631,
+                  "cash": 831650,
+                  "shares": 100
+                }
+              ],
+              "blocked": [
+                "禁买"
+              ],
+              "pair": null,
+              "cash": 831650,
+              "shares": 100,
+              "equity": 1069850,
+              "dayPnl": -9231,
+              "pnl": 33518,
+              "hold": -7400,
+              "extra": 40918
+            }
+          ],
+          "fees": 2882,
+          "shares": 100,
+          "pnl": 33518,
+          "hold": -7400,
+          "extra": 40918,
+          "drawdown": 0.050076597973651715,
+          "stopped": "12-10 10:45",
+          "count": 0,
+          "spread": 0
+        },
+        "转折 ±3%": {
+          "band": 3,
+          "slip": 0,
+          "stopFriday": false,
+          "halt": true,
+          "immediate": false,
+          "days": [
+            {
+              "date": "2026-12-07",
+              "ref": 2419,
+              "close": 2372,
+              "trades": [
+                {
+                  "side": "买",
+                  "signal": "09:45",
+                  "barEnd": "09:50",
+                  "trigger": 2342,
+                  "confirm": 2351,
+                  "open": 2351,
+                  "qty": 100,
+                  "fee": 500,
+                  "cash": 316932,
+                  "shares": 300
+                }
+              ],
+              "blocked": [],
+              "pair": null,
+              "cash": 316932,
+              "shares": 300,
+              "equity": 1028532,
+              "dayPnl": -7800,
+              "pnl": -7800,
+              "hold": -9400,
+              "extra": 1600
+            },
+            {
+              "date": "2026-12-08",
+              "ref": 2372,
+              "close": 2500,
+              "trades": [
+                {
+                  "side": "卖",
+                  "signal": "13:05",
+                  "barEnd": "13:10",
+                  "trigger": 2457,
+                  "confirm": 2432,
+                  "open": 2436,
+                  "qty": 100,
+                  "fee": 622,
+                  "cash": 559910,
+                  "shares": 200
+                }
+              ],
+              "blocked": [
+                "仓限"
+              ],
+              "pair": null,
+              "cash": 559910,
+              "shares": 200,
+              "equity": 1059910,
+              "dayPnl": 31378,
+              "pnl": 23578,
+              "hold": 16200,
+              "extra": 7378
+            },
+            {
+              "date": "2026-12-09",
+              "ref": 2500,
+              "close": 2525,
+              "trades": [],
+              "blocked": [],
+              "pair": null,
+              "cash": 559910,
+              "shares": 200,
+              "equity": 1064910,
+              "dayPnl": 5000,
+              "pnl": 28578,
+              "hold": 21200,
+              "extra": 7378
+            },
+            {
+              "date": "2026-12-10",
+              "ref": 2525,
+              "close": 2540,
+              "trades": [
+                {
+                  "side": "卖",
+                  "signal": "09:45",
+                  "barEnd": "09:50",
+                  "trigger": 2684,
+                  "confirm": 2620,
+                  "open": 2620,
+                  "qty": 100,
+                  "fee": 631,
+                  "cash": 821279,
+                  "shares": 100
+                },
+                {
+                  "side": "买",
+                  "signal": "10:50",
+                  "barEnd": "10:55",
+                  "trigger": 2440,
+                  "confirm": 2465,
+                  "open": 2465,
+                  "qty": 100,
+                  "fee": 500,
+                  "cash": 574279,
+                  "shares": 200
+                }
+              ],
+              "blocked": [],
+              "pair": 14369,
+              "cash": 574279,
+              "shares": 200,
+              "equity": 1082279,
+              "dayPnl": 17369,
+              "pnl": 45947,
+              "hold": 24200,
+              "extra": 21747
+            },
+            {
+              "date": "2026-12-11",
+              "ref": 2540,
+              "close": 2382,
+              "trades": [
+                {
+                  "side": "卖",
+                  "signal": "09:55",
+                  "barEnd": "10:00",
+                  "trigger": 2647,
+                  "confirm": 2611,
+                  "open": 2612,
+                  "qty": 100,
+                  "fee": 631,
+                  "cash": 834848,
+                  "shares": 100
+                },
+                {
+                  "side": "买",
+                  "signal": "11:20",
+                  "barEnd": "11:25",
+                  "trigger": 2372,
+                  "confirm": 2440,
+                  "open": 2441,
+                  "qty": 100,
+                  "fee": 500,
+                  "cash": 590248,
+                  "shares": 200
+                }
+              ],
+              "blocked": [],
+              "pair": 15969,
+              "cash": 590248,
+              "shares": 200,
+              "equity": 1066648,
+              "dayPnl": -15631,
+              "pnl": 30316,
+              "hold": -7400,
+              "extra": 37716
+            }
+          ],
+          "fees": 3384,
+          "shares": 200,
+          "pnl": 30316,
+          "hold": -7400,
+          "extra": 37716,
+          "drawdown": 0.03923170934546327,
+          "stopped": null,
+          "count": 2,
+          "spread": 30338
+        },
+        "触线 ±2% 不等转折": {
+          "band": 2,
+          "slip": 0,
+          "stopFriday": false,
+          "halt": true,
+          "immediate": true,
+          "days": [
+            {
+              "date": "2026-12-07",
+              "ref": 2419,
+              "close": 2372,
+              "trades": [
+                {
+                  "side": "买",
+                  "signal": "09:35",
+                  "barEnd": "09:40",
+                  "trigger": 2357,
+                  "confirm": 2357,
+                  "open": 2357,
+                  "qty": 100,
+                  "fee": 500,
+                  "cash": 316332,
+                  "shares": 300
+                }
+              ],
+              "blocked": [],
+              "pair": null,
+              "cash": 316332,
+              "shares": 300,
+              "equity": 1027932,
+              "dayPnl": -8400,
+              "pnl": -8400,
+              "hold": -9400,
+              "extra": 1000
+            },
+            {
+              "date": "2026-12-08",
+              "ref": 2372,
+              "close": 2500,
+              "trades": [
+                {
+                  "side": "卖",
+                  "signal": "10:20",
+                  "barEnd": "10:25",
+                  "trigger": 2435,
+                  "confirm": 2435,
+                  "open": 2435,
+                  "qty": 100,
+                  "fee": 622,
+                  "cash": 559210,
+                  "shares": 200
+                }
+              ],
+              "blocked": [
+                "仓限"
+              ],
+              "pair": null,
+              "cash": 559210,
+              "shares": 200,
+              "equity": 1059210,
+              "dayPnl": 31278,
+              "pnl": 22878,
+              "hold": 16200,
+              "extra": 6678
+            },
+            {
+              "date": "2026-12-09",
+              "ref": 2500,
+              "close": 2525,
+              "trades": [
+                {
+                  "side": "买",
+                  "signal": "09:50",
+                  "barEnd": "09:55",
+                  "trigger": 2430,
+                  "confirm": 2430,
+                  "open": 2431,
+                  "qty": 100,
+                  "fee": 500,
+                  "cash": 315610,
+                  "shares": 300
+                }
+              ],
+              "blocked": [],
+              "pair": null,
+              "cash": 315610,
+              "shares": 300,
+              "equity": 1073110,
+              "dayPnl": 13900,
+              "pnl": 36778,
+              "hold": 21200,
+              "extra": 15578
+            },
+            {
+              "date": "2026-12-10",
+              "ref": 2525,
+              "close": 2540,
+              "trades": [
+                {
+                  "side": "卖",
+                  "signal": "09:35",
+                  "barEnd": "09:40",
+                  "trigger": 2580,
+                  "confirm": 2580,
+                  "open": 2577,
+                  "qty": 100,
+                  "fee": 629,
+                  "cash": 572681,
+                  "shares": 200
+                },
+                {
+                  "side": "买",
+                  "signal": "09:50",
+                  "barEnd": "09:55",
+                  "trigger": 2462,
+                  "confirm": 2462,
+                  "open": 2461,
+                  "qty": 100,
+                  "fee": 500,
+                  "cash": 326081,
+                  "shares": 300
+                }
+              ],
+              "blocked": [],
+              "pair": 10471,
+              "cash": 326081,
+              "shares": 300,
+              "equity": 1088081,
+              "dayPnl": 14971,
+              "pnl": 51749,
+              "hold": 24200,
+              "extra": 27549
+            },
+            {
+              "date": "2026-12-11",
+              "ref": 2540,
+              "close": 2382,
+              "trades": [
+                {
+                  "side": "卖",
+                  "signal": "09:45",
+                  "barEnd": "09:50",
+                  "trigger": 2630,
+                  "confirm": 2630,
+                  "open": 2630,
+                  "qty": 100,
+                  "fee": 632,
+                  "cash": 588449,
+                  "shares": 200
+                },
+                {
+                  "side": "买",
+                  "signal": "10:45",
+                  "barEnd": "10:50",
+                  "trigger": 2474,
+                  "confirm": 2474,
+                  "open": 2474,
+                  "qty": 100,
+                  "fee": 500,
+                  "cash": 340549,
+                  "shares": 300
+                }
+              ],
+              "blocked": [],
+              "pair": 14468,
+              "cash": 340549,
+              "shares": 300,
+              "equity": 1055149,
+              "dayPnl": -32932,
+              "pnl": 18817,
+              "hold": -7400,
+              "extra": 26217
+            }
+          ],
+          "fees": 3883,
+          "shares": 300,
+          "pnl": 18817,
+          "hold": -7400,
+          "extra": 26217,
+          "drawdown": 0.06118894412393805,
+          "stopped": "12-11 11:15",
+          "count": 2,
+          "spread": 24939
+        },
+        "双边各滑 0.01 元": {
+          "band": 2,
+          "slip": 1,
+          "stopFriday": false,
+          "halt": true,
+          "immediate": false,
+          "days": [
+            {
+              "date": "2026-12-07",
+              "ref": 2419,
+              "close": 2372,
+              "trades": [
+                {
+                  "side": "买",
+                  "signal": "09:45",
+                  "barEnd": "09:50",
+                  "trigger": 2342,
+                  "confirm": 2351,
+                  "open": 2351,
+                  "qty": 100,
+                  "fee": 600,
+                  "cash": 316832,
+                  "shares": 300
+                }
+              ],
+              "blocked": [],
+              "pair": null,
+              "cash": 316832,
+              "shares": 300,
+              "equity": 1028432,
+              "dayPnl": -7900,
+              "pnl": -7900,
+              "hold": -9400,
+              "extra": 1500
+            },
+            {
+              "date": "2026-12-08",
+              "ref": 2372,
+              "close": 2500,
+              "trades": [
+                {
+                  "side": "卖",
+                  "signal": "10:25",
+                  "barEnd": "10:30",
+                  "trigger": 2435,
+                  "confirm": 2404,
+                  "open": 2403,
+                  "qty": 100,
+                  "fee": 720,
+                  "cash": 556412,
+                  "shares": 200
+                }
+              ],
+              "blocked": [
+                "仓限"
+              ],
+              "pair": null,
+              "cash": 556412,
+              "shares": 200,
+              "equity": 1056412,
+              "dayPnl": 27980,
+              "pnl": 20080,
+              "hold": 16200,
+              "extra": 3880
+            },
+            {
+              "date": "2026-12-09",
+              "ref": 2500,
+              "close": 2525,
+              "trades": [
+                {
+                  "side": "买",
+                  "signal": "09:55",
+                  "barEnd": "10:00",
+                  "trigger": 2430,
+                  "confirm": 2457,
+                  "open": 2464,
+                  "qty": 100,
+                  "fee": 600,
+                  "cash": 309412,
+                  "shares": 300
+                }
+              ],
+              "blocked": [],
+              "pair": null,
+              "cash": 309412,
+              "shares": 300,
+              "equity": 1066912,
+              "dayPnl": 10500,
+              "pnl": 30580,
+              "hold": 21200,
+              "extra": 9380
+            },
+            {
+              "date": "2026-12-10",
+              "ref": 2525,
+              "close": 2540,
+              "trades": [
+                {
+                  "side": "卖",
+                  "signal": "09:45",
+                  "barEnd": "09:50",
+                  "trigger": 2684,
+                  "confirm": 2620,
+                  "open": 2620,
+                  "qty": 100,
+                  "fee": 731,
+                  "cash": 570681,
+                  "shares": 200
+                }
+              ],
+              "blocked": [
+                "越过零轴",
+                "禁买"
+              ],
+              "pair": null,
+              "cash": 570681,
+              "shares": 200,
+              "equity": 1078681,
+              "dayPnl": 11769,
+              "pnl": 42349,
+              "hold": 24200,
+              "extra": 18149
+            },
+            {
+              "date": "2026-12-11",
+              "ref": 2540,
+              "close": 2382,
+              "trades": [
+                {
+                  "side": "卖",
+                  "signal": "09:55",
+                  "barEnd": "10:00",
+                  "trigger": 2647,
+                  "confirm": 2611,
+                  "open": 2612,
+                  "qty": 100,
+                  "fee": 731,
+                  "cash": 831150,
+                  "shares": 100
+                }
+              ],
+              "blocked": [
+                "禁买"
+              ],
+              "pair": null,
+              "cash": 831150,
+              "shares": 100,
+              "equity": 1069350,
+              "dayPnl": -9331,
+              "pnl": 33018,
+              "hold": -7400,
+              "extra": 40418
+            }
+          ],
+          "fees": 3382,
+          "shares": 100,
+          "pnl": 33018,
+          "hold": -7400,
+          "extra": 40418,
+          "drawdown": 0.050179793506619386,
+          "stopped": "12-10 10:45",
+          "count": 0,
+          "spread": 0
+        },
+        "周五只卖不买": {
+          "band": 2,
+          "slip": 0,
+          "stopFriday": true,
+          "halt": true,
+          "immediate": false,
+          "days": [
+            {
+              "date": "2026-12-07",
+              "ref": 2419,
+              "close": 2372,
+              "trades": [
+                {
+                  "side": "买",
+                  "signal": "09:45",
+                  "barEnd": "09:50",
+                  "trigger": 2342,
+                  "confirm": 2351,
+                  "open": 2351,
+                  "qty": 100,
+                  "fee": 500,
+                  "cash": 316932,
+                  "shares": 300
+                }
+              ],
+              "blocked": [],
+              "pair": null,
+              "cash": 316932,
+              "shares": 300,
+              "equity": 1028532,
+              "dayPnl": -7800,
+              "pnl": -7800,
+              "hold": -9400,
+              "extra": 1600
+            },
+            {
+              "date": "2026-12-08",
+              "ref": 2372,
+              "close": 2500,
+              "trades": [
+                {
+                  "side": "卖",
+                  "signal": "10:25",
+                  "barEnd": "10:30",
+                  "trigger": 2435,
+                  "confirm": 2404,
+                  "open": 2403,
+                  "qty": 100,
+                  "fee": 620,
+                  "cash": 556612,
+                  "shares": 200
+                }
+              ],
+              "blocked": [
+                "仓限"
+              ],
+              "pair": null,
+              "cash": 556612,
+              "shares": 200,
+              "equity": 1056612,
+              "dayPnl": 28080,
+              "pnl": 20280,
+              "hold": 16200,
+              "extra": 4080
+            },
+            {
+              "date": "2026-12-09",
+              "ref": 2500,
+              "close": 2525,
+              "trades": [
+                {
+                  "side": "买",
+                  "signal": "09:55",
+                  "barEnd": "10:00",
+                  "trigger": 2430,
+                  "confirm": 2457,
+                  "open": 2464,
+                  "qty": 100,
+                  "fee": 500,
+                  "cash": 309712,
+                  "shares": 300
+                }
+              ],
+              "blocked": [],
+              "pair": null,
+              "cash": 309712,
+              "shares": 300,
+              "equity": 1067212,
+              "dayPnl": 10600,
+              "pnl": 30880,
+              "hold": 21200,
+              "extra": 9680
+            },
+            {
+              "date": "2026-12-10",
+              "ref": 2525,
+              "close": 2540,
+              "trades": [
+                {
+                  "side": "卖",
+                  "signal": "09:45",
+                  "barEnd": "09:50",
+                  "trigger": 2684,
+                  "confirm": 2620,
+                  "open": 2620,
+                  "qty": 100,
+                  "fee": 631,
+                  "cash": 571081,
+                  "shares": 200
+                }
+              ],
+              "blocked": [
+                "越过零轴",
+                "禁买"
+              ],
+              "pair": null,
+              "cash": 571081,
+              "shares": 200,
+              "equity": 1079081,
+              "dayPnl": 11869,
+              "pnl": 42749,
+              "hold": 24200,
+              "extra": 18549
+            },
+            {
+              "date": "2026-12-11",
+              "ref": 2540,
+              "close": 2382,
+              "trades": [
+                {
+                  "side": "卖",
+                  "signal": "09:55",
+                  "barEnd": "10:00",
+                  "trigger": 2647,
+                  "confirm": 2611,
+                  "open": 2612,
+                  "qty": 100,
+                  "fee": 631,
+                  "cash": 831650,
+                  "shares": 100
+                }
+              ],
+              "blocked": [
+                "禁买"
+              ],
+              "pair": null,
+              "cash": 831650,
+              "shares": 100,
+              "equity": 1069850,
+              "dayPnl": -9231,
+              "pnl": 33518,
+              "hold": -7400,
+              "extra": 40918
+            }
+          ],
+          "fees": 2882,
+          "shares": 100,
+          "pnl": 33518,
+          "hold": -7400,
+          "extra": 40918,
+          "drawdown": 0.050076597973651715,
+          "stopped": "12-10 10:45",
+          "count": 0,
+          "spread": 0
+        },
+        "±3% 周五只卖不买": {
+          "band": 3,
+          "slip": 0,
+          "stopFriday": true,
+          "halt": true,
+          "immediate": false,
+          "days": [
+            {
+              "date": "2026-12-07",
+              "ref": 2419,
+              "close": 2372,
+              "trades": [
+                {
+                  "side": "买",
+                  "signal": "09:45",
+                  "barEnd": "09:50",
+                  "trigger": 2342,
+                  "confirm": 2351,
+                  "open": 2351,
+                  "qty": 100,
+                  "fee": 500,
+                  "cash": 316932,
+                  "shares": 300
+                }
+              ],
+              "blocked": [],
+              "pair": null,
+              "cash": 316932,
+              "shares": 300,
+              "equity": 1028532,
+              "dayPnl": -7800,
+              "pnl": -7800,
+              "hold": -9400,
+              "extra": 1600
+            },
+            {
+              "date": "2026-12-08",
+              "ref": 2372,
+              "close": 2500,
+              "trades": [
+                {
+                  "side": "卖",
+                  "signal": "13:05",
+                  "barEnd": "13:10",
+                  "trigger": 2457,
+                  "confirm": 2432,
+                  "open": 2436,
+                  "qty": 100,
+                  "fee": 622,
+                  "cash": 559910,
+                  "shares": 200
+                }
+              ],
+              "blocked": [
+                "仓限"
+              ],
+              "pair": null,
+              "cash": 559910,
+              "shares": 200,
+              "equity": 1059910,
+              "dayPnl": 31378,
+              "pnl": 23578,
+              "hold": 16200,
+              "extra": 7378
+            },
+            {
+              "date": "2026-12-09",
+              "ref": 2500,
+              "close": 2525,
+              "trades": [],
+              "blocked": [],
+              "pair": null,
+              "cash": 559910,
+              "shares": 200,
+              "equity": 1064910,
+              "dayPnl": 5000,
+              "pnl": 28578,
+              "hold": 21200,
+              "extra": 7378
+            },
+            {
+              "date": "2026-12-10",
+              "ref": 2525,
+              "close": 2540,
+              "trades": [
+                {
+                  "side": "卖",
+                  "signal": "09:45",
+                  "barEnd": "09:50",
+                  "trigger": 2684,
+                  "confirm": 2620,
+                  "open": 2620,
+                  "qty": 100,
+                  "fee": 631,
+                  "cash": 821279,
+                  "shares": 100
+                },
+                {
+                  "side": "买",
+                  "signal": "10:50",
+                  "barEnd": "10:55",
+                  "trigger": 2440,
+                  "confirm": 2465,
+                  "open": 2465,
+                  "qty": 100,
+                  "fee": 500,
+                  "cash": 574279,
+                  "shares": 200
+                }
+              ],
+              "blocked": [],
+              "pair": 14369,
+              "cash": 574279,
+              "shares": 200,
+              "equity": 1082279,
+              "dayPnl": 17369,
+              "pnl": 45947,
+              "hold": 24200,
+              "extra": 21747
+            },
+            {
+              "date": "2026-12-11",
+              "ref": 2540,
+              "close": 2382,
+              "trades": [
+                {
+                  "side": "卖",
+                  "signal": "09:55",
+                  "barEnd": "10:00",
+                  "trigger": 2647,
+                  "confirm": 2611,
+                  "open": 2612,
+                  "qty": 100,
+                  "fee": 631,
+                  "cash": 834848,
+                  "shares": 100
+                }
+              ],
+              "blocked": [
+                "禁买"
+              ],
+              "pair": null,
+              "cash": 834848,
+              "shares": 100,
+              "equity": 1073048,
+              "dayPnl": -9231,
+              "pnl": 36716,
+              "hold": -7400,
+              "extra": 44116
+            }
+          ],
+          "fees": 2884,
+          "shares": 100,
+          "pnl": 36716,
+          "hold": -7400,
+          "extra": 44116,
+          "drawdown": 0.030676266987706313,
+          "stopped": null,
+          "count": 1,
+          "spread": 14369
+        },
+        "不设 5% 禁买": {
+          "band": 2,
+          "slip": 0,
+          "stopFriday": false,
+          "halt": false,
+          "immediate": false,
+          "days": [
+            {
+              "date": "2026-12-07",
+              "ref": 2419,
+              "close": 2372,
+              "trades": [
+                {
+                  "side": "买",
+                  "signal": "09:45",
+                  "barEnd": "09:50",
+                  "trigger": 2342,
+                  "confirm": 2351,
+                  "open": 2351,
+                  "qty": 100,
+                  "fee": 500,
+                  "cash": 316932,
+                  "shares": 300
+                }
+              ],
+              "blocked": [],
+              "pair": null,
+              "cash": 316932,
+              "shares": 300,
+              "equity": 1028532,
+              "dayPnl": -7800,
+              "pnl": -7800,
+              "hold": -9400,
+              "extra": 1600
+            },
+            {
+              "date": "2026-12-08",
+              "ref": 2372,
+              "close": 2500,
+              "trades": [
+                {
+                  "side": "卖",
+                  "signal": "10:25",
+                  "barEnd": "10:30",
+                  "trigger": 2435,
+                  "confirm": 2404,
+                  "open": 2403,
+                  "qty": 100,
+                  "fee": 620,
+                  "cash": 556612,
+                  "shares": 200
+                }
+              ],
+              "blocked": [
+                "仓限"
+              ],
+              "pair": null,
+              "cash": 556612,
+              "shares": 200,
+              "equity": 1056612,
+              "dayPnl": 28080,
+              "pnl": 20280,
+              "hold": 16200,
+              "extra": 4080
+            },
+            {
+              "date": "2026-12-09",
+              "ref": 2500,
+              "close": 2525,
+              "trades": [
+                {
+                  "side": "买",
+                  "signal": "09:55",
+                  "barEnd": "10:00",
+                  "trigger": 2430,
+                  "confirm": 2457,
+                  "open": 2464,
+                  "qty": 100,
+                  "fee": 500,
+                  "cash": 309712,
+                  "shares": 300
+                }
+              ],
+              "blocked": [],
+              "pair": null,
+              "cash": 309712,
+              "shares": 300,
+              "equity": 1067212,
+              "dayPnl": 10600,
+              "pnl": 30880,
+              "hold": 21200,
+              "extra": 9680
+            },
+            {
+              "date": "2026-12-10",
+              "ref": 2525,
+              "close": 2540,
+              "trades": [
+                {
+                  "side": "卖",
+                  "signal": "09:45",
+                  "barEnd": "09:50",
+                  "trigger": 2684,
+                  "confirm": 2620,
+                  "open": 2620,
+                  "qty": 100,
+                  "fee": 631,
+                  "cash": 571081,
+                  "shares": 200
+                },
+                {
+                  "side": "买",
+                  "signal": "10:50",
+                  "barEnd": "10:55",
+                  "trigger": 2440,
+                  "confirm": 2465,
+                  "open": 2465,
+                  "qty": 100,
+                  "fee": 500,
+                  "cash": 324081,
+                  "shares": 300
+                }
+              ],
+              "blocked": [
+                "越过零轴"
+              ],
+              "pair": 14369,
+              "cash": 324081,
+              "shares": 300,
+              "equity": 1086081,
+              "dayPnl": 18869,
+              "pnl": 49749,
+              "hold": 24200,
+              "extra": 25549
+            },
+            {
+              "date": "2026-12-11",
+              "ref": 2540,
+              "close": 2382,
+              "trades": [
+                {
+                  "side": "卖",
+                  "signal": "09:55",
+                  "barEnd": "10:00",
+                  "trigger": 2647,
+                  "confirm": 2611,
+                  "open": 2612,
+                  "qty": 100,
+                  "fee": 631,
+                  "cash": 584650,
+                  "shares": 200
+                },
+                {
+                  "side": "买",
+                  "signal": "10:50",
+                  "barEnd": "10:55",
+                  "trigger": 2474,
+                  "confirm": 2497,
+                  "open": 2497,
+                  "qty": 100,
+                  "fee": 500,
+                  "cash": 334450,
+                  "shares": 300
+                }
+              ],
+              "blocked": [],
+              "pair": 10369,
+              "cash": 334450,
+              "shares": 300,
+              "equity": 1049050,
+              "dayPnl": -37031,
+              "pnl": 12718,
+              "hold": -7400,
+              "extra": 20118
+            }
+          ],
+          "fees": 3882,
+          "shares": 300,
+          "pnl": 12718,
+          "hold": -7400,
+          "extra": 20118,
+          "drawdown": 0.06692208148770196,
+          "stopped": "12-10 10:45",
+          "count": 2,
+          "spread": 24738
+        }
+      }
+    },
+    {
+      "code": "002197",
+      "name": "证通电子",
+      "base": 500,
+      "lot": 200,
+      "runs": {
+        "转折 ±2%": {
+          "band": 2,
+          "slip": 0,
+          "stopFriday": false,
+          "halt": true,
+          "immediate": false,
+          "days": [
+            {
+              "date": "2026-12-07",
+              "ref": 1012,
+              "close": 1089,
+              "trades": [
+                {
+                  "side": "买",
+                  "signal": "09:50",
+                  "barEnd": "09:55",
+                  "trigger": 928,
+                  "confirm": 956,
+                  "open": 956,
+                  "qty": 200,
+                  "fee": 500,
+                  "cash": 338632,
+                  "shares": 700
+                },
+                {
+                  "side": "卖",
+                  "signal": "10:40",
+                  "barEnd": "10:45",
+                  "trigger": 1067,
+                  "confirm": 1061,
+                  "open": 1062,
+                  "qty": 200,
+                  "fee": 606,
+                  "cash": 550426,
+                  "shares": 500
+                }
+              ],
+              "blocked": [],
+              "pair": 20094,
+              "cash": 550426,
+              "shares": 500,
+              "equity": 1094926,
+              "dayPnl": 58594,
+              "pnl": 58594,
+              "hold": 38500,
+              "extra": 20094
+            },
+            {
+              "date": "2026-12-08",
+              "ref": 1089,
+              "close": 1136,
+              "trades": [
+                {
+                  "side": "买",
+                  "signal": "09:40",
+                  "barEnd": "09:45",
+                  "trigger": 997,
+                  "confirm": 1017,
+                  "open": 1016,
+                  "qty": 200,
+                  "fee": 500,
+                  "cash": 346726,
+                  "shares": 700
+                },
+                {
+                  "side": "卖",
+                  "signal": "14:10",
+                  "barEnd": "14:15",
+                  "trigger": 1120,
+                  "confirm": 1106,
+                  "open": 1106,
+                  "qty": 200,
+                  "fee": 611,
+                  "cash": 567315,
+                  "shares": 500
+                }
+              ],
+              "blocked": [],
+              "pair": 16889,
+              "cash": 567315,
+              "shares": 500,
+              "equity": 1135315,
+              "dayPnl": 40389,
+              "pnl": 98983,
+              "hold": 62000,
+              "extra": 36983
+            },
+            {
+              "date": "2026-12-09",
+              "ref": 1136,
+              "close": 1100,
+              "trades": [
+                {
+                  "side": "买",
+                  "signal": "09:55",
+                  "barEnd": "10:00",
+                  "trigger": 1065,
+                  "confirm": 1086,
+                  "open": 1086,
+                  "qty": 200,
+                  "fee": 500,
+                  "cash": 349615,
+                  "shares": 700
+                },
+                {
+                  "side": "卖",
+                  "signal": "10:20",
+                  "barEnd": "10:25",
+                  "trigger": 1219,
+                  "confirm": 1186,
+                  "open": 1187,
+                  "qty": 200,
+                  "fee": 619,
+                  "cash": 586396,
+                  "shares": 500
+                }
+              ],
+              "blocked": [],
+              "pair": 19081,
+              "cash": 586396,
+              "shares": 500,
+              "equity": 1136396,
+              "dayPnl": 1081,
+              "pnl": 100064,
+              "hold": 44000,
+              "extra": 56064
+            },
+            {
+              "date": "2026-12-10",
+              "ref": 1100,
+              "close": 1115,
+              "trades": [
+                {
+                  "side": "卖",
+                  "signal": "09:40",
+                  "barEnd": "09:45",
+                  "trigger": 1174,
+                  "confirm": 1171,
+                  "open": 1171,
+                  "qty": 200,
+                  "fee": 617,
+                  "cash": 819979,
+                  "shares": 300
+                }
+              ],
+              "blocked": [],
+              "pair": null,
+              "cash": 819979,
+              "shares": 300,
+              "equity": 1154479,
+              "dayPnl": 18083,
+              "pnl": 118147,
+              "hold": 51500,
+              "extra": 66647
+            },
+            {
+              "date": "2026-12-11",
+              "ref": 1115,
+              "close": 1065,
+              "trades": [],
+              "blocked": [
+                "禁买",
+                "仓限"
+              ],
+              "pair": null,
+              "cash": 819979,
+              "shares": 300,
+              "equity": 1139479,
+              "dayPnl": -15000,
+              "pnl": 103147,
+              "hold": 26500,
+              "extra": 76647
+            }
+          ],
+          "fees": 3953,
+          "shares": 300,
+          "pnl": 103147,
+          "hold": 26500,
+          "extra": 76647,
+          "drawdown": 0.06744948728713163,
+          "stopped": "12-09 14:45",
+          "count": 3,
+          "spread": 56064
+        },
+        "转折 ±2.5%": {
+          "band": 2.5,
+          "slip": 0,
+          "stopFriday": false,
+          "halt": true,
+          "immediate": false,
+          "days": [
+            {
+              "date": "2026-12-07",
+              "ref": 1012,
+              "close": 1089,
+              "trades": [
+                {
+                  "side": "买",
+                  "signal": "09:50",
+                  "barEnd": "09:55",
+                  "trigger": 928,
+                  "confirm": 956,
+                  "open": 956,
+                  "qty": 200,
+                  "fee": 500,
+                  "cash": 338632,
+                  "shares": 700
+                },
+                {
+                  "side": "卖",
+                  "signal": "10:40",
+                  "barEnd": "10:45",
+                  "trigger": 1067,
+                  "confirm": 1061,
+                  "open": 1062,
+                  "qty": 200,
+                  "fee": 606,
+                  "cash": 550426,
+                  "shares": 500
+                }
+              ],
+              "blocked": [],
+              "pair": 20094,
+              "cash": 550426,
+              "shares": 500,
+              "equity": 1094926,
+              "dayPnl": 58594,
+              "pnl": 58594,
+              "hold": 38500,
+              "extra": 20094
+            },
+            {
+              "date": "2026-12-08",
+              "ref": 1089,
+              "close": 1136,
+              "trades": [
+                {
+                  "side": "买",
+                  "signal": "09:40",
+                  "barEnd": "09:45",
+                  "trigger": 997,
+                  "confirm": 1017,
+                  "open": 1016,
+                  "qty": 200,
+                  "fee": 500,
+                  "cash": 346726,
+                  "shares": 700
+                },
+                {
+                  "side": "卖",
+                  "signal": "14:10",
+                  "barEnd": "14:15",
+                  "trigger": 1120,
+                  "confirm": 1106,
+                  "open": 1106,
+                  "qty": 200,
+                  "fee": 611,
+                  "cash": 567315,
+                  "shares": 500
+                }
+              ],
+              "blocked": [],
+              "pair": 16889,
+              "cash": 567315,
+              "shares": 500,
+              "equity": 1135315,
+              "dayPnl": 40389,
+              "pnl": 98983,
+              "hold": 62000,
+              "extra": 36983
+            },
+            {
+              "date": "2026-12-09",
+              "ref": 1136,
+              "close": 1100,
+              "trades": [
+                {
+                  "side": "买",
+                  "signal": "09:55",
+                  "barEnd": "10:00",
+                  "trigger": 1065,
+                  "confirm": 1086,
+                  "open": 1086,
+                  "qty": 200,
+                  "fee": 500,
+                  "cash": 349615,
+                  "shares": 700
+                },
+                {
+                  "side": "卖",
+                  "signal": "10:20",
+                  "barEnd": "10:25",
+                  "trigger": 1219,
+                  "confirm": 1186,
+                  "open": 1187,
+                  "qty": 200,
+                  "fee": 619,
+                  "cash": 586396,
+                  "shares": 500
+                }
+              ],
+              "blocked": [],
+              "pair": 19081,
+              "cash": 586396,
+              "shares": 500,
+              "equity": 1136396,
+              "dayPnl": 1081,
+              "pnl": 100064,
+              "hold": 44000,
+              "extra": 56064
+            },
+            {
+              "date": "2026-12-10",
+              "ref": 1100,
+              "close": 1115,
+              "trades": [
+                {
+                  "side": "卖",
+                  "signal": "09:40",
+                  "barEnd": "09:45",
+                  "trigger": 1174,
+                  "confirm": 1171,
+                  "open": 1171,
+                  "qty": 200,
+                  "fee": 617,
+                  "cash": 819979,
+                  "shares": 300
+                }
+              ],
+              "blocked": [],
+              "pair": null,
+              "cash": 819979,
+              "shares": 300,
+              "equity": 1154479,
+              "dayPnl": 18083,
+              "pnl": 118147,
+              "hold": 51500,
+              "extra": 66647
+            },
+            {
+              "date": "2026-12-11",
+              "ref": 1115,
+              "close": 1065,
+              "trades": [],
+              "blocked": [
+                "禁买",
+                "仓限"
+              ],
+              "pair": null,
+              "cash": 819979,
+              "shares": 300,
+              "equity": 1139479,
+              "dayPnl": -15000,
+              "pnl": 103147,
+              "hold": 26500,
+              "extra": 76647
+            }
+          ],
+          "fees": 3953,
+          "shares": 300,
+          "pnl": 103147,
+          "hold": 26500,
+          "extra": 76647,
+          "drawdown": 0.06744948728713163,
+          "stopped": "12-09 14:45",
+          "count": 3,
+          "spread": 56064
+        },
+        "转折 ±3%": {
+          "band": 3,
+          "slip": 0,
+          "stopFriday": false,
+          "halt": true,
+          "immediate": false,
+          "days": [
+            {
+              "date": "2026-12-07",
+              "ref": 1012,
+              "close": 1089,
+              "trades": [
+                {
+                  "side": "买",
+                  "signal": "09:50",
+                  "barEnd": "09:55",
+                  "trigger": 928,
+                  "confirm": 956,
+                  "open": 956,
+                  "qty": 200,
+                  "fee": 500,
+                  "cash": 338632,
+                  "shares": 700
+                },
+                {
+                  "side": "卖",
+                  "signal": "10:40",
+                  "barEnd": "10:45",
+                  "trigger": 1067,
+                  "confirm": 1061,
+                  "open": 1062,
+                  "qty": 200,
+                  "fee": 606,
+                  "cash": 550426,
+                  "shares": 500
+                }
+              ],
+              "blocked": [],
+              "pair": 20094,
+              "cash": 550426,
+              "shares": 500,
+              "equity": 1094926,
+              "dayPnl": 58594,
+              "pnl": 58594,
+              "hold": 38500,
+              "extra": 20094
+            },
+            {
+              "date": "2026-12-08",
+              "ref": 1089,
+              "close": 1136,
+              "trades": [
+                {
+                  "side": "买",
+                  "signal": "09:40",
+                  "barEnd": "09:45",
+                  "trigger": 997,
+                  "confirm": 1017,
+                  "open": 1016,
+                  "qty": 200,
+                  "fee": 500,
+                  "cash": 346726,
+                  "shares": 700
+                },
+                {
+                  "side": "卖",
+                  "signal": "14:20",
+                  "barEnd": "14:25",
+                  "trigger": 1122,
+                  "confirm": 1117,
+                  "open": 1117,
+                  "qty": 200,
+                  "fee": 612,
+                  "cash": 569514,
+                  "shares": 500
+                }
+              ],
+              "blocked": [],
+              "pair": 19088,
+              "cash": 569514,
+              "shares": 500,
+              "equity": 1137514,
+              "dayPnl": 42588,
+              "pnl": 101182,
+              "hold": 62000,
+              "extra": 39182
+            },
+            {
+              "date": "2026-12-09",
+              "ref": 1136,
+              "close": 1100,
+              "trades": [
+                {
+                  "side": "买",
+                  "signal": "09:55",
+                  "barEnd": "10:00",
+                  "trigger": 1065,
+                  "confirm": 1086,
+                  "open": 1086,
+                  "qty": 200,
+                  "fee": 500,
+                  "cash": 351814,
+                  "shares": 700
+                },
+                {
+                  "side": "卖",
+                  "signal": "10:20",
+                  "barEnd": "10:25",
+                  "trigger": 1219,
+                  "confirm": 1186,
+                  "open": 1187,
+                  "qty": 200,
+                  "fee": 619,
+                  "cash": 588595,
+                  "shares": 500
+                }
+              ],
+              "blocked": [],
+              "pair": 19081,
+              "cash": 588595,
+              "shares": 500,
+              "equity": 1138595,
+              "dayPnl": 1081,
+              "pnl": 102263,
+              "hold": 44000,
+              "extra": 58263
+            },
+            {
+              "date": "2026-12-10",
+              "ref": 1100,
+              "close": 1115,
+              "trades": [
+                {
+                  "side": "卖",
+                  "signal": "09:40",
+                  "barEnd": "09:45",
+                  "trigger": 1174,
+                  "confirm": 1171,
+                  "open": 1171,
+                  "qty": 200,
+                  "fee": 617,
+                  "cash": 822178,
+                  "shares": 300
+                }
+              ],
+              "blocked": [],
+              "pair": null,
+              "cash": 822178,
+              "shares": 300,
+              "equity": 1156678,
+              "dayPnl": 18083,
+              "pnl": 120346,
+              "hold": 51500,
+              "extra": 68846
+            },
+            {
+              "date": "2026-12-11",
+              "ref": 1115,
+              "close": 1065,
+              "trades": [],
+              "blocked": [
+                "禁买",
+                "仓限"
+              ],
+              "pair": null,
+              "cash": 822178,
+              "shares": 300,
+              "equity": 1141678,
+              "dayPnl": -15000,
+              "pnl": 105346,
+              "hold": 26500,
+              "extra": 78846
+            }
+          ],
+          "fees": 3954,
+          "shares": 300,
+          "pnl": 105346,
+          "hold": 26500,
+          "extra": 78846,
+          "drawdown": 0.0673264106134357,
+          "stopped": "12-09 14:45",
+          "count": 3,
+          "spread": 58263
+        },
+        "触线 ±2% 不等转折": {
+          "band": 2,
+          "slip": 0,
+          "stopFriday": false,
+          "halt": true,
+          "immediate": true,
+          "days": [
+            {
+              "date": "2026-12-07",
+              "ref": 1012,
+              "close": 1089,
+              "trades": [
+                {
+                  "side": "买",
+                  "signal": "09:35",
+                  "barEnd": "09:40",
+                  "trigger": 980,
+                  "confirm": 980,
+                  "open": 980,
+                  "qty": 200,
+                  "fee": 500,
+                  "cash": 333832,
+                  "shares": 700
+                },
+                {
+                  "side": "卖",
+                  "signal": "10:35",
+                  "barEnd": "10:40",
+                  "trigger": 1067,
+                  "confirm": 1067,
+                  "open": 1067,
+                  "qty": 200,
+                  "fee": 607,
+                  "cash": 546625,
+                  "shares": 500
+                }
+              ],
+              "blocked": [],
+              "pair": 16293,
+              "cash": 546625,
+              "shares": 500,
+              "equity": 1091125,
+              "dayPnl": 54793,
+              "pnl": 54793,
+              "hold": 38500,
+              "extra": 16293
+            },
+            {
+              "date": "2026-12-08",
+              "ref": 1089,
+              "close": 1136,
+              "trades": [
+                {
+                  "side": "卖",
+                  "signal": "14:00",
+                  "barEnd": "14:05",
+                  "trigger": 1111,
+                  "confirm": 1111,
+                  "open": 1111,
+                  "qty": 200,
+                  "fee": 611,
+                  "cash": 768214,
+                  "shares": 300
+                }
+              ],
+              "blocked": [
+                "禁买"
+              ],
+              "pair": null,
+              "cash": 768214,
+              "shares": 300,
+              "equity": 1109014,
+              "dayPnl": 17889,
+              "pnl": 72682,
+              "hold": 62000,
+              "extra": 10682
+            },
+            {
+              "date": "2026-12-09",
+              "ref": 1136,
+              "close": 1100,
+              "trades": [],
+              "blocked": [
+                "禁买",
+                "仓限"
+              ],
+              "pair": null,
+              "cash": 768214,
+              "shares": 300,
+              "equity": 1098214,
+              "dayPnl": -10800,
+              "pnl": 61882,
+              "hold": 44000,
+              "extra": 17882
+            },
+            {
+              "date": "2026-12-10",
+              "ref": 1100,
+              "close": 1115,
+              "trades": [],
+              "blocked": [
+                "仓限"
+              ],
+              "pair": null,
+              "cash": 768214,
+              "shares": 300,
+              "equity": 1102714,
+              "dayPnl": 4500,
+              "pnl": 66382,
+              "hold": 51500,
+              "extra": 14882
+            },
+            {
+              "date": "2026-12-11",
+              "ref": 1115,
+              "close": 1065,
+              "trades": [],
+              "blocked": [
+                "禁买",
+                "仓限"
+              ],
+              "pair": null,
+              "cash": 768214,
+              "shares": 300,
+              "equity": 1087714,
+              "dayPnl": -15000,
+              "pnl": 51382,
+              "hold": 26500,
+              "extra": 24882
+            }
+          ],
+          "fees": 1718,
+          "shares": 300,
+          "pnl": 51382,
+          "hold": 26500,
+          "extra": 24882,
+          "drawdown": 0.05635348006991714,
+          "stopped": "12-07 09:45",
+          "count": 1,
+          "spread": 16293
+        },
+        "双边各滑 0.01 元": {
+          "band": 2,
+          "slip": 1,
+          "stopFriday": false,
+          "halt": true,
+          "immediate": false,
+          "days": [
+            {
+              "date": "2026-12-07",
+              "ref": 1012,
+              "close": 1089,
+              "trades": [
+                {
+                  "side": "买",
+                  "signal": "09:50",
+                  "barEnd": "09:55",
+                  "trigger": 928,
+                  "confirm": 956,
+                  "open": 956,
+                  "qty": 200,
+                  "fee": 700,
+                  "cash": 338432,
+                  "shares": 700
+                },
+                {
+                  "side": "卖",
+                  "signal": "10:40",
+                  "barEnd": "10:45",
+                  "trigger": 1067,
+                  "confirm": 1061,
+                  "open": 1062,
+                  "qty": 200,
+                  "fee": 806,
+                  "cash": 550026,
+                  "shares": 500
+                }
+              ],
+              "blocked": [],
+              "pair": 19694,
+              "cash": 550026,
+              "shares": 500,
+              "equity": 1094526,
+              "dayPnl": 58194,
+              "pnl": 58194,
+              "hold": 38500,
+              "extra": 19694
+            },
+            {
+              "date": "2026-12-08",
+              "ref": 1089,
+              "close": 1136,
+              "trades": [
+                {
+                  "side": "买",
+                  "signal": "09:40",
+                  "barEnd": "09:45",
+                  "trigger": 997,
+                  "confirm": 1017,
+                  "open": 1016,
+                  "qty": 200,
+                  "fee": 700,
+                  "cash": 346126,
+                  "shares": 700
+                },
+                {
+                  "side": "卖",
+                  "signal": "14:10",
+                  "barEnd": "14:15",
+                  "trigger": 1120,
+                  "confirm": 1106,
+                  "open": 1106,
+                  "qty": 200,
+                  "fee": 811,
+                  "cash": 566515,
+                  "shares": 500
+                }
+              ],
+              "blocked": [],
+              "pair": 16489,
+              "cash": 566515,
+              "shares": 500,
+              "equity": 1134515,
+              "dayPnl": 39989,
+              "pnl": 98183,
+              "hold": 62000,
+              "extra": 36183
+            },
+            {
+              "date": "2026-12-09",
+              "ref": 1136,
+              "close": 1100,
+              "trades": [
+                {
+                  "side": "买",
+                  "signal": "09:55",
+                  "barEnd": "10:00",
+                  "trigger": 1065,
+                  "confirm": 1086,
+                  "open": 1086,
+                  "qty": 200,
+                  "fee": 700,
+                  "cash": 348615,
+                  "shares": 700
+                },
+                {
+                  "side": "卖",
+                  "signal": "10:20",
+                  "barEnd": "10:25",
+                  "trigger": 1219,
+                  "confirm": 1186,
+                  "open": 1187,
+                  "qty": 200,
+                  "fee": 819,
+                  "cash": 585196,
+                  "shares": 500
+                }
+              ],
+              "blocked": [],
+              "pair": 18681,
+              "cash": 585196,
+              "shares": 500,
+              "equity": 1135196,
+              "dayPnl": 681,
+              "pnl": 98864,
+              "hold": 44000,
+              "extra": 54864
+            },
+            {
+              "date": "2026-12-10",
+              "ref": 1100,
+              "close": 1115,
+              "trades": [
+                {
+                  "side": "卖",
+                  "signal": "09:40",
+                  "barEnd": "09:45",
+                  "trigger": 1174,
+                  "confirm": 1171,
+                  "open": 1171,
+                  "qty": 200,
+                  "fee": 817,
+                  "cash": 818579,
+                  "shares": 300
+                }
+              ],
+              "blocked": [],
+              "pair": null,
+              "cash": 818579,
+              "shares": 300,
+              "equity": 1153079,
+              "dayPnl": 17883,
+              "pnl": 116747,
+              "hold": 51500,
+              "extra": 65247
+            },
+            {
+              "date": "2026-12-11",
+              "ref": 1115,
+              "close": 1065,
+              "trades": [],
+              "blocked": [
+                "禁买",
+                "仓限"
+              ],
+              "pair": null,
+              "cash": 818579,
+              "shares": 300,
+              "equity": 1138079,
+              "dayPnl": -15000,
+              "pnl": 101747,
+              "hold": 26500,
+              "extra": 75247
+            }
+          ],
+          "fees": 5353,
+          "shares": 300,
+          "pnl": 101747,
+          "hold": 26500,
+          "extra": 75247,
+          "drawdown": 0.06783840787410089,
+          "stopped": "12-09 14:45",
+          "count": 3,
+          "spread": 54864
+        },
+        "周五只卖不买": {
+          "band": 2,
+          "slip": 0,
+          "stopFriday": true,
+          "halt": true,
+          "immediate": false,
+          "days": [
+            {
+              "date": "2026-12-07",
+              "ref": 1012,
+              "close": 1089,
+              "trades": [
+                {
+                  "side": "买",
+                  "signal": "09:50",
+                  "barEnd": "09:55",
+                  "trigger": 928,
+                  "confirm": 956,
+                  "open": 956,
+                  "qty": 200,
+                  "fee": 500,
+                  "cash": 338632,
+                  "shares": 700
+                },
+                {
+                  "side": "卖",
+                  "signal": "10:40",
+                  "barEnd": "10:45",
+                  "trigger": 1067,
+                  "confirm": 1061,
+                  "open": 1062,
+                  "qty": 200,
+                  "fee": 606,
+                  "cash": 550426,
+                  "shares": 500
+                }
+              ],
+              "blocked": [],
+              "pair": 20094,
+              "cash": 550426,
+              "shares": 500,
+              "equity": 1094926,
+              "dayPnl": 58594,
+              "pnl": 58594,
+              "hold": 38500,
+              "extra": 20094
+            },
+            {
+              "date": "2026-12-08",
+              "ref": 1089,
+              "close": 1136,
+              "trades": [
+                {
+                  "side": "买",
+                  "signal": "09:40",
+                  "barEnd": "09:45",
+                  "trigger": 997,
+                  "confirm": 1017,
+                  "open": 1016,
+                  "qty": 200,
+                  "fee": 500,
+                  "cash": 346726,
+                  "shares": 700
+                },
+                {
+                  "side": "卖",
+                  "signal": "14:10",
+                  "barEnd": "14:15",
+                  "trigger": 1120,
+                  "confirm": 1106,
+                  "open": 1106,
+                  "qty": 200,
+                  "fee": 611,
+                  "cash": 567315,
+                  "shares": 500
+                }
+              ],
+              "blocked": [],
+              "pair": 16889,
+              "cash": 567315,
+              "shares": 500,
+              "equity": 1135315,
+              "dayPnl": 40389,
+              "pnl": 98983,
+              "hold": 62000,
+              "extra": 36983
+            },
+            {
+              "date": "2026-12-09",
+              "ref": 1136,
+              "close": 1100,
+              "trades": [
+                {
+                  "side": "买",
+                  "signal": "09:55",
+                  "barEnd": "10:00",
+                  "trigger": 1065,
+                  "confirm": 1086,
+                  "open": 1086,
+                  "qty": 200,
+                  "fee": 500,
+                  "cash": 349615,
+                  "shares": 700
+                },
+                {
+                  "side": "卖",
+                  "signal": "10:20",
+                  "barEnd": "10:25",
+                  "trigger": 1219,
+                  "confirm": 1186,
+                  "open": 1187,
+                  "qty": 200,
+                  "fee": 619,
+                  "cash": 586396,
+                  "shares": 500
+                }
+              ],
+              "blocked": [],
+              "pair": 19081,
+              "cash": 586396,
+              "shares": 500,
+              "equity": 1136396,
+              "dayPnl": 1081,
+              "pnl": 100064,
+              "hold": 44000,
+              "extra": 56064
+            },
+            {
+              "date": "2026-12-10",
+              "ref": 1100,
+              "close": 1115,
+              "trades": [
+                {
+                  "side": "卖",
+                  "signal": "09:40",
+                  "barEnd": "09:45",
+                  "trigger": 1174,
+                  "confirm": 1171,
+                  "open": 1171,
+                  "qty": 200,
+                  "fee": 617,
+                  "cash": 819979,
+                  "shares": 300
+                }
+              ],
+              "blocked": [],
+              "pair": null,
+              "cash": 819979,
+              "shares": 300,
+              "equity": 1154479,
+              "dayPnl": 18083,
+              "pnl": 118147,
+              "hold": 51500,
+              "extra": 66647
+            },
+            {
+              "date": "2026-12-11",
+              "ref": 1115,
+              "close": 1065,
+              "trades": [],
+              "blocked": [
+                "禁买",
+                "仓限"
+              ],
+              "pair": null,
+              "cash": 819979,
+              "shares": 300,
+              "equity": 1139479,
+              "dayPnl": -15000,
+              "pnl": 103147,
+              "hold": 26500,
+              "extra": 76647
+            }
+          ],
+          "fees": 3953,
+          "shares": 300,
+          "pnl": 103147,
+          "hold": 26500,
+          "extra": 76647,
+          "drawdown": 0.06744948728713163,
+          "stopped": "12-09 14:45",
+          "count": 3,
+          "spread": 56064
+        },
+        "±3% 周五只卖不买": {
+          "band": 3,
+          "slip": 0,
+          "stopFriday": true,
+          "halt": true,
+          "immediate": false,
+          "days": [
+            {
+              "date": "2026-12-07",
+              "ref": 1012,
+              "close": 1089,
+              "trades": [
+                {
+                  "side": "买",
+                  "signal": "09:50",
+                  "barEnd": "09:55",
+                  "trigger": 928,
+                  "confirm": 956,
+                  "open": 956,
+                  "qty": 200,
+                  "fee": 500,
+                  "cash": 338632,
+                  "shares": 700
+                },
+                {
+                  "side": "卖",
+                  "signal": "10:40",
+                  "barEnd": "10:45",
+                  "trigger": 1067,
+                  "confirm": 1061,
+                  "open": 1062,
+                  "qty": 200,
+                  "fee": 606,
+                  "cash": 550426,
+                  "shares": 500
+                }
+              ],
+              "blocked": [],
+              "pair": 20094,
+              "cash": 550426,
+              "shares": 500,
+              "equity": 1094926,
+              "dayPnl": 58594,
+              "pnl": 58594,
+              "hold": 38500,
+              "extra": 20094
+            },
+            {
+              "date": "2026-12-08",
+              "ref": 1089,
+              "close": 1136,
+              "trades": [
+                {
+                  "side": "买",
+                  "signal": "09:40",
+                  "barEnd": "09:45",
+                  "trigger": 997,
+                  "confirm": 1017,
+                  "open": 1016,
+                  "qty": 200,
+                  "fee": 500,
+                  "cash": 346726,
+                  "shares": 700
+                },
+                {
+                  "side": "卖",
+                  "signal": "14:20",
+                  "barEnd": "14:25",
+                  "trigger": 1122,
+                  "confirm": 1117,
+                  "open": 1117,
+                  "qty": 200,
+                  "fee": 612,
+                  "cash": 569514,
+                  "shares": 500
+                }
+              ],
+              "blocked": [],
+              "pair": 19088,
+              "cash": 569514,
+              "shares": 500,
+              "equity": 1137514,
+              "dayPnl": 42588,
+              "pnl": 101182,
+              "hold": 62000,
+              "extra": 39182
+            },
+            {
+              "date": "2026-12-09",
+              "ref": 1136,
+              "close": 1100,
+              "trades": [
+                {
+                  "side": "买",
+                  "signal": "09:55",
+                  "barEnd": "10:00",
+                  "trigger": 1065,
+                  "confirm": 1086,
+                  "open": 1086,
+                  "qty": 200,
+                  "fee": 500,
+                  "cash": 351814,
+                  "shares": 700
+                },
+                {
+                  "side": "卖",
+                  "signal": "10:20",
+                  "barEnd": "10:25",
+                  "trigger": 1219,
+                  "confirm": 1186,
+                  "open": 1187,
+                  "qty": 200,
+                  "fee": 619,
+                  "cash": 588595,
+                  "shares": 500
+                }
+              ],
+              "blocked": [],
+              "pair": 19081,
+              "cash": 588595,
+              "shares": 500,
+              "equity": 1138595,
+              "dayPnl": 1081,
+              "pnl": 102263,
+              "hold": 44000,
+              "extra": 58263
+            },
+            {
+              "date": "2026-12-10",
+              "ref": 1100,
+              "close": 1115,
+              "trades": [
+                {
+                  "side": "卖",
+                  "signal": "09:40",
+                  "barEnd": "09:45",
+                  "trigger": 1174,
+                  "confirm": 1171,
+                  "open": 1171,
+                  "qty": 200,
+                  "fee": 617,
+                  "cash": 822178,
+                  "shares": 300
+                }
+              ],
+              "blocked": [],
+              "pair": null,
+              "cash": 822178,
+              "shares": 300,
+              "equity": 1156678,
+              "dayPnl": 18083,
+              "pnl": 120346,
+              "hold": 51500,
+              "extra": 68846
+            },
+            {
+              "date": "2026-12-11",
+              "ref": 1115,
+              "close": 1065,
+              "trades": [],
+              "blocked": [
+                "禁买",
+                "仓限"
+              ],
+              "pair": null,
+              "cash": 822178,
+              "shares": 300,
+              "equity": 1141678,
+              "dayPnl": -15000,
+              "pnl": 105346,
+              "hold": 26500,
+              "extra": 78846
+            }
+          ],
+          "fees": 3954,
+          "shares": 300,
+          "pnl": 105346,
+          "hold": 26500,
+          "extra": 78846,
+          "drawdown": 0.0673264106134357,
+          "stopped": "12-09 14:45",
+          "count": 3,
+          "spread": 58263
+        },
+        "不设 5% 禁买": {
+          "band": 2,
+          "slip": 0,
+          "stopFriday": false,
+          "halt": false,
+          "immediate": false,
+          "days": [
+            {
+              "date": "2026-12-07",
+              "ref": 1012,
+              "close": 1089,
+              "trades": [
+                {
+                  "side": "买",
+                  "signal": "09:50",
+                  "barEnd": "09:55",
+                  "trigger": 928,
+                  "confirm": 956,
+                  "open": 956,
+                  "qty": 200,
+                  "fee": 500,
+                  "cash": 338632,
+                  "shares": 700
+                },
+                {
+                  "side": "卖",
+                  "signal": "10:40",
+                  "barEnd": "10:45",
+                  "trigger": 1067,
+                  "confirm": 1061,
+                  "open": 1062,
+                  "qty": 200,
+                  "fee": 606,
+                  "cash": 550426,
+                  "shares": 500
+                }
+              ],
+              "blocked": [],
+              "pair": 20094,
+              "cash": 550426,
+              "shares": 500,
+              "equity": 1094926,
+              "dayPnl": 58594,
+              "pnl": 58594,
+              "hold": 38500,
+              "extra": 20094
+            },
+            {
+              "date": "2026-12-08",
+              "ref": 1089,
+              "close": 1136,
+              "trades": [
+                {
+                  "side": "买",
+                  "signal": "09:40",
+                  "barEnd": "09:45",
+                  "trigger": 997,
+                  "confirm": 1017,
+                  "open": 1016,
+                  "qty": 200,
+                  "fee": 500,
+                  "cash": 346726,
+                  "shares": 700
+                },
+                {
+                  "side": "卖",
+                  "signal": "14:10",
+                  "barEnd": "14:15",
+                  "trigger": 1120,
+                  "confirm": 1106,
+                  "open": 1106,
+                  "qty": 200,
+                  "fee": 611,
+                  "cash": 567315,
+                  "shares": 500
+                }
+              ],
+              "blocked": [],
+              "pair": 16889,
+              "cash": 567315,
+              "shares": 500,
+              "equity": 1135315,
+              "dayPnl": 40389,
+              "pnl": 98983,
+              "hold": 62000,
+              "extra": 36983
+            },
+            {
+              "date": "2026-12-09",
+              "ref": 1136,
+              "close": 1100,
+              "trades": [
+                {
+                  "side": "买",
+                  "signal": "09:55",
+                  "barEnd": "10:00",
+                  "trigger": 1065,
+                  "confirm": 1086,
+                  "open": 1086,
+                  "qty": 200,
+                  "fee": 500,
+                  "cash": 349615,
+                  "shares": 700
+                },
+                {
+                  "side": "卖",
+                  "signal": "10:20",
+                  "barEnd": "10:25",
+                  "trigger": 1219,
+                  "confirm": 1186,
+                  "open": 1187,
+                  "qty": 200,
+                  "fee": 619,
+                  "cash": 586396,
+                  "shares": 500
+                }
+              ],
+              "blocked": [],
+              "pair": 19081,
+              "cash": 586396,
+              "shares": 500,
+              "equity": 1136396,
+              "dayPnl": 1081,
+              "pnl": 100064,
+              "hold": 44000,
+              "extra": 56064
+            },
+            {
+              "date": "2026-12-10",
+              "ref": 1100,
+              "close": 1115,
+              "trades": [
+                {
+                  "side": "卖",
+                  "signal": "09:40",
+                  "barEnd": "09:45",
+                  "trigger": 1174,
+                  "confirm": 1171,
+                  "open": 1171,
+                  "qty": 200,
+                  "fee": 617,
+                  "cash": 819979,
+                  "shares": 300
+                }
+              ],
+              "blocked": [],
+              "pair": null,
+              "cash": 819979,
+              "shares": 300,
+              "equity": 1154479,
+              "dayPnl": 18083,
+              "pnl": 118147,
+              "hold": 51500,
+              "extra": 66647
+            },
+            {
+              "date": "2026-12-11",
+              "ref": 1115,
+              "close": 1065,
+              "trades": [
+                {
+                  "side": "买",
+                  "signal": "09:40",
+                  "barEnd": "09:45",
+                  "trigger": 1081,
+                  "confirm": 1087,
+                  "open": 1086,
+                  "qty": 200,
+                  "fee": 500,
+                  "cash": 602279,
+                  "shares": 500
+                }
+              ],
+              "blocked": [
+                "越过零轴"
+              ],
+              "pair": null,
+              "cash": 602279,
+              "shares": 500,
+              "equity": 1134779,
+              "dayPnl": -19700,
+              "pnl": 98447,
+              "hold": 26500,
+              "extra": 71947
+            }
+          ],
+          "fees": 4453,
+          "shares": 500,
+          "pnl": 98447,
+          "hold": 26500,
+          "extra": 71947,
+          "drawdown": 0.08116616718554515,
+          "stopped": "12-09 14:45",
+          "count": 3,
+          "spread": 56064
+        }
+      }
+    }
+  ],
+  "actualStart": {
+    "band": 2,
+    "slip": 0,
+    "stopFriday": false,
+    "halt": true,
+    "immediate": false,
+    "days": [
+      {
+        "date": "2026-12-07",
+        "ref": 1012,
+        "close": 1089,
+        "trades": [
+          {
+            "side": "卖",
+            "signal": "10:40",
+            "barEnd": "10:45",
+            "trigger": 1067,
+            "confirm": 1061,
+            "open": 1062,
+            "qty": 200,
+            "fee": 606,
+            "cash": 236126,
+            "shares": 800
+          }
+        ],
+        "blocked": [
+          "禁买"
+        ],
+        "pair": null,
+        "cash": 236126,
+        "shares": 800,
+        "equity": 1107326,
+        "dayPnl": 70994,
+        "pnl": 70994,
+        "hold": 77000,
+        "extra": -6006
+      },
+      {
+        "date": "2026-12-08",
+        "ref": 1089,
+        "close": 1136,
+        "trades": [],
+        "blocked": [
+          "禁买",
+          "仓限"
+        ],
+        "pair": null,
+        "cash": 236126,
+        "shares": 800,
+        "equity": 1144926,
+        "dayPnl": 37600,
+        "pnl": 108594,
+        "hold": 124000,
+        "extra": -15406
+      },
+      {
+        "date": "2026-12-09",
+        "ref": 1136,
+        "close": 1100,
+        "trades": [],
+        "blocked": [
+          "禁买",
+          "仓限"
+        ],
+        "pair": null,
+        "cash": 236126,
+        "shares": 800,
+        "equity": 1116126,
+        "dayPnl": -28800,
+        "pnl": 79794,
+        "hold": 88000,
+        "extra": -8206
+      },
+      {
+        "date": "2026-12-10",
+        "ref": 1100,
+        "close": 1115,
+        "trades": [],
+        "blocked": [
+          "仓限"
+        ],
+        "pair": null,
+        "cash": 236126,
+        "shares": 800,
+        "equity": 1128126,
+        "dayPnl": 12000,
+        "pnl": 91794,
+        "hold": 103000,
+        "extra": -11206
+      },
+      {
+        "date": "2026-12-11",
+        "ref": 1115,
+        "close": 1065,
+        "trades": [],
+        "blocked": [
+          "禁买",
+          "仓限"
+        ],
+        "pair": null,
+        "cash": 236126,
+        "shares": 800,
+        "equity": 1088126,
+        "dayPnl": -40000,
+        "pnl": 51794,
+        "hold": 53000,
+        "extra": -1206
+      }
+    ],
+    "fees": 606,
+    "shares": 800,
+    "pnl": 51794,
+    "hold": 53000,
+    "extra": -1206,
+    "drawdown": 0.1406722880545782,
+    "stopped": "12-07 09:45",
+    "count": 0,
+    "spread": 0
+  }
+}
