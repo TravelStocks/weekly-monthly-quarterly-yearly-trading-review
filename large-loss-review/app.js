@@ -84,7 +84,7 @@ function openHash() {
 }
 async function init() {
   try {
-    const response=await fetch('./data.json?v=20261122-loss-sync',{cache:'no-cache'});
+    const response=await fetch('./data.json?v=20261212',{cache:'no-cache'});
     if(!response.ok)throw new Error('HTTP '+response.status);
     DATA=await response.json();
     Object.entries(CATEGORIES).forEach(([id,c])=>$('category').insertAdjacentHTML('beforeend',`<option value="${id}">${c.name}</option>`));
@@ -96,9 +96,9 @@ async function init() {
     $('error-ranks').addEventListener('click',e=>{const b=e.target.closest('[data-category]');if(b){$('category').value=b.dataset.category;render();$('records').scrollIntoView();$('category').focus({preventScroll:true});}});
     $('stock-ranks').addEventListener('click',e=>{const b=e.target.closest('[data-stock]');if(b){$('search').value=b.dataset.stock;$('category').value='all';render();$('records').scrollIntoView();}});
     const closed=DATA.records.filter(r=>r.status==='closed'), floating=DATA.records.filter(r=>r.status==='floating');
-    $('coverage').textContent=`已扫描 ${DATA.audit.scannedPages.length} 份周/月档案，成交覆盖至 ${DATA.audit.tradesThrough}；共有 ${closed.length} 轮可核算亏损、${floating.length} 条历史浮亏快照（含ETF）。已补齐文投控股11月5日退出、11月13日四轮闭环及北纬科技、华东重机；文投途中浮亏不再重复计入。华东费用采用已核周终稿汇总，不虚构逐笔分摊。没有成本或退出记录不补造收益；缺少明确归因仍标待归因。`;
+    $('coverage').textContent=`已扫描 ${DATA.audit.scannedPages.length} 份周/月档案，成交覆盖至 ${DATA.audit.tradesThrough}；共有 ${closed.length} 轮可核算亏损、${floating.length} 条历史浮亏快照（含ETF）。12/11 两只股票仅有清仓汇总，未冒充逐笔成交。没有成本或退出记录不补造收益；缺少明确归因仍标待归因。`;
     $('audit-details').innerHTML=`<h3>已扫描档案</h3><ul>${DATA.audit.scannedPages.map(p=>`<li><a href="${escape(link(p.source))}">${escape(p.source.replace('/index.html',''))}</a> · ${escape(p.kind)}</li>`).join('')}</ul><h3>未配齐成本的历史卖出</h3><p class="subtle">以下卖出不凭现金流计算亏损率。4月独立报告已核算的轮次另行使用其已补成本。</p><ul>${DATA.audit.unknownCostSales.map(t=>`<li>${t.date} · ${escape(t.name)} ${t.code} · <a href="${escape(link(t.source))}">来源</a></li>`).join('')||'<li>无</li>'}</ul>`;
-    $('updated').textContent=DATA.reflectionUpdated||DATA.updated;$('load-state').hidden=true;$('content').hidden=false;render();openHash();
+    $('updated').textContent=DATA.updated;$('load-state').hidden=true;$('content').hidden=false;render();openHash();
     window.addEventListener('hashchange',openHash);
   } catch(error) {
     $('load-state').textContent='档案暂未加载成功，请刷新重试。';

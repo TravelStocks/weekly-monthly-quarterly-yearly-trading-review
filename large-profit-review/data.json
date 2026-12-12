@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-06",
+  "updated": "2026-12-12",
   "reflectionUpdated": "2026-11-06",
   "threshold": 2,
   "records": [
@@ -8,7 +8,7 @@
       "name": "汇源通信",
       "start": "2026-04-03",
       "end": "2026-04-09",
-      "cost": 1892.0,
+      "cost": 1892,
       "pnl": 588.76,
       "fills": 2,
       "sources": [
@@ -31,7 +31,7 @@
       "name": "神剑股份",
       "start": "2026-04-20",
       "end": "2026-04-22",
-      "cost": 23730.0,
+      "cost": 23730,
       "pnl": 4088.08,
       "fills": 8,
       "sources": [
@@ -81,7 +81,7 @@
       "name": "襄阳轴承",
       "start": "2026-10-27",
       "end": "2026-10-29",
-      "cost": 10101.0,
+      "cost": 10101,
       "pnl": 1510.19,
       "fills": 4,
       "sources": [
@@ -138,7 +138,7 @@
       "name": "通鼎互联",
       "start": "2026-05-08",
       "end": "2026-05-12",
-      "cost": 12601.0,
+      "cost": 12601,
       "pnl": 1600.89,
       "fills": 3,
       "sources": [
@@ -251,7 +251,7 @@
       "name": "立新能源",
       "start": "2026-07-21",
       "end": "2026-07-24",
-      "cost": 18096.0,
+      "cost": 18096,
       "pnl": 1964.95,
       "fills": 15,
       "sources": [
@@ -720,7 +720,7 @@
       "name": "通达股份",
       "start": "2026-04-01",
       "end": "2026-04-02",
-      "cost": 4753.0,
+      "cost": 4753,
       "pnl": 435.4,
       "fills": 2,
       "sources": [
@@ -913,7 +913,7 @@
       "name": "新能泰山",
       "start": "2026-04-03",
       "end": "2026-04-07",
-      "cost": 1787.0,
+      "cost": 1787,
       "pnl": 157.02,
       "fills": 2,
       "sources": [
@@ -936,7 +936,7 @@
       "name": "金螳螂",
       "start": "2026-04-22",
       "end": "2026-04-23",
-      "cost": 3463.0,
+      "cost": 3463,
       "pnl": 275.13,
       "fills": 2,
       "sources": [
@@ -998,7 +998,7 @@
       "name": "康强电子",
       "start": "2026-06-11",
       "end": "2026-06-12",
-      "cost": 3125.0,
+      "cost": 3125,
       "pnl": 240.31,
       "fills": 2,
       "sources": [
@@ -1076,7 +1076,7 @@
       "name": "雄韬股份",
       "start": "2026-03-16",
       "end": "2026-03-17",
-      "cost": 5297.0,
+      "cost": 5297,
       "pnl": 399.15,
       "fills": 2,
       "sources": [
@@ -1185,7 +1185,7 @@
       "name": "东方新能",
       "start": "2026-03-20",
       "end": "2026-03-23",
-      "cost": 5881.0,
+      "cost": 5881,
       "pnl": 383.86,
       "fills": 3,
       "sources": [
@@ -1301,7 +1301,7 @@
       "name": "金陵药业",
       "start": "2026-04-08",
       "end": "2026-04-09",
-      "cost": 8862.0,
+      "cost": 8862,
       "pnl": 518.3,
       "fills": 3,
       "sources": [
@@ -1324,7 +1324,7 @@
       "name": "闽东电力",
       "start": "2026-09-30",
       "end": "2026-10-12",
-      "cost": 1714.0,
+      "cost": 1714,
       "pnl": 99.09,
       "fills": 2,
       "sources": [
@@ -1547,7 +1547,7 @@
       "name": "高乐股份",
       "start": "2026-04-08",
       "end": "2026-04-09",
-      "cost": 3521.0,
+      "cost": 3521,
       "pnl": 196.14,
       "fills": 2,
       "sources": [
@@ -1681,7 +1681,7 @@
       "name": "汉森制药",
       "start": "2026-08-25",
       "end": "2026-08-27",
-      "cost": 11845.0,
+      "cost": 11845,
       "pnl": 597.77,
       "fills": 5,
       "sources": [
@@ -1739,7 +1739,7 @@
       "name": "棒杰股份",
       "start": "2026-03-31",
       "end": "2026-04-01",
-      "cost": 6148.0,
+      "cost": 6148,
       "pnl": 304.77,
       "fills": 3,
       "sources": [
@@ -2156,7 +2156,7 @@
       "name": "达实智能",
       "start": "2026-05-20",
       "end": "2026-05-25",
-      "cost": 35250.0,
+      "cost": 35250,
       "pnl": 1331.7,
       "fills": 14,
       "sources": [
@@ -2300,7 +2300,7 @@
       "name": "和胜股份",
       "start": "2026-04-10",
       "end": "2026-04-13",
-      "cost": 2532.0,
+      "cost": 2532,
       "pnl": 92.68,
       "fills": 2,
       "sources": [
@@ -2323,7 +2323,7 @@
       "name": "半导设备",
       "start": "2026-08-03",
       "end": "2026-08-04",
-      "cost": 3075.0,
+      "cost": 3075,
       "pnl": 105.4,
       "fills": 4,
       "sources": [
@@ -2440,7 +2440,7 @@
       "name": "光华科技",
       "start": "2026-06-17",
       "end": "2026-06-18",
-      "cost": 7893.0,
+      "cost": 7893,
       "pnl": 213.94,
       "fills": 2,
       "sources": [
@@ -2516,7 +2516,7 @@
       "name": "金安国纪",
       "start": "2026-03-17",
       "end": "2026-03-18",
-      "cost": 6473.0,
+      "cost": 6473,
       "pnl": 160.68,
       "fills": 2,
       "sources": [
@@ -2539,7 +2539,7 @@
       "name": "科创半导",
       "start": "2026-08-03",
       "end": "2026-08-04",
-      "cost": 3047.0,
+      "cost": 3047,
       "pnl": 64.9,
       "fills": 4,
       "sources": [
@@ -2573,6 +2573,245 @@
       "summary": "尚无足够的个股盈利归因，保留已有记录供回看。",
       "factors": [],
       "caveat": "",
+      "assessmentEvidence": ""
+    },
+    {
+      "code": "002578",
+      "name": "闽发铝业",
+      "start": "2026-11-09",
+      "end": "2026-11-10",
+      "cost": 9923,
+      "pnl": 218.92,
+      "status": "closed",
+      "basis": "已公开逐笔含费发生金额相加",
+      "rate": 2.206187644865464,
+      "id": "002578-2026-11-10-closed",
+      "instrument": "stock",
+      "sources": [
+        "2026-11-09_2026-11-13/data/trades-partial.json"
+      ],
+      "quotes": [
+        {
+          "text": "兑现这笔龙头接力的溢价。",
+          "source": "2026-11-09_2026-11-13/index.html#second-review"
+        }
+      ],
+      "assessment": "待归因",
+      "summary": "闽发首轮作为光伏主升龙接力参与并在周二退出；本人反思切入偏晚。可确认模式意图和兑现，不把错过更早机会计为实际亏损。",
+      "factors": [],
+      "caveat": "",
+      "assessmentEvidence": ""
+    },
+    {
+      "code": "002579",
+      "name": "中京电子",
+      "start": "2026-11-23",
+      "end": "2026-11-25",
+      "cost": 1459,
+      "pnl": 215.16,
+      "status": "closed",
+      "basis": "已公开逐笔含费发生金额相加",
+      "rate": 14.747087045921864,
+      "id": "002579-2026-11-25-closed",
+      "instrument": "stock",
+      "sources": [
+        "2026-11-23_2026-11-27/data/input.json"
+      ],
+      "quotes": [
+        {
+          "text": "本人按二进三、PCB核心参与",
+          "source": "2026-11-23_2026-11-27/index.html#weekly-reflection"
+        }
+      ],
+      "assessment": "待归因",
+      "summary": "本人按PCB二进三低位定龙参与；又自述有一点切换。可记录龙头意图，但唯一性、主升二阶段和是否独立计划内仍待核，不因盈利消除冲突。",
+      "factors": [],
+      "caveat": "",
+      "assessmentEvidence": ""
+    },
+    {
+      "code": "603366",
+      "name": "日出东方",
+      "start": "2026-11-23",
+      "end": "2026-11-24",
+      "cost": 948.01,
+      "pnl": 52.48,
+      "status": "closed",
+      "basis": "已公开逐笔含费发生金额相加",
+      "rate": 5.53580658431873,
+      "id": "603366-2026-11-24-closed",
+      "instrument": "stock",
+      "sources": [
+        "2026-11-23_2026-11-27/data/input.json"
+      ],
+      "quotes": [
+        {
+          "text": "本人认为平台企稳突破后承接有效",
+          "source": "2026-11-23_2026-11-27/index.html#weekly-reflection"
+        }
+      ],
+      "assessment": "待归因",
+      "summary": "本人明确反包核心、平台突破后承接参与；择日与分时主张较清晰，但具体突破/均线触发尚未独立核验。",
+      "factors": [],
+      "caveat": "",
+      "assessmentEvidence": ""
+    },
+    {
+      "code": "002685",
+      "name": "华东重机",
+      "start": "2026-11-24",
+      "end": "2026-11-25",
+      "cost": 5940,
+      "pnl": 323.86,
+      "status": "closed",
+      "basis": "已公开逐笔含费发生金额相加",
+      "rate": 5.452188552188552,
+      "id": "002685-2026-11-25-closed",
+      "instrument": "stock",
+      "sources": [
+        "2026-11-23_2026-11-27/data/input.json"
+      ],
+      "quotes": [
+        {
+          "text": "华东重机 / 龙头二波反包",
+          "source": "2026-11-23_2026-11-27/index.html#weekly-reflection"
+        }
+      ],
+      "assessment": "待归因",
+      "summary": "本人按11/23反包后的竞价与回落承接参与，次日兑现；模式逻辑较上周明确，但买前信号和约七成集中仓位仍未充分过关，不能因盈利判全对。",
+      "factors": [],
+      "caveat": "",
+      "assessmentEvidence": ""
+    },
+    {
+      "code": "002771",
+      "name": "真视通",
+      "start": "2026-11-26",
+      "end": "2026-11-27",
+      "cost": 1775,
+      "pnl": 144.04,
+      "status": "closed",
+      "basis": "含费闭环，按逐笔发生金额",
+      "rate": 8.114929577464789,
+      "id": "002771-2026-11-27-closed",
+      "instrument": "stock",
+      "sources": [
+        "2026-11-23_2026-11-27/data/input.json",
+        "2026-11-30_2026-12-04/data/input.json"
+      ],
+      "quotes": [
+        {
+          "text": "本人认为是反包第二天水下承接参与。",
+          "source": "2026-11-23_2026-11-27/index.html#weekly-reflection"
+        }
+      ],
+      "assessment": "待归因",
+      "summary": "本人定位反包第二天水下承接，模式意图已明确；09:30:06即成交，必须核承接强是否买前可见，不能把低价当风险有限。",
+      "factors": [],
+      "caveat": "",
+      "assessmentEvidence": ""
+    },
+    {
+      "code": "603960",
+      "name": "克来机电",
+      "start": "2026-11-26",
+      "end": "2026-11-30",
+      "cost": 8546.08,
+      "pnl": 1085,
+      "status": "closed",
+      "basis": "含费闭环，按逐笔发生金额",
+      "rate": 12.695879280325014,
+      "id": "603960-2026-11-30-closed",
+      "instrument": "stock",
+      "sources": [
+        "2026-11-23_2026-11-27/data/input.json",
+        "2026-11-30_2026-12-04/data/input.json"
+      ],
+      "quotes": [
+        {
+          "text": "克来机电 / 主升连板龙",
+          "source": "2026-11-23_2026-11-27/index.html#weekly-reflection"
+        }
+      ],
+      "assessment": "待归因",
+      "summary": "本人按最高板量能试错，次日以天时转强、机器人回流和承接增强为增仓理由。模式意图明确，但放量不等于成功承接，仍需盘口证据确认信号先于加仓。",
+      "factors": [],
+      "caveat": "",
+      "assessmentEvidence": ""
+    },
+    {
+      "code": "588170",
+      "name": "科创半导",
+      "start": "2026-11-27",
+      "end": "2026-11-30",
+      "cost": 579.4,
+      "pnl": 48.4,
+      "status": "closed",
+      "basis": "含费闭环，按逐笔发生金额",
+      "rate": 8.353469105971694,
+      "id": "588170-2026-11-30-closed",
+      "instrument": "ETF",
+      "sources": [
+        "2026-11-23_2026-11-27/index.html#style-plan",
+        "2026-11-30_2026-12-04/data/input.json"
+      ],
+      "quotes": [],
+      "assessment": "待归因",
+      "summary": "本人按指数向上时顺指数科技分支参与；ETF不属于三主模式个股，不计入个股纯度分母。",
+      "factors": [],
+      "caveat": "",
+      "assessmentEvidence": ""
+    },
+    {
+      "code": "002197",
+      "name": "证通电子",
+      "start": "2026-12-02",
+      "end": "2026-12-07",
+      "cost": 9947,
+      "pnl": 362.84,
+      "status": "closed",
+      "basis": "含费闭环，按逐笔发生金额",
+      "rate": 3.6477329848195432,
+      "id": "002197-2026-12-07-closed",
+      "instrument": "stock",
+      "sources": [
+        "2026-11-30_2026-12-04/data/input.json",
+        "2026-12-07_2026-12-11/data/trades.json",
+        "2026-11-30_2026-12-04/index.html"
+      ],
+      "quotes": [
+        {
+          "text": "本人明确自评证通分时买点不好",
+          "source": "2026-11-30_2026-12-04/index.html"
+        }
+      ],
+      "assessment": "待归因",
+      "summary": "本人明确为非龙头核心，早盘买点不好、仓位过重。",
+      "factors": [],
+      "caveat": "",
+      "assessmentEvidence": ""
+    },
+    {
+      "code": "000158",
+      "name": "常山北明",
+      "start": "2026-12-07",
+      "end": "2026-12-11",
+      "cost": 7373,
+      "pnl": 394.11,
+      "status": "closed",
+      "basis": "周五账户显示盈亏 / 买入发生金额，卖出逐笔待核",
+      "rate": 5.34531398345314,
+      "id": "000158-2026-12-11-closed",
+      "instrument": "stock",
+      "sources": [
+        "2026-12-07_2026-12-11/data/trades.json",
+        "2026-12-07_2026-12-11/data/friday-snapshot.json"
+      ],
+      "quotes": [],
+      "assessment": "待归因",
+      "summary": "没有足够的本人操作依据，不按结果归因。",
+      "factors": [],
+      "caveat": "周五账户显示盈亏 / 买入发生金额，卖出逐笔待核",
       "assessmentEvidence": ""
     }
   ],
@@ -2726,13 +2965,33 @@
         "source": "large-loss-review/supplemental-trades.json",
         "trades": 4,
         "kind": "交割单补充成交"
+      },
+      {
+        "source": "2026-11-09_2026-11-13/index.html",
+        "kind": "周报补充交割与账户核对"
+      },
+      {
+        "source": "2026-11-16_2026-11-20/index.html",
+        "kind": "周报补充交割与账户核对"
+      },
+      {
+        "source": "2026-11-23_2026-11-27/index.html",
+        "kind": "周报补充交割与账户核对"
+      },
+      {
+        "source": "2026-11-30_2026-12-04/index.html",
+        "kind": "周报补充交割与账户核对"
+      },
+      {
+        "source": "2026-12-07_2026-12-11/index.html",
+        "kind": "周报补充交割与账户核对"
       }
     ],
-    "uniqueTrades": 483,
+    "uniqueTrades": 549,
     "unknownCostSales": [],
     "monthlySource": "monthly-quarterly-trading-review/2026-09/index.html",
-    "tradesThrough": "2026-11-04",
-    "snapshotThrough": "2026-11-04",
+    "tradesThrough": "2026-12-10",
+    "snapshotThrough": "2026-12-11",
     "statement": {
       "start": "2026-03-11",
       "end": "2026-11-04",

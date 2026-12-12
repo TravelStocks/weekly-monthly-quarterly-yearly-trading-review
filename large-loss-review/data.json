@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-20",
+  "updated": "2026-12-12",
   "reflectionUpdated": "2026-11-22",
   "threshold": -2,
   "records": [
@@ -8,7 +8,7 @@
       "name": "立新能源",
       "start": "2026-07-28",
       "end": "2026-07-29",
-      "cost": 16994.0,
+      "cost": 16994,
       "pnl": -4234.39,
       "status": "closed",
       "basis": "含费闭环",
@@ -1010,7 +1010,7 @@
       "name": "通鼎互联",
       "start": "2026-08-13",
       "end": "2026-08-14",
-      "cost": 6221.0,
+      "cost": 6221,
       "pnl": -753.74,
       "status": "closed",
       "basis": "含费闭环",
@@ -1374,7 +1374,7 @@
       "name": "粤电力A",
       "start": "2026-06-01",
       "end": "2026-06-03",
-      "cost": 7614.0,
+      "cost": 7614,
       "pnl": -902.36,
       "status": "closed",
       "basis": "含费闭环",
@@ -1855,7 +1855,7 @@
       "name": "长缆科技",
       "start": "2026-07-27",
       "end": "2026-07-28",
-      "cost": 1991.0,
+      "cost": 1991,
       "pnl": -206.9,
       "status": "closed",
       "basis": "含费闭环",
@@ -2336,7 +2336,7 @@
       "start": "2026-07-08",
       "end": "2026-07-09",
       "cost": 126.8,
-      "pnl": -12.0,
+      "pnl": -12,
       "status": "closed",
       "basis": "含费闭环",
       "sources": [
@@ -2400,7 +2400,7 @@
       "name": "武汉凡谷",
       "start": "2026-04-23",
       "end": "2026-04-24",
-      "cost": 3878.0,
+      "cost": 3878,
       "pnl": -362.76,
       "status": "closed",
       "basis": "含费闭环",
@@ -2641,7 +2641,7 @@
       "start": "2026-05-06",
       "end": "2026-05-08",
       "cost": 23235.23,
-      "pnl": -2131.0,
+      "pnl": -2131,
       "status": "closed",
       "basis": "含费闭环",
       "sources": [
@@ -2808,7 +2808,7 @@
       "name": "星光股份",
       "start": "2026-10-22",
       "end": "2026-10-23",
-      "cost": 1077.0,
+      "cost": 1077,
       "pnl": -94.49,
       "status": "closed",
       "basis": "含费闭环",
@@ -3369,7 +3369,7 @@
       "name": "顺灏股份",
       "start": "2026-04-23",
       "end": "2026-04-24",
-      "cost": 4089.0,
+      "cost": 4089,
       "pnl": -299.9,
       "status": "closed",
       "basis": "含费闭环",
@@ -3541,7 +3541,7 @@
       "name": "金螳螂",
       "start": "2026-04-23",
       "end": "2026-04-24",
-      "cost": 548.0,
+      "cost": 548,
       "pnl": -38.26,
       "status": "closed",
       "basis": "含费闭环",
@@ -3777,7 +3777,7 @@
       "name": "真视通",
       "start": "2026-04-17",
       "end": "2026-04-20",
-      "cost": 4047.0,
+      "cost": 4047,
       "pnl": -273.89,
       "status": "closed",
       "basis": "含费闭环",
@@ -3935,7 +3935,7 @@
       "name": "冰山冷热",
       "start": "2026-10-23",
       "end": "2026-10-26",
-      "cost": 916.0,
+      "cost": 916,
       "pnl": -58.43,
       "status": "closed",
       "basis": "含费闭环",
@@ -4111,7 +4111,7 @@
       "name": "新朋股份",
       "start": "2026-04-22",
       "end": "2026-04-23",
-      "cost": 5970.0,
+      "cost": 5970,
       "pnl": -351.81,
       "status": "closed",
       "basis": "含费闭环",
@@ -4194,8 +4194,8 @@
       "name": "神剑股份",
       "start": "2026-04-24",
       "end": "2026-04-24",
-      "cost": 20371.0,
-      "pnl": -1057.0,
+      "cost": 20371,
+      "pnl": -1057,
       "status": "floating",
       "basis": "历史持仓浮亏 · 04/24收盘快照，后续平仓未知",
       "sources": [
@@ -4595,7 +4595,7 @@
       "name": "圣阳股份",
       "start": "2026-05-25",
       "end": "2026-05-28",
-      "cost": 4849.0,
+      "cost": 4849,
       "pnl": -196.33,
       "status": "closed",
       "basis": "含费闭环",
@@ -4633,7 +4633,7 @@
       "name": "中京电子",
       "start": "2026-06-02",
       "end": "2026-06-04",
-      "cost": 8228.0,
+      "cost": 8228,
       "pnl": -324.96,
       "status": "closed",
       "basis": "含费闭环",
@@ -4803,8 +4803,8 @@
       "name": "九阳股份",
       "start": "2026-10-15",
       "end": "2026-10-19",
-      "cost": 3459.0,
-      "pnl": -125.0,
+      "cost": 3459,
+      "pnl": -125,
       "status": "closed",
       "basis": "费用前闭环（费用未完整提供）",
       "sources": [
@@ -5052,8 +5052,8 @@
       "name": "吉大正元",
       "start": "2026-10-20",
       "end": "2026-10-21",
-      "cost": 5316.0,
-      "pnl": -184.0,
+      "cost": 5316,
+      "pnl": -184,
       "status": "closed",
       "basis": "费用前闭环（费用未完整提供）",
       "sources": [
@@ -6077,8 +6077,8 @@
       "name": "万丰奥威",
       "start": "2026-10-19",
       "end": "2026-10-21",
-      "cost": 6464.0,
-      "pnl": -144.0,
+      "cost": 6464,
+      "pnl": -144,
       "status": "closed",
       "basis": "费用前闭环（费用未完整提供）",
       "sources": [
@@ -6180,7 +6180,7 @@
       "name": "川润股份",
       "start": "2026-05-20",
       "end": "2026-05-21",
-      "cost": 2498.0,
+      "cost": 2498,
       "pnl": -53.23,
       "status": "closed",
       "basis": "含费闭环",
@@ -6231,6 +6231,58 @@
       ],
       "assessment": "正常试错",
       "summary": "原反思认可小仓进出和买卖点。虽有委托失败记录，尚不能确认与这笔亏损的因果，不强行计错。",
+      "errors": []
+    },
+    {
+      "code": "605018",
+      "name": "长华集团",
+      "start": "2026-11-26",
+      "end": "2026-11-27",
+      "cost": 1274.01,
+      "pnl": -62.63,
+      "status": "closed",
+      "basis": "含费闭环，按逐笔发生金额",
+      "rate": -4.915973971946845,
+      "id": "605018-2026-11-27-closed",
+      "instrument": "stock",
+      "sources": [
+        "2026-11-23_2026-11-27/data/input.json",
+        "2026-11-30_2026-12-04/data/input.json"
+      ],
+      "quotes": [
+        {
+          "text": "不在交易计划内，随手买入的被动品种",
+          "source": "2026-11-23_2026-11-27/index.html#weekly-reflection"
+        }
+      ],
+      "assessment": "待归因",
+      "summary": "本人明确是交易计划外、被动跟风的随手单；这是本轮可确认的模式偏离，亏得少或低吸不构成豁免。",
+      "errors": []
+    },
+    {
+      "code": "000889",
+      "name": "中嘉博创",
+      "start": "2026-12-02",
+      "end": "2026-12-03",
+      "cost": 1019,
+      "pnl": -76.47,
+      "status": "closed",
+      "basis": "含费闭环，按逐笔发生金额",
+      "rate": -7.5044160942100095,
+      "id": "000889-2026-12-03-closed",
+      "instrument": "stock",
+      "sources": [
+        "2026-11-30_2026-12-04/data/input.json",
+        "2026-11-30_2026-12-04/index.html"
+      ],
+      "quotes": [
+        {
+          "text": "最新明确中嘉博创为跟风、证通电子为非龙头核心",
+          "source": "2026-11-30_2026-12-04/index.html"
+        }
+      ],
+      "assessment": "待归因",
+      "summary": "本人明确为跟风股，不据此推定计划外交易。",
       "errors": []
     }
   ],
@@ -6394,9 +6446,21 @@
         "source": "large-loss-review/supplemental-trades.json",
         "trades": 4,
         "kind": "交割单补充成交"
+      },
+      {
+        "source": "2026-11-23_2026-11-27/index.html",
+        "kind": "周报补充交割与账户核对"
+      },
+      {
+        "source": "2026-11-30_2026-12-04/index.html",
+        "kind": "周报补充交割与账户核对"
+      },
+      {
+        "source": "2026-12-07_2026-12-11/index.html",
+        "kind": "周报补充交割与账户核对"
       }
     ],
-    "uniqueTrades": 507,
+    "uniqueTrades": 549,
     "unknownCostSales": [
       {
         "date": "2026-05-18",
@@ -6436,7 +6500,7 @@
       }
     ],
     "monthlySource": "monthly-quarterly-trading-review/2026-09/index.html",
-    "tradesThrough": "2026-11-20",
-    "snapshotThrough": "2026-11-20"
+    "tradesThrough": "2026-12-10",
+    "snapshotThrough": "2026-12-11"
   }
 }

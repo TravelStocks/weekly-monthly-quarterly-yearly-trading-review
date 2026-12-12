@@ -21,7 +21,7 @@
   const STATUS_META = {
     'closed': { label: '已平仓', missing: false },
     'closed-missing-fills': { label: '已清仓 · 缺卖出逐笔', missing: true },
-    'open-missing-fills': { label: '期末持仓 · 缺11/27加仓逐笔', missing: true },
+    'open-missing-fills': { label: '期末持仓 · 缺加仓逐笔', missing: true },
     'snapshot-only': { label: '仅持仓快照 · 缺买入逐笔', missing: true }
   };
 
@@ -193,7 +193,7 @@
     kpiStrip.innerHTML = [
       {
         primary: true,
-        label: '全量归档轮次（4/20–11/27）',
+        label: '全量归档轮次（4/20–12/11）',
         value: `${counts.rounds ?? rounds.length} 轮 / ${counts.fills ?? '—'} 笔`,
         sub: `个股 ${counts.stockRounds ?? stockRounds.length} 轮（含 4/20 前跨入 ${counts.carryIn ?? 0} 轮）· ETF ${counts.etfRounds ?? 0} 轮单列`
       },
@@ -213,7 +213,7 @@
         primary: false,
         label: '已知缺口与截点状态',
         value: `${missingCount} 轮待补逐笔`,
-        sub: `11/27 缺全部逐笔（真视通/长华/克来/588170）· 11/30 尚无交割不外推`
+        sub: `11/27 已补 6 笔，12/11 两标的已清仓，卖出逐笔待补`
       }
     ].map((c) => `
       <article class="kpi-card${c.primary ? ' is-primary' : ''}">

@@ -1,17 +1,17 @@
 {
-  "updated": "2026-11-30",
+  "updated": "2026-12-12",
   "start": "2026-04-20",
-  "verifiedFillsThrough": "2026-11-26",
-  "snapshotThrough": "2026-11-27",
-  "scope": "全部已归档成交，不只筛选盈利或亏损；11/30尚无交割，不等于当天没有交易",
+  "verifiedFillsThrough": "2026-12-10",
+  "snapshotThrough": "2026-12-11",
+  "scope": "4/20 起已归档逐笔及持仓，12/11 两只清仓只有标的汇总，不计入成交笔数。",
   "roundRule": "同票持仓归零后重开另算一轮；一轮的加减仓不重复计模式次数。4/20前开仓跨入单列；ETF单列。",
   "counts": {
-    "fills": 533,
-    "rounds": 148,
-    "stockRounds": 125,
+    "fills": 564,
+    "rounds": 155,
+    "stockRounds": 131,
     "carryIn": 2,
-    "etfRounds": 23,
-    "fillStocks": 105
+    "etfRounds": 24,
+    "fillStocks": 110
   },
   "phases": [
     {
@@ -96,12 +96,12 @@
     {
       "label": "11月",
       "start": "2026-11-01",
-      "end": "2026-11-27",
+      "end": "2026-11-30",
       "rounds": 16,
-      "fills": 42,
+      "fills": 49,
       "uniqueStocks": 14,
-      "buyDays": 10,
-      "avgBuyStocks": 1.7,
+      "buyDays": 11,
+      "avgBuyStocks": 1.6363636363636365,
       "maxBuyStocks": 4,
       "modes": {
         "aux-catchup": 1,
@@ -116,8 +116,29 @@
         "pending": 9
       },
       "documentedMain": 12,
-      "documentedMainPct": 75.0,
+      "documentedMainPct": 75,
       "unresolved": 0
+    },
+    {
+      "label": "12月（至12/11）",
+      "start": "2026-12-01",
+      "end": "2026-12-11",
+      "rounds": 6,
+      "fills": 18,
+      "uniqueStocks": 6,
+      "buyDays": 6,
+      "avgBuyStocks": 1.3333333333333333,
+      "maxBuyStocks": 2,
+      "modes": {
+        "pending": 6
+      },
+      "decisions": {
+        "pending": 5,
+        "deviation": 1
+      },
+      "documentedMain": 0,
+      "documentedMainPct": 0,
+      "unresolved": 6
     }
   ],
   "rounds": [
@@ -159,7 +180,7 @@
           ],
           "sourceRow": 499,
           "id": "fill-0223",
-          "gross": 3780.0,
+          "gross": 3780,
           "netAbs": 3773.11,
           "price": 18.9
         }
@@ -176,7 +197,7 @@
       "buyCount": 0,
       "sellCount": 1,
       "pnl": -273.89,
-      "cost": 4047.0,
+      "cost": 4047,
       "pnlBasis": "含费闭环",
       "priorAssessment": [
         {
@@ -257,7 +278,7 @@
           ],
           "sourceRow": 499,
           "id": "fill-0223",
-          "gross": 3780.0,
+          "gross": 3780,
           "netAbs": 3773.11,
           "price": 18.9
         }
@@ -398,7 +419,7 @@
           ],
           "sourceRow": 497,
           "id": "fill-0225",
-          "gross": 22572.0,
+          "gross": 22572,
           "netAbs": 22555.5,
           "price": 18.81
         }
@@ -515,7 +536,7 @@
           ],
           "sourceRow": 497,
           "id": "fill-0225",
-          "gross": 22572.0,
+          "gross": 22572,
           "netAbs": 22555.5,
           "price": 18.81
         }
@@ -544,8 +565,8 @@
           ],
           "sourceRow": 488,
           "id": "fill-0234",
-          "gross": 3835.0,
-          "netAbs": 3840.0,
+          "gross": 3835,
+          "netAbs": 3840,
           "price": 2.95
         },
         {
@@ -562,7 +583,7 @@
           ],
           "sourceRow": 485,
           "id": "fill-0237",
-          "gross": 3848.0,
+          "gross": 3848,
           "netAbs": 3841.08,
           "price": 2.96
         }
@@ -580,7 +601,7 @@
       "buyCount": 1,
       "sellCount": 1,
       "pnl": 1.08,
-      "cost": 3840.0,
+      "cost": 3840,
       "pnlBasis": "已公开逐笔含费发生金额相加",
       "priorAssessment": [],
       "quotes": [
@@ -623,8 +644,8 @@
           ],
           "sourceRow": 488,
           "id": "fill-0234",
-          "gross": 3835.0,
-          "netAbs": 3840.0,
+          "gross": 3835,
+          "netAbs": 3840,
           "price": 2.95
         },
         "lastSell": {
@@ -641,7 +662,7 @@
           ],
           "sourceRow": 485,
           "id": "fill-0237",
-          "gross": 3848.0,
+          "gross": 3848,
           "netAbs": 3841.08,
           "price": 2.96
         }
@@ -670,8 +691,8 @@
           ],
           "sourceRow": 495,
           "id": "fill-0227",
-          "gross": 3908.0,
-          "netAbs": 3913.0,
+          "gross": 3908,
+          "netAbs": 3913,
           "price": 19.54
         },
         {
@@ -688,8 +709,8 @@
           ],
           "sourceRow": 494,
           "id": "fill-0228",
-          "gross": 1966.0,
-          "netAbs": 1971.0,
+          "gross": 1966,
+          "netAbs": 1971,
           "price": 19.66
         },
         {
@@ -706,8 +727,8 @@
           ],
           "sourceRow": 493,
           "id": "fill-0229",
-          "gross": 1964.0,
-          "netAbs": 1969.0,
+          "gross": 1964,
+          "netAbs": 1969,
           "price": 19.64
         },
         {
@@ -724,8 +745,8 @@
           ],
           "sourceRow": 492,
           "id": "fill-0230",
-          "gross": 3941.0,
-          "netAbs": 3946.0,
+          "gross": 3941,
+          "netAbs": 3946,
           "price": 19.705
         },
         {
@@ -742,8 +763,8 @@
           ],
           "sourceRow": 491,
           "id": "fill-0231",
-          "gross": 3956.0,
-          "netAbs": 3961.0,
+          "gross": 3956,
+          "netAbs": 3961,
           "price": 19.78
         },
         {
@@ -760,8 +781,8 @@
           ],
           "sourceRow": 490,
           "id": "fill-0232",
-          "gross": 3976.0,
-          "netAbs": 3981.0,
+          "gross": 3976,
+          "netAbs": 3981,
           "price": 19.88
         },
         {
@@ -778,8 +799,8 @@
           ],
           "sourceRow": 489,
           "id": "fill-0233",
-          "gross": 3984.0,
-          "netAbs": 3989.0,
+          "gross": 3984,
+          "netAbs": 3989,
           "price": 19.92
         },
         {
@@ -815,7 +836,7 @@
       "buyCount": 7,
       "sellCount": 1,
       "pnl": 4088.08,
-      "cost": 23730.0,
+      "cost": 23730,
       "pnlBasis": "含费闭环（完整交割单）",
       "priorAssessment": [
         {
@@ -907,8 +928,8 @@
           ],
           "sourceRow": 495,
           "id": "fill-0227",
-          "gross": 3908.0,
-          "netAbs": 3913.0,
+          "gross": 3908,
+          "netAbs": 3913,
           "price": 19.54
         },
         "lastSell": {
@@ -954,7 +975,7 @@
           ],
           "sourceRow": 498,
           "id": "fill-0224",
-          "gross": 3832.0,
+          "gross": 3832,
           "netAbs": 3837.04,
           "price": 19.16
         },
@@ -972,7 +993,7 @@
           ],
           "sourceRow": 487,
           "id": "fill-0235",
-          "gross": 3730.0,
+          "gross": 3730,
           "netAbs": 3723.09,
           "price": 18.65
         }
@@ -1078,7 +1099,7 @@
           ],
           "sourceRow": 498,
           "id": "fill-0224",
-          "gross": 3832.0,
+          "gross": 3832,
           "netAbs": 3837.04,
           "price": 19.16
         },
@@ -1096,7 +1117,7 @@
           ],
           "sourceRow": 487,
           "id": "fill-0235",
-          "gross": 3730.0,
+          "gross": 3730,
           "netAbs": 3723.09,
           "price": 18.65
         }
@@ -1125,7 +1146,7 @@
           ],
           "sourceRow": 496,
           "id": "fill-0226",
-          "gross": 1557.0,
+          "gross": 1557,
           "netAbs": 1562.02,
           "price": 15.57
         },
@@ -1143,7 +1164,7 @@
           ],
           "sourceRow": 486,
           "id": "fill-0236",
-          "gross": 1620.0,
+          "gross": 1620,
           "netAbs": 1614.17,
           "price": 16.2
         }
@@ -1227,7 +1248,7 @@
           ],
           "sourceRow": 496,
           "id": "fill-0226",
-          "gross": 1557.0,
+          "gross": 1557,
           "netAbs": 1562.02,
           "price": 15.57
         },
@@ -1245,7 +1266,7 @@
           ],
           "sourceRow": 486,
           "id": "fill-0236",
-          "gross": 1620.0,
+          "gross": 1620,
           "netAbs": 1614.17,
           "price": 16.2
         }
@@ -1274,7 +1295,7 @@
           ],
           "sourceRow": 484,
           "id": "fill-0238",
-          "gross": 6174.0,
+          "gross": 6174,
           "netAbs": 6179.06,
           "price": 61.74
         },
@@ -1292,7 +1313,7 @@
           ],
           "sourceRow": 483,
           "id": "fill-0239",
-          "gross": 6018.0,
+          "gross": 6018,
           "netAbs": 6009.93,
           "price": 60.18
         }
@@ -1398,7 +1419,7 @@
           ],
           "sourceRow": 484,
           "id": "fill-0238",
-          "gross": 6174.0,
+          "gross": 6174,
           "netAbs": 6179.06,
           "price": 61.74
         },
@@ -1416,7 +1437,7 @@
           ],
           "sourceRow": 483,
           "id": "fill-0239",
-          "gross": 6018.0,
+          "gross": 6018,
           "netAbs": 6009.93,
           "price": 60.18
         }
@@ -1445,8 +1466,8 @@
           ],
           "sourceRow": 481,
           "id": "fill-0241",
-          "gross": 3458.0,
-          "netAbs": 3463.0,
+          "gross": 3458,
+          "netAbs": 3463,
           "price": 4.94
         },
         {
@@ -1463,7 +1484,7 @@
           ],
           "sourceRow": 467,
           "id": "fill-0255",
-          "gross": 3745.0,
+          "gross": 3745,
           "netAbs": 3738.13,
           "price": 5.35
         }
@@ -1482,7 +1503,7 @@
       "buyCount": 1,
       "sellCount": 1,
       "pnl": 275.13,
-      "cost": 3463.0,
+      "cost": 3463,
       "pnlBasis": "含费闭环（完整交割单）",
       "priorAssessment": [
         {
@@ -1574,8 +1595,8 @@
           ],
           "sourceRow": 481,
           "id": "fill-0241",
-          "gross": 3458.0,
-          "netAbs": 3463.0,
+          "gross": 3458,
+          "netAbs": 3463,
           "price": 4.94
         },
         "lastSell": {
@@ -1592,7 +1613,7 @@
           ],
           "sourceRow": 467,
           "id": "fill-0255",
-          "gross": 3745.0,
+          "gross": 3745,
           "netAbs": 3738.13,
           "price": 5.35
         }
@@ -1621,9 +1642,9 @@
           ],
           "sourceRow": 471,
           "id": "fill-0251",
-          "gross": 2400.0,
-          "netAbs": 2405.0,
-          "price": 12.0
+          "gross": 2400,
+          "netAbs": 2405,
+          "price": 12
         },
         {
           "date": "2026-04-22",
@@ -1639,8 +1660,8 @@
           ],
           "sourceRow": 470,
           "id": "fill-0252",
-          "gross": 1194.0,
-          "netAbs": 1199.0,
+          "gross": 1194,
+          "netAbs": 1199,
           "price": 11.94
         },
         {
@@ -1657,8 +1678,8 @@
           ],
           "sourceRow": 469,
           "id": "fill-0253",
-          "gross": 1179.0,
-          "netAbs": 1184.0,
+          "gross": 1179,
+          "netAbs": 1184,
           "price": 11.79
         },
         {
@@ -1675,8 +1696,8 @@
           ],
           "sourceRow": 468,
           "id": "fill-0254",
-          "gross": 1177.0,
-          "netAbs": 1182.0,
+          "gross": 1177,
+          "netAbs": 1182,
           "price": 11.77
         },
         {
@@ -1693,7 +1714,7 @@
           ],
           "sourceRow": 463,
           "id": "fill-0259",
-          "gross": 5626.0,
+          "gross": 5626,
           "netAbs": 5618.19,
           "price": 11.252
         }
@@ -1711,7 +1732,7 @@
       "buyCount": 4,
       "sellCount": 1,
       "pnl": -351.81,
-      "cost": 5970.0,
+      "cost": 5970,
       "pnlBasis": "含费闭环",
       "priorAssessment": [
         {
@@ -1776,9 +1797,9 @@
           ],
           "sourceRow": 471,
           "id": "fill-0251",
-          "gross": 2400.0,
-          "netAbs": 2405.0,
-          "price": 12.0
+          "gross": 2400,
+          "netAbs": 2405,
+          "price": 12
         },
         "lastSell": {
           "date": "2026-04-23",
@@ -1794,7 +1815,7 @@
           ],
           "sourceRow": 463,
           "id": "fill-0259",
-          "gross": 5626.0,
+          "gross": 5626,
           "netAbs": 5618.19,
           "price": 11.252
         }
@@ -1823,8 +1844,8 @@
           ],
           "sourceRow": 479,
           "id": "fill-0243",
-          "gross": 2340.0,
-          "netAbs": 2345.0,
+          "gross": 2340,
+          "netAbs": 2345,
           "price": 23.4
         },
         {
@@ -1841,8 +1862,8 @@
           ],
           "sourceRow": 478,
           "id": "fill-0244",
-          "gross": 2338.0,
-          "netAbs": 2343.0,
+          "gross": 2338,
+          "netAbs": 2343,
           "price": 23.38
         },
         {
@@ -1859,8 +1880,8 @@
           ],
           "sourceRow": 477,
           "id": "fill-0245",
-          "gross": 2353.0,
-          "netAbs": 2358.0,
+          "gross": 2353,
+          "netAbs": 2358,
           "price": 23.53
         },
         {
@@ -1877,8 +1898,8 @@
           ],
           "sourceRow": 476,
           "id": "fill-0246",
-          "gross": 2339.0,
-          "netAbs": 2344.0,
+          "gross": 2339,
+          "netAbs": 2344,
           "price": 23.39
         },
         {
@@ -1895,8 +1916,8 @@
           ],
           "sourceRow": 475,
           "id": "fill-0247",
-          "gross": 2338.0,
-          "netAbs": 2343.0,
+          "gross": 2338,
+          "netAbs": 2343,
           "price": 23.38
         },
         {
@@ -1913,8 +1934,8 @@
           ],
           "sourceRow": 474,
           "id": "fill-0248",
-          "gross": 2336.0,
-          "netAbs": 2341.0,
+          "gross": 2336,
+          "netAbs": 2341,
           "price": 23.36
         },
         {
@@ -1931,8 +1952,8 @@
           ],
           "sourceRow": 473,
           "id": "fill-0249",
-          "gross": 4628.0,
-          "netAbs": 4633.0,
+          "gross": 4628,
+          "netAbs": 4633,
           "price": 23.14
         },
         {
@@ -1949,8 +1970,8 @@
           ],
           "sourceRow": 472,
           "id": "fill-0250",
-          "gross": 4638.0,
-          "netAbs": 4643.0,
+          "gross": 4638,
+          "netAbs": 4643,
           "price": 23.19
         },
         {
@@ -1967,8 +1988,8 @@
           ],
           "sourceRow": 461,
           "id": "fill-0261",
-          "gross": 4506.0,
-          "netAbs": 4511.0,
+          "gross": 4506,
+          "netAbs": 4511,
           "price": 22.53
         },
         {
@@ -1985,7 +2006,7 @@
           ],
           "sourceRow": 460,
           "id": "fill-0262",
-          "gross": 23550.0,
+          "gross": 23550,
           "netAbs": 23533.21,
           "price": 23.55
         },
@@ -2003,8 +2024,8 @@
           ],
           "sourceRow": 459,
           "id": "fill-0263",
-          "gross": 2287.0,
-          "netAbs": 2292.0,
+          "gross": 2287,
+          "netAbs": 2292,
           "price": 22.87
         },
         {
@@ -2021,9 +2042,9 @@
           ],
           "sourceRow": 458,
           "id": "fill-0264",
-          "gross": 4600.0,
-          "netAbs": 4605.0,
-          "price": 23.0
+          "gross": 4600,
+          "netAbs": 4605,
+          "price": 23
         },
         {
           "date": "2026-04-23",
@@ -2039,8 +2060,8 @@
           ],
           "sourceRow": 457,
           "id": "fill-0265",
-          "gross": 2281.0,
-          "netAbs": 2286.0,
+          "gross": 2281,
+          "netAbs": 2286,
           "price": 22.81
         },
         {
@@ -2057,8 +2078,8 @@
           ],
           "sourceRow": 455,
           "id": "fill-0267",
-          "gross": 2271.0,
-          "netAbs": 2276.0,
+          "gross": 2271,
+          "netAbs": 2276,
           "price": 22.71
         },
         {
@@ -2075,8 +2096,8 @@
           ],
           "sourceRow": 454,
           "id": "fill-0268",
-          "gross": 2252.0,
-          "netAbs": 2257.0,
+          "gross": 2252,
+          "netAbs": 2257,
           "price": 22.52
         },
         {
@@ -2093,8 +2114,8 @@
           ],
           "sourceRow": 453,
           "id": "fill-0269",
-          "gross": 2238.0,
-          "netAbs": 2243.0,
+          "gross": 2238,
+          "netAbs": 2243,
           "price": 22.38
         },
         {
@@ -2111,7 +2132,7 @@
           ],
           "sourceRow": 449,
           "id": "fill-0273",
-          "gross": 20430.0,
+          "gross": 20430,
           "netAbs": 20414.78,
           "price": 22.7
         }
@@ -2128,7 +2149,7 @@
       "buyCount": 15,
       "sellCount": 2,
       "pnl": 127.99,
-      "cost": 43820.0,
+      "cost": 43820,
       "pnlBasis": "已公开逐笔含费发生金额相加",
       "priorAssessment": [],
       "quotes": [
@@ -2183,8 +2204,8 @@
           ],
           "sourceRow": 479,
           "id": "fill-0243",
-          "gross": 2340.0,
-          "netAbs": 2345.0,
+          "gross": 2340,
+          "netAbs": 2345,
           "price": 23.4
         },
         "lastSell": {
@@ -2201,7 +2222,7 @@
           ],
           "sourceRow": 449,
           "id": "fill-0273",
-          "gross": 20430.0,
+          "gross": 20430,
           "netAbs": 20414.78,
           "price": 22.7
         }
@@ -2230,7 +2251,7 @@
           ],
           "sourceRow": 482,
           "id": "fill-0240",
-          "gross": 4566.0,
+          "gross": 4566,
           "netAbs": 4571.05,
           "price": 7.61
         },
@@ -2248,7 +2269,7 @@
           ],
           "sourceRow": 452,
           "id": "fill-0270",
-          "gross": 3680.0,
+          "gross": 3680,
           "netAbs": 3685.04,
           "price": 9.2
         },
@@ -2266,7 +2287,7 @@
           ],
           "sourceRow": 438,
           "id": "fill-0284",
-          "gross": 3684.0,
+          "gross": 3684,
           "netAbs": 3689.04,
           "price": 9.21
         },
@@ -2284,7 +2305,7 @@
           ],
           "sourceRow": 437,
           "id": "fill-0285",
-          "gross": 3684.0,
+          "gross": 3684,
           "netAbs": 3689.04,
           "price": 9.21
         },
@@ -2376,7 +2397,7 @@
           ],
           "sourceRow": 482,
           "id": "fill-0240",
-          "gross": 4566.0,
+          "gross": 4566,
           "netAbs": 4571.05,
           "price": 7.61
         },
@@ -2421,8 +2442,8 @@
           ],
           "sourceRow": 466,
           "id": "fill-0256",
-          "gross": 543.0,
-          "netAbs": 548.0,
+          "gross": 543,
+          "netAbs": 548,
           "price": 5.43
         },
         {
@@ -2439,7 +2460,7 @@
           ],
           "sourceRow": 446,
           "id": "fill-0276",
-          "gross": 515.0,
+          "gross": 515,
           "netAbs": 509.74,
           "price": 5.15
         }
@@ -2456,7 +2477,7 @@
       "buyCount": 1,
       "sellCount": 1,
       "pnl": -38.26,
-      "cost": 548.0,
+      "cost": 548,
       "pnlBasis": "含费闭环",
       "priorAssessment": [
         {
@@ -2548,8 +2569,8 @@
           ],
           "sourceRow": 466,
           "id": "fill-0256",
-          "gross": 543.0,
-          "netAbs": 548.0,
+          "gross": 543,
+          "netAbs": 548,
           "price": 5.43
         },
         "lastSell": {
@@ -2566,7 +2587,7 @@
           ],
           "sourceRow": 446,
           "id": "fill-0276",
-          "gross": 515.0,
+          "gross": 515,
           "netAbs": 509.74,
           "price": 5.15
         }
@@ -2595,8 +2616,8 @@
           ],
           "sourceRow": 465,
           "id": "fill-0257",
-          "gross": 1295.0,
-          "netAbs": 1300.0,
+          "gross": 1295,
+          "netAbs": 1300,
           "price": 12.95
         },
         {
@@ -2613,8 +2634,8 @@
           ],
           "sourceRow": 464,
           "id": "fill-0258",
-          "gross": 1297.0,
-          "netAbs": 1302.0,
+          "gross": 1297,
+          "netAbs": 1302,
           "price": 12.97
         },
         {
@@ -2631,8 +2652,8 @@
           ],
           "sourceRow": 462,
           "id": "fill-0260",
-          "gross": 1271.0,
-          "netAbs": 1276.0,
+          "gross": 1271,
+          "netAbs": 1276,
           "price": 12.71
         },
         {
@@ -2649,7 +2670,7 @@
           ],
           "sourceRow": 450,
           "id": "fill-0272",
-          "gross": 3522.0,
+          "gross": 3522,
           "netAbs": 3515.24,
           "price": 11.74
         }
@@ -2667,7 +2688,7 @@
       "buyCount": 3,
       "sellCount": 1,
       "pnl": -362.76,
-      "cost": 3878.0,
+      "cost": 3878,
       "pnlBasis": "含费闭环",
       "priorAssessment": [
         {
@@ -2751,8 +2772,8 @@
           ],
           "sourceRow": 465,
           "id": "fill-0257",
-          "gross": 1295.0,
-          "netAbs": 1300.0,
+          "gross": 1295,
+          "netAbs": 1300,
           "price": 12.95
         },
         "lastSell": {
@@ -2769,7 +2790,7 @@
           ],
           "sourceRow": 450,
           "id": "fill-0272",
-          "gross": 3522.0,
+          "gross": 3522,
           "netAbs": 3515.24,
           "price": 11.74
         }
@@ -2798,8 +2819,8 @@
           ],
           "sourceRow": 456,
           "id": "fill-0266",
-          "gross": 4084.0,
-          "netAbs": 4089.0,
+          "gross": 4084,
+          "netAbs": 4089,
           "price": 20.42
         },
         {
@@ -2816,7 +2837,7 @@
           ],
           "sourceRow": 451,
           "id": "fill-0271",
-          "gross": 3796.0,
+          "gross": 3796,
           "netAbs": 3789.1,
           "price": 18.98
         }
@@ -2834,7 +2855,7 @@
       "buyCount": 1,
       "sellCount": 1,
       "pnl": -299.9,
-      "cost": 4089.0,
+      "cost": 4089,
       "pnlBasis": "含费闭环",
       "priorAssessment": [
         {
@@ -2899,8 +2920,8 @@
           ],
           "sourceRow": 456,
           "id": "fill-0266",
-          "gross": 4084.0,
-          "netAbs": 4089.0,
+          "gross": 4084,
+          "netAbs": 4089,
           "price": 20.42
         },
         "lastSell": {
@@ -2917,7 +2938,7 @@
           ],
           "sourceRow": 451,
           "id": "fill-0271",
-          "gross": 3796.0,
+          "gross": 3796,
           "netAbs": 3789.1,
           "price": 18.98
         }
@@ -2946,8 +2967,8 @@
           ],
           "sourceRow": 448,
           "id": "fill-0274",
-          "gross": 2337.0,
-          "netAbs": 2342.0,
+          "gross": 2337,
+          "netAbs": 2342,
           "price": 23.37
         },
         {
@@ -2964,8 +2985,8 @@
           ],
           "sourceRow": 447,
           "id": "fill-0275",
-          "gross": 2305.0,
-          "netAbs": 2310.0,
+          "gross": 2305,
+          "netAbs": 2310,
           "price": 23.05
         },
         {
@@ -2982,8 +3003,8 @@
           ],
           "sourceRow": 445,
           "id": "fill-0277",
-          "gross": 2240.0,
-          "netAbs": 2245.0,
+          "gross": 2240,
+          "netAbs": 2245,
           "price": 22.4
         },
         {
@@ -3000,8 +3021,8 @@
           ],
           "sourceRow": 444,
           "id": "fill-0278",
-          "gross": 2254.0,
-          "netAbs": 2259.0,
+          "gross": 2254,
+          "netAbs": 2259,
           "price": 22.54
         },
         {
@@ -3018,8 +3039,8 @@
           ],
           "sourceRow": 443,
           "id": "fill-0279",
-          "gross": 2254.0,
-          "netAbs": 2259.0,
+          "gross": 2254,
+          "netAbs": 2259,
           "price": 22.54
         },
         {
@@ -3036,8 +3057,8 @@
           ],
           "sourceRow": 442,
           "id": "fill-0280",
-          "gross": 2241.0,
-          "netAbs": 2246.0,
+          "gross": 2241,
+          "netAbs": 2246,
           "price": 22.41
         },
         {
@@ -3054,8 +3075,8 @@
           ],
           "sourceRow": 441,
           "id": "fill-0281",
-          "gross": 2238.0,
-          "netAbs": 2243.0,
+          "gross": 2238,
+          "netAbs": 2243,
           "price": 22.38
         },
         {
@@ -3072,8 +3093,8 @@
           ],
           "sourceRow": 440,
           "id": "fill-0282",
-          "gross": 2234.0,
-          "netAbs": 2239.0,
+          "gross": 2234,
+          "netAbs": 2239,
           "price": 22.34
         },
         {
@@ -3090,8 +3111,8 @@
           ],
           "sourceRow": 439,
           "id": "fill-0283",
-          "gross": 2223.0,
-          "netAbs": 2228.0,
+          "gross": 2223,
+          "netAbs": 2228,
           "price": 22.23
         },
         {
@@ -3124,7 +3145,7 @@
       "buyCount": 9,
       "sellCount": 1,
       "pnl": -972.72,
-      "cost": 20371.0,
+      "cost": 20371,
       "pnlBasis": "已核逐笔与原归档逐股日净发生额补齐含费闭环；缺逐笔价格/费用不反推分配",
       "priorAssessment": [],
       "quotes": [
@@ -3188,8 +3209,8 @@
           ],
           "sourceRow": 448,
           "id": "fill-0274",
-          "gross": 2337.0,
-          "netAbs": 2342.0,
+          "gross": 2337,
+          "netAbs": 2342,
           "price": 23.37
         },
         "lastSell": {
@@ -3263,7 +3284,7 @@
       "buyCount": 1,
       "sellCount": 1,
       "pnl": -126.44,
-      "cost": 3001.0,
+      "cost": 3001,
       "pnlBasis": "已核逐笔与原归档逐股日净发生额补齐含费闭环；缺逐笔价格/费用不反推分配",
       "priorAssessment": [],
       "quotes": [],
@@ -3272,7 +3293,7 @@
           "date": "2026-04-27",
           "side": "buy",
           "qty": 100,
-          "netSigned": -3001.0,
+          "netSigned": -3001,
           "source": "large-loss-review/spring-holding-estimates.json"
         },
         {
@@ -3430,7 +3451,7 @@
       "buyCount": 1,
       "sellCount": 4,
       "pnl": -711.05,
-      "cost": 28789.0,
+      "cost": 28789,
       "pnlBasis": "已核逐笔与原归档逐股日净发生额补齐含费闭环；缺逐笔价格/费用不反推分配",
       "priorAssessment": [],
       "quotes": [],
@@ -3439,7 +3460,7 @@
           "date": "2026-04-28",
           "side": "buy",
           "qty": 2800,
-          "netSigned": -28789.0,
+          "netSigned": -28789,
           "source": "large-loss-review/spring-holding-estimates.json"
         },
         {
@@ -3567,7 +3588,7 @@
           ],
           "sourceRow": 378,
           "id": "fill-0344",
-          "gross": 5388.0,
+          "gross": 5388,
           "netAbs": 5380.31,
           "price": 17.96
         }
@@ -3585,7 +3606,7 @@
       "buyCount": 3,
       "sellCount": 1,
       "pnl": -3190.69,
-      "cost": 8571.0,
+      "cost": 8571,
       "pnlBasis": "已核逐笔与原归档逐股日净发生额补齐含费闭环；缺逐笔价格/费用不反推分配",
       "priorAssessment": [],
       "quotes": [
@@ -3603,7 +3624,7 @@
           "date": "2026-04-29",
           "side": "buy",
           "qty": 300,
-          "netSigned": -8571.0,
+          "netSigned": -8571,
           "source": "large-loss-review/spring-holding-estimates.json"
         }
       ],
@@ -3649,7 +3670,7 @@
           ],
           "sourceRow": 378,
           "id": "fill-0344",
-          "gross": 5388.0,
+          "gross": 5388,
           "netAbs": 5380.31,
           "price": 17.96
         }
@@ -3954,7 +3975,7 @@
           ],
           "sourceRow": 420,
           "id": "fill-0302",
-          "gross": 3650.0,
+          "gross": 3650,
           "netAbs": 3655.04,
           "price": 18.25
         },
@@ -3971,7 +3992,7 @@
           ],
           "sourceRow": 417,
           "id": "fill-0305",
-          "gross": 7384.0,
+          "gross": 7384,
           "netAbs": 7389.07,
           "price": 18.46
         },
@@ -3988,7 +4009,7 @@
           ],
           "sourceRow": 416,
           "id": "fill-0306",
-          "gross": 12186.0,
+          "gross": 12186,
           "netAbs": 12191.12,
           "price": 20.31
         },
@@ -4007,7 +4028,7 @@
           ],
           "sourceRow": 415,
           "id": "fill-0307",
-          "gross": 21120.0,
+          "gross": 21120,
           "netAbs": 21104.23,
           "price": 17.6
         }
@@ -4025,7 +4046,7 @@
       "fillCount": 4,
       "buyCount": 3,
       "sellCount": 1,
-      "pnl": -2131.0,
+      "pnl": -2131,
       "cost": 23235.23,
       "pnlBasis": "含费闭环",
       "priorAssessment": [
@@ -4105,7 +4126,7 @@
           ],
           "sourceRow": 420,
           "id": "fill-0302",
-          "gross": 3650.0,
+          "gross": 3650,
           "netAbs": 3655.04,
           "price": 18.25
         },
@@ -4124,7 +4145,7 @@
           ],
           "sourceRow": 415,
           "id": "fill-0307",
-          "gross": 21120.0,
+          "gross": 21120,
           "netAbs": 21104.23,
           "price": 17.6
         }
@@ -4153,8 +4174,8 @@
           ],
           "sourceRow": 413,
           "id": "fill-0309",
-          "gross": 10330.0,
-          "netAbs": 10335.0,
+          "gross": 10330,
+          "netAbs": 10335,
           "price": 20.66
         },
         {
@@ -4171,8 +4192,8 @@
           ],
           "sourceRow": 412,
           "id": "fill-0310",
-          "gross": 2261.0,
-          "netAbs": 2266.0,
+          "gross": 2261,
+          "netAbs": 2266,
           "price": 22.61
         },
         {
@@ -4189,7 +4210,7 @@
           ],
           "sourceRow": 409,
           "id": "fill-0313",
-          "gross": 14214.0,
+          "gross": 14214,
           "netAbs": 14201.89,
           "price": 23.69
         }
@@ -4208,7 +4229,7 @@
       "buyCount": 2,
       "sellCount": 1,
       "pnl": 1600.89,
-      "cost": 12601.0,
+      "cost": 12601,
       "pnlBasis": "含费闭环（完整交割单）",
       "priorAssessment": [
         {
@@ -4292,8 +4313,8 @@
           ],
           "sourceRow": 413,
           "id": "fill-0309",
-          "gross": 10330.0,
-          "netAbs": 10335.0,
+          "gross": 10330,
+          "netAbs": 10335,
           "price": 20.66
         },
         "lastSell": {
@@ -4310,7 +4331,7 @@
           ],
           "sourceRow": 409,
           "id": "fill-0313",
-          "gross": 14214.0,
+          "gross": 14214,
           "netAbs": 14201.89,
           "price": 23.69
         }
@@ -4339,7 +4360,7 @@
           ],
           "sourceRow": 414,
           "id": "fill-0308",
-          "gross": 4090.0,
+          "gross": 4090,
           "netAbs": 4095.04,
           "price": 8.18
         },
@@ -4357,7 +4378,7 @@
           ],
           "sourceRow": 410,
           "id": "fill-0312",
-          "gross": 3895.0,
+          "gross": 3895,
           "netAbs": 3888.01,
           "price": 7.79
         }
@@ -4443,7 +4464,7 @@
           ],
           "sourceRow": 414,
           "id": "fill-0308",
-          "gross": 4090.0,
+          "gross": 4090,
           "netAbs": 4095.04,
           "price": 8.18
         },
@@ -4461,7 +4482,7 @@
           ],
           "sourceRow": 410,
           "id": "fill-0312",
-          "gross": 3895.0,
+          "gross": 3895,
           "netAbs": 3888.01,
           "price": 7.79
         }
@@ -4490,7 +4511,7 @@
           ],
           "sourceRow": 411,
           "id": "fill-0311",
-          "gross": 3280.0,
+          "gross": 3280,
           "netAbs": 3285.03,
           "price": 16.4
         },
@@ -4508,7 +4529,7 @@
           ],
           "sourceRow": 403,
           "id": "fill-0319",
-          "gross": 3130.0,
+          "gross": 3130,
           "netAbs": 3123.4,
           "price": 15.65
         }
@@ -4571,7 +4592,7 @@
           ],
           "sourceRow": 411,
           "id": "fill-0311",
-          "gross": 3280.0,
+          "gross": 3280,
           "netAbs": 3285.03,
           "price": 16.4
         },
@@ -4589,7 +4610,7 @@
           ],
           "sourceRow": 403,
           "id": "fill-0319",
-          "gross": 3130.0,
+          "gross": 3130,
           "netAbs": 3123.4,
           "price": 15.65
         }
@@ -4618,7 +4639,7 @@
           ],
           "sourceRow": 408,
           "id": "fill-0314",
-          "gross": 9621.0,
+          "gross": 9621,
           "netAbs": 9626.1,
           "price": 10.69
         },
@@ -4636,7 +4657,7 @@
           ],
           "sourceRow": 407,
           "id": "fill-0315",
-          "gross": 3195.0,
+          "gross": 3195,
           "netAbs": 3200.03,
           "price": 10.65
         },
@@ -4654,7 +4675,7 @@
           ],
           "sourceRow": 406,
           "id": "fill-0316",
-          "gross": 1061.0,
+          "gross": 1061,
           "netAbs": 1066.01,
           "price": 10.61
         },
@@ -4672,7 +4693,7 @@
           ],
           "sourceRow": 405,
           "id": "fill-0317",
-          "gross": 1044.0,
+          "gross": 1044,
           "netAbs": 1049.01,
           "price": 10.44
         },
@@ -4690,7 +4711,7 @@
           ],
           "sourceRow": 404,
           "id": "fill-0318",
-          "gross": 2100.0,
+          "gross": 2100,
           "netAbs": 2105.02,
           "price": 10.5
         },
@@ -4708,7 +4729,7 @@
           ],
           "sourceRow": 398,
           "id": "fill-0324",
-          "gross": 15920.0,
+          "gross": 15920,
           "netAbs": 15906.88,
           "price": 9.95
         }
@@ -4822,7 +4843,7 @@
           ],
           "sourceRow": 408,
           "id": "fill-0314",
-          "gross": 9621.0,
+          "gross": 9621,
           "netAbs": 9626.1,
           "price": 10.69
         },
@@ -4840,7 +4861,7 @@
           ],
           "sourceRow": 398,
           "id": "fill-0324",
-          "gross": 15920.0,
+          "gross": 15920,
           "netAbs": 15906.88,
           "price": 9.95
         }
@@ -4869,7 +4890,7 @@
           ],
           "sourceRow": 402,
           "id": "fill-0320",
-          "gross": 3504.0,
+          "gross": 3504,
           "netAbs": 3509.04,
           "price": 11.68
         },
@@ -4887,7 +4908,7 @@
           ],
           "sourceRow": 400,
           "id": "fill-0322",
-          "gross": 3066.0,
+          "gross": 3066,
           "netAbs": 3059.44,
           "price": 10.22
         }
@@ -4973,7 +4994,7 @@
           ],
           "sourceRow": 402,
           "id": "fill-0320",
-          "gross": 3504.0,
+          "gross": 3504,
           "netAbs": 3509.04,
           "price": 11.68
         },
@@ -4991,7 +5012,7 @@
           ],
           "sourceRow": 400,
           "id": "fill-0322",
-          "gross": 3066.0,
+          "gross": 3066,
           "netAbs": 3059.44,
           "price": 10.22
         }
@@ -5020,7 +5041,7 @@
           ],
           "sourceRow": 401,
           "id": "fill-0321",
-          "gross": 2526.0,
+          "gross": 2526,
           "netAbs": 2531.03,
           "price": 8.42
         },
@@ -5039,7 +5060,7 @@
           ],
           "sourceRow": 390,
           "id": "fill-0332",
-          "gross": 2499.0,
+          "gross": 2499,
           "netAbs": 2492.73,
           "price": 8.33
         }
@@ -5088,7 +5109,7 @@
           ],
           "sourceRow": 401,
           "id": "fill-0321",
-          "gross": 2526.0,
+          "gross": 2526,
           "netAbs": 2531.03,
           "price": 8.42
         },
@@ -5107,7 +5128,7 @@
           ],
           "sourceRow": 390,
           "id": "fill-0332",
-          "gross": 2499.0,
+          "gross": 2499,
           "netAbs": 2492.73,
           "price": 8.33
         }
@@ -5136,7 +5157,7 @@
           ],
           "sourceRow": 399,
           "id": "fill-0323",
-          "gross": 3612.0,
+          "gross": 3612,
           "netAbs": 3617.04,
           "price": 18.06
         },
@@ -5154,7 +5175,7 @@
           ],
           "sourceRow": 397,
           "id": "fill-0325",
-          "gross": 1801.0,
+          "gross": 1801,
           "netAbs": 1806.02,
           "price": 18.01
         },
@@ -5172,9 +5193,9 @@
           ],
           "sourceRow": 396,
           "id": "fill-0326",
-          "gross": 1800.0,
+          "gross": 1800,
           "netAbs": 1805.02,
-          "price": 18.0
+          "price": 18
         },
         {
           "date": "2026-05-14",
@@ -5190,9 +5211,9 @@
           ],
           "sourceRow": 395,
           "id": "fill-0327",
-          "gross": 1800.0,
+          "gross": 1800,
           "netAbs": 1805.02,
-          "price": 18.0
+          "price": 18
         },
         {
           "date": "2026-05-14",
@@ -5208,7 +5229,7 @@
           ],
           "sourceRow": 394,
           "id": "fill-0328",
-          "gross": 1802.0,
+          "gross": 1802,
           "netAbs": 1807.02,
           "price": 18.02
         },
@@ -5226,7 +5247,7 @@
           ],
           "sourceRow": 393,
           "id": "fill-0329",
-          "gross": 1797.0,
+          "gross": 1797,
           "netAbs": 1802.02,
           "price": 17.97
         },
@@ -5244,7 +5265,7 @@
           ],
           "sourceRow": 392,
           "id": "fill-0330",
-          "gross": 3584.0,
+          "gross": 3584,
           "netAbs": 3589.04,
           "price": 17.92
         },
@@ -5263,7 +5284,7 @@
           ],
           "sourceRow": 388,
           "id": "fill-0334",
-          "gross": 14976.0,
+          "gross": 14976,
           "netAbs": 14963.37,
           "price": 16.64
         }
@@ -5454,7 +5475,7 @@
           ],
           "sourceRow": 399,
           "id": "fill-0323",
-          "gross": 3612.0,
+          "gross": 3612,
           "netAbs": 3617.04,
           "price": 18.06
         },
@@ -5473,7 +5494,7 @@
           ],
           "sourceRow": 388,
           "id": "fill-0334",
-          "gross": 14976.0,
+          "gross": 14976,
           "netAbs": 14963.37,
           "price": 16.64
         }
@@ -5502,7 +5523,7 @@
           ],
           "sourceRow": 391,
           "id": "fill-0331",
-          "gross": 1622.0,
+          "gross": 1622,
           "netAbs": 1627.02,
           "price": 8.11
         },
@@ -5521,7 +5542,7 @@
           ],
           "sourceRow": 389,
           "id": "fill-0333",
-          "gross": 725.0,
+          "gross": 725,
           "netAbs": 719.63,
           "price": 7.25
         },
@@ -5540,7 +5561,7 @@
           ],
           "sourceRow": 387,
           "id": "fill-0335",
-          "gross": 745.0,
+          "gross": 745,
           "netAbs": 739.62,
           "price": 7.45
         }
@@ -5675,7 +5696,7 @@
           ],
           "sourceRow": 391,
           "id": "fill-0331",
-          "gross": 1622.0,
+          "gross": 1622,
           "netAbs": 1627.02,
           "price": 8.11
         },
@@ -5694,7 +5715,7 @@
           ],
           "sourceRow": 387,
           "id": "fill-0335",
-          "gross": 745.0,
+          "gross": 745,
           "netAbs": 739.62,
           "price": 7.45
         }
@@ -5724,7 +5745,7 @@
           ],
           "sourceRow": 386,
           "id": "fill-0336",
-          "gross": 1768.0,
+          "gross": 1768,
           "netAbs": 1773.02,
           "price": 17.68
         },
@@ -5743,7 +5764,7 @@
           ],
           "sourceRow": 385,
           "id": "fill-0337",
-          "gross": 1768.0,
+          "gross": 1768,
           "netAbs": 1773.02,
           "price": 17.68
         },
@@ -5762,7 +5783,7 @@
           ],
           "sourceRow": 384,
           "id": "fill-0338",
-          "gross": 1779.0,
+          "gross": 1779,
           "netAbs": 1784.02,
           "price": 17.79
         },
@@ -5781,7 +5802,7 @@
           ],
           "sourceRow": 383,
           "id": "fill-0339",
-          "gross": 1783.0,
+          "gross": 1783,
           "netAbs": 1788.02,
           "price": 17.83
         },
@@ -5800,7 +5821,7 @@
           ],
           "sourceRow": 382,
           "id": "fill-0340",
-          "gross": 1785.0,
+          "gross": 1785,
           "netAbs": 1790.02,
           "price": 17.85
         },
@@ -5819,7 +5840,7 @@
           ],
           "sourceRow": 381,
           "id": "fill-0341",
-          "gross": 1788.0,
+          "gross": 1788,
           "netAbs": 1793.02,
           "price": 17.88
         },
@@ -5838,7 +5859,7 @@
           ],
           "sourceRow": 380,
           "id": "fill-0342",
-          "gross": 1790.0,
+          "gross": 1790,
           "netAbs": 1795.02,
           "price": 17.9
         },
@@ -5857,7 +5878,7 @@
           ],
           "sourceRow": 379,
           "id": "fill-0343",
-          "gross": 3584.0,
+          "gross": 3584,
           "netAbs": 3589.04,
           "price": 17.92
         },
@@ -5875,7 +5896,7 @@
           ],
           "sourceRow": 376,
           "id": "fill-0346",
-          "gross": 14238.0,
+          "gross": 14238,
           "netAbs": 14225.74,
           "price": 15.82
         }
@@ -6066,7 +6087,7 @@
           ],
           "sourceRow": 386,
           "id": "fill-0336",
-          "gross": 1768.0,
+          "gross": 1768,
           "netAbs": 1773.02,
           "price": 17.68
         },
@@ -6084,7 +6105,7 @@
           ],
           "sourceRow": 376,
           "id": "fill-0346",
-          "gross": 14238.0,
+          "gross": 14238,
           "netAbs": 14225.74,
           "price": 15.82
         }
@@ -6113,9 +6134,9 @@
           ],
           "sourceRow": 377,
           "id": "fill-0345",
-          "gross": 4200.0,
+          "gross": 4200,
           "netAbs": 4205.04,
-          "price": 6.0
+          "price": 6
         },
         {
           "date": "2026-05-19",
@@ -6131,7 +6152,7 @@
           ],
           "sourceRow": 374,
           "id": "fill-0348",
-          "gross": 4207.0,
+          "gross": 4207,
           "netAbs": 4199.86,
           "price": 6.01
         }
@@ -6220,9 +6241,9 @@
           ],
           "sourceRow": 377,
           "id": "fill-0345",
-          "gross": 4200.0,
+          "gross": 4200,
           "netAbs": 4205.04,
-          "price": 6.0
+          "price": 6
         },
         "lastSell": {
           "date": "2026-05-19",
@@ -6238,7 +6259,7 @@
           ],
           "sourceRow": 374,
           "id": "fill-0348",
-          "gross": 4207.0,
+          "gross": 4207,
           "netAbs": 4199.86,
           "price": 6.01
         }
@@ -6267,7 +6288,7 @@
           ],
           "sourceRow": 375,
           "id": "fill-0347",
-          "gross": 2379.0,
+          "gross": 2379,
           "netAbs": 2384.03,
           "price": 7.93
         },
@@ -6285,7 +6306,7 @@
           ],
           "sourceRow": 373,
           "id": "fill-0349",
-          "gross": 2436.0,
+          "gross": 2436,
           "netAbs": 2429.76,
           "price": 8.12
         }
@@ -6380,7 +6401,7 @@
           ],
           "sourceRow": 375,
           "id": "fill-0347",
-          "gross": 2379.0,
+          "gross": 2379,
           "netAbs": 2384.03,
           "price": 7.93
         },
@@ -6398,7 +6419,7 @@
           ],
           "sourceRow": 373,
           "id": "fill-0349",
-          "gross": 2436.0,
+          "gross": 2436,
           "netAbs": 2429.76,
           "price": 8.12
         }
@@ -6427,8 +6448,8 @@
           ],
           "sourceRow": 372,
           "id": "fill-0350",
-          "gross": 2512.0,
-          "netAbs": 2517.0,
+          "gross": 2512,
+          "netAbs": 2517,
           "price": 25.12
         },
         {
@@ -6445,7 +6466,7 @@
           ],
           "sourceRow": 366,
           "id": "fill-0356",
-          "gross": 2568.0,
+          "gross": 2568,
           "netAbs": 2561.72,
           "price": 25.68
         }
@@ -6463,7 +6484,7 @@
       "buyCount": 1,
       "sellCount": 1,
       "pnl": 44.72,
-      "cost": 2517.0,
+      "cost": 2517,
       "pnlBasis": "已公开逐笔含费发生金额相加",
       "priorAssessment": [],
       "quotes": [
@@ -6522,8 +6543,8 @@
           ],
           "sourceRow": 372,
           "id": "fill-0350",
-          "gross": 2512.0,
-          "netAbs": 2517.0,
+          "gross": 2512,
+          "netAbs": 2517,
           "price": 25.12
         },
         "lastSell": {
@@ -6540,7 +6561,7 @@
           ],
           "sourceRow": 366,
           "id": "fill-0356",
-          "gross": 2568.0,
+          "gross": 2568,
           "netAbs": 2561.72,
           "price": 25.68
         }
@@ -6569,8 +6590,8 @@
           ],
           "sourceRow": 365,
           "id": "fill-0357",
-          "gross": 2493.0,
-          "netAbs": 2498.0,
+          "gross": 2493,
+          "netAbs": 2498,
           "price": 24.93
         },
         {
@@ -6587,7 +6608,7 @@
           ],
           "sourceRow": 356,
           "id": "fill-0366",
-          "gross": 2451.0,
+          "gross": 2451,
           "netAbs": 2444.77,
           "price": 24.51
         }
@@ -6605,7 +6626,7 @@
       "buyCount": 1,
       "sellCount": 1,
       "pnl": -53.23,
-      "cost": 2498.0,
+      "cost": 2498,
       "pnlBasis": "含费闭环",
       "priorAssessment": [
         {
@@ -6678,8 +6699,8 @@
           ],
           "sourceRow": 365,
           "id": "fill-0357",
-          "gross": 2493.0,
-          "netAbs": 2498.0,
+          "gross": 2493,
+          "netAbs": 2498,
           "price": 24.93
         },
         "lastSell": {
@@ -6696,7 +6717,7 @@
           ],
           "sourceRow": 356,
           "id": "fill-0366",
-          "gross": 2451.0,
+          "gross": 2451,
           "netAbs": 2444.77,
           "price": 24.51
         }
@@ -6725,8 +6746,8 @@
           ],
           "sourceRow": 371,
           "id": "fill-0351",
-          "gross": 4150.0,
-          "netAbs": 4155.0,
+          "gross": 4150,
+          "netAbs": 4155,
           "price": 4.15
         },
         {
@@ -6743,8 +6764,8 @@
           ],
           "sourceRow": 370,
           "id": "fill-0352",
-          "gross": 3368.0,
-          "netAbs": 3373.0,
+          "gross": 3368,
+          "netAbs": 3373,
           "price": 4.21
         },
         {
@@ -6761,8 +6782,8 @@
           ],
           "sourceRow": 369,
           "id": "fill-0353",
-          "gross": 2526.0,
-          "netAbs": 2531.0,
+          "gross": 2526,
+          "netAbs": 2531,
           "price": 4.21
         },
         {
@@ -6779,8 +6800,8 @@
           ],
           "sourceRow": 367,
           "id": "fill-0354",
-          "gross": 2135.0,
-          "netAbs": 2140.0,
+          "gross": 2135,
+          "netAbs": 2140,
           "price": 4.27
         },
         {
@@ -6797,8 +6818,8 @@
           ],
           "sourceRow": 368,
           "id": "fill-0355",
-          "gross": 4697.0,
-          "netAbs": 4702.0,
+          "gross": 4697,
+          "netAbs": 4702,
           "price": 4.27
         },
         {
@@ -6815,8 +6836,8 @@
           ],
           "sourceRow": 364,
           "id": "fill-0358",
-          "gross": 2285.0,
-          "netAbs": 2290.0,
+          "gross": 2285,
+          "netAbs": 2290,
           "price": 4.57
         },
         {
@@ -6833,7 +6854,7 @@
           ],
           "sourceRow": 363,
           "id": "fill-0359",
-          "gross": 17080.0,
+          "gross": 17080,
           "netAbs": 17066.47,
           "price": 4.27
         },
@@ -6851,8 +6872,8 @@
           ],
           "sourceRow": 362,
           "id": "fill-0360",
-          "gross": 3852.0,
-          "netAbs": 3857.0,
+          "gross": 3852,
+          "netAbs": 3857,
           "price": 4.28
         },
         {
@@ -6869,8 +6890,8 @@
           ],
           "sourceRow": 361,
           "id": "fill-0361",
-          "gross": 7866.0,
-          "netAbs": 7871.0,
+          "gross": 7866,
+          "netAbs": 7871,
           "price": 4.37
         },
         {
@@ -6887,8 +6908,8 @@
           ],
           "sourceRow": 360,
           "id": "fill-0362",
-          "gross": 1296.0,
-          "netAbs": 1301.0,
+          "gross": 1296,
+          "netAbs": 1301,
           "price": 4.32
         },
         {
@@ -6905,8 +6926,8 @@
           ],
           "sourceRow": 359,
           "id": "fill-0363",
-          "gross": 1305.0,
-          "netAbs": 1310.0,
+          "gross": 1305,
+          "netAbs": 1310,
           "price": 4.35
         },
         {
@@ -6923,8 +6944,8 @@
           ],
           "sourceRow": 358,
           "id": "fill-0364",
-          "gross": 854.0,
-          "netAbs": 859.0,
+          "gross": 854,
+          "netAbs": 859,
           "price": 4.27
         },
         {
@@ -6941,8 +6962,8 @@
           ],
           "sourceRow": 357,
           "id": "fill-0365",
-          "gross": 856.0,
-          "netAbs": 861.0,
+          "gross": 856,
+          "netAbs": 861,
           "price": 4.28
         },
         {
@@ -6959,7 +6980,7 @@
           ],
           "sourceRow": 355,
           "id": "fill-0367",
-          "gross": 19530.0,
+          "gross": 19530,
           "netAbs": 19515.23,
           "price": 4.65
         }
@@ -6979,7 +7000,7 @@
       "buyCount": 12,
       "sellCount": 2,
       "pnl": 1331.7,
-      "cost": 35250.0,
+      "cost": 35250,
       "pnlBasis": "含费闭环（完整交割单）",
       "priorAssessment": [
         {
@@ -7139,8 +7160,8 @@
           ],
           "sourceRow": 371,
           "id": "fill-0351",
-          "gross": 4150.0,
-          "netAbs": 4155.0,
+          "gross": 4150,
+          "netAbs": 4155,
           "price": 4.15
         },
         "lastSell": {
@@ -7157,7 +7178,7 @@
           ],
           "sourceRow": 355,
           "id": "fill-0367",
-          "gross": 19530.0,
+          "gross": 19530,
           "netAbs": 19515.23,
           "price": 4.65
         }
@@ -7186,8 +7207,8 @@
           ],
           "sourceRow": 352,
           "id": "fill-0370",
-          "gross": 4216.0,
-          "netAbs": 4221.0,
+          "gross": 4216,
+          "netAbs": 4221,
           "price": 5.27
         },
         {
@@ -7204,7 +7225,7 @@
           ],
           "sourceRow": 344,
           "id": "fill-0378",
-          "gross": 4216.0,
+          "gross": 4216,
           "netAbs": 4208.89,
           "price": 5.27
         }
@@ -7222,7 +7243,7 @@
       "buyCount": 1,
       "sellCount": 1,
       "pnl": -12.11,
-      "cost": 4221.0,
+      "cost": 4221,
       "pnlBasis": "已公开逐笔含费发生金额相加",
       "priorAssessment": [],
       "quotes": [],
@@ -7258,8 +7279,8 @@
           ],
           "sourceRow": 352,
           "id": "fill-0370",
-          "gross": 4216.0,
-          "netAbs": 4221.0,
+          "gross": 4216,
+          "netAbs": 4221,
           "price": 5.27
         },
         "lastSell": {
@@ -7276,7 +7297,7 @@
           ],
           "sourceRow": 344,
           "id": "fill-0378",
-          "gross": 4216.0,
+          "gross": 4216,
           "netAbs": 4208.89,
           "price": 5.27
         }
@@ -7305,8 +7326,8 @@
           ],
           "sourceRow": 354,
           "id": "fill-0368",
-          "gross": 2418.0,
-          "netAbs": 2423.0,
+          "gross": 2418,
+          "netAbs": 2423,
           "price": 24.18
         },
         {
@@ -7323,8 +7344,8 @@
           ],
           "sourceRow": 353,
           "id": "fill-0369",
-          "gross": 2421.0,
-          "netAbs": 2426.0,
+          "gross": 2421,
+          "netAbs": 2426,
           "price": 24.21
         },
         {
@@ -7341,7 +7362,7 @@
           ],
           "sourceRow": 336,
           "id": "fill-0386",
-          "gross": 4660.0,
+          "gross": 4660,
           "netAbs": 4652.67,
           "price": 23.3
         }
@@ -7359,7 +7380,7 @@
       "buyCount": 2,
       "sellCount": 1,
       "pnl": -196.33,
-      "cost": 4849.0,
+      "cost": 4849,
       "pnlBasis": "含费闭环",
       "priorAssessment": [
         {
@@ -7412,8 +7433,8 @@
           ],
           "sourceRow": 354,
           "id": "fill-0368",
-          "gross": 2418.0,
-          "netAbs": 2423.0,
+          "gross": 2418,
+          "netAbs": 2423,
           "price": 24.18
         },
         "lastSell": {
@@ -7430,7 +7451,7 @@
           ],
           "sourceRow": 336,
           "id": "fill-0386",
-          "gross": 4660.0,
+          "gross": 4660,
           "netAbs": 4652.67,
           "price": 23.3
         }
@@ -7459,7 +7480,7 @@
           ],
           "sourceRow": 351,
           "id": "fill-0371",
-          "gross": 4650.0,
+          "gross": 4650,
           "netAbs": 4655.05,
           "price": 9.3
         },
@@ -7477,7 +7498,7 @@
           ],
           "sourceRow": 350,
           "id": "fill-0372",
-          "gross": 1860.0,
+          "gross": 1860,
           "netAbs": 1865.02,
           "price": 9.3
         },
@@ -7495,7 +7516,7 @@
           ],
           "sourceRow": 349,
           "id": "fill-0373",
-          "gross": 4630.0,
+          "gross": 4630,
           "netAbs": 4635.05,
           "price": 9.26
         },
@@ -7513,7 +7534,7 @@
           ],
           "sourceRow": 348,
           "id": "fill-0374",
-          "gross": 2775.0,
+          "gross": 2775,
           "netAbs": 2780.03,
           "price": 9.25
         },
@@ -7531,7 +7552,7 @@
           ],
           "sourceRow": 347,
           "id": "fill-0375",
-          "gross": 930.0,
+          "gross": 930,
           "netAbs": 935.01,
           "price": 9.3
         },
@@ -7549,7 +7570,7 @@
           ],
           "sourceRow": 346,
           "id": "fill-0376",
-          "gross": 961.0,
+          "gross": 961,
           "netAbs": 966.01,
           "price": 9.61
         },
@@ -7567,7 +7588,7 @@
           ],
           "sourceRow": 345,
           "id": "fill-0377",
-          "gross": 960.0,
+          "gross": 960,
           "netAbs": 965.01,
           "price": 9.6
         },
@@ -7585,7 +7606,7 @@
           ],
           "sourceRow": 343,
           "id": "fill-0379",
-          "gross": 1948.0,
+          "gross": 1948,
           "netAbs": 1953.02,
           "price": 9.74
         },
@@ -7603,7 +7624,7 @@
           ],
           "sourceRow": 342,
           "id": "fill-0380",
-          "gross": 1940.0,
+          "gross": 1940,
           "netAbs": 1945.02,
           "price": 9.7
         },
@@ -7621,7 +7642,7 @@
           ],
           "sourceRow": 341,
           "id": "fill-0381",
-          "gross": 20372.0,
+          "gross": 20372,
           "netAbs": 20356.61,
           "price": 9.26
         }
@@ -7700,7 +7721,7 @@
           ],
           "sourceRow": 351,
           "id": "fill-0371",
-          "gross": 4650.0,
+          "gross": 4650,
           "netAbs": 4655.05,
           "price": 9.3
         },
@@ -7718,7 +7739,7 @@
           ],
           "sourceRow": 341,
           "id": "fill-0381",
-          "gross": 20372.0,
+          "gross": 20372,
           "netAbs": 20356.61,
           "price": 9.26
         }
@@ -7747,7 +7768,7 @@
           ],
           "sourceRow": 340,
           "id": "fill-0382",
-          "gross": 10052.0,
+          "gross": 10052,
           "netAbs": 10057.1,
           "price": 7.18
         },
@@ -7765,7 +7786,7 @@
           ],
           "sourceRow": 339,
           "id": "fill-0383",
-          "gross": 5033.0,
+          "gross": 5033,
           "netAbs": 5038.05,
           "price": 7.19
         },
@@ -7783,7 +7804,7 @@
           ],
           "sourceRow": 338,
           "id": "fill-0384",
-          "gross": 2169.0,
+          "gross": 2169,
           "netAbs": 2174.02,
           "price": 7.23
         },
@@ -7801,7 +7822,7 @@
           ],
           "sourceRow": 337,
           "id": "fill-0385",
-          "gross": 1448.0,
+          "gross": 1448,
           "netAbs": 1453.01,
           "price": 7.24
         },
@@ -7819,9 +7840,9 @@
           ],
           "sourceRow": 335,
           "id": "fill-0387",
-          "gross": 700.0,
+          "gross": 700,
           "netAbs": 705.01,
-          "price": 7.0
+          "price": 7
         },
         {
           "date": "2026-05-28",
@@ -7837,9 +7858,9 @@
           ],
           "sourceRow": 334,
           "id": "fill-0388",
-          "gross": 700.0,
+          "gross": 700,
           "netAbs": 705.01,
-          "price": 7.0
+          "price": 7
         },
         {
           "date": "2026-05-28",
@@ -7855,9 +7876,9 @@
           ],
           "sourceRow": 333,
           "id": "fill-0389",
-          "gross": 2100.0,
+          "gross": 2100,
           "netAbs": 2105.02,
-          "price": 7.0
+          "price": 7
         },
         {
           "date": "2026-05-28",
@@ -7873,7 +7894,7 @@
           ],
           "sourceRow": 332,
           "id": "fill-0390",
-          "gross": 1384.0,
+          "gross": 1384,
           "netAbs": 1389.01,
           "price": 6.92
         },
@@ -7891,7 +7912,7 @@
           ],
           "sourceRow": 331,
           "id": "fill-0391",
-          "gross": 21582.0,
+          "gross": 21582,
           "netAbs": 21565.99,
           "price": 6.54
         }
@@ -8053,7 +8074,7 @@
           ],
           "sourceRow": 340,
           "id": "fill-0382",
-          "gross": 10052.0,
+          "gross": 10052,
           "netAbs": 10057.1,
           "price": 7.18
         },
@@ -8071,7 +8092,7 @@
           ],
           "sourceRow": 331,
           "id": "fill-0391",
-          "gross": 21582.0,
+          "gross": 21582,
           "netAbs": 21565.99,
           "price": 6.54
         }
@@ -8153,7 +8174,7 @@
       "buyCount": 2,
       "sellCount": 1,
       "pnl": -902.36,
-      "cost": 7614.0,
+      "cost": 7614,
       "pnlBasis": "含费闭环",
       "priorAssessment": [
         {
@@ -8365,7 +8386,7 @@
       "buyCount": 2,
       "sellCount": 1,
       "pnl": -324.96,
-      "cost": 8228.0,
+      "cost": 8228,
       "pnlBasis": "含费闭环",
       "priorAssessment": [
         {
@@ -8806,7 +8827,7 @@
           ],
           "sourceRow": 319,
           "id": "fill-0403",
-          "gross": 3608.0,
+          "gross": 3608,
           "netAbs": 3601.16,
           "price": 4.51
         }
@@ -8989,7 +9010,7 @@
           ],
           "sourceRow": 319,
           "id": "fill-0403",
-          "gross": 3608.0,
+          "gross": 3608,
           "netAbs": 3601.16,
           "price": 4.51
         }
@@ -9035,7 +9056,7 @@
           ],
           "sourceRow": 318,
           "id": "fill-0404",
-          "gross": 3544.0,
+          "gross": 3544,
           "netAbs": 3549.04,
           "price": 8.86
         },
@@ -9052,7 +9073,7 @@
           ],
           "sourceRow": 317,
           "id": "fill-0405",
-          "gross": 22568.0,
+          "gross": 22568,
           "netAbs": 22551.49,
           "price": 8.06
         }
@@ -9387,7 +9408,7 @@
           ],
           "sourceRow": 317,
           "id": "fill-0405",
-          "gross": 22568.0,
+          "gross": 22568,
           "netAbs": 22551.49,
           "price": 8.06
         }
@@ -9415,8 +9436,8 @@
           ],
           "sourceRow": 316,
           "id": "fill-0406",
-          "gross": 11592.0,
-          "netAbs": 11597.0,
+          "gross": 11592,
+          "netAbs": 11597,
           "price": 8.28
         },
         {
@@ -9432,8 +9453,8 @@
           ],
           "sourceRow": 315,
           "id": "fill-0407",
-          "gross": 870.0,
-          "netAbs": 875.0,
+          "gross": 870,
+          "netAbs": 875,
           "price": 8.7
         },
         {
@@ -9449,8 +9470,8 @@
           ],
           "sourceRow": 314,
           "id": "fill-0408",
-          "gross": 1750.0,
-          "netAbs": 1755.0,
+          "gross": 1750,
+          "netAbs": 1755,
           "price": 8.75
         },
         {
@@ -9466,8 +9487,8 @@
           ],
           "sourceRow": 313,
           "id": "fill-0409",
-          "gross": 887.0,
-          "netAbs": 892.0,
+          "gross": 887,
+          "netAbs": 892,
           "price": 8.87
         },
         {
@@ -9483,7 +9504,7 @@
           ],
           "sourceRow": 312,
           "id": "fill-0410",
-          "gross": 14922.0,
+          "gross": 14922,
           "netAbs": 14909.54,
           "price": 8.29
         }
@@ -9499,7 +9520,7 @@
       "buyCount": 4,
       "sellCount": 1,
       "pnl": -209.46,
-      "cost": 15119.0,
+      "cost": 15119,
       "pnlBasis": "已公开逐笔含费发生金额相加",
       "priorAssessment": [],
       "quotes": [
@@ -9619,8 +9640,8 @@
           ],
           "sourceRow": 316,
           "id": "fill-0406",
-          "gross": 11592.0,
-          "netAbs": 11597.0,
+          "gross": 11592,
+          "netAbs": 11597,
           "price": 8.28
         },
         "lastSell": {
@@ -9636,7 +9657,7 @@
           ],
           "sourceRow": 312,
           "id": "fill-0410",
-          "gross": 14922.0,
+          "gross": 14922,
           "netAbs": 14909.54,
           "price": 8.29
         }
@@ -9664,8 +9685,8 @@
           ],
           "sourceRow": 311,
           "id": "fill-0411",
-          "gross": 3120.0,
-          "netAbs": 3125.0,
+          "gross": 3120,
+          "netAbs": 3125,
           "price": 31.2
         },
         {
@@ -9681,7 +9702,7 @@
           ],
           "sourceRow": 309,
           "id": "fill-0413",
-          "gross": 3372.0,
+          "gross": 3372,
           "netAbs": 3365.31,
           "price": 33.72
         }
@@ -9698,7 +9719,7 @@
       "buyCount": 1,
       "sellCount": 1,
       "pnl": 240.31,
-      "cost": 3125.0,
+      "cost": 3125,
       "pnlBasis": "含费闭环（完整交割单）",
       "priorAssessment": [
         {
@@ -9793,8 +9814,8 @@
           ],
           "sourceRow": 311,
           "id": "fill-0411",
-          "gross": 3120.0,
-          "netAbs": 3125.0,
+          "gross": 3120,
+          "netAbs": 3125,
           "price": 31.2
         },
         "lastSell": {
@@ -9810,7 +9831,7 @@
           ],
           "sourceRow": 309,
           "id": "fill-0413",
-          "gross": 3372.0,
+          "gross": 3372,
           "netAbs": 3365.31,
           "price": 33.72
         }
@@ -9838,7 +9859,7 @@
           ],
           "sourceRow": 310,
           "id": "fill-0412",
-          "gross": 9480.0,
+          "gross": 9480,
           "netAbs": 9485.09,
           "price": 7.9
         },
@@ -9855,7 +9876,7 @@
           ],
           "sourceRow": 306,
           "id": "fill-0414",
-          "gross": 2379.0,
+          "gross": 2379,
           "netAbs": 2384.02,
           "price": 7.93
         },
@@ -9872,7 +9893,7 @@
           ],
           "sourceRow": 307,
           "id": "fill-0415",
-          "gross": 1586.0,
+          "gross": 1586,
           "netAbs": 1591.02,
           "price": 7.93
         },
@@ -9889,7 +9910,7 @@
           ],
           "sourceRow": 308,
           "id": "fill-0416",
-          "gross": 1586.0,
+          "gross": 1586,
           "netAbs": 1591.02,
           "price": 7.93
         },
@@ -9906,7 +9927,7 @@
           ],
           "sourceRow": 305,
           "id": "fill-0417",
-          "gross": 14440.0,
+          "gross": 14440,
           "netAbs": 14427.64,
           "price": 7.6
         }
@@ -10069,7 +10090,7 @@
           ],
           "sourceRow": 310,
           "id": "fill-0412",
-          "gross": 9480.0,
+          "gross": 9480,
           "netAbs": 9485.09,
           "price": 7.9
         },
@@ -10086,7 +10107,7 @@
           ],
           "sourceRow": 305,
           "id": "fill-0417",
-          "gross": 14440.0,
+          "gross": 14440,
           "netAbs": 14427.64,
           "price": 7.6
         }
@@ -10114,8 +10135,8 @@
           ],
           "sourceRow": 303,
           "id": "fill-0419",
-          "gross": 3326.0,
-          "netAbs": 3331.0,
+          "gross": 3326,
+          "netAbs": 3331,
           "price": 33.26
         },
         {
@@ -10131,7 +10152,7 @@
           ],
           "sourceRow": 300,
           "id": "fill-0422",
-          "gross": 3351.0,
+          "gross": 3351,
           "netAbs": 3344.32,
           "price": 33.51
         }
@@ -10147,7 +10168,7 @@
       "buyCount": 1,
       "sellCount": 1,
       "pnl": 13.32,
-      "cost": 3331.0,
+      "cost": 3331,
       "pnlBasis": "已公开逐笔含费发生金额相加",
       "priorAssessment": [],
       "quotes": [
@@ -10209,8 +10230,8 @@
           ],
           "sourceRow": 303,
           "id": "fill-0419",
-          "gross": 3326.0,
-          "netAbs": 3331.0,
+          "gross": 3326,
+          "netAbs": 3331,
           "price": 33.26
         },
         "lastSell": {
@@ -10226,7 +10247,7 @@
           ],
           "sourceRow": 300,
           "id": "fill-0422",
-          "gross": 3351.0,
+          "gross": 3351,
           "netAbs": 3344.32,
           "price": 33.51
         }
@@ -10254,8 +10275,8 @@
           ],
           "sourceRow": 302,
           "id": "fill-0420",
-          "gross": 9559.0,
-          "netAbs": 9564.0,
+          "gross": 9559,
+          "netAbs": 9564,
           "price": 95.59
         },
         {
@@ -10271,7 +10292,7 @@
           ],
           "sourceRow": 299,
           "id": "fill-0423",
-          "gross": 9616.0,
+          "gross": 9616,
           "netAbs": 9606.19,
           "price": 96.16
         }
@@ -10287,7 +10308,7 @@
       "buyCount": 1,
       "sellCount": 1,
       "pnl": 42.19,
-      "cost": 9564.0,
+      "cost": 9564,
       "pnlBasis": "已公开逐笔含费发生金额相加",
       "priorAssessment": [],
       "quotes": [
@@ -10345,8 +10366,8 @@
           ],
           "sourceRow": 302,
           "id": "fill-0420",
-          "gross": 9559.0,
-          "netAbs": 9564.0,
+          "gross": 9559,
+          "netAbs": 9564,
           "price": 95.59
         },
         "lastSell": {
@@ -10362,7 +10383,7 @@
           ],
           "sourceRow": 299,
           "id": "fill-0423",
-          "gross": 9616.0,
+          "gross": 9616,
           "netAbs": 9606.19,
           "price": 96.16
         }
@@ -10390,8 +10411,8 @@
           ],
           "sourceRow": 304,
           "id": "fill-0418",
-          "gross": 7888.0,
-          "netAbs": 7893.0,
+          "gross": 7888,
+          "netAbs": 7893,
           "price": 39.44
         },
         {
@@ -10407,7 +10428,7 @@
           ],
           "sourceRow": 301,
           "id": "fill-0421",
-          "gross": 8116.0,
+          "gross": 8116,
           "netAbs": 8106.94,
           "price": 40.58
         }
@@ -10424,7 +10445,7 @@
       "buyCount": 1,
       "sellCount": 1,
       "pnl": 213.94,
-      "cost": 7893.0,
+      "cost": 7893,
       "pnlBasis": "含费闭环（完整交割单）",
       "priorAssessment": [
         {
@@ -10488,8 +10509,8 @@
           ],
           "sourceRow": 304,
           "id": "fill-0418",
-          "gross": 7888.0,
-          "netAbs": 7893.0,
+          "gross": 7888,
+          "netAbs": 7893,
           "price": 39.44
         },
         "lastSell": {
@@ -10505,7 +10526,7 @@
           ],
           "sourceRow": 301,
           "id": "fill-0421",
-          "gross": 8116.0,
+          "gross": 8116,
           "netAbs": 8106.94,
           "price": 40.58
         }
@@ -10533,7 +10554,7 @@
           ],
           "sourceRow": 298,
           "id": "fill-0424",
-          "gross": 3524.0,
+          "gross": 3524,
           "netAbs": 3529.04,
           "price": 17.62
         },
@@ -10550,7 +10571,7 @@
           ],
           "sourceRow": 297,
           "id": "fill-0425",
-          "gross": 3520.0,
+          "gross": 3520,
           "netAbs": 3525.04,
           "price": 17.6
         },
@@ -10567,7 +10588,7 @@
           ],
           "sourceRow": 296,
           "id": "fill-0426",
-          "gross": 1753.0,
+          "gross": 1753,
           "netAbs": 1758.02,
           "price": 17.53
         },
@@ -10584,7 +10605,7 @@
           ],
           "sourceRow": 295,
           "id": "fill-0427",
-          "gross": 1748.0,
+          "gross": 1748,
           "netAbs": 1753.02,
           "price": 17.48
         },
@@ -10601,7 +10622,7 @@
           ],
           "sourceRow": 294,
           "id": "fill-0428",
-          "gross": 1750.0,
+          "gross": 1750,
           "netAbs": 1755.02,
           "price": 17.5
         },
@@ -10618,7 +10639,7 @@
           ],
           "sourceRow": 293,
           "id": "fill-0429",
-          "gross": 1735.0,
+          "gross": 1735,
           "netAbs": 1740.02,
           "price": 17.35
         },
@@ -10635,7 +10656,7 @@
           ],
           "sourceRow": 292,
           "id": "fill-0430",
-          "gross": 1740.0,
+          "gross": 1740,
           "netAbs": 1745.02,
           "price": 17.4
         },
@@ -10652,7 +10673,7 @@
           ],
           "sourceRow": 291,
           "id": "fill-0431",
-          "gross": 1735.0,
+          "gross": 1735,
           "netAbs": 1740.02,
           "price": 17.35
         },
@@ -10669,7 +10690,7 @@
           ],
           "sourceRow": 290,
           "id": "fill-0432",
-          "gross": 1720.0,
+          "gross": 1720,
           "netAbs": 1725.02,
           "price": 17.2
         },
@@ -10686,7 +10707,7 @@
           ],
           "sourceRow": 289,
           "id": "fill-0433",
-          "gross": 16335.0,
+          "gross": 16335,
           "netAbs": 16321.67,
           "price": 14.85
         }
@@ -10894,7 +10915,7 @@
           ],
           "sourceRow": 298,
           "id": "fill-0424",
-          "gross": 3524.0,
+          "gross": 3524,
           "netAbs": 3529.04,
           "price": 17.62
         },
@@ -10911,7 +10932,7 @@
           ],
           "sourceRow": 289,
           "id": "fill-0433",
-          "gross": 16335.0,
+          "gross": 16335,
           "netAbs": 16321.67,
           "price": 14.85
         }
@@ -10939,7 +10960,7 @@
           ],
           "sourceRow": 288,
           "id": "fill-0434",
-          "gross": 3207.0,
+          "gross": 3207,
           "netAbs": 3212.03,
           "price": 10.69
         },
@@ -10956,7 +10977,7 @@
           ],
           "sourceRow": 286,
           "id": "fill-0436",
-          "gross": 2940.0,
+          "gross": 2940,
           "netAbs": 2933.5,
           "price": 9.8
         }
@@ -11062,7 +11083,7 @@
           ],
           "sourceRow": 288,
           "id": "fill-0434",
-          "gross": 3207.0,
+          "gross": 3207,
           "netAbs": 3212.03,
           "price": 10.69
         },
@@ -11079,7 +11100,7 @@
           ],
           "sourceRow": 286,
           "id": "fill-0436",
-          "gross": 2940.0,
+          "gross": 2940,
           "netAbs": 2933.5,
           "price": 9.8
         }
@@ -11107,7 +11128,7 @@
           ],
           "sourceRow": 287,
           "id": "fill-0435",
-          "gross": 15660.0,
+          "gross": 15660,
           "netAbs": 15665.16,
           "price": 7.83
         },
@@ -11124,8 +11145,8 @@
           ],
           "sourceRow": 284,
           "id": "fill-0438",
-          "gross": 15680.0,
-          "netAbs": 15667.0,
+          "gross": 15680,
+          "netAbs": 15667,
           "price": 7.84
         }
       ],
@@ -11224,7 +11245,7 @@
           ],
           "sourceRow": 287,
           "id": "fill-0435",
-          "gross": 15660.0,
+          "gross": 15660,
           "netAbs": 15665.16,
           "price": 7.83
         },
@@ -11241,8 +11262,8 @@
           ],
           "sourceRow": 284,
           "id": "fill-0438",
-          "gross": 15680.0,
-          "netAbs": 15667.0,
+          "gross": 15680,
+          "netAbs": 15667,
           "price": 7.84
         }
       },
@@ -11269,7 +11290,7 @@
           ],
           "sourceRow": 285,
           "id": "fill-0437",
-          "gross": 3465.0,
+          "gross": 3465,
           "netAbs": 3470.03,
           "price": 11.55
         },
@@ -11286,7 +11307,7 @@
           ],
           "sourceRow": 282,
           "id": "fill-0440",
-          "gross": 3390.0,
+          "gross": 3390,
           "netAbs": 3395.03,
           "price": 11.3
         },
@@ -11303,7 +11324,7 @@
           ],
           "sourceRow": 281,
           "id": "fill-0441",
-          "gross": 6054.0,
+          "gross": 6054,
           "netAbs": 6045.91,
           "price": 10.09
         }
@@ -11539,7 +11560,7 @@
           ],
           "sourceRow": 285,
           "id": "fill-0437",
-          "gross": 3465.0,
+          "gross": 3465,
           "netAbs": 3470.03,
           "price": 11.55
         },
@@ -11556,7 +11577,7 @@
           ],
           "sourceRow": 281,
           "id": "fill-0441",
-          "gross": 6054.0,
+          "gross": 6054,
           "netAbs": 6045.91,
           "price": 10.09
         }
@@ -11584,7 +11605,7 @@
           ],
           "sourceRow": 283,
           "id": "fill-0439",
-          "gross": 12143.0,
+          "gross": 12143,
           "netAbs": 12148.12,
           "price": 121.43
         },
@@ -11601,7 +11622,7 @@
           ],
           "sourceRow": 280,
           "id": "fill-0442",
-          "gross": 10671.0,
+          "gross": 10671,
           "netAbs": 10660.55,
           "price": 106.71
         }
@@ -11853,7 +11874,7 @@
           ],
           "sourceRow": 283,
           "id": "fill-0439",
-          "gross": 12143.0,
+          "gross": 12143,
           "netAbs": 12148.12,
           "price": 121.43
         },
@@ -11870,7 +11891,7 @@
           ],
           "sourceRow": 280,
           "id": "fill-0442",
-          "gross": 10671.0,
+          "gross": 10671,
           "netAbs": 10660.55,
           "price": 106.71
         }
@@ -12084,8 +12105,8 @@
           ],
           "sourceRow": 278,
           "id": "fill-0444",
-          "gross": 3591.0,
-          "netAbs": 3596.0,
+          "gross": 3591,
+          "netAbs": 3596,
           "price": 3.99
         },
         {
@@ -12229,8 +12250,8 @@
           ],
           "sourceRow": 278,
           "id": "fill-0444",
-          "gross": 3591.0,
-          "netAbs": 3596.0,
+          "gross": 3591,
+          "netAbs": 3596,
           "price": 3.99
         },
         "lastSell": {
@@ -12291,8 +12312,8 @@
           ],
           "sourceRow": 266,
           "id": "fill-0456",
-          "gross": 2394.0,
-          "netAbs": 2389.0,
+          "gross": 2394,
+          "netAbs": 2389,
           "price": 3.99
         }
       ],
@@ -12391,8 +12412,8 @@
           ],
           "sourceRow": 266,
           "id": "fill-0456",
-          "gross": 2394.0,
-          "netAbs": 2389.0,
+          "gross": 2394,
+          "netAbs": 2389,
           "price": 3.99
         }
       },
@@ -12729,7 +12750,7 @@
           ],
           "sourceRow": 273,
           "id": "fill-0449",
-          "gross": 3188.0,
+          "gross": 3188,
           "netAbs": 3193.03,
           "price": 31.88
         },
@@ -12746,7 +12767,7 @@
           ],
           "sourceRow": 271,
           "id": "fill-0451",
-          "gross": 2908.0,
+          "gross": 2908,
           "netAbs": 2901.52,
           "price": 29.08
         }
@@ -12849,7 +12870,7 @@
           ],
           "sourceRow": 273,
           "id": "fill-0449",
-          "gross": 3188.0,
+          "gross": 3188,
           "netAbs": 3193.03,
           "price": 31.88
         },
@@ -12866,7 +12887,7 @@
           ],
           "sourceRow": 271,
           "id": "fill-0451",
-          "gross": 2908.0,
+          "gross": 2908,
           "netAbs": 2901.52,
           "price": 29.08
         }
@@ -12894,8 +12915,8 @@
           ],
           "sourceRow": 265,
           "id": "fill-0457",
-          "gross": 6040.0,
-          "netAbs": 6045.0,
+          "gross": 6040,
+          "netAbs": 6045,
           "price": 6.04
         },
         {
@@ -12911,8 +12932,8 @@
           ],
           "sourceRow": 263,
           "id": "fill-0458",
-          "gross": 3020.0,
-          "netAbs": 3025.0,
+          "gross": 3020,
+          "netAbs": 3025,
           "price": 6.04
         },
         {
@@ -12928,8 +12949,8 @@
           ],
           "sourceRow": 264,
           "id": "fill-0459",
-          "gross": 1812.0,
-          "netAbs": 1817.0,
+          "gross": 1812,
+          "netAbs": 1817,
           "price": 6.04
         },
         {
@@ -12945,7 +12966,7 @@
           ],
           "sourceRow": 262,
           "id": "fill-0460",
-          "gross": 10908.0,
+          "gross": 10908,
           "netAbs": 10897.55,
           "price": 6.06
         }
@@ -12961,7 +12982,7 @@
       "buyCount": 3,
       "sellCount": 1,
       "pnl": 10.55,
-      "cost": 10887.0,
+      "cost": 10887,
       "pnlBasis": "已公开逐笔含费发生金额相加",
       "priorAssessment": [],
       "quotes": [
@@ -13039,8 +13060,8 @@
           ],
           "sourceRow": 265,
           "id": "fill-0457",
-          "gross": 6040.0,
-          "netAbs": 6045.0,
+          "gross": 6040,
+          "netAbs": 6045,
           "price": 6.04
         },
         "lastSell": {
@@ -13056,7 +13077,7 @@
           ],
           "sourceRow": 262,
           "id": "fill-0460",
-          "gross": 10908.0,
+          "gross": 10908,
           "netAbs": 10897.55,
           "price": 6.06
         }
@@ -13209,8 +13230,8 @@
           ],
           "sourceRow": 258,
           "id": "fill-0464",
-          "gross": 2007.0,
-          "netAbs": 2012.0,
+          "gross": 2007,
+          "netAbs": 2012,
           "price": 1.115
         },
         {
@@ -13226,8 +13247,8 @@
           ],
           "sourceRow": 257,
           "id": "fill-0465",
-          "gross": 2180.0,
-          "netAbs": 2185.0,
+          "gross": 2180,
+          "netAbs": 2185,
           "price": 1.09
         },
         {
@@ -13457,7 +13478,7 @@
       "fillCount": 2,
       "buyCount": 1,
       "sellCount": 1,
-      "pnl": -12.0,
+      "pnl": -12,
       "cost": 126.8,
       "pnlBasis": "含费闭环",
       "priorAssessment": [
@@ -13583,8 +13604,8 @@
           ],
           "sourceRow": 251,
           "id": "fill-0471",
-          "gross": 2652.0,
-          "netAbs": 2657.0,
+          "gross": 2652,
+          "netAbs": 2657,
           "price": 1.768
         },
         {
@@ -13600,8 +13621,8 @@
           ],
           "sourceRow": 250,
           "id": "fill-0472",
-          "gross": 2694.0,
-          "netAbs": 2689.0,
+          "gross": 2694,
+          "netAbs": 2689,
           "price": 1.796
         }
       ],
@@ -13615,8 +13636,8 @@
       "fillCount": 2,
       "buyCount": 1,
       "sellCount": 1,
-      "pnl": 32.0,
-      "cost": 2657.0,
+      "pnl": 32,
+      "cost": 2657,
       "pnlBasis": "已公开逐笔含费发生金额相加",
       "priorAssessment": [],
       "quotes": [
@@ -13654,8 +13675,8 @@
           ],
           "sourceRow": 251,
           "id": "fill-0471",
-          "gross": 2652.0,
-          "netAbs": 2657.0,
+          "gross": 2652,
+          "netAbs": 2657,
           "price": 1.768
         },
         "lastSell": {
@@ -13671,8 +13692,8 @@
           ],
           "sourceRow": 250,
           "id": "fill-0472",
-          "gross": 2694.0,
-          "netAbs": 2689.0,
+          "gross": 2694,
+          "netAbs": 2689,
           "price": 1.796
         }
       },
@@ -13699,8 +13720,8 @@
           ],
           "sourceRow": 253,
           "id": "fill-0469",
-          "gross": 422.0,
-          "netAbs": 427.0,
+          "gross": 422,
+          "netAbs": 427,
           "price": 4.22
         },
         {
@@ -13716,7 +13737,7 @@
           ],
           "sourceRow": 249,
           "id": "fill-0473",
-          "gross": 426.0,
+          "gross": 426,
           "netAbs": 420.79,
           "price": 4.26
         }
@@ -13732,7 +13753,7 @@
       "buyCount": 1,
       "sellCount": 1,
       "pnl": -6.21,
-      "cost": 427.0,
+      "cost": 427,
       "pnlBasis": "已公开逐笔含费发生金额相加",
       "priorAssessment": [],
       "quotes": [
@@ -13806,8 +13827,8 @@
           ],
           "sourceRow": 253,
           "id": "fill-0469",
-          "gross": 422.0,
-          "netAbs": 427.0,
+          "gross": 422,
+          "netAbs": 427,
           "price": 4.22
         },
         "lastSell": {
@@ -13823,7 +13844,7 @@
           ],
           "sourceRow": 249,
           "id": "fill-0473",
-          "gross": 426.0,
+          "gross": 426,
           "netAbs": 420.79,
           "price": 4.26
         }
@@ -13851,8 +13872,8 @@
           ],
           "sourceRow": 246,
           "id": "fill-0476",
-          "gross": 1089.0,
-          "netAbs": 1094.0,
+          "gross": 1089,
+          "netAbs": 1094,
           "price": 1.815
         },
         {
@@ -13988,8 +14009,8 @@
           ],
           "sourceRow": 230,
           "id": "fill-0492",
-          "gross": 1592.0,
-          "netAbs": 1587.0,
+          "gross": 1592,
+          "netAbs": 1587,
           "price": 0.995
         },
         {
@@ -14060,8 +14081,8 @@
           ],
           "sourceRow": 226,
           "id": "fill-0496",
-          "gross": 597.0,
-          "netAbs": 592.0,
+          "gross": 597,
+          "netAbs": 592,
           "price": 0.995
         },
         {
@@ -14141,8 +14162,8 @@
           ],
           "sourceRow": 246,
           "id": "fill-0476",
-          "gross": 1089.0,
-          "netAbs": 1094.0,
+          "gross": 1089,
+          "netAbs": 1094,
           "price": 1.815
         },
         "lastSell": {
@@ -14388,8 +14409,8 @@
           ],
           "sourceRow": 243,
           "id": "fill-0479",
-          "gross": 1048.0,
-          "netAbs": 1053.0,
+          "gross": 1048,
+          "netAbs": 1053,
           "price": 1.31
         },
         {
@@ -14606,8 +14627,8 @@
           ],
           "sourceRow": 224,
           "id": "fill-0498",
-          "gross": 963.0,
-          "netAbs": 968.0,
+          "gross": 963,
+          "netAbs": 968,
           "price": 0.963
         },
         {
@@ -14642,8 +14663,8 @@
           ],
           "sourceRow": 221,
           "id": "fill-0501",
-          "gross": 1924.0,
-          "netAbs": 1929.0,
+          "gross": 1924,
+          "netAbs": 1929,
           "price": 0.962
         },
         {
@@ -14830,8 +14851,8 @@
           ],
           "sourceRow": 224,
           "id": "fill-0498",
-          "gross": 963.0,
-          "netAbs": 968.0,
+          "gross": 963,
+          "netAbs": 968,
           "price": 0.963
         },
         "lastSell": {
@@ -15103,7 +15124,7 @@
           ],
           "sourceRow": 213,
           "id": "fill-0509",
-          "gross": 2448.0,
+          "gross": 2448,
           "netAbs": 2453.02,
           "price": 4.08
         },
@@ -15120,7 +15141,7 @@
           ],
           "sourceRow": 212,
           "id": "fill-0510",
-          "gross": 1203.0,
+          "gross": 1203,
           "netAbs": 1208.01,
           "price": 4.01
         },
@@ -15137,7 +15158,7 @@
           ],
           "sourceRow": 210,
           "id": "fill-0511",
-          "gross": 8892.0,
+          "gross": 8892,
           "netAbs": 8897.09,
           "price": 4.94
         },
@@ -15154,7 +15175,7 @@
           ],
           "sourceRow": 211,
           "id": "fill-0512",
-          "gross": 1976.0,
+          "gross": 1976,
           "netAbs": 1981.02,
           "price": 4.94
         },
@@ -15171,7 +15192,7 @@
           ],
           "sourceRow": 209,
           "id": "fill-0513",
-          "gross": 15407.0,
+          "gross": 15407,
           "netAbs": 15394.17,
           "price": 4.97
         }
@@ -15269,7 +15290,7 @@
           ],
           "sourceRow": 213,
           "id": "fill-0509",
-          "gross": 2448.0,
+          "gross": 2448,
           "netAbs": 2453.02,
           "price": 4.08
         },
@@ -15286,7 +15307,7 @@
           ],
           "sourceRow": 209,
           "id": "fill-0513",
-          "gross": 15407.0,
+          "gross": 15407,
           "netAbs": 15394.17,
           "price": 4.97
         }
@@ -15330,7 +15351,7 @@
           ],
           "sourceRow": 207,
           "id": "fill-0515",
-          "gross": 985.0,
+          "gross": 985,
           "netAbs": null,
           "price": 9.85
         },
@@ -15347,7 +15368,7 @@
           ],
           "sourceRow": 206,
           "id": "fill-0516",
-          "gross": 985.0,
+          "gross": 985,
           "netAbs": null,
           "price": 9.85
         },
@@ -15364,7 +15385,7 @@
           ],
           "sourceRow": 205,
           "id": "fill-0517",
-          "gross": 989.0,
+          "gross": 989,
           "netAbs": null,
           "price": 9.89
         },
@@ -15381,7 +15402,7 @@
           ],
           "sourceRow": 203,
           "id": "fill-0519",
-          "gross": 3150.0,
+          "gross": 3150,
           "netAbs": null,
           "price": 10.5
         },
@@ -15414,7 +15435,7 @@
           ],
           "sourceRow": 196,
           "id": "fill-0526",
-          "gross": 1208.0,
+          "gross": 1208,
           "netAbs": null,
           "price": 12.08
         },
@@ -15431,7 +15452,7 @@
           ],
           "sourceRow": 195,
           "id": "fill-0527",
-          "gross": 1205.0,
+          "gross": 1205,
           "netAbs": null,
           "price": 12.05
         },
@@ -15481,7 +15502,7 @@
           ],
           "sourceRow": 192,
           "id": "fill-0530",
-          "gross": 7920.0,
+          "gross": 7920,
           "netAbs": 7911.04,
           "price": 13.2
         },
@@ -15499,7 +15520,7 @@
           ],
           "sourceRow": 191,
           "id": "fill-0531",
-          "gross": 3885.0,
+          "gross": 3885,
           "netAbs": 3878.06,
           "price": 12.95
         },
@@ -15517,7 +15538,7 @@
           ],
           "sourceRow": 190,
           "id": "fill-0532",
-          "gross": 2562.0,
+          "gross": 2562,
           "netAbs": 2555.72,
           "price": 12.81
         },
@@ -15535,7 +15556,7 @@
           ],
           "sourceRow": 189,
           "id": "fill-0533",
-          "gross": 1285.0,
+          "gross": 1285,
           "netAbs": 1279.36,
           "price": 12.85
         },
@@ -15553,7 +15574,7 @@
           ],
           "sourceRow": 188,
           "id": "fill-0534",
-          "gross": 1299.0,
+          "gross": 1299,
           "netAbs": 1293.35,
           "price": 12.99
         }
@@ -15571,7 +15592,7 @@
       "buyCount": 9,
       "sellCount": 6,
       "pnl": 1964.95,
-      "cost": 18096.0,
+      "cost": 18096,
       "pnlBasis": "含费闭环（完整交割单）",
       "priorAssessment": [
         {
@@ -15791,7 +15812,7 @@
           ],
           "sourceRow": 188,
           "id": "fill-0534",
-          "gross": 1299.0,
+          "gross": 1299,
           "netAbs": 1293.35,
           "price": 12.99
         }
@@ -15835,7 +15856,7 @@
           ],
           "sourceRow": 198,
           "id": "fill-0524",
-          "gross": 3260.0,
+          "gross": 3260,
           "netAbs": null,
           "price": 16.3
         }
@@ -15921,7 +15942,7 @@
           ],
           "sourceRow": 198,
           "id": "fill-0524",
-          "gross": 3260.0,
+          "gross": 3260,
           "netAbs": null,
           "price": 16.3
         }
@@ -16115,7 +16136,7 @@
           ],
           "sourceRow": 187,
           "id": "fill-0535",
-          "gross": 540.0,
+          "gross": 540,
           "netAbs": 545.01,
           "price": 5.4
         },
@@ -16133,7 +16154,7 @@
           ],
           "sourceRow": 186,
           "id": "fill-0536",
-          "gross": 557.0,
+          "gross": 557,
           "netAbs": 551.71,
           "price": 5.57
         }
@@ -16234,7 +16255,7 @@
           ],
           "sourceRow": 187,
           "id": "fill-0535",
-          "gross": 540.0,
+          "gross": 540,
           "netAbs": 545.01,
           "price": 5.4
         },
@@ -16252,7 +16273,7 @@
           ],
           "sourceRow": 186,
           "id": "fill-0536",
-          "gross": 557.0,
+          "gross": 557,
           "netAbs": 551.71,
           "price": 5.57
         }
@@ -16281,8 +16302,8 @@
           ],
           "sourceRow": 185,
           "id": "fill-0537",
-          "gross": 1986.0,
-          "netAbs": 1991.0,
+          "gross": 1986,
+          "netAbs": 1991,
           "price": 19.86
         },
         {
@@ -16299,7 +16320,7 @@
           ],
           "sourceRow": 178,
           "id": "fill-0544",
-          "gross": 1790.0,
+          "gross": 1790,
           "netAbs": 1784.1,
           "price": 17.9
         }
@@ -16316,7 +16337,7 @@
       "buyCount": 1,
       "sellCount": 1,
       "pnl": -206.9,
-      "cost": 1991.0,
+      "cost": 1991,
       "pnlBasis": "含费闭环",
       "priorAssessment": [
         {
@@ -16400,8 +16421,8 @@
           ],
           "sourceRow": 185,
           "id": "fill-0537",
-          "gross": 1986.0,
-          "netAbs": 1991.0,
+          "gross": 1986,
+          "netAbs": 1991,
           "price": 19.86
         },
         "lastSell": {
@@ -16418,7 +16439,7 @@
           ],
           "sourceRow": 178,
           "id": "fill-0544",
-          "gross": 1790.0,
+          "gross": 1790,
           "netAbs": 1784.1,
           "price": 17.9
         }
@@ -16447,8 +16468,8 @@
           ],
           "sourceRow": 184,
           "id": "fill-0538",
-          "gross": 1564.0,
-          "netAbs": 1569.0,
+          "gross": 1564,
+          "netAbs": 1569,
           "price": 15.64
         },
         {
@@ -16465,8 +16486,8 @@
           ],
           "sourceRow": 183,
           "id": "fill-0539",
-          "gross": 1564.0,
-          "netAbs": 1569.0,
+          "gross": 1564,
+          "netAbs": 1569,
           "price": 15.64
         },
         {
@@ -16483,8 +16504,8 @@
           ],
           "sourceRow": 182,
           "id": "fill-0540",
-          "gross": 1562.0,
-          "netAbs": 1567.0,
+          "gross": 1562,
+          "netAbs": 1567,
           "price": 15.62
         },
         {
@@ -16501,8 +16522,8 @@
           ],
           "sourceRow": 181,
           "id": "fill-0541",
-          "gross": 1544.0,
-          "netAbs": 1549.0,
+          "gross": 1544,
+          "netAbs": 1549,
           "price": 15.44
         },
         {
@@ -16519,8 +16540,8 @@
           ],
           "sourceRow": 180,
           "id": "fill-0542",
-          "gross": 1536.0,
-          "netAbs": 1541.0,
+          "gross": 1536,
+          "netAbs": 1541,
           "price": 15.36
         },
         {
@@ -16537,8 +16558,8 @@
           ],
           "sourceRow": 179,
           "id": "fill-0543",
-          "gross": 1535.0,
-          "netAbs": 1540.0,
+          "gross": 1535,
+          "netAbs": 1540,
           "price": 15.35
         },
         {
@@ -16555,8 +16576,8 @@
           ],
           "sourceRow": 177,
           "id": "fill-0545",
-          "gross": 1521.0,
-          "netAbs": 1526.0,
+          "gross": 1521,
+          "netAbs": 1526,
           "price": 15.21
         },
         {
@@ -16573,8 +16594,8 @@
           ],
           "sourceRow": 176,
           "id": "fill-0546",
-          "gross": 1538.0,
-          "netAbs": 1543.0,
+          "gross": 1538,
+          "netAbs": 1543,
           "price": 15.38
         },
         {
@@ -16591,8 +16612,8 @@
           ],
           "sourceRow": 175,
           "id": "fill-0547",
-          "gross": 1540.0,
-          "netAbs": 1545.0,
+          "gross": 1540,
+          "netAbs": 1545,
           "price": 15.4
         },
         {
@@ -16609,8 +16630,8 @@
           ],
           "sourceRow": 174,
           "id": "fill-0548",
-          "gross": 1529.0,
-          "netAbs": 1534.0,
+          "gross": 1529,
+          "netAbs": 1534,
           "price": 15.29
         },
         {
@@ -16627,8 +16648,8 @@
           ],
           "sourceRow": 173,
           "id": "fill-0549",
-          "gross": 1506.0,
-          "netAbs": 1511.0,
+          "gross": 1506,
+          "netAbs": 1511,
           "price": 15.06
         },
         {
@@ -16645,7 +16666,7 @@
           ],
           "sourceRow": 172,
           "id": "fill-0550",
-          "gross": 12771.0,
+          "gross": 12771,
           "netAbs": 12759.61,
           "price": 11.61
         }
@@ -16662,7 +16683,7 @@
       "buyCount": 11,
       "sellCount": 1,
       "pnl": -4234.39,
-      "cost": 16994.0,
+      "cost": 16994,
       "pnlBasis": "含费闭环",
       "priorAssessment": [
         {
@@ -16814,8 +16835,8 @@
           ],
           "sourceRow": 184,
           "id": "fill-0538",
-          "gross": 1564.0,
-          "netAbs": 1569.0,
+          "gross": 1564,
+          "netAbs": 1569,
           "price": 15.64
         },
         "lastSell": {
@@ -16832,7 +16853,7 @@
           ],
           "sourceRow": 172,
           "id": "fill-0550",
-          "gross": 12771.0,
+          "gross": 12771,
           "netAbs": 12759.61,
           "price": 11.61
         }
@@ -16860,7 +16881,7 @@
           ],
           "sourceRow": 171,
           "id": "fill-0551",
-          "gross": 3874.0,
+          "gross": 3874,
           "netAbs": 3879.04,
           "price": 19.37
         },
@@ -16877,7 +16898,7 @@
           ],
           "sourceRow": 170,
           "id": "fill-0552",
-          "gross": 3902.0,
+          "gross": 3902,
           "netAbs": 3895.01,
           "price": 19.51
         }
@@ -16983,7 +17004,7 @@
           ],
           "sourceRow": 171,
           "id": "fill-0551",
-          "gross": 3874.0,
+          "gross": 3874,
           "netAbs": 3879.04,
           "price": 19.37
         },
@@ -17000,7 +17021,7 @@
           ],
           "sourceRow": 170,
           "id": "fill-0552",
-          "gross": 3902.0,
+          "gross": 3902,
           "netAbs": 3895.01,
           "price": 19.51
         }
@@ -17029,8 +17050,8 @@
           ],
           "sourceRow": 169,
           "id": "fill-0553",
-          "gross": 3070.0,
-          "netAbs": 3075.0,
+          "gross": 3070,
+          "netAbs": 3075,
           "price": 0.614
         },
         {
@@ -17101,7 +17122,7 @@
       "buyCount": 1,
       "sellCount": 3,
       "pnl": 105.4,
-      "cost": 3075.0,
+      "cost": 3075,
       "pnlBasis": "含费闭环（完整交割单）",
       "priorAssessment": [
         {
@@ -17142,8 +17163,8 @@
           ],
           "sourceRow": 169,
           "id": "fill-0553",
-          "gross": 3070.0,
-          "netAbs": 3075.0,
+          "gross": 3070,
+          "netAbs": 3075,
           "price": 0.614
         },
         "lastSell": {
@@ -17189,8 +17210,8 @@
           ],
           "sourceRow": 168,
           "id": "fill-0554",
-          "gross": 3042.0,
-          "netAbs": 3047.0,
+          "gross": 3042,
+          "netAbs": 3047,
           "price": 0.845
         },
         {
@@ -17242,8 +17263,8 @@
           ],
           "sourceRow": 163,
           "id": "fill-0559",
-          "gross": 1314.0,
-          "netAbs": 1309.0,
+          "gross": 1314,
+          "netAbs": 1309,
           "price": 0.876
         }
       ],
@@ -17260,7 +17281,7 @@
       "buyCount": 1,
       "sellCount": 3,
       "pnl": 64.9,
-      "cost": 3047.0,
+      "cost": 3047,
       "pnlBasis": "含费闭环（完整交割单）",
       "priorAssessment": [
         {
@@ -17317,8 +17338,8 @@
           ],
           "sourceRow": 168,
           "id": "fill-0554",
-          "gross": 3042.0,
-          "netAbs": 3047.0,
+          "gross": 3042,
+          "netAbs": 3047,
           "price": 0.845
         },
         "lastSell": {
@@ -17335,8 +17356,8 @@
           ],
           "sourceRow": 163,
           "id": "fill-0559",
-          "gross": 1314.0,
-          "netAbs": 1309.0,
+          "gross": 1314,
+          "netAbs": 1309,
           "price": 0.876
         }
       },
@@ -17364,7 +17385,7 @@
           ],
           "sourceRow": 160,
           "id": "fill-0561",
-          "gross": 4296.0,
+          "gross": 4296,
           "netAbs": 4301.04,
           "price": 7.16
         },
@@ -17382,7 +17403,7 @@
           ],
           "sourceRow": 161,
           "id": "fill-0562",
-          "gross": 1432.0,
+          "gross": 1432,
           "netAbs": 1437.01,
           "price": 7.16
         },
@@ -17400,7 +17421,7 @@
           ],
           "sourceRow": 158,
           "id": "fill-0563",
-          "gross": 3580.0,
+          "gross": 3580,
           "netAbs": 3585.04,
           "price": 7.16
         },
@@ -17418,7 +17439,7 @@
           ],
           "sourceRow": 159,
           "id": "fill-0564",
-          "gross": 1432.0,
+          "gross": 1432,
           "netAbs": 1437.01,
           "price": 7.16
         },
@@ -17436,7 +17457,7 @@
           ],
           "sourceRow": 157,
           "id": "fill-0565",
-          "gross": 716.0,
+          "gross": 716,
           "netAbs": 721.01,
           "price": 7.16
         },
@@ -17454,7 +17475,7 @@
           ],
           "sourceRow": 156,
           "id": "fill-0566",
-          "gross": 1432.0,
+          "gross": 1432,
           "netAbs": 1437.02,
           "price": 7.16
         },
@@ -17472,7 +17493,7 @@
           ],
           "sourceRow": 155,
           "id": "fill-0567",
-          "gross": 12602.0,
+          "gross": 12602,
           "netAbs": 12590.58,
           "price": 7.001111
         }
@@ -17666,7 +17687,7 @@
           ],
           "sourceRow": 160,
           "id": "fill-0561",
-          "gross": 4296.0,
+          "gross": 4296,
           "netAbs": 4301.04,
           "price": 7.16
         },
@@ -17684,7 +17705,7 @@
           ],
           "sourceRow": 155,
           "id": "fill-0567",
-          "gross": 12602.0,
+          "gross": 12602,
           "netAbs": 12590.58,
           "price": 7.001111
         }
@@ -17713,7 +17734,7 @@
           ],
           "sourceRow": 152,
           "id": "fill-0568",
-          "gross": 6375.0,
+          "gross": 6375,
           "netAbs": 6380.06,
           "price": 12.75
         },
@@ -17731,7 +17752,7 @@
           ],
           "sourceRow": 153,
           "id": "fill-0569",
-          "gross": 2550.0,
+          "gross": 2550,
           "netAbs": 2555.03,
           "price": 12.75
         },
@@ -17749,7 +17770,7 @@
           ],
           "sourceRow": 154,
           "id": "fill-0570",
-          "gross": 2550.0,
+          "gross": 2550,
           "netAbs": 2555.03,
           "price": 12.75
         },
@@ -17767,7 +17788,7 @@
           ],
           "sourceRow": 150,
           "id": "fill-0572",
-          "gross": 7015.0,
+          "gross": 7015,
           "netAbs": 7006.42,
           "price": 14.03
         },
@@ -17785,7 +17806,7 @@
           ],
           "sourceRow": 149,
           "id": "fill-0573",
-          "gross": 2806.0,
+          "gross": 2806,
           "netAbs": 2799.57,
           "price": 14.03
         },
@@ -17803,7 +17824,7 @@
           ],
           "sourceRow": 148,
           "id": "fill-0574",
-          "gross": 2806.0,
+          "gross": 2806,
           "netAbs": 2799.57,
           "price": 14.03
         }
@@ -17973,7 +17994,7 @@
           ],
           "sourceRow": 152,
           "id": "fill-0568",
-          "gross": 6375.0,
+          "gross": 6375,
           "netAbs": 6380.06,
           "price": 12.75
         },
@@ -17991,7 +18012,7 @@
           ],
           "sourceRow": 148,
           "id": "fill-0574",
-          "gross": 2806.0,
+          "gross": 2806,
           "netAbs": 2799.57,
           "price": 14.03
         }
@@ -18020,7 +18041,7 @@
           ],
           "sourceRow": 151,
           "id": "fill-0571",
-          "gross": 1268.0,
+          "gross": 1268,
           "netAbs": 1273.01,
           "price": 12.68
         },
@@ -18037,7 +18058,7 @@
           ],
           "sourceRow": 131,
           "id": "fill-0591",
-          "gross": 1343.0,
+          "gross": 1343,
           "netAbs": 1337.32,
           "price": 13.43
         }
@@ -18160,7 +18181,7 @@
           ],
           "sourceRow": 151,
           "id": "fill-0571",
-          "gross": 1268.0,
+          "gross": 1268,
           "netAbs": 1273.01,
           "price": 12.68
         },
@@ -18177,7 +18198,7 @@
           ],
           "sourceRow": 131,
           "id": "fill-0591",
-          "gross": 1343.0,
+          "gross": 1343,
           "netAbs": 1337.32,
           "price": 13.43
         }
@@ -18206,8 +18227,8 @@
           ],
           "sourceRow": 147,
           "id": "fill-0575",
-          "gross": 6651.0,
-          "netAbs": 6656.0,
+          "gross": 6651,
+          "netAbs": 6656,
           "price": 66.51
         },
         {
@@ -18223,7 +18244,7 @@
           ],
           "sourceRow": 143,
           "id": "fill-0579",
-          "gross": 6659.0,
+          "gross": 6659,
           "netAbs": 6650.67,
           "price": 66.59
         }
@@ -18240,7 +18261,7 @@
       "buyCount": 1,
       "sellCount": 1,
       "pnl": -5.33,
-      "cost": 6656.0,
+      "cost": 6656,
       "pnlBasis": "已公开逐笔含费发生金额相加",
       "priorAssessment": [],
       "quotes": [
@@ -18293,8 +18314,8 @@
           ],
           "sourceRow": 147,
           "id": "fill-0575",
-          "gross": 6651.0,
-          "netAbs": 6656.0,
+          "gross": 6651,
+          "netAbs": 6656,
           "price": 66.51
         },
         "lastSell": {
@@ -18310,7 +18331,7 @@
           ],
           "sourceRow": 143,
           "id": "fill-0579",
-          "gross": 6659.0,
+          "gross": 6659,
           "netAbs": 6650.67,
           "price": 66.59
         }
@@ -18339,7 +18360,7 @@
           ],
           "sourceRow": 146,
           "id": "fill-0576",
-          "gross": 5930.0,
+          "gross": 5930,
           "netAbs": null,
           "price": 59.3
         },
@@ -18357,7 +18378,7 @@
           ],
           "sourceRow": 145,
           "id": "fill-0577",
-          "gross": 6023.0,
+          "gross": 6023,
           "netAbs": 6014.93,
           "price": 60.23
         }
@@ -18427,7 +18448,7 @@
           ],
           "sourceRow": 146,
           "id": "fill-0576",
-          "gross": 5930.0,
+          "gross": 5930,
           "netAbs": null,
           "price": 59.3
         },
@@ -18445,7 +18466,7 @@
           ],
           "sourceRow": 145,
           "id": "fill-0577",
-          "gross": 6023.0,
+          "gross": 6023,
           "netAbs": 6014.93,
           "price": 60.23
         }
@@ -18473,8 +18494,8 @@
           ],
           "sourceRow": 144,
           "id": "fill-0578",
-          "gross": 6216.0,
-          "netAbs": 6221.0,
+          "gross": 6216,
+          "netAbs": 6221,
           "price": 20.72
         },
         {
@@ -18490,7 +18511,7 @@
           ],
           "sourceRow": 142,
           "id": "fill-0580",
-          "gross": 5475.0,
+          "gross": 5475,
           "netAbs": 5467.26,
           "price": 18.25
         }
@@ -18506,7 +18527,7 @@
       "buyCount": 1,
       "sellCount": 1,
       "pnl": -753.74,
-      "cost": 6221.0,
+      "cost": 6221,
       "pnlBasis": "含费闭环",
       "priorAssessment": [
         {
@@ -18593,8 +18614,8 @@
           ],
           "sourceRow": 144,
           "id": "fill-0578",
-          "gross": 6216.0,
-          "netAbs": 6221.0,
+          "gross": 6216,
+          "netAbs": 6221,
           "price": 20.72
         },
         "lastSell": {
@@ -18610,7 +18631,7 @@
           ],
           "sourceRow": 142,
           "id": "fill-0580",
-          "gross": 5475.0,
+          "gross": 5475,
           "netAbs": 5467.26,
           "price": 18.25
         }
@@ -18638,8 +18659,8 @@
           ],
           "sourceRow": 141,
           "id": "fill-0581",
-          "gross": 697.0,
-          "netAbs": 702.0,
+          "gross": 697,
+          "netAbs": 702,
           "price": 6.97
         },
         {
@@ -18655,8 +18676,8 @@
           ],
           "sourceRow": 140,
           "id": "fill-0582",
-          "gross": 690.0,
-          "netAbs": 695.0,
+          "gross": 690,
+          "netAbs": 695,
           "price": 6.9
         },
         {
@@ -18672,8 +18693,8 @@
           ],
           "sourceRow": 139,
           "id": "fill-0583",
-          "gross": 693.0,
-          "netAbs": 698.0,
+          "gross": 693,
+          "netAbs": 698,
           "price": 6.93
         },
         {
@@ -18689,8 +18710,8 @@
           ],
           "sourceRow": 138,
           "id": "fill-0584",
-          "gross": 697.0,
-          "netAbs": 702.0,
+          "gross": 697,
+          "netAbs": 702,
           "price": 6.97
         },
         {
@@ -18706,8 +18727,8 @@
           ],
           "sourceRow": 137,
           "id": "fill-0585",
-          "gross": 697.0,
-          "netAbs": 702.0,
+          "gross": 697,
+          "netAbs": 702,
           "price": 6.97
         },
         {
@@ -18723,8 +18744,8 @@
           ],
           "sourceRow": 136,
           "id": "fill-0586",
-          "gross": 697.0,
-          "netAbs": 702.0,
+          "gross": 697,
+          "netAbs": 702,
           "price": 6.97
         },
         {
@@ -18740,8 +18761,8 @@
           ],
           "sourceRow": 135,
           "id": "fill-0587",
-          "gross": 697.0,
-          "netAbs": 702.0,
+          "gross": 697,
+          "netAbs": 702,
           "price": 6.97
         },
         {
@@ -18757,8 +18778,8 @@
           ],
           "sourceRow": 134,
           "id": "fill-0588",
-          "gross": 697.0,
-          "netAbs": 702.0,
+          "gross": 697,
+          "netAbs": 702,
           "price": 6.97
         },
         {
@@ -18774,7 +18795,7 @@
           ],
           "sourceRow": 133,
           "id": "fill-0589",
-          "gross": 5272.0,
+          "gross": 5272,
           "netAbs": 5264.36,
           "price": 6.59
         }
@@ -18903,8 +18924,8 @@
           ],
           "sourceRow": 141,
           "id": "fill-0581",
-          "gross": 697.0,
-          "netAbs": 702.0,
+          "gross": 697,
+          "netAbs": 702,
           "price": 6.97
         },
         "lastSell": {
@@ -18920,7 +18941,7 @@
           ],
           "sourceRow": 133,
           "id": "fill-0589",
-          "gross": 5272.0,
+          "gross": 5272,
           "netAbs": 5264.36,
           "price": 6.59
         }
@@ -18948,8 +18969,8 @@
           ],
           "sourceRow": 132,
           "id": "fill-0590",
-          "gross": 1160.0,
-          "netAbs": 1165.0,
+          "gross": 1160,
+          "netAbs": 1165,
           "price": 5.8
         },
         {
@@ -18965,8 +18986,8 @@
           ],
           "sourceRow": 130,
           "id": "fill-0592",
-          "gross": 1158.0,
-          "netAbs": 1163.0,
+          "gross": 1158,
+          "netAbs": 1163,
           "price": 5.79
         },
         {
@@ -18982,7 +19003,7 @@
           ],
           "sourceRow": 129,
           "id": "fill-0593",
-          "gross": 2340.0,
+          "gross": 2340,
           "netAbs": 2333.83,
           "price": 5.85
         }
@@ -18998,7 +19019,7 @@
       "buyCount": 2,
       "sellCount": 1,
       "pnl": 5.83,
-      "cost": 2328.0,
+      "cost": 2328,
       "pnlBasis": "已公开逐笔含费发生金额相加",
       "priorAssessment": [],
       "quotes": [],
@@ -19033,8 +19054,8 @@
           ],
           "sourceRow": 132,
           "id": "fill-0590",
-          "gross": 1160.0,
-          "netAbs": 1165.0,
+          "gross": 1160,
+          "netAbs": 1165,
           "price": 5.8
         },
         "lastSell": {
@@ -19050,7 +19071,7 @@
           ],
           "sourceRow": 129,
           "id": "fill-0593",
-          "gross": 2340.0,
+          "gross": 2340,
           "netAbs": 2333.83,
           "price": 5.85
         }
@@ -19095,8 +19116,8 @@
           ],
           "sourceRow": 125,
           "id": "fill-0597",
-          "gross": 2294.0,
-          "netAbs": 2289.0,
+          "gross": 2294,
+          "netAbs": 2289,
           "price": 0.74
         }
       ],
@@ -19157,8 +19178,8 @@
           ],
           "sourceRow": 125,
           "id": "fill-0597",
-          "gross": 2294.0,
-          "netAbs": 2289.0,
+          "gross": 2294,
+          "netAbs": 2289,
           "price": 0.74
         }
       },
@@ -19185,8 +19206,8 @@
           ],
           "sourceRow": 126,
           "id": "fill-0596",
-          "gross": 2050.0,
-          "netAbs": 2055.0,
+          "gross": 2050,
+          "netAbs": 2055,
           "price": 1.025
         },
         {
@@ -19202,8 +19223,8 @@
           ],
           "sourceRow": 124,
           "id": "fill-0598",
-          "gross": 2054.0,
-          "netAbs": 2049.0,
+          "gross": 2054,
+          "netAbs": 2049,
           "price": 1.027
         }
       ],
@@ -19217,8 +19238,8 @@
       "fillCount": 2,
       "buyCount": 1,
       "sellCount": 1,
-      "pnl": -6.0,
-      "cost": 2055.0,
+      "pnl": -6,
+      "cost": 2055,
       "pnlBasis": "已公开逐笔含费发生金额相加",
       "priorAssessment": [],
       "quotes": [],
@@ -19247,8 +19268,8 @@
           ],
           "sourceRow": 126,
           "id": "fill-0596",
-          "gross": 2050.0,
-          "netAbs": 2055.0,
+          "gross": 2050,
+          "netAbs": 2055,
           "price": 1.025
         },
         "lastSell": {
@@ -19264,8 +19285,8 @@
           ],
           "sourceRow": 124,
           "id": "fill-0598",
-          "gross": 2054.0,
-          "netAbs": 2049.0,
+          "gross": 2054,
+          "netAbs": 2049,
           "price": 1.027
         }
       },
@@ -19292,7 +19313,7 @@
           ],
           "sourceRow": 128,
           "id": "fill-0594",
-          "gross": 724.0,
+          "gross": 724,
           "netAbs": 729.01,
           "price": 7.24
         },
@@ -19309,7 +19330,7 @@
           ],
           "sourceRow": 123,
           "id": "fill-0599",
-          "gross": 664.0,
+          "gross": 664,
           "netAbs": 658.66,
           "price": 6.64
         }
@@ -19378,7 +19399,7 @@
           ],
           "sourceRow": 128,
           "id": "fill-0594",
-          "gross": 724.0,
+          "gross": 724,
           "netAbs": 729.01,
           "price": 7.24
         },
@@ -19395,7 +19416,7 @@
           ],
           "sourceRow": 123,
           "id": "fill-0599",
-          "gross": 664.0,
+          "gross": 664,
           "netAbs": 658.66,
           "price": 6.64
         }
@@ -19423,7 +19444,7 @@
           ],
           "sourceRow": 122,
           "id": "fill-0600",
-          "gross": 1684.0,
+          "gross": 1684,
           "netAbs": 1689.02,
           "price": 8.42
         },
@@ -19440,7 +19461,7 @@
           ],
           "sourceRow": 121,
           "id": "fill-0601",
-          "gross": 823.0,
+          "gross": 823,
           "netAbs": 828.01,
           "price": 8.23
         },
@@ -19457,7 +19478,7 @@
           ],
           "sourceRow": 120,
           "id": "fill-0602",
-          "gross": 829.0,
+          "gross": 829,
           "netAbs": 834.01,
           "price": 8.29
         },
@@ -19474,7 +19495,7 @@
           ],
           "sourceRow": 119,
           "id": "fill-0603",
-          "gross": 828.0,
+          "gross": 828,
           "netAbs": 833.01,
           "price": 8.28
         },
@@ -19491,7 +19512,7 @@
           ],
           "sourceRow": 118,
           "id": "fill-0604",
-          "gross": 4015.0,
+          "gross": 4015,
           "netAbs": 4007.95,
           "price": 8.03
         }
@@ -19599,7 +19620,7 @@
           ],
           "sourceRow": 122,
           "id": "fill-0600",
-          "gross": 1684.0,
+          "gross": 1684,
           "netAbs": 1689.02,
           "price": 8.42
         },
@@ -19616,7 +19637,7 @@
           ],
           "sourceRow": 118,
           "id": "fill-0604",
-          "gross": 4015.0,
+          "gross": 4015,
           "netAbs": 4007.95,
           "price": 8.03
         }
@@ -19644,7 +19665,7 @@
           ],
           "sourceRow": 117,
           "id": "fill-0605",
-          "gross": 817.0,
+          "gross": 817,
           "netAbs": 822.01,
           "price": 8.17
         },
@@ -19661,7 +19682,7 @@
           ],
           "sourceRow": 116,
           "id": "fill-0606",
-          "gross": 818.0,
+          "gross": 818,
           "netAbs": 812.58,
           "price": 8.18
         }
@@ -19707,7 +19728,7 @@
           ],
           "sourceRow": 117,
           "id": "fill-0605",
-          "gross": 817.0,
+          "gross": 817,
           "netAbs": 822.01,
           "price": 8.17
         },
@@ -19724,7 +19745,7 @@
           ],
           "sourceRow": 116,
           "id": "fill-0606",
-          "gross": 818.0,
+          "gross": 818,
           "netAbs": 812.58,
           "price": 8.18
         }
@@ -19752,8 +19773,8 @@
           ],
           "sourceRow": 115,
           "id": "fill-0607",
-          "gross": 3699.0,
-          "netAbs": 3704.0,
+          "gross": 3699,
+          "netAbs": 3704,
           "price": 12.33
         },
         {
@@ -19769,8 +19790,8 @@
           ],
           "sourceRow": 114,
           "id": "fill-0608",
-          "gross": 8136.0,
-          "netAbs": 8141.0,
+          "gross": 8136,
+          "netAbs": 8141,
           "price": 13.56
         },
         {
@@ -19786,7 +19807,7 @@
           ],
           "sourceRow": 113,
           "id": "fill-0609",
-          "gross": 5572.0,
+          "gross": 5572,
           "netAbs": 5564.21,
           "price": 13.93
         },
@@ -19803,7 +19824,7 @@
           ],
           "sourceRow": 112,
           "id": "fill-0610",
-          "gross": 4128.0,
+          "gross": 4128,
           "netAbs": 4120.94,
           "price": 13.76
         },
@@ -19820,7 +19841,7 @@
           ],
           "sourceRow": 111,
           "id": "fill-0611",
-          "gross": 2764.0,
+          "gross": 2764,
           "netAbs": 2757.62,
           "price": 13.82
         }
@@ -19838,7 +19859,7 @@
       "buyCount": 2,
       "sellCount": 3,
       "pnl": 597.77,
-      "cost": 11845.0,
+      "cost": 11845,
       "pnlBasis": "含费闭环（完整交割单）",
       "priorAssessment": [
         {
@@ -19912,8 +19933,8 @@
           ],
           "sourceRow": 115,
           "id": "fill-0607",
-          "gross": 3699.0,
-          "netAbs": 3704.0,
+          "gross": 3699,
+          "netAbs": 3704,
           "price": 12.33
         },
         "lastSell": {
@@ -19929,7 +19950,7 @@
           ],
           "sourceRow": 111,
           "id": "fill-0611",
-          "gross": 2764.0,
+          "gross": 2764,
           "netAbs": 2757.62,
           "price": 13.82
         }
@@ -19957,7 +19978,7 @@
           ],
           "sourceRow": 110,
           "id": "fill-0612",
-          "gross": 3288.0,
+          "gross": 3288,
           "netAbs": 3293.03,
           "price": 16.44
         },
@@ -19974,7 +19995,7 @@
           ],
           "sourceRow": 109,
           "id": "fill-0613",
-          "gross": 3292.0,
+          "gross": 3292,
           "netAbs": 3297.04,
           "price": 16.46
         },
@@ -19991,7 +20012,7 @@
           ],
           "sourceRow": 107,
           "id": "fill-0615",
-          "gross": 1630.0,
+          "gross": 1630,
           "netAbs": 1635.02,
           "price": 16.3
         },
@@ -20009,7 +20030,7 @@
           ],
           "sourceRow": 105,
           "id": "fill-0617",
-          "gross": 6950.0,
+          "gross": 6950,
           "netAbs": 6941.45,
           "price": 13.9
         }
@@ -20155,7 +20176,7 @@
           ],
           "sourceRow": 110,
           "id": "fill-0612",
-          "gross": 3288.0,
+          "gross": 3288,
           "netAbs": 3293.03,
           "price": 16.44
         },
@@ -20173,7 +20194,7 @@
           ],
           "sourceRow": 105,
           "id": "fill-0617",
-          "gross": 6950.0,
+          "gross": 6950,
           "netAbs": 6941.45,
           "price": 13.9
         }
@@ -20201,7 +20222,7 @@
           ],
           "sourceRow": 108,
           "id": "fill-0614",
-          "gross": 5331.0,
+          "gross": 5331,
           "netAbs": 5336.05,
           "price": 53.31
         },
@@ -20219,7 +20240,7 @@
           ],
           "sourceRow": 106,
           "id": "fill-0616",
-          "gross": 5187.0,
+          "gross": 5187,
           "netAbs": 5179.36,
           "price": 51.87
         }
@@ -20349,7 +20370,7 @@
           ],
           "sourceRow": 108,
           "id": "fill-0614",
-          "gross": 5331.0,
+          "gross": 5331,
           "netAbs": 5336.05,
           "price": 53.31
         },
@@ -20367,7 +20388,7 @@
           ],
           "sourceRow": 106,
           "id": "fill-0616",
-          "gross": 5187.0,
+          "gross": 5187,
           "netAbs": 5179.36,
           "price": 51.87
         }
@@ -20396,7 +20417,7 @@
           ],
           "sourceRow": 103,
           "id": "fill-0619",
-          "gross": 3612.0,
+          "gross": 3612,
           "netAbs": 3617.04,
           "price": 12.04
         },
@@ -20414,7 +20435,7 @@
           ],
           "sourceRow": 101,
           "id": "fill-0621",
-          "gross": 3780.0,
+          "gross": 3780,
           "netAbs": 3773.07,
           "price": 12.6
         }
@@ -20563,7 +20584,7 @@
           ],
           "sourceRow": 103,
           "id": "fill-0619",
-          "gross": 3612.0,
+          "gross": 3612,
           "netAbs": 3617.04,
           "price": 12.04
         },
@@ -20581,7 +20602,7 @@
           ],
           "sourceRow": 101,
           "id": "fill-0621",
-          "gross": 3780.0,
+          "gross": 3780,
           "netAbs": 3773.07,
           "price": 12.6
         }
@@ -20610,7 +20631,7 @@
           ],
           "sourceRow": 104,
           "id": "fill-0618",
-          "gross": 903.0,
+          "gross": 903,
           "netAbs": 908.01,
           "price": 9.03
         },
@@ -20628,7 +20649,7 @@
           ],
           "sourceRow": 102,
           "id": "fill-0620",
-          "gross": 845.0,
+          "gross": 845,
           "netAbs": 839.57,
           "price": 8.45
         }
@@ -20719,7 +20740,7 @@
           ],
           "sourceRow": 104,
           "id": "fill-0618",
-          "gross": 903.0,
+          "gross": 903,
           "netAbs": 908.01,
           "price": 9.03
         },
@@ -20737,7 +20758,7 @@
           ],
           "sourceRow": 102,
           "id": "fill-0620",
-          "gross": 845.0,
+          "gross": 845,
           "netAbs": 839.57,
           "price": 8.45
         }
@@ -20766,7 +20787,7 @@
           ],
           "sourceRow": 100,
           "id": "fill-0622",
-          "gross": 5610.0,
+          "gross": 5610,
           "netAbs": 5615.06,
           "price": 9.35
         },
@@ -20784,7 +20805,7 @@
           ],
           "sourceRow": 99,
           "id": "fill-0623",
-          "gross": 5046.0,
+          "gross": 5046,
           "netAbs": 5038.43,
           "price": 8.41
         }
@@ -20942,7 +20963,7 @@
           ],
           "sourceRow": 100,
           "id": "fill-0622",
-          "gross": 5610.0,
+          "gross": 5610,
           "netAbs": 5615.06,
           "price": 9.35
         },
@@ -20960,7 +20981,7 @@
           ],
           "sourceRow": 99,
           "id": "fill-0623",
-          "gross": 5046.0,
+          "gross": 5046,
           "netAbs": 5038.43,
           "price": 8.41
         }
@@ -20989,8 +21010,8 @@
           ],
           "sourceRow": 98,
           "id": "fill-0624",
-          "gross": 3432.0,
-          "netAbs": 3437.0,
+          "gross": 3432,
+          "netAbs": 3437,
           "price": 5.72
         },
         {
@@ -21007,8 +21028,8 @@
           ],
           "sourceRow": 97,
           "id": "fill-0625",
-          "gross": 1716.0,
-          "netAbs": 1721.0,
+          "gross": 1716,
+          "netAbs": 1721,
           "price": 5.72
         },
         {
@@ -21025,7 +21046,7 @@
           ],
           "sourceRow": 96,
           "id": "fill-0626",
-          "gross": 4689.0,
+          "gross": 4689,
           "netAbs": 4681.66,
           "price": 5.21
         }
@@ -21183,8 +21204,8 @@
           ],
           "sourceRow": 98,
           "id": "fill-0624",
-          "gross": 3432.0,
-          "netAbs": 3437.0,
+          "gross": 3432,
+          "netAbs": 3437,
           "price": 5.72
         },
         "lastSell": {
@@ -21201,7 +21222,7 @@
           ],
           "sourceRow": 96,
           "id": "fill-0626",
-          "gross": 4689.0,
+          "gross": 4689,
           "netAbs": 4681.66,
           "price": 5.21
         }
@@ -21230,8 +21251,8 @@
           ],
           "sourceRow": 95,
           "id": "fill-0627",
-          "gross": 1348.0,
-          "netAbs": 1353.0,
+          "gross": 1348,
+          "netAbs": 1353,
           "price": 6.74
         },
         {
@@ -21248,7 +21269,7 @@
           ],
           "sourceRow": 94,
           "id": "fill-0628",
-          "gross": 686.0,
+          "gross": 686,
           "netAbs": 680.66,
           "price": 6.86
         },
@@ -21266,7 +21287,7 @@
           ],
           "sourceRow": 92,
           "id": "fill-0630",
-          "gross": 673.0,
+          "gross": 673,
           "netAbs": 667.66,
           "price": 6.73
         }
@@ -21283,7 +21304,7 @@
       "buyCount": 1,
       "sellCount": 2,
       "pnl": -4.68,
-      "cost": 1353.0,
+      "cost": 1353,
       "pnlBasis": "已公开逐笔含费发生金额相加",
       "priorAssessment": [],
       "quotes": [
@@ -21346,8 +21367,8 @@
           ],
           "sourceRow": 95,
           "id": "fill-0627",
-          "gross": 1348.0,
-          "netAbs": 1353.0,
+          "gross": 1348,
+          "netAbs": 1353,
           "price": 6.74
         },
         "lastSell": {
@@ -21364,7 +21385,7 @@
           ],
           "sourceRow": 92,
           "id": "fill-0630",
-          "gross": 673.0,
+          "gross": 673,
           "netAbs": 667.66,
           "price": 6.73
         }
@@ -21393,8 +21414,8 @@
           ],
           "sourceRow": 93,
           "id": "fill-0629",
-          "gross": 5460.0,
-          "netAbs": 5465.0,
+          "gross": 5460,
+          "netAbs": 5465,
           "price": 13.65
         },
         {
@@ -21411,8 +21432,8 @@
           ],
           "sourceRow": 91,
           "id": "fill-0631",
-          "gross": 2730.0,
-          "netAbs": 2735.0,
+          "gross": 2730,
+          "netAbs": 2735,
           "price": 13.65
         },
         {
@@ -21429,7 +21450,7 @@
           ],
           "sourceRow": 90,
           "id": "fill-0632",
-          "gross": 7626.0,
+          "gross": 7626,
           "netAbs": 7617.19,
           "price": 12.71
         }
@@ -21603,8 +21624,8 @@
           ],
           "sourceRow": 93,
           "id": "fill-0629",
-          "gross": 5460.0,
-          "netAbs": 5465.0,
+          "gross": 5460,
+          "netAbs": 5465,
           "price": 13.65
         },
         "lastSell": {
@@ -21621,7 +21642,7 @@
           ],
           "sourceRow": 90,
           "id": "fill-0632",
-          "gross": 7626.0,
+          "gross": 7626,
           "netAbs": 7617.19,
           "price": 12.71
         }
@@ -21650,7 +21671,7 @@
           ],
           "sourceRow": 89,
           "id": "fill-0633",
-          "gross": 3022.0,
+          "gross": 3022,
           "netAbs": 3027.03,
           "price": 15.11
         },
@@ -21668,7 +21689,7 @@
           ],
           "sourceRow": 88,
           "id": "fill-0634",
-          "gross": 3022.0,
+          "gross": 3022,
           "netAbs": 3027.03,
           "price": 15.11
         },
@@ -21686,7 +21707,7 @@
           ],
           "sourceRow": 87,
           "id": "fill-0635",
-          "gross": 3022.0,
+          "gross": 3022,
           "netAbs": 3027.04,
           "price": 15.11
         },
@@ -21704,7 +21725,7 @@
           ],
           "sourceRow": 86,
           "id": "fill-0636",
-          "gross": 4626.0,
+          "gross": 4626,
           "netAbs": 4618.64,
           "price": 15.42
         },
@@ -21722,7 +21743,7 @@
           ],
           "sourceRow": 85,
           "id": "fill-0637",
-          "gross": 4539.0,
+          "gross": 4539,
           "netAbs": 4531.68,
           "price": 15.13
         }
@@ -21800,7 +21821,7 @@
           ],
           "sourceRow": 89,
           "id": "fill-0633",
-          "gross": 3022.0,
+          "gross": 3022,
           "netAbs": 3027.03,
           "price": 15.11
         },
@@ -21818,7 +21839,7 @@
           ],
           "sourceRow": 85,
           "id": "fill-0637",
-          "gross": 4539.0,
+          "gross": 4539,
           "netAbs": 4531.68,
           "price": 15.13
         }
@@ -21847,8 +21868,8 @@
           ],
           "sourceRow": 84,
           "id": "fill-0638",
-          "gross": 4845.0,
-          "netAbs": 4850.0,
+          "gross": 4845,
+          "netAbs": 4850,
           "price": 9.69
         },
         {
@@ -21865,7 +21886,7 @@
           ],
           "sourceRow": 83,
           "id": "fill-0639",
-          "gross": 3840.0,
+          "gross": 3840,
           "netAbs": 3833.08,
           "price": 9.6
         },
@@ -21883,7 +21904,7 @@
           ],
           "sourceRow": 82,
           "id": "fill-0640",
-          "gross": 999.0,
+          "gross": 999,
           "netAbs": 993.5,
           "price": 9.99
         }
@@ -21900,7 +21921,7 @@
       "buyCount": 1,
       "sellCount": 2,
       "pnl": -23.42,
-      "cost": 4850.0,
+      "cost": 4850,
       "pnlBasis": "已公开逐笔含费发生金额相加",
       "priorAssessment": [],
       "quotes": [
@@ -21983,8 +22004,8 @@
           ],
           "sourceRow": 84,
           "id": "fill-0638",
-          "gross": 4845.0,
-          "netAbs": 4850.0,
+          "gross": 4845,
+          "netAbs": 4850,
           "price": 9.69
         },
         "lastSell": {
@@ -22001,7 +22022,7 @@
           ],
           "sourceRow": 82,
           "id": "fill-0640",
-          "gross": 999.0,
+          "gross": 999,
           "netAbs": 993.5,
           "price": 9.99
         }
@@ -22030,8 +22051,8 @@
           ],
           "sourceRow": 81,
           "id": "fill-0641",
-          "gross": 2132.0,
-          "netAbs": 2137.0,
+          "gross": 2132,
+          "netAbs": 2137,
           "price": 10.66
         },
         {
@@ -22048,8 +22069,8 @@
           ],
           "sourceRow": 80,
           "id": "fill-0642",
-          "gross": 7462.0,
-          "netAbs": 7467.0,
+          "gross": 7462,
+          "netAbs": 7467,
           "price": 10.66
         },
         {
@@ -22066,8 +22087,8 @@
           ],
           "sourceRow": 79,
           "id": "fill-0643",
-          "gross": 1008.0,
-          "netAbs": 1013.0,
+          "gross": 1008,
+          "netAbs": 1013,
           "price": 10.08
         },
         {
@@ -22083,7 +22104,7 @@
           ],
           "sourceRow": 78,
           "id": "fill-0644",
-          "gross": 5310.0,
+          "gross": 5310,
           "netAbs": 5302.34,
           "price": 10.62
         },
@@ -22100,7 +22121,7 @@
           ],
           "sourceRow": 77,
           "id": "fill-0645",
-          "gross": 5270.0,
+          "gross": 5270,
           "netAbs": 5262.36,
           "price": 10.54
         }
@@ -22118,7 +22139,7 @@
       "buyCount": 3,
       "sellCount": 2,
       "pnl": -52.3,
-      "cost": 10617.0,
+      "cost": 10617,
       "pnlBasis": "已公开逐笔含费发生金额相加",
       "priorAssessment": [],
       "quotes": [
@@ -22201,8 +22222,8 @@
           ],
           "sourceRow": 81,
           "id": "fill-0641",
-          "gross": 2132.0,
-          "netAbs": 2137.0,
+          "gross": 2132,
+          "netAbs": 2137,
           "price": 10.66
         },
         "lastSell": {
@@ -22218,7 +22239,7 @@
           ],
           "sourceRow": 77,
           "id": "fill-0645",
-          "gross": 5270.0,
+          "gross": 5270,
           "netAbs": 5262.36,
           "price": 10.54
         }
@@ -22246,7 +22267,7 @@
           ],
           "sourceRow": 76,
           "id": "fill-0646",
-          "gross": 1756.0,
+          "gross": 1756,
           "netAbs": 1761.02,
           "price": 17.56
         },
@@ -22263,7 +22284,7 @@
           ],
           "sourceRow": 74,
           "id": "fill-0648",
-          "gross": 1619.0,
+          "gross": 1619,
           "netAbs": 1613.17,
           "price": 16.19
         }
@@ -22375,7 +22396,7 @@
           ],
           "sourceRow": 76,
           "id": "fill-0646",
-          "gross": 1756.0,
+          "gross": 1756,
           "netAbs": 1761.02,
           "price": 17.56
         },
@@ -22392,7 +22413,7 @@
           ],
           "sourceRow": 74,
           "id": "fill-0648",
-          "gross": 1619.0,
+          "gross": 1619,
           "netAbs": 1613.17,
           "price": 16.19
         }
@@ -22420,8 +22441,8 @@
           ],
           "sourceRow": 75,
           "id": "fill-0647",
-          "gross": 3360.0,
-          "netAbs": 3365.0,
+          "gross": 3360,
+          "netAbs": 3365,
           "price": 16.8
         },
         {
@@ -22437,8 +22458,8 @@
           ],
           "sourceRow": 73,
           "id": "fill-0649",
-          "gross": 1670.0,
-          "netAbs": 1675.0,
+          "gross": 1670,
+          "netAbs": 1675,
           "price": 16.7
         },
         {
@@ -22454,7 +22475,7 @@
           ],
           "sourceRow": 71,
           "id": "fill-0651",
-          "gross": 4989.0,
+          "gross": 4989,
           "netAbs": 4981.51,
           "price": 16.63
         }
@@ -22470,7 +22491,7 @@
       "buyCount": 2,
       "sellCount": 1,
       "pnl": -58.49,
-      "cost": 5040.0,
+      "cost": 5040,
       "pnlBasis": "已公开逐笔含费发生金额相加",
       "priorAssessment": [],
       "quotes": [],
@@ -22505,8 +22526,8 @@
           ],
           "sourceRow": 75,
           "id": "fill-0647",
-          "gross": 3360.0,
-          "netAbs": 3365.0,
+          "gross": 3360,
+          "netAbs": 3365,
           "price": 16.8
         },
         "lastSell": {
@@ -22522,7 +22543,7 @@
           ],
           "sourceRow": 71,
           "id": "fill-0651",
-          "gross": 4989.0,
+          "gross": 4989,
           "netAbs": 4981.51,
           "price": 16.63
         }
@@ -22550,8 +22571,8 @@
           ],
           "sourceRow": 72,
           "id": "fill-0650",
-          "gross": 4204.0,
-          "netAbs": 4209.0,
+          "gross": 4204,
+          "netAbs": 4209,
           "price": 10.51
         },
         {
@@ -22567,8 +22588,8 @@
           ],
           "sourceRow": 70,
           "id": "fill-0652",
-          "gross": 5880.0,
-          "netAbs": 5885.0,
+          "gross": 5880,
+          "netAbs": 5885,
           "price": 9.8
         },
         {
@@ -22584,7 +22605,7 @@
           ],
           "sourceRow": 67,
           "id": "fill-0655",
-          "gross": 9760.0,
+          "gross": 9760,
           "netAbs": 9750.12,
           "price": 9.76
         }
@@ -22745,8 +22766,8 @@
           ],
           "sourceRow": 72,
           "id": "fill-0650",
-          "gross": 4204.0,
-          "netAbs": 4209.0,
+          "gross": 4204,
+          "netAbs": 4209,
           "price": 10.51
         },
         "lastSell": {
@@ -22762,7 +22783,7 @@
           ],
           "sourceRow": 67,
           "id": "fill-0655",
-          "gross": 9760.0,
+          "gross": 9760,
           "netAbs": 9750.12,
           "price": 9.76
         }
@@ -22790,8 +22811,8 @@
           ],
           "sourceRow": 69,
           "id": "fill-0653",
-          "gross": 204.0,
-          "netAbs": 209.0,
+          "gross": 204,
+          "netAbs": 209,
           "price": 1.02
         },
         {
@@ -22807,8 +22828,8 @@
           ],
           "sourceRow": 68,
           "id": "fill-0654",
-          "gross": 204.0,
-          "netAbs": 199.0,
+          "gross": 204,
+          "netAbs": 199,
           "price": 1.02
         }
       ],
@@ -22925,8 +22946,8 @@
           ],
           "sourceRow": 69,
           "id": "fill-0653",
-          "gross": 204.0,
-          "netAbs": 209.0,
+          "gross": 204,
+          "netAbs": 209,
           "price": 1.02
         },
         "lastSell": {
@@ -22942,8 +22963,8 @@
           ],
           "sourceRow": 68,
           "id": "fill-0654",
-          "gross": 204.0,
-          "netAbs": 199.0,
+          "gross": 204,
+          "netAbs": 199,
           "price": 1.02
         }
       },
@@ -22987,8 +23008,8 @@
           ],
           "sourceRow": 63,
           "id": "fill-0659",
-          "gross": 1442.0,
-          "netAbs": 1437.0,
+          "gross": 1442,
+          "netAbs": 1437,
           "price": 1.03
         }
       ],
@@ -23094,8 +23115,8 @@
           ],
           "sourceRow": 63,
           "id": "fill-0659",
-          "gross": 1442.0,
-          "netAbs": 1437.0,
+          "gross": 1442,
+          "netAbs": 1437,
           "price": 1.03
         }
       },
@@ -23122,7 +23143,7 @@
           ],
           "sourceRow": 66,
           "id": "fill-0656",
-          "gross": 2966.0,
+          "gross": 2966,
           "netAbs": 2971.03,
           "price": 14.83
         },
@@ -23139,7 +23160,7 @@
           ],
           "sourceRow": 64,
           "id": "fill-0658",
-          "gross": 4860.0,
+          "gross": 4860,
           "netAbs": 4865.05,
           "price": 16.2
         },
@@ -23156,7 +23177,7 @@
           ],
           "sourceRow": 62,
           "id": "fill-0660",
-          "gross": 1602.0,
+          "gross": 1602,
           "netAbs": 1607.02,
           "price": 16.02
         },
@@ -23173,7 +23194,7 @@
           ],
           "sourceRow": 58,
           "id": "fill-0664",
-          "gross": 3302.0,
+          "gross": 3302,
           "netAbs": 3295.3,
           "price": 16.51
         },
@@ -23190,7 +23211,7 @@
           ],
           "sourceRow": 57,
           "id": "fill-0665",
-          "gross": 3282.0,
+          "gross": 3282,
           "netAbs": 3275.32,
           "price": 16.41
         },
@@ -23207,7 +23228,7 @@
           ],
           "sourceRow": 56,
           "id": "fill-0666",
-          "gross": 3260.0,
+          "gross": 3260,
           "netAbs": 3253.34,
           "price": 16.3
         }
@@ -23400,7 +23421,7 @@
           ],
           "sourceRow": 66,
           "id": "fill-0656",
-          "gross": 2966.0,
+          "gross": 2966,
           "netAbs": 2971.03,
           "price": 14.83
         },
@@ -23417,7 +23438,7 @@
           ],
           "sourceRow": 56,
           "id": "fill-0666",
-          "gross": 3260.0,
+          "gross": 3260,
           "netAbs": 3253.34,
           "price": 16.3
         }
@@ -23479,9 +23500,9 @@
           ],
           "sourceRow": 59,
           "id": "fill-0663",
-          "gross": 500.0,
-          "netAbs": 495.0,
-          "price": 1.0
+          "gross": 500,
+          "netAbs": 495,
+          "price": 1
         }
       ],
       "status": "closed",
@@ -23613,9 +23634,9 @@
           ],
           "sourceRow": 59,
           "id": "fill-0663",
-          "gross": 500.0,
-          "netAbs": 495.0,
-          "price": 1.0
+          "gross": 500,
+          "netAbs": 495,
+          "price": 1
         }
       },
       "rate": -3.5463756819953227
@@ -23641,8 +23662,8 @@
           ],
           "sourceRow": 55,
           "id": "fill-0667",
-          "gross": 1291.0,
-          "netAbs": 1296.0,
+          "gross": 1291,
+          "netAbs": 1296,
           "price": 12.91
         },
         {
@@ -23658,8 +23679,8 @@
           ],
           "sourceRow": 54,
           "id": "fill-0668",
-          "gross": 1283.0,
-          "netAbs": 1288.0,
+          "gross": 1283,
+          "netAbs": 1288,
           "price": 12.83
         },
         {
@@ -23675,7 +23696,7 @@
           ],
           "sourceRow": 51,
           "id": "fill-0671",
-          "gross": 2540.0,
+          "gross": 2540,
           "netAbs": 2533.73,
           "price": 12.7
         }
@@ -23691,7 +23712,7 @@
       "buyCount": 2,
       "sellCount": 1,
       "pnl": -50.27,
-      "cost": 2584.0,
+      "cost": 2584,
       "pnlBasis": "已公开逐笔含费发生金额相加",
       "priorAssessment": [],
       "quotes": [
@@ -23787,8 +23808,8 @@
           ],
           "sourceRow": 55,
           "id": "fill-0667",
-          "gross": 1291.0,
-          "netAbs": 1296.0,
+          "gross": 1291,
+          "netAbs": 1296,
           "price": 12.91
         },
         "lastSell": {
@@ -23804,7 +23825,7 @@
           ],
           "sourceRow": 51,
           "id": "fill-0671",
-          "gross": 2540.0,
+          "gross": 2540,
           "netAbs": 2533.73,
           "price": 12.7
         }
@@ -23832,8 +23853,8 @@
           ],
           "sourceRow": 52,
           "id": "fill-0670",
-          "gross": 843.0,
-          "netAbs": 848.0,
+          "gross": 843,
+          "netAbs": 848,
           "price": 8.43
         },
         {
@@ -23849,7 +23870,7 @@
           ],
           "sourceRow": 50,
           "id": "fill-0672",
-          "gross": 759.0,
+          "gross": 759,
           "netAbs": 753.62,
           "price": 7.59
         }
@@ -23981,8 +24002,8 @@
           ],
           "sourceRow": 52,
           "id": "fill-0670",
-          "gross": 843.0,
-          "netAbs": 848.0,
+          "gross": 843,
+          "netAbs": 848,
           "price": 8.43
         },
         "lastSell": {
@@ -23998,7 +24019,7 @@
           ],
           "sourceRow": 50,
           "id": "fill-0672",
-          "gross": 759.0,
+          "gross": 759,
           "netAbs": 753.62,
           "price": 7.59
         }
@@ -24026,7 +24047,7 @@
           ],
           "sourceRow": 53,
           "id": "fill-0669",
-          "gross": 833.0,
+          "gross": 833,
           "netAbs": 838.01,
           "price": 8.33
         },
@@ -24043,7 +24064,7 @@
           ],
           "sourceRow": 49,
           "id": "fill-0673",
-          "gross": 743.0,
+          "gross": 743,
           "netAbs": 737.62,
           "price": 7.43
         }
@@ -24179,7 +24200,7 @@
           ],
           "sourceRow": 53,
           "id": "fill-0669",
-          "gross": 833.0,
+          "gross": 833,
           "netAbs": 838.01,
           "price": 8.33
         },
@@ -24196,7 +24217,7 @@
           ],
           "sourceRow": 49,
           "id": "fill-0673",
-          "gross": 743.0,
+          "gross": 743,
           "netAbs": 737.62,
           "price": 7.43
         }
@@ -24224,8 +24245,8 @@
           ],
           "sourceRow": 48,
           "id": "fill-0674",
-          "gross": 1709.0,
-          "netAbs": 1714.0,
+          "gross": 1709,
+          "netAbs": 1714,
           "price": 17.09
         },
         {
@@ -24241,7 +24262,7 @@
           ],
           "sourceRow": 45,
           "id": "fill-0677",
-          "gross": 1819.0,
+          "gross": 1819,
           "netAbs": 1813.09,
           "price": 18.19
         }
@@ -24259,7 +24280,7 @@
       "buyCount": 1,
       "sellCount": 1,
       "pnl": 99.09,
-      "cost": 1714.0,
+      "cost": 1714,
       "pnlBasis": "含费闭环（完整交割单）",
       "priorAssessment": [
         {
@@ -24418,8 +24439,8 @@
           ],
           "sourceRow": 48,
           "id": "fill-0674",
-          "gross": 1709.0,
-          "netAbs": 1714.0,
+          "gross": 1709,
+          "netAbs": 1714,
           "price": 17.09
         },
         "lastSell": {
@@ -24435,7 +24456,7 @@
           ],
           "sourceRow": 45,
           "id": "fill-0677",
-          "gross": 1819.0,
+          "gross": 1819,
           "netAbs": 1813.09,
           "price": 18.19
         }
@@ -24463,7 +24484,7 @@
           ],
           "sourceRow": 47,
           "id": "fill-0675",
-          "gross": 2138.0,
+          "gross": 2138,
           "netAbs": 2143.02,
           "price": 10.69
         },
@@ -24480,7 +24501,7 @@
           ],
           "sourceRow": 46,
           "id": "fill-0676",
-          "gross": 5880.0,
+          "gross": 5880,
           "netAbs": 5885.06,
           "price": 11.76
         },
@@ -24497,7 +24518,7 @@
           ],
           "sourceRow": 44,
           "id": "fill-0678",
-          "gross": 1294.0,
+          "gross": 1294,
           "netAbs": 1288.34,
           "price": 12.94
         },
@@ -24514,7 +24535,7 @@
           ],
           "sourceRow": 43,
           "id": "fill-0679",
-          "gross": 1294.0,
+          "gross": 1294,
           "netAbs": 1288.34,
           "price": 12.94
         },
@@ -24531,7 +24552,7 @@
           ],
           "sourceRow": 42,
           "id": "fill-0680",
-          "gross": 6180.0,
+          "gross": 6180,
           "netAbs": 6171.85,
           "price": 12.36
         }
@@ -24735,7 +24756,7 @@
           ],
           "sourceRow": 47,
           "id": "fill-0675",
-          "gross": 2138.0,
+          "gross": 2138,
           "netAbs": 2143.02,
           "price": 10.69
         },
@@ -24752,7 +24773,7 @@
           ],
           "sourceRow": 42,
           "id": "fill-0680",
-          "gross": 6180.0,
+          "gross": 6180,
           "netAbs": 6171.85,
           "price": 12.36
         }
@@ -24780,8 +24801,8 @@
           ],
           "sourceRow": 41,
           "id": "fill-0681",
-          "gross": 2455.0,
-          "netAbs": 2460.0,
+          "gross": 2455,
+          "netAbs": 2460,
           "price": 24.55
         },
         {
@@ -24797,7 +24818,7 @@
           ],
           "sourceRow": 36,
           "id": "fill-0686",
-          "gross": 2447.0,
+          "gross": 2447,
           "netAbs": null,
           "price": 24.47
         }
@@ -24930,8 +24951,8 @@
           ],
           "sourceRow": 41,
           "id": "fill-0681",
-          "gross": 2455.0,
-          "netAbs": 2460.0,
+          "gross": 2455,
+          "netAbs": 2460,
           "price": 24.55
         },
         "lastSell": {
@@ -24947,7 +24968,7 @@
           ],
           "sourceRow": 36,
           "id": "fill-0686",
-          "gross": 2447.0,
+          "gross": 2447,
           "netAbs": null,
           "price": 24.47
         }
@@ -24975,8 +24996,8 @@
           ],
           "sourceRow": 40,
           "id": "fill-0682",
-          "gross": 1734.0,
-          "netAbs": 1739.0,
+          "gross": 1734,
+          "netAbs": 1739,
           "price": 17.34
         },
         {
@@ -24992,8 +25013,8 @@
           ],
           "sourceRow": 39,
           "id": "fill-0683",
-          "gross": 1725.0,
-          "netAbs": 1730.0,
+          "gross": 1725,
+          "netAbs": 1730,
           "price": 17.25
         },
         {
@@ -25024,8 +25045,8 @@
       "fillCount": 3,
       "buyCount": 2,
       "sellCount": 1,
-      "pnl": -125.0,
-      "cost": 3459.0,
+      "pnl": -125,
+      "cost": 3459,
       "pnlBasis": "费用前闭环（费用未完整提供）",
       "priorAssessment": [
         {
@@ -25208,8 +25229,8 @@
           ],
           "sourceRow": 40,
           "id": "fill-0682",
-          "gross": 1734.0,
-          "netAbs": 1739.0,
+          "gross": 1734,
+          "netAbs": 1739,
           "price": 17.34
         },
         "lastSell": {
@@ -25268,7 +25289,7 @@
           ],
           "sourceRow": 35,
           "id": "fill-0687",
-          "gross": 2108.0,
+          "gross": 2108,
           "netAbs": null,
           "price": 10.54
         },
@@ -25285,7 +25306,7 @@
           ],
           "sourceRow": 34,
           "id": "fill-0688",
-          "gross": 4204.0,
+          "gross": 4204,
           "netAbs": null,
           "price": 10.51
         },
@@ -25302,7 +25323,7 @@
           ],
           "sourceRow": 31,
           "id": "fill-0691",
-          "gross": 2116.0,
+          "gross": 2116,
           "netAbs": null,
           "price": 10.58
         }
@@ -25317,8 +25338,8 @@
       "fillCount": 4,
       "buyCount": 2,
       "sellCount": 2,
-      "pnl": -144.0,
-      "cost": 6464.0,
+      "pnl": -144,
+      "cost": 6464,
       "pnlBasis": "费用前闭环（费用未完整提供）",
       "priorAssessment": [
         {
@@ -25409,7 +25430,7 @@
           ],
           "sourceRow": 31,
           "id": "fill-0691",
-          "gross": 2116.0,
+          "gross": 2116,
           "netAbs": null,
           "price": 10.58
         }
@@ -25437,7 +25458,7 @@
           ],
           "sourceRow": 33,
           "id": "fill-0689",
-          "gross": 2661.0,
+          "gross": 2661,
           "netAbs": null,
           "price": 26.61
         },
@@ -25454,7 +25475,7 @@
           ],
           "sourceRow": 32,
           "id": "fill-0690",
-          "gross": 2655.0,
+          "gross": 2655,
           "netAbs": null,
           "price": 26.55
         },
@@ -25485,8 +25506,8 @@
       "fillCount": 3,
       "buyCount": 2,
       "sellCount": 1,
-      "pnl": -184.0,
-      "cost": 5316.0,
+      "pnl": -184,
+      "cost": 5316,
       "pnlBasis": "费用前闭环（费用未完整提供）",
       "priorAssessment": [
         {
@@ -25613,7 +25634,7 @@
           ],
           "sourceRow": 33,
           "id": "fill-0689",
-          "gross": 2661.0,
+          "gross": 2661,
           "netAbs": null,
           "price": 26.61
         },
@@ -25658,8 +25679,8 @@
           ],
           "sourceRow": 29,
           "id": "fill-0693",
-          "gross": 1072.0,
-          "netAbs": 1077.0,
+          "gross": 1072,
+          "netAbs": 1077,
           "price": 2.68
         },
         {
@@ -25676,7 +25697,7 @@
           ],
           "sourceRow": 28,
           "id": "fill-0694",
-          "gross": 988.0,
+          "gross": 988,
           "netAbs": 982.51,
           "price": 2.47
         }
@@ -25693,7 +25714,7 @@
       "buyCount": 1,
       "sellCount": 1,
       "pnl": -94.49,
-      "cost": 1077.0,
+      "cost": 1077,
       "pnlBasis": "含费闭环",
       "priorAssessment": [
         {
@@ -25765,8 +25786,8 @@
           ],
           "sourceRow": 29,
           "id": "fill-0693",
-          "gross": 1072.0,
-          "netAbs": 1077.0,
+          "gross": 1072,
+          "netAbs": 1077,
           "price": 2.68
         },
         "lastSell": {
@@ -25783,7 +25804,7 @@
           ],
           "sourceRow": 28,
           "id": "fill-0694",
-          "gross": 988.0,
+          "gross": 988,
           "netAbs": 982.51,
           "price": 2.47
         }
@@ -25811,7 +25832,7 @@
           ],
           "sourceRow": 27,
           "id": "fill-0695",
-          "gross": 911.0,
+          "gross": 911,
           "netAbs": null,
           "price": 9.11
         },
@@ -25828,7 +25849,7 @@
           ],
           "sourceRow": 21,
           "id": "fill-0701",
-          "gross": 863.0,
+          "gross": 863,
           "netAbs": 857.57,
           "price": 8.63
         }
@@ -25845,7 +25866,7 @@
       "buyCount": 1,
       "sellCount": 1,
       "pnl": -58.43,
-      "cost": 916.0,
+      "cost": 916,
       "pnlBasis": "含费闭环",
       "priorAssessment": [
         {
@@ -25948,7 +25969,7 @@
           ],
           "sourceRow": 27,
           "id": "fill-0695",
-          "gross": 911.0,
+          "gross": 911,
           "netAbs": null,
           "price": 9.11
         },
@@ -25965,7 +25986,7 @@
           ],
           "sourceRow": 21,
           "id": "fill-0701",
-          "gross": 863.0,
+          "gross": 863,
           "netAbs": 857.57,
           "price": 8.63
         }
@@ -25994,8 +26015,8 @@
           ],
           "sourceRow": 26,
           "id": "fill-0696",
-          "gross": 2116.0,
-          "netAbs": 2121.0,
+          "gross": 2116,
+          "netAbs": 2121,
           "price": 21.16
         },
         {
@@ -26011,7 +26032,7 @@
           ],
           "sourceRow": 23,
           "id": "fill-0699",
-          "gross": 2163.0,
+          "gross": 2163,
           "netAbs": 2156.92,
           "price": 21.63
         }
@@ -26028,7 +26049,7 @@
       "buyCount": 1,
       "sellCount": 1,
       "pnl": 35.92,
-      "cost": 2121.0,
+      "cost": 2121,
       "pnlBasis": "已公开逐笔含费发生金额相加",
       "priorAssessment": [],
       "quotes": [
@@ -26145,8 +26166,8 @@
           ],
           "sourceRow": 26,
           "id": "fill-0696",
-          "gross": 2116.0,
-          "netAbs": 2121.0,
+          "gross": 2116,
+          "netAbs": 2121,
           "price": 21.16
         },
         "lastSell": {
@@ -26162,7 +26183,7 @@
           ],
           "sourceRow": 23,
           "id": "fill-0699",
-          "gross": 2163.0,
+          "gross": 2163,
           "netAbs": 2156.92,
           "price": 21.63
         }
@@ -26190,8 +26211,8 @@
           ],
           "sourceRow": 25,
           "id": "fill-0697",
-          "gross": 2997.0,
-          "netAbs": 3002.0,
+          "gross": 2997,
+          "netAbs": 3002,
           "price": 3.33
         },
         {
@@ -26207,7 +26228,7 @@
           ],
           "sourceRow": 20,
           "id": "fill-0702",
-          "gross": 3060.0,
+          "gross": 3060,
           "netAbs": 3053.47,
           "price": 3.4
         }
@@ -26223,7 +26244,7 @@
       "buyCount": 1,
       "sellCount": 1,
       "pnl": 51.47,
-      "cost": 3002.0,
+      "cost": 3002,
       "pnlBasis": "已公开逐笔含费发生金额相加",
       "priorAssessment": [],
       "quotes": [
@@ -26269,8 +26290,8 @@
           ],
           "sourceRow": 25,
           "id": "fill-0697",
-          "gross": 2997.0,
-          "netAbs": 3002.0,
+          "gross": 2997,
+          "netAbs": 3002,
           "price": 3.33
         },
         "lastSell": {
@@ -26286,7 +26307,7 @@
           ],
           "sourceRow": 20,
           "id": "fill-0702",
-          "gross": 3060.0,
+          "gross": 3060,
           "netAbs": 3053.47,
           "price": 3.4
         }
@@ -26314,7 +26335,7 @@
           ],
           "sourceRow": 24,
           "id": "fill-0698",
-          "gross": 3446.0,
+          "gross": 3446,
           "netAbs": 3451.04,
           "price": 17.23
         },
@@ -26331,7 +26352,7 @@
           ],
           "sourceRow": 22,
           "id": "fill-0700",
-          "gross": 1729.0,
+          "gross": 1729,
           "netAbs": 1734.02,
           "price": 17.29
         },
@@ -26348,7 +26369,7 @@
           ],
           "sourceRow": 17,
           "id": "fill-0705",
-          "gross": 5220.0,
+          "gross": 5220,
           "netAbs": 5212.34,
           "price": 17.4
         }
@@ -26436,7 +26457,7 @@
           ],
           "sourceRow": 24,
           "id": "fill-0698",
-          "gross": 3446.0,
+          "gross": 3446,
           "netAbs": 3451.04,
           "price": 17.23
         },
@@ -26453,7 +26474,7 @@
           ],
           "sourceRow": 17,
           "id": "fill-0705",
-          "gross": 5220.0,
+          "gross": 5220,
           "netAbs": 5212.34,
           "price": 17.4
         }
@@ -26481,8 +26502,8 @@
           ],
           "sourceRow": 19,
           "id": "fill-0703",
-          "gross": 1601.0,
-          "netAbs": 1606.0,
+          "gross": 1601,
+          "netAbs": 1606,
           "price": 16.01
         },
         {
@@ -26498,8 +26519,8 @@
           ],
           "sourceRow": 18,
           "id": "fill-0704",
-          "gross": 3202.0,
-          "netAbs": 3207.0,
+          "gross": 3202,
+          "netAbs": 3207,
           "price": 16.01
         },
         {
@@ -26515,8 +26536,8 @@
           ],
           "sourceRow": 16,
           "id": "fill-0706",
-          "gross": 5283.0,
-          "netAbs": 5288.0,
+          "gross": 5283,
+          "netAbs": 5288,
           "price": 17.61
         },
         {
@@ -26532,7 +26553,7 @@
           ],
           "sourceRow": 15,
           "id": "fill-0707",
-          "gross": 11622.0,
+          "gross": 11622,
           "netAbs": 11611.19,
           "price": 19.37
         }
@@ -26549,7 +26570,7 @@
       "buyCount": 3,
       "sellCount": 1,
       "pnl": 1510.19,
-      "cost": 10101.0,
+      "cost": 10101,
       "pnlBasis": "含费闭环（完整交割单）",
       "priorAssessment": [
         {
@@ -26623,8 +26644,8 @@
           ],
           "sourceRow": 19,
           "id": "fill-0703",
-          "gross": 1601.0,
-          "netAbs": 1606.0,
+          "gross": 1601,
+          "netAbs": 1606,
           "price": 16.01
         },
         "lastSell": {
@@ -26640,7 +26661,7 @@
           ],
           "sourceRow": 15,
           "id": "fill-0707",
-          "gross": 11622.0,
+          "gross": 11622,
           "netAbs": 11611.19,
           "price": 19.37
         }
@@ -26668,8 +26689,8 @@
           ],
           "sourceRow": 14,
           "id": "fill-0708",
-          "gross": 11622.0,
-          "netAbs": 11627.0,
+          "gross": 11622,
+          "netAbs": 11627,
           "price": 19.37
         },
         {
@@ -26685,7 +26706,7 @@
           ],
           "sourceRow": 13,
           "id": "fill-0709",
-          "gross": 7704.0,
+          "gross": 7704,
           "netAbs": 7695.15,
           "price": 19.26
         },
@@ -26702,7 +26723,7 @@
           ],
           "sourceRow": 12,
           "id": "fill-0710",
-          "gross": 1924.0,
+          "gross": 1924,
           "netAbs": 1918.04,
           "price": 19.24
         },
@@ -26719,7 +26740,7 @@
           ],
           "sourceRow": 11,
           "id": "fill-0711",
-          "gross": 1933.0,
+          "gross": 1933,
           "netAbs": 1927.03,
           "price": 19.33
         }
@@ -26735,7 +26756,7 @@
       "buyCount": 1,
       "sellCount": 3,
       "pnl": -86.78,
-      "cost": 11627.0,
+      "cost": 11627,
       "pnlBasis": "已公开逐笔含费发生金额相加",
       "priorAssessment": [],
       "quotes": [
@@ -26803,8 +26824,8 @@
           ],
           "sourceRow": 14,
           "id": "fill-0708",
-          "gross": 11622.0,
-          "netAbs": 11627.0,
+          "gross": 11622,
+          "netAbs": 11627,
           "price": 19.37
         },
         "lastSell": {
@@ -26820,7 +26841,7 @@
           ],
           "sourceRow": 11,
           "id": "fill-0711",
-          "gross": 1933.0,
+          "gross": 1933,
           "netAbs": 1927.03,
           "price": 19.33
         }
@@ -26848,7 +26869,7 @@
           ],
           "sourceRow": 10,
           "id": "fill-0712",
-          "gross": 1961.0,
+          "gross": 1961,
           "netAbs": 1966.02,
           "price": 19.61
         },
@@ -26865,7 +26886,7 @@
           ],
           "sourceRow": 9,
           "id": "fill-0713",
-          "gross": 1957.0,
+          "gross": 1957,
           "netAbs": 1962.02,
           "price": 19.57
         },
@@ -27088,7 +27109,7 @@
           ],
           "sourceRow": 10,
           "id": "fill-0712",
-          "gross": 1961.0,
+          "gross": 1961,
           "netAbs": 1966.02,
           "price": 19.61
         },
@@ -29260,20 +29281,36 @@
           "gross": 1770,
           "netAbs": 1775,
           "price": 17.7
+        },
+        {
+          "date": "2026-11-27",
+          "time": "09:48:44",
+          "code": "002771",
+          "name": "真视通",
+          "side": "sell",
+          "qty": 100,
+          "sources": [
+            "2026-11-30_2026-12-04/data/input.json"
+          ],
+          "id": "fill-0759",
+          "gross": 1925,
+          "netAbs": 1919.04,
+          "price": 19.25
         }
       ],
-      "status": "closed-missing-fills",
+      "status": "closed",
       "instrument": "stock",
       "carryIn": false,
       "sources": [
-        "2026-11-23_2026-11-27/data/input.json"
+        "2026-11-23_2026-11-27/data/input.json",
+        "2026-11-30_2026-12-04/data/input.json"
       ],
-      "fillCount": 1,
+      "fillCount": 2,
       "buyCount": 1,
-      "sellCount": 0,
+      "sellCount": 1,
       "pnl": 144.04,
       "cost": 1775,
-      "pnlBasis": "11/27账户截图分项盈亏；卖出时间、价格、费用待核",
+      "pnlBasis": "含费闭环，按逐笔发生金额",
       "priorAssessment": [],
       "quotes": [
         {
@@ -29310,7 +29347,7 @@
       "evidenceLevel": "本人反思或归档复盘，买前盘口未全核",
       "analysis": "本人定位反包第二天水下承接，模式意图已明确；09:30:06即成交，必须核承接强是否买前可见，不能把低价当风险有限。",
       "entry": "17.70买100股，相对前收18.73约-5.50%，不是泛指-2%至-4%区间。",
-      "exit": "11/27清仓由持仓截图确认，具体卖出逐笔待补。",
+      "exit": "2026-11-27 卖清，最后一笔 09:48:44，成交价 19.250 元。",
       "size": "含费1775元/前日权益9050.28约19.61%，与二波分仓思路相符但预算还需核。",
       "evidence": [
         {
@@ -29347,8 +29384,8 @@
       "code": "603960",
       "name": "克来机电",
       "start": "2026-11-26",
-      "end": null,
-      "remaining": 400,
+      "end": "2026-11-30",
+      "remaining": 0,
       "fills": [
         {
           "date": "2026-11-26",
@@ -29364,20 +29401,96 @@
           "gross": 2046,
           "netAbs": 2051.02,
           "price": 20.46
+        },
+        {
+          "date": "2026-11-27",
+          "time": "09:30:21",
+          "code": "603960",
+          "name": "克来机电",
+          "side": "buy",
+          "qty": 100,
+          "sources": [
+            "2026-11-30_2026-12-04/data/input.json"
+          ],
+          "id": "fill-0756",
+          "gross": 2171,
+          "netAbs": 2176.02,
+          "price": 21.71
+        },
+        {
+          "date": "2026-11-27",
+          "time": "09:36:30",
+          "code": "603960",
+          "name": "克来机电",
+          "side": "buy",
+          "qty": 100,
+          "sources": [
+            "2026-11-30_2026-12-04/data/input.json"
+          ],
+          "id": "fill-0758",
+          "gross": 2107,
+          "netAbs": 2112.02,
+          "price": 21.07
+        },
+        {
+          "date": "2026-11-27",
+          "time": "13:02:48",
+          "code": "603960",
+          "name": "克来机电",
+          "side": "buy",
+          "qty": 100,
+          "sources": [
+            "2026-11-30_2026-12-04/data/input.json"
+          ],
+          "id": "fill-0760",
+          "gross": 2202,
+          "netAbs": 2207.02,
+          "price": 22.02
+        },
+        {
+          "date": "2026-11-30",
+          "time": "11:24:11",
+          "code": "603960",
+          "name": "克来机电",
+          "side": "sell",
+          "qty": 300,
+          "sources": [
+            "2026-11-30_2026-12-04/data/input.json"
+          ],
+          "id": "fill-0762",
+          "gross": 7236,
+          "netAbs": 7227.31,
+          "price": 24.12
+        },
+        {
+          "date": "2026-11-30",
+          "time": "11:29:55",
+          "code": "603960",
+          "name": "克来机电",
+          "side": "sell",
+          "qty": 100,
+          "sources": [
+            "2026-11-30_2026-12-04/data/input.json"
+          ],
+          "id": "fill-0763",
+          "gross": 2410,
+          "netAbs": 2403.77,
+          "price": 24.1
         }
       ],
-      "status": "open-missing-fills",
+      "status": "closed",
       "instrument": "stock",
       "carryIn": false,
       "sources": [
-        "2026-11-23_2026-11-27/data/input.json"
+        "2026-11-23_2026-11-27/data/input.json",
+        "2026-11-30_2026-12-04/data/input.json"
       ],
-      "fillCount": 1,
-      "buyCount": 1,
-      "sellCount": 0,
-      "pnl": 457.92,
-      "cost": null,
-      "pnlBasis": "11/27持仓截图浮盈，新增300股逐笔待补",
+      "fillCount": 6,
+      "buyCount": 4,
+      "sellCount": 2,
+      "pnl": 1085,
+      "cost": 8546.08,
+      "pnlBasis": "含费闭环，按逐笔发生金额",
       "priorAssessment": [],
       "quotes": [
         {
@@ -29396,10 +29509,10 @@
       "mode": "main-rise",
       "verdict": "pending",
       "evidenceLevel": "本人反思或归档复盘，买前盘口未全核",
-      "analysis": "本人按最高板量能试错，次日以天时转强、机器人回流和承接增强为增仓理由。模式意图明确，但放量不等于成功承接，缺逐笔无法确认信号先于加仓。",
-      "entry": "首笔100股20.46，11/27再增300股的时价待补；不能拿收盘强势追认盘中确认。",
-      "exit": "11/27持400股，退出与失败预案未补，浮盈不能与已实现利润混算。",
-      "size": "首笔22.66%投入，期末单票93.66%、全账户99.94%；不是一成试错，也不是二波五六成例外，最大损失预算待核。",
+      "analysis": "本人按最高板量能试错，次日以天时转强、机器人回流和承接增强为增仓理由。模式意图明确，但放量不等于成功承接，仍需盘口证据确认信号先于加仓。",
+      "entry": "11/26 首买100股，11/27再买三笔各100股，详见成交记录。",
+      "exit": "2026-11-30 卖清，最后一笔 11:29:55，成交价 24.100 元。",
+      "size": "首笔22.66%投入，11/27单票93.66%、全账户99.94%；不是一成试错，也不是二波五六成例外，最大损失预算待核。",
       "evidence": [
         {
           "source": "2026-11-23_2026-11-27/index.html#weekly-reflection",
@@ -29428,7 +29541,7 @@
         },
         "lastSell": null
       },
-      "rate": null
+      "rate": 12.695879280325014
     },
     {
       "id": "605018-2026-11-26-110530",
@@ -29452,20 +29565,36 @@
           "gross": 1269,
           "netAbs": 1274.01,
           "price": 12.69
+        },
+        {
+          "date": "2026-11-27",
+          "time": "09:36:00",
+          "code": "605018",
+          "name": "长华集团",
+          "side": "sell",
+          "qty": 100,
+          "sources": [
+            "2026-11-30_2026-12-04/data/input.json"
+          ],
+          "id": "fill-0757",
+          "gross": 1217,
+          "netAbs": 1211.38,
+          "price": 12.17
         }
       ],
-      "status": "closed-missing-fills",
+      "status": "closed",
       "instrument": "stock",
       "carryIn": false,
       "sources": [
-        "2026-11-23_2026-11-27/data/input.json"
+        "2026-11-23_2026-11-27/data/input.json",
+        "2026-11-30_2026-12-04/data/input.json"
       ],
-      "fillCount": 1,
+      "fillCount": 2,
       "buyCount": 1,
-      "sellCount": 0,
+      "sellCount": 1,
       "pnl": -62.63,
       "cost": 1274.01,
-      "pnlBasis": "11/27账户截图分项盈亏；卖出时间、价格、费用待核",
+      "pnlBasis": "含费闭环，按逐笔发生金额",
       "priorAssessment": [],
       "quotes": [
         {
@@ -29482,7 +29611,7 @@
       "evidenceLevel": "本人反思或归档复盘，买前盘口未全核",
       "analysis": "本人明确是交易计划外、被动跟风的随手单；这是本轮可确认的模式偏离，亏得少或低吸不构成豁免。",
       "entry": "11:05:30买100股12.69，缺主动核心资格。",
-      "exit": "11/27清仓截图确认，具体触发与卖价待补。",
+      "exit": "2026-11-27 卖清，最后一笔 09:36:00，成交价 12.170 元。",
       "size": "含费1274.01元/前日权益约14.08%；小仓只能限制金额，不能把错误选择变正确。",
       "evidence": [
         {
@@ -29519,31 +29648,647 @@
       "code": "588170",
       "name": "科创半导",
       "start": "2026-11-27",
-      "end": null,
-      "status": "snapshot-only",
-      "remaining": 800,
+      "end": "2026-11-30",
+      "status": "closed",
+      "remaining": 0,
       "instrument": "etf",
       "carryIn": false,
-      "fills": [],
-      "fillCount": 0,
-      "buyCount": 0,
-      "sellCount": 0,
-      "pnl": 11.8,
-      "rate": null,
-      "cost": null,
-      "pnlBasis": "11/27持仓截图浮盈，成交明细待补",
+      "fills": [
+        {
+          "date": "2026-11-27",
+          "time": "13:10:42",
+          "code": "588170",
+          "name": "科创半导ETF",
+          "side": "buy",
+          "qty": 800,
+          "sources": [
+            "2026-11-30_2026-12-04/data/input.json"
+          ],
+          "id": "fill-0761",
+          "gross": 574.4,
+          "netAbs": 579.4,
+          "price": 0.718
+        },
+        {
+          "date": "2026-11-30",
+          "time": "13:11:57",
+          "code": "588170",
+          "name": "科创半导ETF",
+          "side": "sell",
+          "qty": 800,
+          "sources": [
+            "2026-11-30_2026-12-04/data/input.json"
+          ],
+          "id": "fill-0764",
+          "gross": 632.8,
+          "netAbs": 627.8,
+          "price": 0.791
+        }
+      ],
+      "fillCount": 2,
+      "buyCount": 1,
+      "sellCount": 1,
+      "pnl": 48.4,
+      "rate": 8.353469105971694,
+      "cost": 579.4,
+      "pnlBasis": "含费闭环，按逐笔发生金额",
       "mode": "aux-etf",
       "verdict": "auxiliary",
-      "evidenceLevel": "本人补充理由＋持仓截图",
+      "evidenceLevel": "本人补充理由与交割明细",
       "analysis": "本人按指数向上时顺指数科技分支参与；ETF不属于三主模式个股，不计入个股纯度分母。",
-      "entry": "买入800份由持仓确认，时间与价格待核。",
-      "exit": "期末持有；退出预案待补。",
-      "size": "市值591.20元，占期末权益约6.15%。",
+      "entry": "11/27 买入800份，成交时间和价格已补。",
+      "exit": "2026-11-30 卖清，最后一笔 13:11:57，成交价 0.791 元。",
+      "size": "11/27 市值591.20元，占期末权益约6.15%。",
       "sources": [
-        "2026-11-23_2026-11-27/index.html#style-plan"
+        "2026-11-23_2026-11-27/index.html#style-plan",
+        "2026-11-30_2026-12-04/data/input.json"
       ],
       "quotes": [],
       "priorAssessment": []
+    },
+    {
+      "id": "588170-2026-12-01-093915",
+      "code": "588170",
+      "name": "科创半导ETF",
+      "start": "2026-12-01",
+      "end": "2026-12-03",
+      "status": "closed",
+      "instrument": "etf",
+      "carryIn": false,
+      "fills": [
+        {
+          "date": "2026-12-01",
+          "time": "09:39:15",
+          "code": "588170",
+          "name": "科创半导ETF",
+          "side": "buy",
+          "qty": 1300,
+          "sources": [
+            "2026-11-30_2026-12-04/data/input.json"
+          ],
+          "id": "fill-0765",
+          "gross": 1032.2,
+          "netAbs": 1037.2,
+          "price": 0.794
+        },
+        {
+          "date": "2026-12-01",
+          "time": "11:14:37",
+          "code": "588170",
+          "name": "科创半导ETF",
+          "side": "buy",
+          "qty": 1800,
+          "sources": [
+            "2026-11-30_2026-12-04/data/input.json"
+          ],
+          "id": "fill-0766",
+          "gross": 1414.8,
+          "netAbs": 1419.8,
+          "price": 0.786
+        },
+        {
+          "date": "2026-12-02",
+          "time": "10:27:06",
+          "code": "588170",
+          "name": "科创半导ETF",
+          "side": "buy",
+          "qty": 700,
+          "sources": [
+            "2026-11-30_2026-12-04/data/input.json"
+          ],
+          "id": "fill-0769",
+          "gross": 552.3,
+          "netAbs": 557.3,
+          "price": 0.789
+        },
+        {
+          "date": "2026-12-03",
+          "time": "09:37:33",
+          "code": "588170",
+          "name": "科创半导ETF",
+          "side": "sell",
+          "qty": 3800,
+          "sources": [
+            "2026-11-30_2026-12-04/data/input.json"
+          ],
+          "id": "fill-0772",
+          "gross": 3021,
+          "netAbs": 3016,
+          "price": 0.795
+        }
+      ],
+      "sources": [
+        "2026-11-30_2026-12-04/data/input.json"
+      ],
+      "quotes": [],
+      "priorAssessment": [],
+      "mode": "aux-etf",
+      "verdict": "auxiliary",
+      "evidenceLevel": "交割记录",
+      "analysis": "ETF 单列，不计入个股模式占比。",
+      "entry": "见逐笔记录",
+      "size": "仓位预算待补",
+      "evidence": [],
+      "fillCount": 4,
+      "buyCount": 3,
+      "sellCount": 1,
+      "remaining": 0,
+      "cost": 3014.3,
+      "pnl": 1.7,
+      "rate": 0.05639783697707593,
+      "pnlBasis": "含费闭环，按逐笔发生金额",
+      "exit": "2026-12-03 卖清，最后一笔 09:37:33，成交价 0.795 元。"
+    },
+    {
+      "id": "002197-2026-12-02-093002",
+      "code": "002197",
+      "name": "证通电子",
+      "start": "2026-12-02",
+      "end": "2026-12-07",
+      "status": "closed",
+      "instrument": "stock",
+      "carryIn": false,
+      "fills": [
+        {
+          "date": "2026-12-02",
+          "time": "09:30:02",
+          "code": "002197",
+          "name": "证通电子",
+          "side": "buy",
+          "qty": 100,
+          "sources": [
+            "2026-11-30_2026-12-04/data/input.json"
+          ],
+          "id": "fill-0767",
+          "gross": 935,
+          "netAbs": 940,
+          "price": 9.35
+        },
+        {
+          "date": "2026-12-02",
+          "time": "09:36:23",
+          "code": "002197",
+          "name": "证通电子",
+          "side": "buy",
+          "qty": 100,
+          "sources": [
+            "2026-11-30_2026-12-04/data/input.json"
+          ],
+          "id": "fill-0768",
+          "gross": 945,
+          "netAbs": 950,
+          "price": 9.45
+        },
+        {
+          "date": "2026-12-03",
+          "time": "09:33:40",
+          "code": "002197",
+          "name": "证通电子",
+          "side": "buy",
+          "qty": 400,
+          "sources": [
+            "2026-11-30_2026-12-04/data/input.json"
+          ],
+          "id": "fill-0771",
+          "gross": 3996,
+          "netAbs": 4001,
+          "price": 9.99
+        },
+        {
+          "date": "2026-12-03",
+          "time": "09:38:26",
+          "code": "002197",
+          "name": "证通电子",
+          "side": "buy",
+          "qty": 100,
+          "sources": [
+            "2026-11-30_2026-12-04/data/input.json"
+          ],
+          "id": "fill-0773",
+          "gross": 1007,
+          "netAbs": 1012,
+          "price": 10.07
+        },
+        {
+          "date": "2026-12-03",
+          "time": "09:38:50",
+          "code": "002197",
+          "name": "证通电子",
+          "side": "buy",
+          "qty": 100,
+          "sources": [
+            "2026-11-30_2026-12-04/data/input.json"
+          ],
+          "id": "fill-0774",
+          "gross": 1002,
+          "netAbs": 1007,
+          "price": 10.02
+        },
+        {
+          "date": "2026-12-03",
+          "time": "09:39:48",
+          "code": "002197",
+          "name": "证通电子",
+          "side": "buy",
+          "qty": 100,
+          "sources": [
+            "2026-11-30_2026-12-04/data/input.json"
+          ],
+          "id": "fill-0775",
+          "gross": 990,
+          "netAbs": 995,
+          "price": 9.9
+        },
+        {
+          "date": "2026-12-03",
+          "time": "09:54:09",
+          "code": "002197",
+          "name": "证通电子",
+          "side": "buy",
+          "qty": 100,
+          "sources": [
+            "2026-11-30_2026-12-04/data/input.json"
+          ],
+          "id": "fill-0777",
+          "gross": 1037,
+          "netAbs": 1042,
+          "price": 10.37
+        },
+        {
+          "date": "2026-12-07",
+          "time": "10:30:12",
+          "code": "002197",
+          "name": "证通电子",
+          "side": "sell",
+          "qty": 1000,
+          "sources": [
+            "2026-12-07_2026-12-11/data/trades.json"
+          ],
+          "id": "fill-0778",
+          "gross": 10320,
+          "netAbs": 10309.84,
+          "price": 10.32
+        }
+      ],
+      "sources": [
+        "2026-11-30_2026-12-04/data/input.json",
+        "2026-12-07_2026-12-11/data/trades.json",
+        "2026-11-30_2026-12-04/index.html"
+      ],
+      "quotes": [],
+      "priorAssessment": [],
+      "mode": "pending",
+      "verdict": "deviation",
+      "evidenceLevel": "本人上周反思与交割记录",
+      "analysis": "本人明确为非龙头核心，早盘买点不好、仓位过重。",
+      "entry": "见逐笔记录",
+      "size": "仓位预算待补",
+      "evidence": [
+        {
+          "source": "2026-11-30_2026-12-04/index.html",
+          "quote": "本人明确自评证通分时买点不好"
+        }
+      ],
+      "fillCount": 8,
+      "buyCount": 7,
+      "sellCount": 1,
+      "remaining": 0,
+      "cost": 9947,
+      "pnl": 362.84,
+      "rate": 3.6477329848195432,
+      "pnlBasis": "含费闭环，按逐笔发生金额",
+      "exit": "2026-12-07 卖清，最后一笔 10:30:12，成交价 10.320 元。"
+    },
+    {
+      "id": "000889-2026-12-02-104220",
+      "code": "000889",
+      "name": "中嘉博创",
+      "start": "2026-12-02",
+      "end": "2026-12-03",
+      "status": "closed",
+      "instrument": "stock",
+      "carryIn": false,
+      "fills": [
+        {
+          "date": "2026-12-02",
+          "time": "10:42:20",
+          "code": "000889",
+          "name": "中嘉博创",
+          "side": "buy",
+          "qty": 200,
+          "sources": [
+            "2026-11-30_2026-12-04/data/input.json"
+          ],
+          "id": "fill-0770",
+          "gross": 1014,
+          "netAbs": 1019,
+          "price": 5.07
+        },
+        {
+          "date": "2026-12-03",
+          "time": "09:51:01",
+          "code": "000889",
+          "name": "中嘉博创",
+          "side": "sell",
+          "qty": 200,
+          "sources": [
+            "2026-11-30_2026-12-04/data/input.json"
+          ],
+          "id": "fill-0776",
+          "gross": 948,
+          "netAbs": 942.53,
+          "price": 4.74
+        }
+      ],
+      "sources": [
+        "2026-11-30_2026-12-04/data/input.json",
+        "2026-11-30_2026-12-04/index.html"
+      ],
+      "quotes": [],
+      "priorAssessment": [],
+      "mode": "pending",
+      "verdict": "pending",
+      "evidenceLevel": "本人上周反思与交割记录",
+      "analysis": "本人明确为跟风股，不据此推定计划外交易。",
+      "entry": "见逐笔记录",
+      "size": "仓位预算待补",
+      "evidence": [
+        {
+          "source": "2026-11-30_2026-12-04/index.html",
+          "quote": "最新明确中嘉博创为跟风、证通电子为非龙头核心"
+        }
+      ],
+      "fillCount": 2,
+      "buyCount": 1,
+      "sellCount": 1,
+      "remaining": 0,
+      "cost": 1019,
+      "pnl": -76.47,
+      "rate": -7.5044160942100095,
+      "pnlBasis": "含费闭环，按逐笔发生金额",
+      "exit": "2026-12-03 卖清，最后一笔 09:51:01，成交价 4.740 元。"
+    },
+    {
+      "id": "000158-2026-12-07-112926",
+      "code": "000158",
+      "name": "常山北明",
+      "start": "2026-12-07",
+      "end": "2026-12-11",
+      "status": "closed-missing-fills",
+      "instrument": "stock",
+      "carryIn": false,
+      "fills": [
+        {
+          "date": "2026-12-07",
+          "time": "11:29:26",
+          "code": "000158",
+          "name": "常山北明",
+          "side": "buy",
+          "qty": 100,
+          "sources": [
+            "2026-12-07_2026-12-11/data/trades.json"
+          ],
+          "id": "fill-0779",
+          "gross": 2339,
+          "netAbs": 2344,
+          "price": 23.39
+        },
+        {
+          "date": "2026-12-10",
+          "time": "09:31:00",
+          "code": "000158",
+          "name": "常山北明",
+          "side": "buy",
+          "qty": 100,
+          "sources": [
+            "2026-12-07_2026-12-11/data/trades.json"
+          ],
+          "id": "fill-0784",
+          "gross": 2485,
+          "netAbs": 2490,
+          "price": 24.85
+        },
+        {
+          "date": "2026-12-10",
+          "time": "09:48:25",
+          "code": "000158",
+          "name": "常山北明",
+          "side": "buy",
+          "qty": 100,
+          "sources": [
+            "2026-12-07_2026-12-11/data/trades.json"
+          ],
+          "id": "fill-0786",
+          "gross": 2534,
+          "netAbs": 2539,
+          "price": 25.34
+        }
+      ],
+      "sources": [
+        "2026-12-07_2026-12-11/data/trades.json",
+        "2026-12-07_2026-12-11/data/friday-snapshot.json"
+      ],
+      "quotes": [],
+      "priorAssessment": [],
+      "mode": "pending",
+      "verdict": "pending",
+      "evidenceLevel": "交割记录",
+      "analysis": "没有足够的本人操作依据，不按结果归因。",
+      "entry": "见逐笔记录",
+      "size": "仓位预算待补",
+      "evidence": [],
+      "fillCount": 3,
+      "buyCount": 3,
+      "sellCount": 0,
+      "remaining": 0,
+      "cost": 7373,
+      "pnl": 394.11,
+      "rate": 5.34531398345314,
+      "pnlBasis": "周五账户显示盈亏 / 买入发生金额，卖出逐笔待核",
+      "exit": "12/11 卖清 300 股；仅标的汇总，不计作逐笔。",
+      "saleSummary": {
+        "date": "2026-12-11",
+        "qty": 300
+      }
+    },
+    {
+      "id": "002261-2026-12-08-093026",
+      "code": "002261",
+      "name": "拓维信息",
+      "start": "2026-12-08",
+      "end": "2026-12-11",
+      "status": "closed-missing-fills",
+      "instrument": "stock",
+      "carryIn": false,
+      "fills": [
+        {
+          "date": "2026-12-08",
+          "time": "09:30:26",
+          "code": "002261",
+          "name": "拓维信息",
+          "side": "buy",
+          "qty": 100,
+          "sources": [
+            "2026-12-07_2026-12-11/data/trades.json"
+          ],
+          "id": "fill-0780",
+          "gross": 3130,
+          "netAbs": 3135,
+          "price": 31.3
+        }
+      ],
+      "sources": [
+        "2026-12-07_2026-12-11/data/trades.json",
+        "2026-12-07_2026-12-11/data/friday-snapshot.json"
+      ],
+      "quotes": [],
+      "priorAssessment": [],
+      "mode": "pending",
+      "verdict": "pending",
+      "evidenceLevel": "交割记录",
+      "analysis": "没有足够的本人操作依据，不按结果归因。",
+      "entry": "见逐笔记录",
+      "size": "仓位预算待补",
+      "evidence": [],
+      "fillCount": 1,
+      "buyCount": 1,
+      "sellCount": 0,
+      "remaining": 0,
+      "cost": 3135,
+      "pnl": -57.54,
+      "rate": -1.8354066985645932,
+      "pnlBasis": "周五账户显示盈亏 / 买入发生金额，卖出逐笔待核",
+      "exit": "12/11 卖清 100 股；仅标的汇总，不计作逐笔。",
+      "saleSummary": {
+        "date": "2026-12-11",
+        "qty": 100
+      }
+    },
+    {
+      "id": "603960-2026-12-08-144838",
+      "code": "603960",
+      "name": "克来机电",
+      "start": "2026-12-08",
+      "end": "2026-12-10",
+      "status": "closed",
+      "instrument": "stock",
+      "carryIn": false,
+      "fills": [
+        {
+          "date": "2026-12-08",
+          "time": "14:48:38",
+          "code": "603960",
+          "name": "克来机电",
+          "side": "buy",
+          "qty": 100,
+          "sources": [
+            "2026-12-07_2026-12-11/data/trades.json"
+          ],
+          "id": "fill-0781",
+          "gross": 1716,
+          "netAbs": 1721.02,
+          "price": 17.16
+        },
+        {
+          "date": "2026-12-10",
+          "time": "09:30:31",
+          "code": "603960",
+          "name": "克来机电",
+          "side": "sell",
+          "qty": 100,
+          "sources": [
+            "2026-12-07_2026-12-11/data/trades.json"
+          ],
+          "id": "fill-0783",
+          "gross": 1707,
+          "netAbs": 1701.13,
+          "price": 17.07
+        }
+      ],
+      "sources": [
+        "2026-12-07_2026-12-11/data/trades.json"
+      ],
+      "quotes": [],
+      "priorAssessment": [],
+      "mode": "pending",
+      "verdict": "pending",
+      "evidenceLevel": "交割记录",
+      "analysis": "没有足够的本人操作依据，不按结果归因。",
+      "entry": "见逐笔记录",
+      "size": "仓位预算待补",
+      "evidence": [],
+      "fillCount": 2,
+      "buyCount": 1,
+      "sellCount": 1,
+      "remaining": 0,
+      "cost": 1721.02,
+      "pnl": -19.89,
+      "rate": -1.1557099859385713,
+      "pnlBasis": "含费闭环，按逐笔发生金额",
+      "exit": "2026-12-10 卖清，最后一笔 09:30:31，成交价 17.070 元。"
+    },
+    {
+      "id": "600839-2026-12-09-130000",
+      "code": "600839",
+      "name": "四川长虹",
+      "start": "2026-12-09",
+      "end": "2026-12-10",
+      "status": "closed",
+      "instrument": "stock",
+      "carryIn": false,
+      "fills": [
+        {
+          "date": "2026-12-09",
+          "time": "13:00:00",
+          "code": "600839",
+          "name": "四川长虹",
+          "side": "buy",
+          "qty": 200,
+          "sources": [
+            "2026-12-07_2026-12-11/data/trades.json"
+          ],
+          "id": "fill-0782",
+          "gross": 1766,
+          "netAbs": 1771.02,
+          "price": 8.83
+        },
+        {
+          "date": "2026-12-10",
+          "time": "09:32:11",
+          "code": "600839",
+          "name": "四川长虹",
+          "side": "sell",
+          "qty": 200,
+          "sources": [
+            "2026-12-07_2026-12-11/data/trades.json"
+          ],
+          "id": "fill-0785",
+          "gross": 1784,
+          "netAbs": 1778.09,
+          "price": 8.92
+        }
+      ],
+      "sources": [
+        "2026-12-07_2026-12-11/data/trades.json"
+      ],
+      "quotes": [],
+      "priorAssessment": [],
+      "mode": "pending",
+      "verdict": "pending",
+      "evidenceLevel": "交割记录",
+      "analysis": "没有足够的本人操作依据，不按结果归因。",
+      "entry": "见逐笔记录",
+      "size": "仓位预算待补",
+      "evidence": [],
+      "fillCount": 2,
+      "buyCount": 1,
+      "sellCount": 1,
+      "remaining": 0,
+      "cost": 1771.02,
+      "pnl": 7.07,
+      "rate": 0.3992049779223273,
+      "pnlBasis": "含费闭环，按逐笔发生金额",
+      "exit": "2026-12-10 卖清，最后一笔 09:32:11，成交价 8.920 元。"
     }
   ],
   "audit": {
@@ -29551,20 +30296,20 @@
       {
         "fill": "fill-0576",
         "gross": [
-          5930.0
+          5930
         ],
         "cash": [
-          5935.0,
+          5935,
           5935.06
         ]
       }
     ],
     "unpairedFills": [],
     "sourceFillCount": 720,
-    "supplementalFillCount": 35,
+    "supplementalFillCount": 66,
     "missing": [
-      "11/27真视通及长华卖出、克来新增300股、588170买入逐笔待补",
-      "11/30未提供交割，不外推至当日",
+      "12/11 常山北明、拓维信息卖出逐笔与费用未提供",
+      "12/7 至 12/10 账户日收益及每日仓位未提供",
       "旧周多数缺盘前计划、盘口确认与盘中权益，不能完整核验执行",
       "11/27分项盈亏与账户结果12元差异仍待核"
     ],
@@ -29572,12 +30317,12 @@
   },
   "conclusions": {
     "headline": "方向更集中，理由更清楚；执行尚未稳定纯粹",
-    "summary": "按现有已归档材料逐轮回看，你在11月更明确地围绕主升连板龙、龙头二波和抱团龙组织交易，这是实际进步。但没有证据支持“每一笔都已按模式执行”，也不能把11月最后一周的盈利当作风控与仓位已经过关。早期同样有好交易，后来仍出现模式外随手单和模式内的重仓失控。",
+    "summary": "截至12/11，12月新增6轮个股，模式归类仍待核；证通电子已有本人关于早盘重仓的反思。新增样本不能仅凭盈亏判定执行。以下11月结论保留原观察区间。",
     "items": [
       {
         "title": "一、三主模式的交易意图更集中，但不是一路变好",
         "core": "从追逐不同机会，逐渐变成先讲模式、再讲标的；真正改善的是选择框架和理由的可追溯性。",
-        "detail": "按开仓轮次统计，4.20–6月能由现有材料支持的三主模式意图为17/53轮，7–8月6/26轮，9–10月13/28轮，11月12/16轮。分别约32.1%、23.1%、46.4%、75.0%。这些是有证据的模式意图占比，不是完整合规率；早期资料中待定模式分别20、10、4轮，11月为0轮，资料改善本身也会抬高可确认比例，不能据此精确量化能力提升。",
+        "detail": "按开仓轮次统计，4.20–6月能由现有材料支持的三主模式意图为17/53轮，7–8月6/26轮，9–10月13/28轮，11月12/16轮。分别约32.1%、23.1%、46.4%、75.0%。这些是有证据的模式意图占比，不是完整合规率；早期资料中待定模式分别20、10、4轮，11月为0轮，资料改善本身也会抬高可确认比例，不能据此精确量化能力提升。 12月新增6轮，未核意图继续保留在分母中。",
         "action": "后续每轮在买前写明唯一主模式与证据。补涨三板龙和ETF另列，不为凑三模式纯度强行改名；50/30/15/5是研究侧重，不是成交次数配额。",
         "roundKeys": [
           "002491|2026-05-08",
@@ -29589,7 +30334,7 @@
       {
         "title": "二、更专注不等于更少买几只，而是每一只都承担清楚的模式角色",
         "core": "交易数量收敛只是一个侧面，计划内分仓与临时东买西买必须分开。",
-        "detail": "股票买入日平均涉及的不同股票数，四个阶段约为1.65、1.15、1.14、1.70只。11月并没有持续下降，部分来自抱团分仓，不能直接说更分散或更优秀。11.16–11.20只有北纬、华东两轮，名称极少，却都出现弱天时左侧重仓问题；11.23–11.27六轮股票里五轮有三主模式意图，长华仍是本人确认的计划外被动跟风。专注要看选择理由，而不是只看持股名单短。",
+        "detail": "股票买入日平均涉及的不同股票数，前四个阶段约为1.65、1.15、1.14、1.64只。11月并没有持续下降，部分来自抱团分仓，不能直接说更分散或更优秀。11.16–11.20只有北纬、华东两轮，名称极少，却都出现弱天时左侧重仓问题；11.23–11.27六轮股票里五轮有三主模式意图，长华仍是本人确认的计划外被动跟风。专注要看选择理由，而不是只看持股名单短。",
         "action": "每天把候选分成主升、二波、抱团、辅助和不做。计划外出现的新标的，不用“低吸”“小仓”代替入场资格。",
         "roundKeys": [
           "002148|2026-11-16",
@@ -29625,7 +30370,7 @@
       {
         "title": "五、漂亮的交割要包括“赚得明白、亏得有界”，小赚错误也必须保留",
         "core": "以过程证据判断质量，不能用盈利盖住模式错误，也不能用正常止损否定模式。",
-        "detail": "大唐5/18净赚45.73元、6/24净赚1.84元，仍被本人归为二波买点错误；秦安盈利64.31元仍属切换，汉森的盈利也未证明当时已理解补涨与唯一性。相反，中化、海欣有本人认可正常龙头试错的记录，不因亏损直接归错。125轮股票中，现有证据支持59轮存在明确执行偏离、17轮有局部过程优点、49轮仍需补证；17轮不是17轮全合规，59轮也不是59轮全程都错。",
+        "detail": "大唐5/18净赚45.73元、6/24净赚1.84元，仍被本人归为二波买点错误；秦安盈利64.31元仍属切换，汉森的盈利也未证明当时已理解补涨与唯一性。相反，中化、海欣有本人认可正常龙头试错的记录，不因亏损直接归错。131轮股票中，现有证据支持60轮存在明确执行偏离、17轮有局部过程优点、54轮仍需补证；17轮不是17轮全合规，60轮也不是60轮全程都错。",
         "action": "每轮分别填模式身份、入场确认、仓位风险、退出执行。跨期持仓和ETF不混进股票纯度，浮盈不与闭环利润混为一谈，也不由本模块汇总成账户收益。",
         "roundKeys": [
           "601991|2026-05-18",
@@ -29639,8 +30384,8 @@
       {
         "title": "六、下一阶段不是增加战法，而是把熟悉模式执行成可核验的同一套动作",
         "core": "从“事后解释得通”，走到“买前条件可见、加仓有理由、失败有预算”。",
-        "detail": "你并不是到11月才会做核心，早期通鼎、大有、立新、百花已有对应优点。真正要突破的是反复出现的切换、后排与被动参与、二波抢早、弱环境仍加大仓位，以及兑现后没有独立新信号又买回。襄阳10/29先六板卖清，再隔约14分钟同价买回，要单独审查第二轮，不能沿用第一轮的盈利与确定性。克来缺11/27加仓逐笔，暂不能证明是严格右侧确认后才增仓。",
-        "action": "下一批优先补：华东竞价及两次加仓前的确认时序、克来11/27逐笔与增仓预算、真视09:30前承接依据、中京低位定龙与切换边界。之后连续记录一段完整样本，再检验模式外交易是否减少、同类错误是否复发、亏损是否受控，不预设盈利结论。",
+        "detail": "你并不是到11月才会做核心，早期通鼎、大有、立新、百花已有对应优点。真正要突破的是反复出现的切换、后排与被动参与、二波抢早、弱环境仍加大仓位，以及兑现后没有独立新信号又买回。襄阳10/29先六板卖清，再隔约14分钟同价买回，要单独审查第二轮，不能沿用第一轮的盈利与确定性。克来已补11/27加仓逐笔，暂不能证明是严格右侧确认后才增仓。",
+        "action": "下一批优先补：华东竞价及两次加仓前的确认时序、克来11/27增仓前信号与预算、真视09:30前承接依据、中京低位定龙与切换边界。之后连续记录一段完整样本，再检验模式外交易是否减少、同类错误是否复发、亏损是否受控，不预设盈利结论。",
         "roundKeys": [
           "600403|2026-06-03",
           "001258|2026-07-21",
@@ -29669,8 +30414,8 @@
       }
     ],
     "methodology": [
-      "审计对象是4/20以来已归档全部成交，不是只挑大赚大亏；实际逐笔截至11/26，11/27另有持仓与清仓确认，11/30尚未提供交割。",
-      "同票从开仓到清仓为一轮，轮内加减仓均展示；归零重开另算。125轮股票含2轮4/20前开仓跨入，阶段趋势分母只计4/20以来123轮新开仓。另列23轮ETF。",
+      "4/20 起已归档逐笔及持仓，12/11 两只清仓只有标的汇总，不计入成交笔数。",
+      "同票从开仓到清仓为一轮，轮内加减仓均展示；归零重开另算。131轮股票含2轮4/20前开仓跨入，阶段趋势分母只计4/20以来129轮新开仓。另列24轮ETF。",
       "模式标签表示被资料支持的交易意图，不代表已完成买前全部核验。待核样本仍留在分母；不只在少数可归类交易里计算漂亮的百分比。",
       "原站总结、本人后补反思与实际成交分别标示。原周文字可能包含同股其他轮次或事后行情，只作为上下文，不能借相邻轮次补造本轮确认。",
       "按当前三主模式回看不等于追溯处罚。后形成的仓位上限、模式和风控规则不倒推为当时已知纪律；本人明确承认的错误保留。",

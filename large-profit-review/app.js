@@ -66,7 +66,7 @@ function openHash() {
   $('instrument').value=record.instrument;$('status').value=record.status;$('month').value='all';$('search').value='';$('category').value='all';render();
   const target=$(id);target.open=true;target.scrollIntoView();
 }
-const profitArchive = fetch('./data.json?v=full-profit-statement').then(response => {
+const profitArchive = fetch('./data.json?v=20261212').then(response => {
   if (!response.ok) throw new Error('HTTP '+response.status);
   return response.json();
 });
@@ -83,7 +83,7 @@ async function init() {
     $('stock-ranks').addEventListener('click',e=>{const b=e.target.closest('[data-stock]');if(b){$('search').value=b.dataset.stock;$('category').value='all';render();$('records').scrollIntoView();}});
     const closed=DATA.records.filter(r=>r.status==='closed'), floating=DATA.records.filter(r=>r.status==='floating');
     const statement=DATA.audit.statement;
-    $('coverage').textContent=`完整交割单覆盖 ${statement.start} 至 ${statement.end}，共 ${statement.fills} 笔成交，核对了 ${statement.closed} 轮已平仓交易。含费收益率超过 2% 的有 ${closed.filter(r=>r.instrument==='stock').length} 轮个股、${closed.filter(r=>r.instrument==='ETF').length} 轮 ETF。历史浮盈快照 ${floating.length} 条。`;
+    $('coverage').textContent=`原始交割单覆盖 ${statement.start} 至 ${statement.end}，共 ${statement.fills} 笔成交，核对了 ${statement.closed} 轮已平仓交易。另并入后续周报至 12/11，常山北明按券商清仓盈亏列示。归档收益率超过 2% 的有 ${closed.filter(r=>r.instrument==='stock').length} 轮个股、${closed.filter(r=>r.instrument==='ETF').length} 轮 ETF。历史浮盈快照 ${floating.length} 条。`;
     $('audit-details').innerHTML=`<h3>已扫描档案</h3><ul>${DATA.audit.scannedPages.map(p=>`<li><a href="${escape(link(p.source))}">${escape(p.source.replace('/index.html',''))}</a> · ${escape(p.kind)}</li>`).join('')}</ul><h3>未配齐成本的历史卖出</h3><p class="subtle">以下卖出不凭现金流计算盈利率。完整交割单内按逐轮实际发生金额核算。</p><ul>${DATA.audit.unknownCostSales.map(t=>`<li>${t.date} · ${escape(t.name)} ${t.code} · <a href="${escape(link(t.source))}">来源</a></li>`).join('')||'<li>无</li>'}</ul>`;
     $('updated').textContent=DATA.updated;$('load-state').hidden=true;$('content').hidden=false;render();openHash();
     window.addEventListener('hashchange',openHash);

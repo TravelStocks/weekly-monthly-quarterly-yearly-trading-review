@@ -220,3 +220,4 @@ home=home.replace(/<span>周度归档<\/span><strong[^>]*>\d+<\/strong>/,`<span>
 home=home.replace(/<span>期末权益参考[^<]*<\/span><strong[^>]*>[\s\S]*?<\/strong><small>[\s\S]*?<\/small>/,`<span>期末权益参考（${latest.equityStatus}）</span><strong class="">${latest.equityLabel}</strong><small>账户数据截至${latest.label}，非券商确认权益</small>`);
 fs.writeFileSync(homePath,home,'utf8');
 console.log(JSON.stringify({periods:weeks.length,latest:latest.label,totalChange:overview.totalChange,latestDrawdown:latest.drawdown,equity:latest.equity}));
+require('./sync-review-entrances.cjs');
