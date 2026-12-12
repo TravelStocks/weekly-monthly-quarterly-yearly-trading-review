@@ -257,7 +257,7 @@
   },
   "reflection": {
     "source": "本人周末口述整理",
-    "synopsis": "周三拓维冲高没卖，长虹没等回拉就买。中后段聚焦龙头，核心只看五日线以上的承接；首次大分歧看回封，爆量断板先退出。",
+    "synopsis": "对照五天的预案与交割：证通冲势未断就卖，拓维回落却没卖，长虹没等回拉就买。补记主线后半程“一减三做”、反包次日验证与四段盯盘。",
     "study": {
       "anchor": "theme-cycle",
       "plan": "launch-plan",
@@ -289,6 +289,43 @@
         "atBuy": 8.778,
         "atClose": 8.7
       }
-    }
+    },
+    "dailyLessons": [
+      {
+        "date": "2026-12-07",
+        "topic": "卖证通和买常山，分开评价",
+        "source": "每日复盘",
+        "url": "https://travelstocks.github.io/daily-trading-review/pages/%E7%AB%A0%E7%9B%9F%E4%B8%BB%E5%BC%8F%E8%B6%85%E7%9F%AD%E5%85%A8%E6%99%AF%E5%A4%8D%E7%9B%98%EF%BC%882026.12.7%20%E5%91%A8%E4%B8%80%EF%BC%89%2B12.8%E4%B8%AA%E8%82%A1%E6%9D%BF%E5%9D%97%E9%A2%84%E6%A1%88.html#sec-04-kiss",
+        "anchor": "#day-7"
+      },
+      {
+        "date": "2026-12-08",
+        "topic": "拓维和长虹，前一晚写的是两种条件",
+        "source": "每日复盘",
+        "url": "https://travelstocks.github.io/daily-trading-review/pages/%E7%AB%A0%E7%9B%9F%E4%B8%BB%E5%BC%8F%E8%B6%85%E7%9F%AD%E5%85%A8%E6%99%AF%E5%A4%8D%E7%9B%98%EF%BC%882026.12.8%20%E5%91%A8%E4%BA%8C%EF%BC%89%2B12.9%E4%B8%AA%E8%82%A1%E6%9D%BF%E5%9D%97%E9%A2%84%E6%A1%88.html#ch-04-kiss",
+        "anchor": "#day-8"
+      },
+      {
+        "date": "2026-12-09",
+        "topic": "拓维该卖没卖，长虹该等没等",
+        "source": "每日复盘",
+        "url": "https://travelstocks.github.io/daily-trading-review/pages/%E7%AB%A0%E7%9B%9F%E4%B8%BB%E5%BC%8F%E8%B6%85%E7%9F%AD%E5%85%A8%E6%99%AF%E5%A4%8D%E7%9B%98%EF%BC%882026.12.9%20%E5%91%A8%E4%B8%89%EF%BC%89%2B12.10%E4%B8%AA%E8%82%A1%E6%9D%BF%E5%9D%97%E9%A2%84%E6%A1%88.html#operation-process-review",
+        "anchor": "#day-9"
+      },
+      {
+        "date": "2026-12-10",
+        "topic": "大盘回暖，持仓有没有一起加强？",
+        "source": "工作台部分数据与本人周末口述",
+        "url": "https://travelstocks.github.io/daily-trading-workbench/?date=2026-12-10",
+        "anchor": "#day-10"
+      },
+      {
+        "date": "2026-12-11",
+        "topic": "旧主线退潮，和新方向启动分开判断",
+        "source": "工作台部分数据与本人周末口述",
+        "url": "https://travelstocks.github.io/daily-trading-workbench/?date=2026-12-11",
+        "anchor": "#day-11"
+      }
+    ]
   }
 }
