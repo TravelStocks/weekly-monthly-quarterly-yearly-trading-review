@@ -78,6 +78,26 @@ for (const file of ['index.html', 'weekly-trading-review/index.html', 'monthly-q
       update(/<p>筛出单轮[^<]+/,`<p>筛出单轮收益率超过 +2% 的个股与 ETF，已归档 ${totals[0]} 条。交易结果与操作反思分开统计。`);
       update(/<p>个股视角[^<]+/,`<p>个股视角已归档 ${totals[1]} 条亏损记录，日期视角核对账户大亏日。盈亏日历已更新至 ${stamp}。`);
     } else {
+      const percent = value => Number.isFinite(value) ? value.toFixed(2)+'%' : '待核';
+      const tone = value => value > 0 ? 'is-profit' : value < 0 ? 'is-loss' : '';
+      const count = summary.count ?? summary.tradeCount;
+      const fiveDays = summary.account?.days?.length === 5;
+      const archiveMetrics = [
+        ['全周账户收益', signed(last.pnl), tone(last.pnl)],
+        ['全周收益率', Number.isFinite(last.weekPct) ? signed(last.weekPct)+'%' : '待核', tone(last.weekPct)],
+        [friday ? '周五总资产' : '期末总资产', last.equityLabel],
+        [partial ? '已核逐笔交割' : '交割笔数', Number.isInteger(count) ? count+' 笔' : '待核'],
+        [friday ? '周五仓位' : '期末仓位', percent(summary.endPositionPct ?? summary.account?.endingPosition)],
+        [fiveDays ? '五日收盘平均仓位' : '收盘平均仓位', percent(last.avgPosition)]
+      ];
+      const grid = archiveMetrics.map(([title,value,cls]) =>
+        `<span>${title}<b${cls ? ' class="'+cls+'"' : ''}>${value}</b></span>`).join('');
+      // Only regenerate the latest archive entry. Historical cards retain their original basis.
+      const firstCard = /<a class="week-card[^"]*"[^>]*>[\s\S]*?<\/a>/;
+      const card = html.match(firstCard)?.[0];
+      assert.ok(card?.includes(`href="${last.href}"`), 'Missing latest weekly archive card');
+      assert.ok(card.includes('<div class="mini-grid">'), 'Missing archive metrics');
+      update(firstCard, card.replace(/<div class="mini-grid">[\s\S]*?<\/div>/, `<div class="mini-grid">${grid}</div>`));
       update(/<a class="button secondary" href="[^"]+">进入上周交割[^<]*<\/a>/,`<a class="button secondary" href="${prev.href}">进入上周交割复盘</a>`);
       update(/<span>最新资料状态<\/span>[\s\S]*?<\/small>/,`<span>最新资料状态</span><strong>${status}</strong><small>逐笔与汇总分列</small>`);
       update(/<section class="panel"><span class="label">Latest Review<\/span>[\s\S]*?<\/section>/,`<section class="panel"><span class="label">Latest Review</span><h2>${label} · 账户核算</h2><p>${headline}${summary.weeklyReturnBasis || last.equityNote || ''}</p><a class="button" href="${link}">查看本周交割复盘</a></section>`);

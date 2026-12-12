@@ -29,7 +29,7 @@
 .archive .mini-grid > span > b { display: block; margin-top: 2px; font-size: 17px; }
 .archive .week-card > p, .archive .week-card > small { order: 2; margin: 0; line-height: 1.6; }
 .archive .week-card > .equity-basis { font-size: 12px; color: var(--muted); }
-.archive .latest-link { border-top: 3px solid #24766b; }
+.archive .latest-link, .archive > .week-card:nth-child(2) { border-top: 3px solid #24766b; }
 .archive .week-card:focus-visible { outline: 2px solid #24766b; outline-offset: 2px; }
 @media (max-width: 750px) {
   .archive { grid-template-columns: minmax(0,1fr); }
