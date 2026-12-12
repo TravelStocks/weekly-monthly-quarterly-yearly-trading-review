@@ -14,9 +14,77 @@
  #account td[data-field]:before{display:block;font-size:12px;color:#536980;content:attr(data-field)}
  #account td small{font-size:12px}
 }
-</style><style>#lessons .numbers{grid-template-columns:repeat(4,minmax(0,1fr))}#charts article{border-top:1px solid var(--line);margin-top:24px}#charts ol{display:flex;flex-wrap:wrap;gap:8px 36px;padding-left:22px}#signals svg,#charts svg{font:14px system-ui;fill:#53687d}#charts svg text[fill="white"]{fill:white}#stocks th:last-child{min-width:230px}#rotation p,#lessons p,#signals p{max-width:80ch}@media(max-width:880px){#lessons .numbers{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:700px){#signals .chart svg{min-width:0;width:100%;font-size:23px}#signals .chart svg text:first-of-type{font-size:19px}#lessons .numbers span{font-size:12px;padding:8px}#lessons .numbers b{font-size:15px}#charts ol{display:block}}</style><style>#backtest table{min-width:max-content}#backtest .bt-curve{max-width:680px;margin:0 auto}#backtest svg{width:100%;font:15px system-ui;fill:#51637a}#backtest summary{color:#10578e;font-weight:700}#backtest h3{margin-top:28px}</style></head><body><div class="review-shell"><aside class="side"><h2>周度交割复盘</h2><a href="../weekly-trading-review/">返回周度归档</a><nav><a href="#scope">资料范围</a><a href="#lessons">三点反思</a><a href="#rotation">主线缠打</a><a href="#signals">两个卖点</a><a href="#backtest">高抛低吸回测</a><a href="#account">逐日交割</a><a href="#friday">周五卖出汇总</a><a href="#stocks">个股核对</a><a href="#holdings">持仓与账户</a><a href="#trades">成交明细</a><a href="#kiss">操作与情绪</a><a href="#charts">买卖点回放</a><a href="#pending">后续补充</a></nav></aside><main class="review-page">
-<header class="review-hero"><span class="eyebrow">2026.12.07 — 12.11 · 本周反思已补</span><h1>本周交割复盘</h1><p>周五卖清常山北明300股、拓维信息100股，期末空仓。已收录9笔逐笔交割及周五2个标的汇总，冲高回落分批减，主线中后段聚焦龙头，少做老龙反抽。</p><div class="numbers"><span>期末总资产 / 现金<b>10,876.91</b></span><span>期末仓位<b>0.00% · 空仓</b></span><span>全周账户收益<b>+513.59 / +4.96%</b></span><span>周五当日收益（券商显示）<b>+39.00 / +0.36%</b></span><span>已收录逐笔 / 标的<b>9 笔 / 5 标的</b></span><span>五日平均收盘仓位<b>55.47%</b></span></div><p><b>周收益核算依据：</b>本人确认本周没有额外资金变动；以12/4归档资产10,363.32元衔接周五账户截图10,876.91元。收盘权益最大回撤 2.67%（周二至周三），不代表盘中最大回撤。</p></header>
-<section class="panel" id="scope"><h2>资料范围与核算边界</h2><p class="notice"><b>周五账户与清仓数量已补，逐笔交割仍待核齐。</b>首张交割截图的12月3日7条不计入本周；12月7日至10日9条保留原样。新增截图由本人说明为周五，展示两只股票当日卖出数量和期末账户，不提供成交时间、成交均价、费用或实际成交笔数。</p><p>原图不公开，只发布脱敏数据。资金余额与总资产仅因本次期末空仓而相等；现金流不等于收益。截图中的“持仓盈亏336.57”是软件保留的显示字段，不作为期末浮盈亏或全周收益。</p><p>盘前三问执行情况待本人补充：标的角色是否明确？模式与买点是否成立？仓位预算、退出与风控是否事前写明？不推定任何一项已满足，既有仓位和回撤纪律不因本周盈利而改变。</p><p><a href="data/trades.json">逐笔交割</a> · <a href="data/friday-snapshot.json">周五账户与卖出汇总</a> · <a href="data/summary.json">计算口径</a> · <a href="../2026-11-30_2026-12-04/data/summary.json">上周期末衔接依据</a></p></section>
+</style><style>#lessons .numbers{grid-template-columns:repeat(4,minmax(0,1fr))}#charts article{border-top:1px solid var(--line);margin-top:24px}#charts ol{display:flex;flex-wrap:wrap;gap:8px 36px;padding-left:22px}#signals svg,#charts svg{font:14px system-ui;fill:#53687d}#charts svg text[fill="white"]{fill:white}#stocks th:last-child{min-width:230px}#rotation p,#lessons p,#signals p{max-width:80ch}@media(max-width:880px){#lessons .numbers{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:700px){#signals .chart svg{min-width:0;width:100%;font-size:23px}#signals .chart svg text:first-of-type{font-size:19px}#lessons .numbers span{font-size:12px;padding:8px}#lessons .numbers b{font-size:15px}#charts ol{display:block}}</style><style>#backtest table{min-width:max-content}#backtest .bt-curve{max-width:680px;margin:0 auto}#backtest svg{width:100%;font:15px system-ui;fill:#51637a}#backtest summary{color:#10578e;font-weight:700}#backtest h3{margin-top:28px}</style><style>
+.cycle-steps{margin:18px 0 26px;list-style:none;padding:0;counter-reset:phase}
+.cycle-steps li{counter-increment:phase;position:relative;padding:15px 0 12px 46px;border-top:1px solid var(--line);margin:0}
+.cycle-steps li:before{content:"0" counter(phase);position:absolute;left:0;top:14px;font:bold 20px/1.5 system-ui;color:#106e63}
+.cycle-steps li:nth-child(3):before{color:#b42318}
+.cycle-steps h3{margin:0;font-size:18px}.cycle-steps p{margin:6px 0 0}
+.launch-cases{display:grid;grid-template-columns:max-content 1fr;margin:12px 0}.launch-cases>*{margin:0;padding:12px 0;border-top:1px solid var(--line)}
+.launch-cases dt{padding-right:18px;font-weight:bold;color:#165d88}.launch-cases dt:last-of-type{color:#aa3924}
+#launch-plan summary{font-weight:bold;color:#15588c}#launch-plan details{margin:0;border-top:1px solid var(--line)}
+.cycle-images{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding:4px 0 18px}
+.cycle-images figure{margin:0}.cycle-images img{aspect-ratio:1.95;object-fit:contain;background:#f5f6f7}
+.cycle-images figcaption{font-size:14px;color:var(--muted);margin-top:6px}
+@media(max-width:650px){.cycle-images{grid-template-columns:1fr}.cycle-steps li{padding-left:33px}.cycle-steps li:before{font-size:16px}.launch-cases{display:block}.launch-cases dd{border:0;padding-top:0}.launch-cases dt{padding-bottom:4px}}
+</style></head><body><div class="review-shell"><aside class="side"><h2>周度交割复盘</h2><a href="../weekly-trading-review/">返回周度归档</a><nav><a href="#scope">资料范围</a><a href="#theme-cycle">大主线节奏</a><a href="#launch-plan">启动日与三向预案</a><a href="#cycle-images">教学原图</a><a href="#lessons">三点反思</a><a href="#rotation">主线缠打</a><a href="#signals">两个卖点</a><a href="#backtest">高抛低吸回测</a><a href="#account">逐日交割</a><a href="#friday">周五卖出汇总</a><a href="#stocks">个股核对</a><a href="#holdings">持仓与账户</a><a href="#trades">成交明细</a><a href="#kiss">操作与情绪</a><a href="#charts">买卖点回放</a><a href="#pending">后续补充</a></nav></aside><main class="review-page">
+<header class="review-hero"><span class="eyebrow">2026.12.07 — 12.11 · 本周反思已补</span><h1>本周交割复盘</h1><p>周五卖清常山北明300股、拓维信息100股，期末空仓。已收录9笔逐笔交割及周五2个标的汇总，冲高回落分批减，少做老龙反抽。主线首次大分歧看回封，爆量断板先退出，中后段聚焦龙头；新题材启动看弹性核心承接。</p><div class="numbers"><span>期末总资产 / 现金<b>10,876.91</b></span><span>期末仓位<b>0.00% · 空仓</b></span><span>全周账户收益<b>+513.59 / +4.96%</b></span><span>周五当日收益（券商显示）<b>+39.00 / +0.36%</b></span><span>已收录逐笔 / 标的<b>9 笔 / 5 标的</b></span><span>五日平均收盘仓位<b>55.47%</b></span></div><p><b>周收益核算依据：</b>本人确认本周没有额外资金变动；以12/4归档资产10,363.32元衔接周五账户截图10,876.91元。收盘权益最大回撤 2.67%（周二至周三），不代表盘中最大回撤。</p></header>
+<section class="panel" id="scope"><h2>资料范围与核算边界</h2><p class="notice"><b>周五账户与清仓数量已补，逐笔交割仍待核齐。</b>首张交割截图的12月3日7条不计入本周；12月7日至10日9条保留原样。新增截图由本人说明为周五，展示两只股票当日卖出数量和期末账户，不提供成交时间、成交均价、费用或实际成交笔数。</p><p>账户与交割原图不公开，只发布脱敏数据。资金余额与总资产仅因本次期末空仓而相等；现金流不等于收益。截图中的“持仓盈亏336.57”是软件保留的显示字段，不作为期末浮盈亏或全周收益。</p><p>盘前三问执行情况待本人补充：标的角色是否明确？模式与买点是否成立？仓位预算、退出与风控是否事前写明？不推定任何一项已满足，既有仓位和回撤纪律不因本周盈利而改变。</p><p><a href="data/trades.json">逐笔交割</a> · <a href="data/friday-snapshot.json">周五账户与卖出汇总</a> · <a href="data/summary.json">计算口径</a> · <a href="../2026-11-30_2026-12-04/data/summary.json">上周期末衔接依据</a></p></section>
+<section class="panel" id="theme-cycle"><span class="eyebrow">本周重点 · 题材从启动到中后段</span>
+<h2>大主线的标准节奏</h2>
+<p><b>前期看谁带队，第一次大分歧看龙头能不能封回去，爆量断板先离场。越往后，越往最前排收。</b> 这是我给自己写的阶段预案。能不能切换打法，先看盘面走到了哪一步。</p>
+<ol class="cycle-steps">
+<li><h3>启动与主升：前排定方向，容量和弹性看承接</h3>
+<p>先看谁率先封板、谁能带起同题材。如果前排一字买不到，我只看有辨识度的容量核心和弹性核心。目标是参与题材继续发酵带来的溢价，甚至连板，不把它当成已经到手的利润。</p></li>
+<li><h3>首次放量开板：弃子争先，等龙头回封</h3>
+<p>主升预期还在，龙头第一次放量开板，我优先退出可卖的非龙头核心，专注龙头换手后的回封确认。卖出原仓和买入龙头分开判断；回封失败，宁可不接。<a href="../2026-11-30_2026-12-04/#leader-priority-learning">上周的龙头优先纪律</a></p></li>
+<li><h3>爆量断板：尾盘离场，结束主升这一笔</h3>
+<p>临近收盘仍封不回去、承接又转弱，我按预案退出可卖仓位，不把原来的连板预期改口叫“留底仓做 T”。若更早触发风控，先执行风控，不等尾盘。</p></li>
+<li><h3>中后段：重新确认轮动，再围绕龙头做 T</h3>
+<p>没有二阶段补涨龙，板块仍在分歧和修复之间轮动，我才重新评估最前排。龙头以高抛低吸为主，少数核心只在超跌后有承接时小仓观察。退潮就停止接回，不为凑一次 T 把仓位买回来。<a href="#rotation">对照本周华为算力</a></p></li>
+</ol>
+<h3>旧主线没有主升预期，新主线也还没走出来</h3>
+<p>我的判断是，华为算力走到了高位缠打，海外链也没表现出足够的持续性。新方向反复冒头，但还没有哪一个在题材逻辑、叙事空间和资金持续参与上同时说服我。我把这一段概括为：<b>龙头抱团为主，题材轮动为辅。</b></p>
+<p><b>第一条路，守旧主线的前排。</b> 常山北明是我观察的龙头。拓维信息周二低吸后，收盘浮盈从 421 元降到周四的 66 元。一次低吸有承接，不代表这个核心还能反复做。<a href="#lessons">回看拓维这笔交易</a></p>
+<p><b>第二条路，只看当天真正启动的最强题材。</b> 我认为量子科技有消息催化，消费更像避险轮动。两者反复走强，让我看到低位方向在争取资金，但不足以确认新主线。在原有切换和仓位条件允许时，我考虑的是启动当天的容量套利，不是去捡旧周期的老龙反抽。</p>
+<p>周五的 DeepSeek 是我想复盘的例子。按我的观察，消息出来后没有立刻形成合力，盘中才逐步走强。我当时看到的还有别的题材在轮动、短线情绪偏弱。至于资金为什么后来转向，只是我的推测。<b>当天实际卖清常山和拓维，收盘空仓，没有参与这次启动。</b></p>
+</section>
+<section class="panel" id="launch-plan"><span class="eyebrow">启动日与高潮日 · 弹性核心</span>
+<h2>前排封板后，等弹性核心回踩有承接</h2>
+<p><b>我最想练的不是抢第一下，而是看前排封住后，谁回踩还能被接住。</b> 启动日看前排能否带动同题材，高潮日更要看强势能否延续。如果只是后排冲板、前排滞涨回落，我按<a href="#signals">弱修复的卖点</a>处理，不把它认成新一轮启动。</p>
+<h3>盘前三向预案：同一条消息，准备三种反应</h3>
+<dl class="launch-cases">
+<dt>超预期</dt><dd>竞价多只前排强封，开盘后仍有呼应。前排买不到，转看容量和弹性核心的首次回踩，不追已经拉远的票。</dd>
+<dt>符合预期</dt><dd>核心小幅高开，回落时承接稳定。等放量走强、板块跟上，再看回踩是否守得住。</dd>
+<dt>不及预期</dt><dd>前排封单不足，大盘也弱。先降预期、不开盘追高。若盘中有前排重新封板、同题材跟随，再按冷启动重新评估；没有就放弃。</dd>
+</dl>
+<p><b>热启动看竞价，冷启动等盘中。</b> 竞价弱，先取消热启动的预案。不能因为后来走强，就把早盘的弱势解释成当时已经能预见的买点。</p>
+<h3>用课件里的“航锦”和“互动”练一次判断</h3>
+<p>课件把“航锦”09:37 封板作为观察起点。此时我依次看三件事：<b>盈亏比</b>，离分时均线有多远，回踩后是否止跌；<b>辨识度</b>，这只票过去是否在同题材带过队；<b>容量</b>，当时的成交能否支持进出。三项合起来，再看弹性，不为盘子小或涨幅大就追。</p>
+<p>“互动”和华为启动日的“润和”可以对照看：前排先表态，再找兼有容量和弹性的核心。若前排松动、板块没有跟随，或回踩均线后仍放量下行，我放弃这笔。午后拉升、全天成交额和次日溢价都不能倒过来当作早盘条件。</p>
+<p class="notice"><b>三向预案不替代盘前三问。</b> 前者推演题材强弱，后者仍要核查角色、买点与风险预算。退潮禁入、周回撤限制和既有切换纪律优先。这里是盘后学习，不是本周已执行的交易或已验证的收益规律。</p>
+<h3 id="cycle-images">教学原图 · 11 张</h3>
+<p>来源：本人提供的“来去由心”教学截图。保留课件代称；图中日期、指数、时刻和涨幅仅为原图标注，未作本周独立行情核验。图 7 是早盘片段，图 8、9 是事后日线对照。</p>
+<details open=""><summary>市场环境 · 图 1 至 2</summary><div class="cycle-images">
+<figure><a href="assets/theme-cycle/01.png" target="_blank" rel="noopener"><img src="assets/theme-cycle/01.png" alt="海外链与题材持续性的两重压力" loading="lazy"></a><figcaption>01 · 海外链与题材持续性的两重压力</figcaption></figure>
+<figure><a href="assets/theme-cycle/02.png" target="_blank" rel="noopener"><img src="assets/theme-cycle/02.png" alt="早期看前排、容量和弹性，中后期向核心集中" loading="lazy"></a><figcaption>02 · 早期看前排、容量和弹性，中后期向核心集中</figcaption></figure>
+</div></details>
+<details><summary>三向预案 · 图 3 至 4</summary><div class="cycle-images">
+<figure><a href="assets/theme-cycle/03.png" target="_blank" rel="noopener"><img src="assets/theme-cycle/03.png" alt="同一消息的超预期、符合预期和不及预期三种情形" loading="lazy"></a><figcaption>03 · 同一消息的超预期、符合预期和不及预期三种情形</figcaption></figure>
+<figure><a href="assets/theme-cycle/04.png" target="_blank" rel="noopener"><img src="assets/theme-cycle/04.png" alt="竞价偏弱时，有无预案的反应差别" loading="lazy"></a><figcaption>04 · 竞价偏弱时，有无预案的反应差别</figcaption></figure>
+</div></details>
+<details><summary>冷热启动 · 图 5 至 6</summary><div class="cycle-images">
+<figure><a href="assets/theme-cycle/05.png" target="_blank" rel="noopener"><img src="assets/theme-cycle/05.png" alt="竞价热启动与盘中冷启动的分时示例" loading="lazy"></a><figcaption>05 · 竞价热启动与盘中冷启动的分时示例</figcaption></figure>
+<figure><a href="assets/theme-cycle/06.png" target="_blank" rel="noopener"><img src="assets/theme-cycle/06.png" alt="课件将几只前排的分时放在一起对照" loading="lazy"></a><figcaption>06 · 课件将几只前排的分时放在一起对照</figcaption></figure>
+</div></details>
+<details><summary>弹性核心与案例对照 · 图 7 至 11</summary><div class="cycle-images">
+<figure><a href="assets/theme-cycle/07.png" target="_blank" rel="noopener"><img src="assets/theme-cycle/07.png" alt="“航锦”封板与“互动”早盘均线附近的走势" loading="lazy"></a><figcaption>07 · “航锦”封板与“互动”早盘均线附近的走势</figcaption></figure>
+<figure><a href="assets/theme-cycle/08.png" target="_blank" rel="noopener"><img src="assets/theme-cycle/08.png" alt="“互动”和“润和”启动日的日线对照" loading="lazy"></a><figcaption>08 · “互动”和“润和”启动日的日线对照</figcaption></figure>
+<figure><a href="assets/theme-cycle/09.png" target="_blank" rel="noopener"><img src="assets/theme-cycle/09.png" alt="同组日线补图：前排封板后如何筛选容量和弹性" loading="lazy"></a><figcaption>09 · 同组日线补图：前排封板后如何筛选容量和弹性</figcaption></figure>
+<figure><a href="assets/theme-cycle/10.png" target="_blank" rel="noopener"><img src="assets/theme-cycle/10.png" alt="比较“互动”和“开润”的开盘位置、辨识度和成交额" loading="lazy"></a><figcaption>10 · 比较“互动”和“开润”的开盘位置、辨识度和成交额</figcaption></figure>
+<figure><a href="assets/theme-cycle/11.png" target="_blank" rel="noopener"><img src="assets/theme-cycle/11.png" alt="预案、信号和筛选标准在前，午后走势在后" loading="lazy"></a><figcaption>11 · 预案、信号和筛选标准在前，午后走势在后</figcaption></figure>
+</div></details>
+</section>
 <section class="panel" id="lessons"><span class="eyebrow">12.07–12.11 · 本人口述整理</span><h2>本周三点反思</h2>
 <p><b>该多等一会儿的，我急着卖了；只想做一次修复的，我却拿了好几天。</b> 这周最值得放在一起看的，是三次冲高卖早和拓维的利润回吐。前者要学会留一部分看承接，后者要先想清楚自己为什么买。</p>
 <ol class="weekly-core-lessons"><li><h3>冲高时别急着卖完，先看上攻有没有断</h3><p>证通电子、四川长虹、常山北明，三次我都急着把浮盈落袋。一看见价格往上冲，我先想的是“赶紧卖”，没给这段拉升走完的时间。我要改的是卖出的节奏，不是要求自己猜中最高点。</p><p><b>下次怎么做：</b>我说的“分时断线”，是上冲停下来，回落后再拉却过不了刚才的高点，承接也跟着变弱。下次先看这几个变化，可卖数量允许就分批减。碰到预设止损或明确退潮，不为等反抽而拖延。</p></li><li><h3>主线越往后，越要分清龙头和核心</h3><p>我认可周二低吸拓维信息。错在把一次超跌修复，当成了能来回做一周的机会。周三、周四更该考虑趁修复退出，把注意力收回到常山北明。证通也能观察，但在我看来，它比常山更偏投机。</p><p><b>下次怎么做：</b>在已有风险预算内，主仓只考虑龙头，核心越往后越少做。只有极少数仍守住五日线、急杀后又有承接的前排核心，才考虑小仓做一次。跌破五日线、反抽站不回，就从候选里剔除。</p></li><li><h3>主线还在，就别分心做老龙反抽</h3><p>我周二买了克来机电，周四卖掉。这笔亏了 19.89 元，但更该记住的是：我还在跟踪华为算力，为什么又把仓位和注意力分给了旧周期？老龙反抽不在我这周要做的模式里。</p><p><b>下次怎么做：</b>下次先问：这是有独立逻辑、前排强度和梯队的新题材，还是旧龙反弹？后者直接放弃。前者也只进观察名单，不能绕过原来的主线切换、仓位和回撤纪律。</p></li></ol>
