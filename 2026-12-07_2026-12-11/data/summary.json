@@ -87,7 +87,8 @@
     "displayedFeesVsCashFlow": 0.08,
     "priorCashToThursdayBalance": 0,
     "contributionToEquityChange": 0,
-    "note": "前四日逐笔余额与原图相符，显示费用与发生金额差0.08元，具体费用归属待核。"
+    "note": "前四日逐笔余额与原图相符，显示费用与发生金额差0.08元，具体费用归属待核。",
+    "fridayDisplayedMinusEquityPnl": 15.43
   },
   "externalCashFlowConfirmedByUser": true,
   "externalCashFlowConfirmation": "2026-12-11 用户确认：没有额外资金变动",
@@ -102,23 +103,156 @@
     "weeklyReturnPct": 4.955844266123212,
     "endingEquity": 10876.91,
     "endingPosition": 0,
-    "averagePosition": null,
+    "averagePosition": 55.47274984049625,
     "coveredThrough": "2026-12-11",
     "equityStatus": "周五账户截图，资金变动本人确认",
-    "rankDailyExtremes": false,
+    "rankDailyExtremes": true,
     "days": [
+      {
+        "date": "2026-12-07",
+        "cash": 8209.16,
+        "cashFlow": 7965.84,
+        "marketValue": 2372,
+        "equity": 10581.16,
+        "pnl": 217.84,
+        "returnPct": 2.102029079484181,
+        "position": 22.417201894688297,
+        "positions": [
+          {
+            "code": "000158",
+            "name": "常山北明",
+            "qty": 100,
+            "close": 23.72
+          }
+        ],
+        "finalized": true,
+        "estimate": true,
+        "tradeCount": 2,
+        "basis": "按交割后现金加持股数量乘不复权收盘价估值，减前一交易日权益"
+      },
+      {
+        "date": "2026-12-08",
+        "cash": 3353.14,
+        "cashFlow": -4856.02,
+        "marketValue": 7771,
+        "equity": 11124.14,
+        "pnl": 542.98,
+        "returnPct": 5.131573475875991,
+        "position": 69.8570855814472,
+        "positions": [
+          {
+            "code": "603960",
+            "name": "克来机电",
+            "qty": 100,
+            "close": 17.15
+          },
+          {
+            "code": "000158",
+            "name": "常山北明",
+            "qty": 100,
+            "close": 25
+          },
+          {
+            "code": "002261",
+            "name": "拓维信息",
+            "qty": 100,
+            "close": 35.56
+          }
+        ],
+        "finalized": true,
+        "estimate": true,
+        "tradeCount": 2,
+        "basis": "按交割后现金加持股数量乘不复权收盘价估值，减前一交易日权益"
+      },
+      {
+        "date": "2026-12-09",
+        "cash": 1582.12,
+        "cashFlow": -1771.02,
+        "marketValue": 9245,
+        "equity": 10827.12,
+        "pnl": -297.02,
+        "returnPct": -2.670049100424842,
+        "position": 85.38743451628872,
+        "positions": [
+          {
+            "code": "600839",
+            "name": "四川长虹",
+            "qty": 200,
+            "close": 8.44
+          },
+          {
+            "code": "603960",
+            "name": "克来机电",
+            "qty": 100,
+            "close": 16.52
+          },
+          {
+            "code": "000158",
+            "name": "常山北明",
+            "qty": 100,
+            "close": 25.25
+          },
+          {
+            "code": "002261",
+            "name": "拓维信息",
+            "qty": 100,
+            "close": 33.8
+          }
+        ],
+        "finalized": true,
+        "estimate": true,
+        "tradeCount": 1,
+        "basis": "按交割后现金加持股数量乘不复权收盘价估值，减前一交易日权益"
+      },
+      {
+        "date": "2026-12-10",
+        "cash": 32.34,
+        "cashFlow": -1549.78,
+        "marketValue": 10821,
+        "equity": 10853.34,
+        "pnl": 26.22,
+        "returnPct": 0.24216966284662955,
+        "position": 99.702027210057,
+        "positions": [
+          {
+            "code": "000158",
+            "name": "常山北明",
+            "qty": 300,
+            "close": 25.4
+          },
+          {
+            "code": "002261",
+            "name": "拓维信息",
+            "qty": 100,
+            "close": 32.01
+          }
+        ],
+        "finalized": true,
+        "estimate": true,
+        "tradeCount": 4,
+        "basis": "按交割后现金加持股数量乘不复权收盘价估值，减前一交易日权益"
+      },
       {
         "date": "2026-12-11",
         "cash": 10876.91,
+        "cashFlow": 10844.57,
         "marketValue": 0,
         "equity": 10876.91,
+        "pnl": 23.57,
+        "returnPct": 0.21716817127262208,
         "position": 0,
-        "displayedDayPnl": 39,
-        "displayedDayReturnPct": 0.36,
         "positions": [],
-        "finalized": true
+        "finalized": true,
+        "estimate": true,
+        "tradeCount": null,
+        "basis": "按周五账户总资产减周四收盘估值。券商当日显示 +39.00 元（+0.36%），差 15.43 元待核",
+        "summaryOnly": true,
+        "displayedDayPnl": 39,
+        "displayedDayReturnPct": 0.36
       }
     ],
-    "basis": "本人确认本周无额外资金变动；期初沿用12/4已归档权益10,363.32元，期末按12/11账户截图10,876.91元核算。逐笔差额仍独立待核。"
+    "basis": "本人确认本周无额外资金变动；期初沿用12/4已归档权益10,363.32元，期末按12/11账户截图10,876.91元核算。逐笔差额仍独立待核。",
+    "closeDrawdownPct": 2.6700491004248295,
+    "priceSource": "closing-prices.json"
   }
 }

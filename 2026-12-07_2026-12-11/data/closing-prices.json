@@ -1,0 +1,54 @@
+{
+  "asOf": "2026-12-11",
+  "method": "不复权日线，新浪与腾讯逐日交叉核对；仅用于收盘持仓估值，非成交价格。",
+  "prices": {
+    "600839": {
+      "name": "四川长虹",
+      "close": {
+        "2026-12-07": 9.26,
+        "2026-12-08": 9.38,
+        "2026-12-09": 8.44,
+        "2026-12-10": 8.75,
+        "2026-12-11": 7.88
+      },
+      "sina": "https://quotes.sina.cn/cn/api/jsonp_v2.php/var%20x=/CN_MarketDataService.getKLineData?symbol=sh600839&scale=240&ma=no&datalen=8",
+      "qq": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh600839,day,2026-12-07,2026-12-11,10,"
+    },
+    "603960": {
+      "name": "克来机电",
+      "close": {
+        "2026-12-07": 16.52,
+        "2026-12-08": 17.15,
+        "2026-12-09": 16.52,
+        "2026-12-10": 17.05,
+        "2026-12-11": 16.26
+      },
+      "sina": "https://quotes.sina.cn/cn/api/jsonp_v2.php/var%20x=/CN_MarketDataService.getKLineData?symbol=sh603960&scale=240&ma=no&datalen=8",
+      "qq": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh603960,day,2026-12-07,2026-12-11,10,"
+    },
+    "000158": {
+      "name": "常山北明",
+      "close": {
+        "2026-12-07": 23.72,
+        "2026-12-08": 25,
+        "2026-12-09": 25.25,
+        "2026-12-10": 25.4,
+        "2026-12-11": 23.82
+      },
+      "sina": "https://quotes.sina.cn/cn/api/jsonp_v2.php/var%20x=/CN_MarketDataService.getKLineData?symbol=sz000158&scale=240&ma=no&datalen=8",
+      "qq": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sz000158,day,2026-12-07,2026-12-11,10,"
+    },
+    "002261": {
+      "name": "拓维信息",
+      "close": {
+        "2026-12-07": 33,
+        "2026-12-08": 35.56,
+        "2026-12-09": 33.8,
+        "2026-12-10": 32.01,
+        "2026-12-11": 28.81
+      },
+      "sina": "https://quotes.sina.cn/cn/api/jsonp_v2.php/var%20x=/CN_MarketDataService.getKLineData?symbol=sz002261&scale=240&ma=no&datalen=8",
+      "qq": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sz002261,day,2026-12-07,2026-12-11,10,"
+    }
+  }
+}

@@ -15790,7 +15790,13 @@
     },
     {
       "date": "2026-12-07",
-      "income": null,
+      "income": {
+        "rate": 2.102029079484181,
+        "amount": 217.84,
+        "source": "2026-12-07_2026-12-11/data/summary.json",
+        "kind": "estimated",
+        "basis": "按交割后现金加持股数量乘不复权收盘价估值，减前一交易日权益"
+      },
       "trades": [
         {
           "code": "002197",
@@ -15814,13 +15820,21 @@
       "source": "2026-12-07_2026-12-11/index.html",
       "notes": [],
       "relatedEpisodes": [],
-      "summary": "逐日账户与成交分列，操作归因以原周报为准。",
+      "summary": "收盘总资产 10,581.16 元，收盘仓位 22.42%。",
       "assessment": "待归因",
-      "errors": []
+      "errors": [],
+      "closingEquity": 10581.16,
+      "closingPositionPct": 22.417201894688297
     },
     {
       "date": "2026-12-08",
-      "income": null,
+      "income": {
+        "rate": 5.131573475875991,
+        "amount": 542.98,
+        "source": "2026-12-07_2026-12-11/data/summary.json",
+        "kind": "estimated",
+        "basis": "按交割后现金加持股数量乘不复权收盘价估值，减前一交易日权益"
+      },
       "trades": [
         {
           "code": "002261",
@@ -15844,13 +15858,21 @@
       "source": "2026-12-07_2026-12-11/index.html",
       "notes": [],
       "relatedEpisodes": [],
-      "summary": "逐日账户与成交分列，操作归因以原周报为准。",
+      "summary": "收盘总资产 11,124.14 元，收盘仓位 69.86%。",
       "assessment": "待归因",
-      "errors": []
+      "errors": [],
+      "closingEquity": 11124.14,
+      "closingPositionPct": 69.8570855814472
     },
     {
       "date": "2026-12-09",
-      "income": null,
+      "income": {
+        "rate": -2.670049100424842,
+        "amount": -297.02,
+        "source": "2026-12-07_2026-12-11/data/summary.json",
+        "kind": "estimated",
+        "basis": "按交割后现金加持股数量乘不复权收盘价估值，减前一交易日权益"
+      },
       "trades": [
         {
           "code": "600839",
@@ -15866,13 +15888,21 @@
       "source": "2026-12-07_2026-12-11/index.html",
       "notes": [],
       "relatedEpisodes": [],
-      "summary": "逐日账户与成交分列，操作归因以原周报为准。",
+      "summary": "收盘总资产 10,827.12 元，收盘仓位 85.39%。",
       "assessment": "待归因",
-      "errors": []
+      "errors": [],
+      "closingEquity": 10827.12,
+      "closingPositionPct": 85.38743451628872
     },
     {
       "date": "2026-12-10",
-      "income": null,
+      "income": {
+        "rate": 0.24216966284662955,
+        "amount": 26.22,
+        "source": "2026-12-07_2026-12-11/data/summary.json",
+        "kind": "estimated",
+        "basis": "按交割后现金加持股数量乘不复权收盘价估值，减前一交易日权益"
+      },
       "trades": [
         {
           "code": "603960",
@@ -15904,18 +15934,20 @@
       "source": "2026-12-07_2026-12-11/index.html",
       "notes": [],
       "relatedEpisodes": [],
-      "summary": "逐日账户与成交分列，操作归因以原周报为准。",
+      "summary": "收盘总资产 10,853.34 元，收盘仓位 99.70%。",
       "assessment": "待归因",
-      "errors": []
+      "errors": [],
+      "closingEquity": 10853.34,
+      "closingPositionPct": 99.702027210057
     },
     {
       "date": "2026-12-11",
       "income": {
-        "rate": 0.36,
-        "amount": 39,
+        "rate": 0.21716817127262208,
+        "amount": 23.57,
         "source": "2026-12-07_2026-12-11/data/summary.json",
-        "kind": "recorded",
-        "basis": "周五券商截图当日盈亏"
+        "kind": "estimated",
+        "basis": "按周五账户总资产减周四收盘估值。券商当日显示 +39.00 元（+0.36%），差 15.43 元待核"
       },
       "trades": [
         {
@@ -15940,9 +15972,15 @@
       "source": "2026-12-07_2026-12-11/index.html",
       "notes": [],
       "relatedEpisodes": [],
-      "summary": "常山北明、拓维信息卖清，期末空仓。",
+      "summary": "收盘总资产 10,876.91 元，收盘仓位 0.00%。常山北明、拓维信息已清仓。",
       "assessment": "待归因",
-      "errors": []
+      "errors": [],
+      "closingEquity": 10876.91,
+      "closingPositionPct": 0,
+      "displayedIncome": {
+        "amount": 39,
+        "rate": 0.36
+      }
     }
   ],
   "audit": {
@@ -15987,11 +16025,7 @@
       "2026-03-26",
       "2026-03-27",
       "2026-03-30",
-      "2026-03-31",
-      "2026-12-07",
-      "2026-12-08",
-      "2026-12-09",
-      "2026-12-10"
+      "2026-03-31"
     ]
   }
 }

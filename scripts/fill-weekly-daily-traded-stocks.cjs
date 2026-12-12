@@ -27,15 +27,29 @@ async function readTrades(page) {
       const headers = [...table.querySelectorAll("thead th")].map(el => el.textContent.trim());
       const index = pattern => headers.findIndex(label => pattern.test(label));
       const day = index(/^(成交)?日期$/), time = index(/^(成交)?时间$/);
+      const combined = index(/^标的$/);
       const code = index(/^(证券)?代码$/), name = index(/^(证券)?名称$/);
       const side = index(/^(操作|方向)$/), qty = index(/^(成交)?数量$/);
-      if ([code,name,side,qty].some(i => i < 0) || (day < 0 && time < 0)) throw new Error("Unknown original trade columns");
+      const joined = combined >= 0 && code < 0 && name < 0;
+      if ((!joined && (code < 0 || name < 0)) || side < 0 || qty < 0 || (day < 0 && time < 0)) throw new Error("Unknown original trade columns");
+      function symbol(row) {
+        if (!joined) return {code:row.cells[code].textContent.trim(), name:row.cells[name].textContent.trim()};
+        const match = row.cells[combined].textContent.trim().match(/^(.+?)\s+(\d{6})$/);
+        if (!match) throw new Error("Expected security name and code");
+        return {name:match[1], code:match[2]};
+      }
       rows = [...table.tBodies[0].rows].map(row => ({
         date:date(row.cells[day < 0 ? time : day].textContent),
         time:time < 0 ? "" : row.cells[time].textContent.trim().split(" ").at(-1),
-        code:row.cells[code].textContent.trim(), name:row.cells[name].textContent.trim(),
+        ...symbol(row),
         side:row.cells[side].textContent.trim(), qty:Number(row.cells[qty].textContent.replaceAll(",", "")),
       }));
+    }
+    // A daily position statement can confirm a quantity without revealing the fill count.
+    for (const el of document.querySelectorAll("[data-daily-summary]")) {
+      const {date:day, code, name, side, qty} = el.dataset;
+      if (rows.some(row => row.date === day && row.code === code)) throw new Error("Overlapping summary and fills: " + day + "/" + code);
+      rows.push({date:date(day), time:"", code, name, side, qty:Number(qty), summaryOnly:true});
     }
     rows.forEach(row => {
       row.code = String(row.code).padStart(6, "0");
@@ -65,7 +79,8 @@ function renderTrades(date, rows, ids = []) {
       const target = ids.find(id => id === "stock-" + stock.code);
       const name = target ? `<a href="#${target}">${escape(stock.name)}</a>` : `<span>${escape(stock.name)}</span>`;
       const unit = /^[15]/.test(stock.code) ? "份" : "股";
-      return `<li data-code="${stock.code}" data-side="${side}" data-qty="${stock.qty}" data-count="${stock.count}">${name}<span class="symbol-code">${stock.code}</span><span class="trade-quantity">${stock.qty.toLocaleString("en-US")}${unit} · ${stock.count}笔</span></li>`;
+      const count = stock.summaryOnly ? 'data-summary-only="true"' : `data-count="${stock.count}"`;
+      return `<li data-code="${stock.code}" data-side="${side}" data-qty="${stock.qty}" ${count}>${name}<span class="symbol-code">${stock.code}</span><span class="trade-quantity">${stock.qty.toLocaleString("en-US")}${unit} · ${stock.summaryOnly ? "汇总" : stock.count+"笔"}</span></li>`;
     }).join("");
     return `<div class="day-trade-group"><b class="is-${side}">${label}</b><ul>${items}</ul></div>`;
   }).join("");
@@ -85,7 +100,10 @@ async function update(selected = folders()) {
       const source = await readTrades(page);
       assert.ok(source.rows.length, "No original trades: " + folder);
       const dates = [...new Set(source.rows.map(row => row.date))].sort();
-      const days = dates.map(date => ({date, count:source.rows.filter(row => row.date === date).length, html:renderTrades(date, source.rows, source.ids)}));
+      const days = dates.map(date => {
+        const rows = source.rows.filter(row => row.date === date);
+        return {date, count:rows.some(r=>r.summaryOnly) ? "逐笔待补" : rows.length, html:renderTrades(date, source.rows, source.ids)};
+      });
       const result = await page.evaluate(({original,days,css}) => {
         const doc = new DOMParser().parseFromString(original, "text/html");
         const protectedSelectors = ["#trades","#stocks","#stock-grid","#charts","#positions","#holdings","#reflection","#second-review","#profit-loss","#rules"];
@@ -175,8 +193,9 @@ async function update(selected = folders()) {
         const html = normalize(result.html);
         fs.writeFileSync(file, original.includes("\r\n") ? html.replace(/\n/g,"\r\n") : html, "utf8");
       }
-      results.push({folder, trades:source.rows.length, tables:result.tables, updatedRows:result.changed});
-      console.log(`${folder}: ${source.rows.length} trades, ${result.tables} daily tables, ${result.changed} stock cells updated`);
+      const trades = source.rows.filter(row=>!row.summaryOnly).length;
+      results.push({folder, trades, tables:result.tables, updatedRows:result.changed});
+      console.log(`${folder}: ${trades} trades, ${result.tables} daily tables, ${result.changed} stock cells updated`);
     }
   } finally {await browser.close();}
   return results;

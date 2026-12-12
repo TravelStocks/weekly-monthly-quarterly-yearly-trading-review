@@ -49,6 +49,10 @@ async function main() {
           assert.equal(unchanged.metrics,true,"Original daily figures/reflections changed: " + folder);
         }
         const source = await readTrades(page);
+        for (const summary of source.rows.filter(t=>t.summaryOnly)) {
+          const selector = '.weekly-day-symbols[data-date="'+summary.date+'"] li[data-code="'+summary.code+'"][data-summary-only]';
+          assert.equal(await page.$eval(selector, el=>el.hasAttribute('data-count') || el.textContent.includes('笔')), false);
+        }
         const actual = await page.evaluate(() => {
           const day = value => {
             const m = value.match(/\d{4}[-/]?\d{2}[-/]?\d{2}/);
@@ -90,7 +94,7 @@ async function main() {
             if (!expected.size) assert.equal(row.empty, "无成交");
           }
         }
-        results.push({folder,width,trades:source.rows.length,tables:actual.tables.length,days:actual.tables.reduce((n,t) => n+t.rows.length,0)});
+        results.push({folder,width,trades:source.rows.filter(r=>!r.summaryOnly).length,tables:actual.tables.length,days:actual.tables.reduce((n,t) => n+t.rows.length,0)});
         if (["2026-04-20_2026-04-24","2026-08-30_2026-09-06","2026-09-21_2026-09-30"].includes(folder)) {
           const selector = folder === "2026-04-20_2026-04-24" ? "[data-weekly-trade-summary]" : folder === "2026-08-30_2026-09-06" ? "#daily" : "#account .table-wrap";
           await page.addStyleTag({content:"html{scroll-behavior:auto!important}"});

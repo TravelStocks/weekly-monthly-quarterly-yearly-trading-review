@@ -15,7 +15,8 @@ const result = signed(last.pnl) + ' 元（' + signed(last.weekPct) + '%）';
 const friday = summary.fridaySnapshot;
 const partial = friday?.rows?.some(r => r.fillCount == null && r.todaySellQty > 0);
 const status = partial ? '逐笔待补' : '查看周报';
-const detail = partial ? `${summary.count} 笔逐笔交割，另有周五 ${friday.rows.length} 个标的卖出汇总。${friday.rows.map(r=>r.name+' '+r.todaySellQty+' 股').join('、')}，期末仓位 ${friday.positionPct.toFixed(2)}%。周五成交明细与操作反思待补。` : '成交明细、仓位和核算范围见当周交割复盘。';
+const average = Number.isFinite(last.avgPosition) ? `平均收盘仓位 ${last.avgPosition.toFixed(2)}%。` : '';
+const detail = average + (partial ? `${summary.count} 笔逐笔交割，另有周五 ${friday.rows.length} 个标的卖出汇总。${friday.rows.map(r=>r.name+' '+r.todaySellQty+' 股').join('、')}，期末仓位 ${friday.positionPct.toFixed(2)}%。周五成交明细与操作反思待补。` : '成交明细、仓位和核算范围见当周交割复盘。');
 const headline = `${label} · 全周账户收益 ${result}，期末总资产 ${last.equityLabel} 元。`;
 const audit = JSON.parse(read('mode-audit/data.json'));
 const days = JSON.parse(read('large-loss-review/calendar-data.json'));
@@ -35,6 +36,17 @@ if (check) {
   assert.equal(archiveCount, new Set(weeks.map(w=>w.href)).size);
   assert.equal(summary.endEquity, last.equity);
   assert.equal(summary.accountProfit, last.pnl);
+  if (summary.account?.rankDailyExtremes && partial) {
+    const week = summary.account.days;
+    assert.equal(week.at(-1).date, friday.date);
+    assert.equal(week.reduce((sum,d)=>sum+Math.round(d.pnl*100),0), Math.round(last.pnl*100));
+    assert.equal(week.reduce((sum,d)=>sum+d.position,0)/week.length, last.avgPosition);
+    for (const day of week) {
+      const entry = days.days.find(d=>d.date===day.date);
+      assert.equal(entry.income.amount, day.pnl);
+      assert.equal(entry.closingPositionPct, day.position);
+    }
+  }
   assert.equal(summary.accountReturn.toFixed(2), last.weekPct.toFixed(2));
   for (const w of weeks) assert.ok(fs.existsSync(path.join(root,'weekly-trading-review',w.href,'index.html')), w.href);
 }
@@ -53,7 +65,9 @@ for (const file of ['index.html', 'weekly-trading-review/index.html', 'monthly-q
     update(/<span>最新期末总资产<\/span>[\s\S]*?<\/small>/,`<span>最新期末总资产</span><strong>${last.equityLabel}</strong><small>截至 ${stamp} · ${last.equityStatus}</small>`);
     update(/<a class="button" href="[^"]+">最新周复盘<\/a>/,`<a class="button" href="${link}">最新周复盘</a>`);
     const metrics = `<div class="mini-grid"><span>全周账户收益<b>${signed(last.pnl)} 元</b></span><span>全周收益率<b>${signed(last.weekPct)}%</b></span><span>期末总资产<b>${last.equityLabel}</b></span><span>期末仓位<b>${summary.endPositionPct == null ? '待核' : summary.endPositionPct.toFixed(2)+'%'}</b></span></div>`;
-    const day = friday ? `周五当日 ${signed(friday.displayedDayPnl)} 元（${signed(friday.displayedDayReturnPct)}%）。` : '';
+    const close = summary.account?.days?.at(-1);
+    const day = friday && Number.isFinite(close?.pnl)
+      ? `周五权益变动 ${signed(close.pnl)} 元，券商显示 ${signed(friday.displayedDayPnl)} 元，差额待核。` : '';
     update(/<section class="panel" id="latest-[^"]+">[\s\S]*?<\/section>/,`<section class="panel" id="latest-review"><h2>最新周：${label} · ${status}</h2>${metrics}<p>${day}${detail}</p><a class="button" href="${link}">查看最新交割复盘</a></section>`);
     if (home) {
       update(/<a class="week-card" href="\.\/weekly-trading-review\/">[\s\S]*?<\/a>/,`<a class="week-card" href="./weekly-trading-review/"><div class="week-head"><h3>周度交割复盘</h3><span class="chip">时间 1</span></div><p>${headline}${detail}</p><div class="mini-grid"><span>周报 <b>${archiveCount} 篇</b></span><span>最新 <b>${label}</b></span><span>状态 <b>${status}</b></span></div></a>`);
