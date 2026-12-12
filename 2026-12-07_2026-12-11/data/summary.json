@@ -257,13 +257,38 @@
   },
   "reflection": {
     "source": "本人周末口述整理",
-    "synopsis": "冲高回落分批减，少做老龙反抽。主线首次大分歧看回封，爆量断板先退出，中后段聚焦龙头；新题材启动看弹性核心承接。",
-    "study": {"anchor": "theme-cycle", "plan": "launch-plan", "figures": 11},
+    "synopsis": "周三拓维冲高没卖，长虹没等回拉就买。中后段聚焦龙头，核心只看五日线以上的承接；首次大分歧看回封，爆量断板先退出。",
+    "study": {
+      "anchor": "theme-cycle",
+      "plan": "launch-plan",
+      "figures": 11
+    },
     "topics": [
       "冲高时别急着卖完，先看上攻有没有断",
       "主线越往后，越要分清龙头和核心",
       "主线还在，就别分心做老龙反抽"
     ],
-    "anchor": "lessons"
+    "anchor": "lessons",
+    "wednesday": {
+      "anchor": "wed-review",
+      "date": "2026-12-09",
+      "contributionYuan": {
+        "600839": -83.02,
+        "603960": -63,
+        "002261": -176,
+        "000158": 25
+      },
+      "ma5": {
+        "code": "600839",
+        "priorCloses": [
+          7.82,
+          8.6,
+          9.26,
+          9.38
+        ],
+        "atBuy": 8.778,
+        "atClose": 8.7
+      }
+    }
   }
 }
