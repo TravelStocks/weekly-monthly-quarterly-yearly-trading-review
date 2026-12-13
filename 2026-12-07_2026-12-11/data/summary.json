@@ -257,7 +257,7 @@
   },
   "reflection": {
     "source": "本人周末口述整理",
-    "synopsis": "本周重点练东方海洋的两个拐点：急跌后企稳回拉、整理后突破前高。对照克来机电、常山北明和《香象渡河》八例。",
+    "synopsis": "对照大业股份和常山北明：从弹性核心的承接到龙头首次分歧。另看东方海洋双拐点、克来机电与《香象渡河》八例。",
     "rotationFocus": {
       "anchor": "rotation-focus",
       "date": "2026-12-10",
@@ -369,6 +369,11 @@
       "anchor": "dongfang-turns",
       "data": "data/dongfang-turns.json",
       "basis": "本人标图与日 K 对读；观察案例，未成交"
+    },
+    "dayeCycle": {
+      "anchor": "daye-cycle",
+      "data": "data/daye-cycle.json",
+      "basis": "本人口述，结合归档封板、日线和五分钟均价复盘；10月26日凡拓操作想法未完。"
     }
   }
 }
