@@ -257,7 +257,7 @@
   },
   "reflection": {
     "source": "本人周末口述整理",
-    "synopsis": "拓维是核心，回流也是它带的吗？对照常山、华胜、拓维、长虹和证通三天的分时，区分主动回流与被动跟随。震荡市聚焦主线，不两头追。",
+    "synopsis": "本周读《香象渡河》：用常山北明首板和八个案例区分拐点与平台突破。再看五股分时，分清谁带动回流、谁被动跟随。",
     "rotationFocus": {
       "anchor": "rotation-focus",
       "date": "2026-12-10",
@@ -344,6 +344,21 @@
       "anchor": "initiative",
       "data": "data/initiative.json",
       "basis": "本人口述与每日归档分列，角色按时段复盘"
+    },
+    "turningPoint": {
+      "anchor": "turning-point",
+      "data": "data/turning-point.json",
+      "chapter": "https://blog.simonliu.cn/html/pengdaofu/books/xiangxiang/s-66/",
+      "examples": [
+        "亚夏汽车",
+        "上港集团",
+        "华伍股份",
+        "贵州燃气",
+        "成飞集成",
+        "四川双马",
+        "国栋建设",
+        "冀东装备"
+      ]
     }
   }
 }
