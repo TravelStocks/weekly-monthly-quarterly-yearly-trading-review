@@ -257,7 +257,7 @@
   },
   "reflection": {
     "source": "本人周末口述整理",
-    "synopsis": "新增《大主线周期》指南，逐日对照大业股份、克来机电和常山北明，复盘首次分歧、断板与高位对流。",
+    "synopsis": "大主线对照大业、克来和常山；小主线回看闽发铝业五板回封，区分题材强度和个股高度。",
     "rotationFocus": {
       "anchor": "rotation-focus",
       "date": "2026-12-10",
@@ -596,6 +596,12 @@
           "action": "停止接回"
         }
       ]
+    },
+    "smallCycle": {
+      "title": "小主线周期 - 强度不高的5日小题材 只做龙头",
+      "anchor": "small-cycle",
+      "data": "data/minfa-cycle.json",
+      "guide": "https://travelstocks.github.io/MESSI-10-Trading-System/theme-rhythm-guide/#tierTimelineBlock"
     }
   }
 }
