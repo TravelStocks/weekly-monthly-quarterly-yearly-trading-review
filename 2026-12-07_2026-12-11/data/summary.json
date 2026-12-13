@@ -257,7 +257,7 @@
   },
   "reflection": {
     "source": "本人周末口述整理",
-    "synopsis": "机器人大主线的两个周期：大业六板后断板，襄阳四进五胜出。逐日对照题材节奏、个股地位与交割，再看常山北明、东方海洋双拐点和《香象渡河》八例。",
+    "synopsis": "机器人两轮主线：大业主升、襄阳补涨，再看克来机电一字、换手和断板。对照常山北明、东方海洋双拐点与《香象渡河》八例。",
     "rotationFocus": {
       "anchor": "rotation-focus",
       "date": "2026-12-10",
@@ -452,6 +452,49 @@
           "stage": "退潮",
           "role": "新旧分化",
           "action": "停用旧预期"
+        }
+      ]
+    },
+    "kelaiCycle": {
+      "anchor": "kelai-cycle",
+      "title": "机器人第二个大周期：克来机电",
+      "data": "data/kelai-cycle.json",
+      "basis": "11月跨周历史案例，不重算12月周收益。",
+      "sessions": [
+        {
+          "date": "2026-11-23",
+          "anchor": "kelai-1123",
+          "stage": "强启动"
+        },
+        {
+          "date": "2026-11-24",
+          "anchor": "kelai-1124",
+          "stage": "分化"
+        },
+        {
+          "date": "2026-11-25",
+          "anchor": "kelai-1125",
+          "stage": "板块分歧"
+        },
+        {
+          "date": "2026-11-26",
+          "anchor": "kelai-1126",
+          "stage": "弱回流"
+        },
+        {
+          "date": "2026-11-27",
+          "anchor": "kelai-1127",
+          "stage": "强回流"
+        },
+        {
+          "date": "2026-11-30",
+          "anchor": "kelai-1130",
+          "stage": "断板"
+        },
+        {
+          "date": "2026-12-01",
+          "anchor": "kelai-1201",
+          "stage": "次日验证"
         }
       ]
     }
