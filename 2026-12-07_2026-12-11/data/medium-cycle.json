@@ -243,7 +243,37 @@
           "lastSeal": null,
           "opens": null
         }
-      ]
+      ],
+      "reacceleration": {
+        "id": "md-reacceleration",
+        "title": "传智教育 · 题材二次发酵，龙头再走一字",
+        "source": "https://www.chnfund.com/article/AR473b15a5-3821-e4c2-eb33-3a22d7aa691c",
+        "dates": [
+          {
+            "date": "2026-07-28",
+            "board": 2,
+            "type": "换手",
+            "count": 9,
+            "rank": 2,
+            "next": "2026-07-29",
+            "close": 7.28,
+            "nextBoard": 3,
+            "nextVolumeRatio": 0.3
+          },
+          {
+            "date": "2026-07-31",
+            "board": 5,
+            "type": "T字",
+            "count": 26,
+            "rank": 1,
+            "next": "2026-08-03",
+            "close": 9.69,
+            "nextBoard": 6,
+            "nextVolumeRatio": 0.2
+          }
+        ],
+        "takeaway": "连续一字看相邻两天，再次一字要看中间发生了什么。传智三板一字后，四板换手，五板开板回封。当天 AI 应用再度扩散，我把这次回流记作二次发酵、强启动至高潮。下一交易日，龙头又封了一字。"
+      }
     },
     {
       "name": "百花医药",
