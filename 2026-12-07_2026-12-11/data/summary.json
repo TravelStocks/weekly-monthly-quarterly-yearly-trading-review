@@ -257,7 +257,7 @@
   },
   "reflection": {
     "source": "本人周末口述整理",
-    "synopsis": "对照大业股份和常山北明：从弹性核心的承接到龙头首次分歧。另看东方海洋双拐点、克来机电与《香象渡河》八例。",
+    "synopsis": "机器人大主线的两个周期：大业六板后断板，襄阳四进五胜出。逐日对照题材节奏、个股地位与交割，再看常山北明、东方海洋双拐点和《香象渡河》八例。",
     "rotationFocus": {
       "anchor": "rotation-focus",
       "date": "2026-12-10",
@@ -372,8 +372,88 @@
     },
     "dayeCycle": {
       "anchor": "daye-cycle",
+      "title": "机器人大主线的两个周期：题材节奏、个股地位与操作",
       "data": "data/daye-cycle.json",
-      "basis": "本人口述，结合归档封板、日线和五分钟均价复盘；10月26日凡拓操作想法未完。"
+      "basis": "本人口述，结合封板、日线、五分钟均价及历史交割。仅作跨周案例，不计入本周收益。",
+      "sessions": [
+        {
+          "date": "2026-10-19",
+          "anchor": "robot-1019",
+          "stage": "启动",
+          "role": "大业二板",
+          "action": "认前排"
+        },
+        {
+          "date": "2026-10-20",
+          "anchor": "robot-1020",
+          "stage": "续强",
+          "role": "大业一字",
+          "action": "看凡拓承接"
+        },
+        {
+          "date": "2026-10-21",
+          "anchor": "robot-1021",
+          "stage": "分化",
+          "role": "核心分化",
+          "action": "冲高看卖"
+        },
+        {
+          "date": "2026-10-22",
+          "anchor": "robot-1022",
+          "stage": "首次分歧",
+          "role": "大业五板",
+          "action": "等龙头封板"
+        },
+        {
+          "date": "2026-10-23",
+          "anchor": "robot-1023",
+          "stage": "强回流",
+          "role": "大业六板",
+          "action": "看中军与翻红"
+        },
+        {
+          "date": "2026-10-26",
+          "anchor": "robot-1026",
+          "stage": "断板",
+          "role": "襄阳三板",
+          "action": "结束主升"
+        },
+        {
+          "date": "2026-10-27",
+          "anchor": "robot-1027",
+          "stage": "补涨分化",
+          "role": "三只四板",
+          "action": "辨认候选"
+        },
+        {
+          "date": "2026-10-28",
+          "anchor": "robot-1028",
+          "stage": "胜出",
+          "role": "襄阳五板",
+          "action": "看唯一性"
+        },
+        {
+          "date": "2026-10-29",
+          "anchor": "robot-1029",
+          "stage": "再分歧",
+          "role": "襄阳断板",
+          "action": "退出接力"
+        },
+        {
+          "date": "2026-10-30",
+          "anchor": "robot-1030",
+          "stage": "弱回流",
+          "role": "大业冲板",
+          "action": "防尾盘回落"
+        },
+        {
+          "date": "2026-11-02",
+          "anchor": "robot-1102",
+          "stage": "退潮",
+          "role": "新旧分化",
+          "action": "停用旧预期"
+        }
+      ]
     }
   }
 }
