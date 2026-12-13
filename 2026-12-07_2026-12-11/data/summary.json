@@ -257,7 +257,7 @@
   },
   "reflection": {
     "source": "本人周末口述整理",
-    "synopsis": "机器人两轮主线：大业主升、襄阳补涨，再看克来机电一字、换手和断板。对照常山北明、东方海洋双拐点与《香象渡河》八例。",
+    "synopsis": "新增《大主线周期》指南，逐日对照大业股份、克来机电和常山北明，复盘首次分歧、断板与高位对流。",
     "rotationFocus": {
       "anchor": "rotation-focus",
       "date": "2026-12-10",
@@ -372,7 +372,7 @@
     },
     "dayeCycle": {
       "anchor": "daye-cycle",
-      "title": "机器人大主线的两个周期：题材节奏、个股地位与操作",
+      "title": "01 · 机器人第一轮：大业主升与襄阳补涨",
       "data": "data/daye-cycle.json",
       "basis": "本人口述，结合封板、日线、五分钟均价及历史交割。仅作跨周案例，不计入本周收益。",
       "sessions": [
@@ -495,6 +495,105 @@
           "date": "2026-12-01",
           "anchor": "kelai-1201",
           "stage": "次日验证"
+        }
+      ]
+    },
+    "cycleGuide": {
+      "title": "大主线周期 - 题材前 中 后的强度判断 持续性  对流盘 识别信号 阶段划分 节奏规律 个股地位 买卖操作 - 指南",
+      "anchor": "cycle-guide",
+      "periods": [
+        "daye-cycle",
+        "kelai-cycle",
+        "changshan-cycle"
+      ]
+    },
+    "changshanCycle": {
+      "anchor": "changshan-cycle",
+      "data": "data/changshan-cycle.json",
+      "sessions": [
+        {
+          "date": "2026-11-26",
+          "anchor": "cs-1126",
+          "stage": "再启动",
+          "role": "常山首板",
+          "action": "核对平台"
+        },
+        {
+          "date": "2026-11-27",
+          "anchor": "cs-1127",
+          "stage": "板块爆发",
+          "role": "二板一字",
+          "action": "看华胜润和"
+        },
+        {
+          "date": "2026-11-30",
+          "anchor": "cs-1130",
+          "stage": "主升续强",
+          "role": "三板一字",
+          "action": "看梯队"
+        },
+        {
+          "date": "2026-12-01",
+          "anchor": "cs-1201",
+          "stage": "核心分化",
+          "role": "四板一字",
+          "action": "检查卖点"
+        },
+        {
+          "date": "2026-12-02",
+          "anchor": "cs-1202",
+          "stage": "分化后修复",
+          "role": "五板一字",
+          "action": "辨认同身位"
+        },
+        {
+          "date": "2026-12-03",
+          "anchor": "cs-1203",
+          "stage": "首次开板",
+          "role": "六板回封",
+          "action": "聚焦龙头"
+        },
+        {
+          "date": "2026-12-04",
+          "anchor": "cs-1204",
+          "stage": "放量断板",
+          "role": "七板未成",
+          "action": "结束主升"
+        },
+        {
+          "date": "2026-12-07",
+          "anchor": "cs-1207",
+          "stage": "高位震荡",
+          "role": "证通反抽",
+          "action": "切换与卖点"
+        },
+        {
+          "date": "2026-12-08",
+          "anchor": "cs-1208",
+          "stage": "回流",
+          "role": "拓维加速",
+          "action": "找主动核心"
+        },
+        {
+          "date": "2026-12-09",
+          "anchor": "cs-1209",
+          "stage": "强分歧",
+          "role": "长虹跌停",
+          "action": "等回拉"
+        },
+        {
+          "date": "2026-12-10",
+          "anchor": "cs-1210",
+          "stage": "对流震荡",
+          "role": "常山冲高",
+          "action": "先看可卖量"
+        },
+        {
+          "date": "2026-12-11",
+          "anchor": "cs-1211",
+          "stage": "退潮",
+          "role": "核心跌停",
+          "action": "停止接回"
         }
       ]
     }
