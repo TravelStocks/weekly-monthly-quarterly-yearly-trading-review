@@ -257,7 +257,7 @@
   },
   "reflection": {
     "source": "本人周末口述整理",
-    "synopsis": "大主线对照大业、克来和常山；小主线回看闽发铝业五板回封，区分题材强度和个股高度。",
+    "synopsis": "大主线对照大业、克来和常山；中主线用四组案例看中位晋级、分歧切龙头；小主线回看闽发铝业五板回封。",
     "rotationFocus": {
       "anchor": "rotation-focus",
       "date": "2026-12-10",
@@ -601,6 +601,12 @@
       "title": "小主线周期 - 强度不高的5日小题材 只做龙头",
       "anchor": "small-cycle",
       "data": "data/minfa-cycle.json",
+      "guide": "https://travelstocks.github.io/MESSI-10-Trading-System/theme-rhythm-guide/#tierTimelineBlock"
+    },
+    "mediumCycle": {
+      "title": "中主线 - 7-8天的中高强度 - 通过中位的强度筛选唯一性龙头 一字分化之后分歧切龙头",
+      "anchor": "medium-cycle",
+      "data": "data/medium-cycle.json",
       "guide": "https://travelstocks.github.io/MESSI-10-Trading-System/theme-rhythm-guide/#tierTimelineBlock"
     }
   }
