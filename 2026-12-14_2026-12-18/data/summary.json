@@ -1,0 +1,561 @@
+{
+  "status": "partial-with-friday-snapshot",
+  "date": "2026-12-18",
+  "reason": "周度权益已核，周五成交明细和二次反思待补。",
+  "tradeCount": 11,
+  "fills": [
+    {
+      "date": "2026-12-14",
+      "time": "09:30:02",
+      "code": "000158",
+      "name": "常山北明",
+      "side": "买入",
+      "qty": 100,
+      "price": 24.29,
+      "amount": 2429,
+      "commission": 5,
+      "stampTax": 0,
+      "other": 0,
+      "net": -2434,
+      "statementCash": 8442.91,
+      "seq": 1,
+      "chronologicalCash": 8442.91,
+      "gap": 0,
+      "barIndex": 0,
+      "after": 100
+    },
+    {
+      "date": "2026-12-14",
+      "time": "13:15:56",
+      "code": "000158",
+      "name": "常山北明",
+      "side": "买入",
+      "qty": 100,
+      "price": 24.21,
+      "amount": 2421,
+      "commission": 5,
+      "stampTax": 0,
+      "other": 0,
+      "net": -2426,
+      "statementCash": 6016.91,
+      "seq": 2,
+      "chronologicalCash": 6016.91,
+      "gap": 0,
+      "barIndex": 27,
+      "after": 200
+    },
+    {
+      "date": "2026-12-14",
+      "time": "14:12:17",
+      "code": "000721",
+      "name": "西安饮食",
+      "side": "买入",
+      "qty": 500,
+      "price": 10.05,
+      "amount": 5025,
+      "commission": 5,
+      "stampTax": 0,
+      "other": 0,
+      "net": -5030,
+      "statementCash": 986.91,
+      "seq": 3,
+      "chronologicalCash": 986.91,
+      "gap": 0,
+      "barIndex": 38,
+      "after": 500
+    },
+    {
+      "date": "2026-12-15",
+      "time": "09:37:38",
+      "code": "000721",
+      "name": "西安饮食",
+      "side": "卖出",
+      "qty": 200,
+      "price": 10.54,
+      "amount": 2108,
+      "commission": 5,
+      "stampTax": 1.05,
+      "other": 0,
+      "net": 2101.95,
+      "statementCash": 3088.86,
+      "seq": 4,
+      "chronologicalCash": 3088.86,
+      "gap": 0,
+      "barIndex": 49,
+      "after": 300
+    },
+    {
+      "date": "2026-12-15",
+      "time": "09:38:30",
+      "code": "600797",
+      "name": "浙大网新",
+      "side": "买入",
+      "qty": 100,
+      "price": 9.78,
+      "amount": 978,
+      "commission": 5,
+      "stampTax": 0,
+      "other": 0,
+      "net": -983.01,
+      "statementCash": 2105.85,
+      "seq": 5,
+      "chronologicalCash": 2105.85,
+      "gap": 0.01,
+      "barIndex": 49,
+      "after": 100
+    },
+    {
+      "date": "2026-12-15",
+      "time": "09:40:53",
+      "code": "000158",
+      "name": "常山北明",
+      "side": "卖出",
+      "qty": 200,
+      "price": 22.66,
+      "amount": 4532,
+      "commission": 5,
+      "stampTax": 2.27,
+      "other": 0,
+      "net": 4524.73,
+      "statementCash": 6630.58,
+      "seq": 6,
+      "chronologicalCash": 6630.58,
+      "gap": 0,
+      "barIndex": 50,
+      "after": 0
+    },
+    {
+      "date": "2026-12-15",
+      "time": "10:12:56",
+      "code": "000721",
+      "name": "西安饮食",
+      "side": "卖出",
+      "qty": 200,
+      "price": 10.12,
+      "amount": 2024,
+      "commission": 5,
+      "stampTax": 1.01,
+      "other": 0,
+      "net": 2017.99,
+      "statementCash": 8648.57,
+      "seq": 7,
+      "chronologicalCash": 8648.57,
+      "gap": 0,
+      "barIndex": 56,
+      "after": 100
+    },
+    {
+      "date": "2026-12-15",
+      "time": "10:14:39",
+      "code": "000721",
+      "name": "西安饮食",
+      "side": "卖出",
+      "qty": 100,
+      "price": 10.05,
+      "amount": 1005,
+      "commission": 5,
+      "stampTax": 0.5,
+      "other": 0,
+      "net": 999.5,
+      "statementCash": 9648.07,
+      "seq": 8,
+      "chronologicalCash": 9648.07,
+      "gap": 0,
+      "barIndex": 56,
+      "after": 0
+    },
+    {
+      "date": "2026-12-16",
+      "time": "09:49:34",
+      "code": "600797",
+      "name": "浙大网新",
+      "side": "卖出",
+      "qty": 100,
+      "price": 8.29,
+      "amount": 829,
+      "commission": 5,
+      "stampTax": 0.41,
+      "other": 0,
+      "net": 823.58,
+      "statementCash": 2224.57,
+      "seq": 9,
+      "chronologicalCash": 10471.65,
+      "gap": 0.01,
+      "barIndex": 99,
+      "after": 0
+    },
+    {
+      "date": "2026-12-16",
+      "time": "09:50:10",
+      "code": "600376",
+      "name": "首开股份",
+      "side": "买入",
+      "qty": 2600,
+      "price": 3.17,
+      "amount": 8242,
+      "commission": 5,
+      "stampTax": 0,
+      "other": 0,
+      "net": -8247.08,
+      "statementCash": 1400.99,
+      "seq": 10,
+      "chronologicalCash": 2224.57,
+      "gap": 0.08,
+      "barIndex": 100,
+      "after": 2600
+    },
+    {
+      "date": "2026-12-17",
+      "time": "09:30:44",
+      "code": "600376",
+      "name": "首开股份",
+      "side": "买入",
+      "qty": 600,
+      "price": 3.46,
+      "amount": 2076,
+      "commission": 5,
+      "stampTax": 0,
+      "other": 0,
+      "net": -2081.02,
+      "statementCash": 143.55,
+      "seq": 11,
+      "chronologicalCash": 143.55,
+      "gap": 0.02,
+      "barIndex": 144,
+      "after": 3200
+    }
+  ],
+  "sources": {
+    "600376": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sh600376&scale=5&ma=no&datalen=480",
+    "600797": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sh600797&scale=5&ma=no&datalen=480",
+    "000158": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sz000158&scale=5&ma=no&datalen=480",
+    "000721": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sz000721&scale=5&ma=no&datalen=480"
+  },
+  "dailyLinks": {
+    "11": "https://travelstocks.github.io/daily-trading-review/pages/%E7%AB%A0%E7%9B%9F%E4%B8%BB%E5%BC%8F%E8%B6%85%E7%9F%AD%E5%85%A8%E6%99%AF%E5%A4%8D%E7%9B%98%EF%BC%882026.12.11%20%E5%91%A8%E4%BA%94%EF%BC%89%2B12.14%E4%B8%AA%E8%82%A1%E6%9D%BF%E5%9D%97%E9%A2%84%E6%A1%88.html",
+    "14": "https://travelstocks.github.io/daily-trading-review/pages/%E7%AB%A0%E7%9B%9F%E4%B8%BB%E5%BC%8F%E8%B6%85%E7%9F%AD%E5%85%A8%E6%99%AF%E5%A4%8D%E7%9B%98%EF%BC%882026.12.14%20%E5%91%A8%E4%B8%80%EF%BC%89%2B12.15%E4%B8%AA%E8%82%A1%E6%9D%BF%E5%9D%97%E9%A2%84%E6%A1%88.html",
+    "15": "https://travelstocks.github.io/daily-trading-review/pages/%E7%AB%A0%E7%9B%9F%E4%B8%BB%E5%BC%8F%E8%B6%85%E7%9F%AD%E5%85%A8%E6%99%AF%E5%A4%8D%E7%9B%98%EF%BC%882026.12.15%20%E5%91%A8%E4%BA%8C%EF%BC%89%2B12.16%E4%B8%AA%E8%82%A1%E6%9D%BF%E5%9D%97%E9%A2%84%E6%A1%88.html",
+    "16": "https://travelstocks.github.io/daily-trading-review/pages/%E7%AB%A0%E7%9B%9F%E4%B8%BB%E5%BC%8F%E8%B6%85%E7%9F%AD%E5%85%A8%E6%99%AF%E5%A4%8D%E7%9B%98%EF%BC%882026.12.16%20%E5%91%A8%E4%B8%89%EF%BC%89%2B12.17%E4%B8%AA%E8%82%A1%E6%9D%BF%E5%9D%97%E9%A2%84%E6%A1%88.html",
+    "17": "https://travelstocks.github.io/daily-trading-review/pages/%E7%AB%A0%E7%9B%9F%E4%B8%BB%E5%BC%8F%E8%B6%85%E7%9F%AD%E5%85%A8%E6%99%AF%E5%A4%8D%E7%9B%98%EF%BC%882026.12.17%20%E5%91%A8%E5%9B%9B%EF%BC%89%2B12.18%E4%B8%AA%E8%82%A1%E6%9D%BF%E5%9D%97%E9%A2%84%E6%A1%88.html"
+  },
+  "count": 11,
+  "verifiedFillsThrough": "2026-12-17",
+  "fridaySnapshot": {
+    "date": "2026-12-18",
+    "source": "本人周五收盘资金持仓截图，已确认收盘且周五无额外资金变动。没有周五逐笔。",
+    "externalFlows": 0,
+    "cash": 10697.04,
+    "available": 10697.04,
+    "withdrawable": 0,
+    "frozenCash": 0,
+    "marketValue": 1718,
+    "equity": 12415.04,
+    "displayedHoldingPnl": 1942.66,
+    "displayedDayPnl": 1118.98,
+    "displayedDayPct": 9.91,
+    "positionPct": 13.83805448874913,
+    "rows": [
+      {
+        "code": "600376",
+        "name": "首开股份",
+        "qty": 0,
+        "available": 0,
+        "frozen": 0,
+        "cost": 0,
+        "close": 3.72,
+        "displayedPnl": 1865.68,
+        "displayedDayPnl": 1042,
+        "displayedDayPct": 9.33,
+        "fillCount": null
+      },
+      {
+        "code": "600797",
+        "name": "浙大网新",
+        "qty": 200,
+        "available": 200,
+        "frozen": 0,
+        "cost": 8.205,
+        "close": 8.59,
+        "displayedPnl": 76.98,
+        "displayedDayPnl": 76.98,
+        "displayedDayPct": 4.69,
+        "fillCount": null
+      }
+    ]
+  },
+  "account": {
+    "coveredThrough": "2026-12-18",
+    "openingEquity": 10876.91,
+    "endingEquity": 12415.04,
+    "pnl": 1538.13,
+    "returnPct": 14.141240480982193,
+    "averagePosition": 58.20711055207143,
+    "days": [
+      {
+        "date": "2026-12-14",
+        "cash": 986.91,
+        "marketValue": 10061,
+        "equity": 11047.91,
+        "pnl": 171,
+        "returnPct": 1.572137675130161,
+        "position": 91.0669981924183,
+        "holdings": [
+          {
+            "code": "000158",
+            "name": "常山北明",
+            "qty": 200,
+            "close": 25.18
+          },
+          {
+            "code": "000721",
+            "name": "西安饮食",
+            "qty": 500,
+            "close": 10.05
+          }
+        ]
+      },
+      {
+        "date": "2026-12-15",
+        "cash": 9648.07,
+        "marketValue": 914,
+        "equity": 10562.07,
+        "pnl": -485.84,
+        "returnPct": -4.397573839757927,
+        "position": 8.653606726711715,
+        "holdings": [
+          {
+            "code": "600797",
+            "name": "浙大网新",
+            "qty": 100,
+            "close": 9.14
+          }
+        ]
+      },
+      {
+        "date": "2026-12-16",
+        "cash": 2224.57,
+        "marketValue": 8242,
+        "equity": 10466.57,
+        "pnl": -95.5,
+        "returnPct": -0.9041788210076245,
+        "position": 78.74595020145091,
+        "holdings": [
+          {
+            "code": "600376",
+            "name": "首开股份",
+            "qty": 2600,
+            "close": 3.17
+          }
+        ]
+      },
+      {
+        "date": "2026-12-17",
+        "cash": 143.55,
+        "marketValue": 11168,
+        "equity": 11311.55,
+        "pnl": 844.98,
+        "returnPct": 8.073131885612957,
+        "position": 98.73094315102705,
+        "holdings": [
+          {
+            "code": "600376",
+            "name": "首开股份",
+            "qty": 3200,
+            "close": 3.49
+          }
+        ]
+      },
+      {
+        "date": "2026-12-18",
+        "cash": 10697.04,
+        "marketValue": 1718,
+        "equity": 12415.04,
+        "pnl": 1103.49,
+        "returnPct": 9.75542697508299,
+        "position": 13.83805448874913,
+        "holdings": [
+          {
+            "code": "600797",
+            "name": "浙大网新",
+            "qty": 200,
+            "close": 8.59
+          }
+        ],
+        "basis": "周四收盘估值至周五截图权益变化"
+      }
+    ],
+    "equityStatus": "周五收盘截图，资金变动本人确认",
+    "basis": "12/11 空仓 10,876.91 元至 12/18 收盘 12,415.04 元，本人确认无额外资金变动。周一至周四按交割和收盘价重建；周五用账户截图，逐笔待补。",
+    "status": "ending-snapshot",
+    "opening": {
+      "date": "2026-12-11",
+      "equity": 10876.91
+    },
+    "weeklyReturnPct": 14.141240480982193,
+    "endingPosition": 13.83805448874913
+  },
+  "accountProfit": 1538.13,
+  "accountReturn": 14.141240480982193,
+  "endEquity": 12415.04,
+  "endPositionPct": 13.83805448874913,
+  "weeklyReturnBasis": "12/11 空仓 10,876.91 元至 12/18 收盘 12,415.04 元，本人确认无额外资金变动。周一至周四按交割和收盘价重建；周五用账户截图，逐笔待补。",
+  "differences": {
+    "displayMinusEquity": 15.49,
+    "equityMinusTicketSum": 0.73,
+    "note": "截图当日盈亏与权益变化不同；按两行盈亏与前三轮试加也有差额，不直接据此结算。"
+  },
+  "throughThursday": {
+    "account": {
+      "coveredThrough": "2026-12-17",
+      "openingEquity": 10876.91,
+      "endingEquity": 11311.55,
+      "pnl": 434.64,
+      "returnPct": 3.9959878311027675,
+      "averagePosition": 69.29937456790199,
+      "days": [
+        {
+          "date": "2026-12-14",
+          "cash": 986.91,
+          "marketValue": 10061,
+          "equity": 11047.91,
+          "pnl": 171,
+          "returnPct": 1.572137675130161,
+          "position": 91.0669981924183,
+          "holdings": [
+            {
+              "code": "000158",
+              "name": "常山北明",
+              "qty": 200,
+              "close": 25.18
+            },
+            {
+              "code": "000721",
+              "name": "西安饮食",
+              "qty": 500,
+              "close": 10.05
+            }
+          ]
+        },
+        {
+          "date": "2026-12-15",
+          "cash": 9648.07,
+          "marketValue": 914,
+          "equity": 10562.07,
+          "pnl": -485.84,
+          "returnPct": -4.397573839757927,
+          "position": 8.653606726711715,
+          "holdings": [
+            {
+              "code": "600797",
+              "name": "浙大网新",
+              "qty": 100,
+              "close": 9.14
+            }
+          ]
+        },
+        {
+          "date": "2026-12-16",
+          "cash": 2224.57,
+          "marketValue": 8242,
+          "equity": 10466.57,
+          "pnl": -95.5,
+          "returnPct": -0.9041788210076245,
+          "position": 78.74595020145091,
+          "holdings": [
+            {
+              "code": "600376",
+              "name": "首开股份",
+              "qty": 2600,
+              "close": 3.17
+            }
+          ]
+        },
+        {
+          "date": "2026-12-17",
+          "cash": 143.55,
+          "marketValue": 11168,
+          "equity": 11311.55,
+          "pnl": 844.98,
+          "returnPct": 8.073131885612957,
+          "position": 98.73094315102705,
+          "holdings": [
+            {
+              "code": "600376",
+              "name": "首开股份",
+              "qty": 3200,
+              "close": 3.49
+            }
+          ]
+        }
+      ],
+      "equityStatus": "截至12-17收盘估值",
+      "basis": "12/11 本人确认空仓，周一至周四无外部资金变动；四日成交和收盘价重建。",
+      "status": "partial-statement-close-estimate",
+      "opening": {
+        "date": "2026-12-11",
+        "equity": 10876.91
+      }
+    },
+    "tickets": [
+      {
+        "code": "000158",
+        "name": "常山北明",
+        "bought": 4860,
+        "sold": 4524.73,
+        "qty": 0,
+        "market": 0,
+        "result": -335.27
+      },
+      {
+        "code": "000721",
+        "name": "西安饮食",
+        "bought": 5030,
+        "sold": 5119.44,
+        "qty": 0,
+        "market": 0,
+        "result": 89.44
+      },
+      {
+        "code": "600797",
+        "name": "浙大网新",
+        "bought": 983.01,
+        "sold": 823.58,
+        "qty": 0,
+        "market": 0,
+        "result": -159.43
+      },
+      {
+        "code": "600376",
+        "name": "首开股份",
+        "bought": 10328.1,
+        "sold": 0,
+        "qty": 3200,
+        "market": 11168,
+        "result": 839.9
+      }
+    ],
+    "realized": -405.26,
+    "fees": {
+      "commission": 55,
+      "stampTax": 5.24,
+      "unitemized": 0.12
+    },
+    "allFees": 60.36,
+    "first": {
+      "day": "2026-12-15 09:45:00",
+      "cash": 6630.58,
+      "equity": 10723.58,
+      "peak": 11316.91,
+      "peakAt": "2026-12-15 09:30:00",
+      "dd": 5.242862230061032
+    },
+    "max": {
+      "day": "2026-12-16 09:55:00",
+      "cash": 2224.57,
+      "equity": 10466.57,
+      "peak": 11316.91,
+      "peakAt": "2026-12-15 09:30:00",
+      "dd": 7.513888508435606
+    }
+  }
+}

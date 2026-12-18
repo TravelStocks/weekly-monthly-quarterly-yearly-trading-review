@@ -1,0 +1,67 @@
+// Replay the confirmed Monday-Thursday interval, even when Friday arrives later.
+const assert = require('node:assert/strict');
+const path = require('node:path');
+const root = path.resolve(__dirname, '../2026-12-14_2026-12-18/data');
+const read = key => require(path.join(root, key + '.json'));
+const statement = read('input');
+const trades = statement.trades.filter(t => t.date <= '2026-12-17');
+const report = read('summary');
+const days = (report.partialAccount || report.account).days.slice(0, 4);
+const bars = new Map(trades.map(t => [t.code, read(t.code + '-5m').rows]));
+const cents = n => Math.round(n * 100);
+const sum = (rows, fn) => rows.reduce((n, row) => n + fn(row), 0);
+const cash = rows => 1087691 + sum(rows, t => cents(t.net));
+
+assert.equal(trades.length, 11);
+assert.equal(bars.size, 4);
+assert.equal(cash(trades), 14355);
+assert.equal(sum(trades, t => cents(t.amount)), 3166900);
+assert.equal(sum(trades, t => cents(t.amount) * (t.side === '买入' ? -1 : 1) - cents(t.net)), 6036);
+assert.deepEqual(days.map(d => cents(d.pnl)), [17100, -48584, -9550, 84498]);
+for (const [i,t] of trades.entries()) {
+  assert.equal(cents(t.price) * t.qty, cents(t.amount));
+  const bar = bars.get(t.code).find(r => r.day >= t.date + ' ' + t.time);
+  assert(bar.day.startsWith(t.date) && t.price >= +bar.low && t.price <= +bar.high);
+  const running = cash(trades.slice(0, i + 1));
+  assert.equal(running, cents(report.fills[i].chronologicalCash));
+  if (t.date !== '2026-12-16') assert.equal(running, cents(t.statementCash));
+}
+assert.deepEqual(trades.slice(8, 10).map(t => cents(t.statementCash)), [222457, 140099]);
+assert.deepEqual(trades.slice(8, 10).map((_, i) => cash(trades.slice(0, i + 9))), [1047165, 222457]);
+
+// Reconstruct each point from the original fills, not the running ledger.
+let peak = 1087691;
+const nav = read('nav-5m').withOpen.filter(p => p.day < '2026-12-18');
+assert.equal(nav.length, 196);
+for (const point of nav) {
+  const executed = trades.filter(t => t.date + ' ' + t.time <= point.day);
+  let equity = cash(executed);
+  for (const [code, quotes] of bars) {
+    const held = sum(executed.filter(t => t.code === code), t => t.side === '买入' ? t.qty : -t.qty);
+    assert(held >= 0);
+    const bar = quotes.find(r => r.day === point.day.replace('09:30:00','09:35:00'));
+    equity += held * cents(point.day.endsWith('09:30:00') ? bar.open : bar.close);
+  }
+  peak = Math.max(peak, equity);
+  assert.equal(equity, cents(point.equity));
+  assert(Math.abs(point.dd - (1 - equity / peak) * 100) < 1e-8);
+}
+assert.equal(nav.at(-1).equity, 11311.55);
+assert.equal(nav.find(p => p.dd >= 5).day, '2026-12-15 09:45:00');
+assert.equal(Math.max(...nav.map(p => p.dd)).toFixed(2), '7.51');
+const {account, fridaySnapshot: fri, differences} = report;
+assert.equal(cents(fri.cash) + cents(fri.marketValue), cents(fri.equity));
+assert.deepEqual(fri.rows.map(r => r.qty), [0, 200]);
+for (const r of fri.rows) {
+  assert.equal(+bars.get(r.code).at(-1).close, r.close);
+  assert.equal(r.fillCount, null);
+}
+assert.equal(fri.externalFlows,0);
+assert.equal(cents(fri.equity)-cents(days.at(-1).equity),110349);
+assert.equal(cents(differences.displayMinusEquity),1549);
+assert.equal(cents(differences.equityMinusTicketSum),73);
+assert.equal(sum(account.days, d => cents(d.pnl)),153813);
+assert.equal(cents(account.endingEquity) - cents(account.openingEquity),153813);
+assert.equal(account.weeklyReturnPct.toFixed(2),'14.14');
+assert.equal(account.averagePosition.toFixed(2),'58.21');
+console.log('Verified 11 executions, 196 valuations and Friday closing snapshot.');

@@ -1,6 +1,6 @@
 {
-  "periodCount": 30,
-  "archiveCount": 30,
+  "periodCount": 31,
+  "archiveCount": 31,
   "reflectionOnly": [],
   "incompleteReports": [
     {
@@ -9,9 +9,9 @@
       "reason": "周五6笔已补，合计17笔；按周五持仓核算，保留12元估值差。"
     }
   ],
-  "latest": "12.07-12.11",
-  "totalChange": -18061.08,
-  "latestDrawdown": -64.94484496095299,
+  "latest": "12.14-12.18",
+  "totalChange": -16522.95,
+  "latestDrawdown": -59.987611185900214,
   "maxDrawdown": -72.73822764542595,
   "weeks": [
     {
@@ -494,6 +494,24 @@
       "conditional": false,
       "weekPct": 4.955844266123212,
       "drawdown": -64.94484496095299
+    },
+    {
+      "label": "12.14-12.18",
+      "href": "../2026-12-14_2026-12-18/",
+      "pnl": 1538.13,
+      "equity": 12415.04,
+      "equityLabel": "12,415.04",
+      "equityStatus": "周五收盘截图，资金变动本人确认",
+      "equityNote": "12/11 空仓 10,876.91 元至 12/18 收盘 12,415.04 元，本人确认无额外资金变动。周一至周四按交割和收盘价重建；周五用账户截图，逐笔待补。",
+      "avgPosition": 58.20711055207143,
+      "bestDay": "周五 12-18 +1,103.49",
+      "worstDay": "周二 12-15 -485.84",
+      "estimatedWeekPct": 14.141240480982193,
+      "rateBasis": "期初期末口径",
+      "source": "../2026-12-14_2026-12-18/data/summary.json",
+      "conditional": false,
+      "weekPct": 14.141240480982193,
+      "drawdown": -59.987611185900214
     }
   ]
 }

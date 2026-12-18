@@ -13,11 +13,12 @@ const href = last.href.slice(1);
 const signed = x => Number.isFinite(x) ? (x > 0 ? '+' : '') + x.toFixed(2) : '待核';
 const result = signed(last.pnl) + ' 元（' + signed(last.weekPct) + '%）';
 const friday = summary.fridaySnapshot;
-const partial = friday?.rows?.some(r => r.fillCount == null && r.todaySellQty > 0);
+const snapshotOnly = Boolean(friday && summary.verifiedFillsThrough && summary.verifiedFillsThrough < friday.date);
+const partial = snapshotOnly || friday?.rows?.some(r => r.fillCount == null && r.todaySellQty > 0);
 const reflection = summary.reflection?.synopsis;
-const status = partial ? (reflection ? '反思已补 · 周五逐笔待补' : '逐笔待补') : '查看周报';
+const status = snapshotOnly ? '周五收盘已核 · 逐笔待补' : partial ? (reflection ? '反思已补 · 周五逐笔待补' : '逐笔待补') : '查看周报';
 const average = Number.isFinite(last.avgPosition) ? `平均收盘仓位 ${last.avgPosition.toFixed(2)}%。` : '';
-const detail = average + (partial ? `${summary.count} 笔逐笔交割，另有周五 ${friday.rows.length} 个标的卖出汇总。${friday.rows.map(r=>r.name+' '+r.todaySellQty+' 股').join('、')}，期末仓位 ${friday.positionPct.toFixed(2)}%。` : '') + (reflection ? '本周反思：'+reflection : '成交明细与核算范围见当周复盘。');
+const detail = average + (snapshotOnly ? `截至 ${summary.verifiedFillsThrough.slice(5)} 核对 ${summary.count} 笔，周五按收盘截图核算。期末仓位 ${friday.positionPct.toFixed(2)}%。` : partial ? `${summary.count} 笔逐笔交割，另有周五 ${friday.rows.length} 个标的卖出汇总。${friday.rows.map(r=>r.name+' '+r.todaySellQty+' 股').join('、')}，期末仓位 ${friday.positionPct.toFixed(2)}%。` : '') + (reflection ? '本周反思：'+reflection : '成交明细与核算范围见当周复盘。');
 const headline = `${label} · 全周账户收益 ${result}，期末总资产 ${last.equityLabel} 元。`;
 const audit = JSON.parse(read('mode-audit/data.json'));
 const days = JSON.parse(read('large-loss-review/calendar-data.json'));
@@ -73,11 +74,11 @@ for (const file of ['index.html', 'weekly-trading-review/index.html', 'monthly-q
     if (home) {
       update(/<a class="week-card" href="\.\/weekly-trading-review\/">[\s\S]*?<\/a>/,`<a class="week-card" href="./weekly-trading-review/"><div class="week-head"><h3>周度交割复盘</h3><span class="chip">时间 1</span></div><p>${headline}${detail}</p><div class="mini-grid"><span>周报 <b>${archiveCount} 篇</b></span><span>最新 <b>${label}</b></span><span>状态 <b>${status}</b></span></div></a>`);
       update(/<p id="(?:dec03-latest|latest-link)">.*?<\/p>/,`<p id="latest-link"><a href="${link}">${headline}查看本周交割明细</a></p>`);
-      update(/<p>从4月20日开始[^<]+<\/p>/,`<p>从4月20日开始，截至 ${stamp} 已归档 ${audit.counts.fills} 笔逐笔交割、${audit.counts.rounds} 个交易轮次。区分模式意图和实际执行，待核项目单列，不用盈利替操作盖章。</p>`);
+      update(/<p>从4月20日开始[^<]+<\/p>/,`<p>从4月20日开始，截至 ${audit.snapshotThrough.slice(5).replace('-', '/')} 已归档 ${audit.counts.fills} 笔逐笔交割、${audit.counts.rounds} 个交易轮次。区分模式意图和实际执行，待核项目单列，不用盈利替操作盖章。</p>`);
       update(/月度承接周度结果[^<]+/,`月度承接周度结果，季度检查模式和仓位。周报已汇总至 ${stamp}，自然月和季度另行结算。`);
       update(/年度层面聚焦[^<]+/,`年度层面聚焦账户变化、交易模式与纪律。已汇总 ${archiveCount} 篇周报，最新期末资产 ${last.equityLabel} 元。`);
       update(/<p>筛出单轮[^<]+/,`<p>筛出单轮收益率超过 +2% 的个股与 ETF，已归档 ${totals[0]} 条。交易结果与操作反思分开统计。`);
-      update(/<p>个股视角[^<]+/,`<p>个股视角已归档 ${totals[1]} 条亏损记录，日期视角核对账户大亏日。盈亏日历已更新至 ${stamp}。`);
+      update(/<p>个股视角[^<]+/,`<p>个股视角已归档 ${totals[1]} 条亏损记录，日期视角核对账户大亏日。盈亏日历已更新至 ${days.end.slice(5).replace('-', '/')}。`);
     } else {
       const percent = value => Number.isFinite(value) ? value.toFixed(2)+'%' : '待核';
       const tone = value => value > 0 ? 'is-profit' : value < 0 ? 'is-loss' : '';
@@ -95,6 +96,10 @@ for (const file of ['index.html', 'weekly-trading-review/index.html', 'monthly-q
         `<span>${title}<b${cls ? ' class="'+cls+'"' : ''}>${value}</b></span>`).join('');
       // Only regenerate the latest archive entry. Historical cards retain their original basis.
       const firstCard = /<a class="week-card[^"]*"[^>]*>[\s\S]*?<\/a>/;
+      if (snapshotOnly && !html.includes(`data-week="${last.href.split('/')[1]}"`)) {
+        const entry = `<a class="week-card latest-link" data-week="${last.href.split('/')[1]}" href="${last.href}"><div class="week-head"><h3>${label}</h3><span class="chip">${status}</span></div><div class="mini-grid"></div><p>${detail}</p></a>`;
+        html = html.replace('class="week-card latest-link"', 'class="week-card"').replace('<div class="archive">','<div class="archive">'+entry);
+      }
       const card = html.match(firstCard)?.[0];
       assert.ok(card?.includes(`href="${last.href}"`), 'Missing latest weekly archive card');
       assert.ok(card.includes('<div class="mini-grid">'), 'Missing archive metrics');
