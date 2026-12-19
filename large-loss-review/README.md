@@ -1,5 +1,11 @@
 # 大亏损个股总结
 
+## 2026-12-18 增量核对
+
+现行档案保留此前归因，新增常山北明和浙大网新各一轮，已平仓 76 轮、历史浮亏 2 条。共享日历从 3/11 起登记 799 笔，12/11 卖出已补，12/18 仅有收盘截图。12 月三个大亏日的标签分别按当日证据核对。
+
+在当前档案上运行 `node scripts/sync-specials-2026-12-18.cjs --check`、`node scripts/sync-review-entrances.cjs --check` 和 `node scripts/verify-specials-2026-12-18.cjs`。下文的旧导入器和日期检查针对历史截点，不能单独覆盖增量档案。
+
 静态 GitHub Pages 模块，入口为 `large-loss-review/index.html`。首页及成功/失败案例页均有入口。
 
 页面提供个股与日期两种视角；`#calendar` 直达日期日历，`#day=2026-07-28` 可链接到指定日期。

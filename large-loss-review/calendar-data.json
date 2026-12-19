@@ -1,11 +1,11 @@
 {
-  "updated": "2026-12-12",
-  "reflectionUpdated": "2026-11-22",
+  "updated": "2026-12-19",
+  "reflectionUpdated": "2026-12-18",
   "threshold": -2,
   "start": "2026-03-11",
-  "end": "2026-12-11",
-  "tradeSource": "脱敏交割与周报，12/11 为两个标的卖出汇总，不计入逐笔",
-  "tradeCount": 786,
+  "end": "2026-12-18",
+  "tradeSource": "3/11 至 12/17 的脱敏交割，12/11 两笔卖出已补。12/18 仅有收盘快照，未计入成交笔数",
+  "tradeCount": 799,
   "days": [
     {
       "date": "2026-03-11",
@@ -13399,7 +13399,7 @@
           "code": "002242",
           "start": "2026-10-15",
           "end": "2026-10-19",
-          "summary": "按本人反思，10月15日抢在突破新高前买入九阳股份，是龙头二波买点错误。提前下注容易在下杀时被洗出，也容易影响心态。10月19日卖出200股，这轮费用前亏损125元。",
+          "summary": "九阳二波尚未突破前高就抢先买入，10/19 卖出 200 股。价差亏损 125 元。10/15 两笔买费合计 10 元。按已知费用计亏 135 元，10/19 卖出费用未提供。",
           "errors": [
             {
               "category": "second_wave_entry",
@@ -13458,7 +13458,7 @@
           "code": "002242",
           "start": "2026-10-15",
           "end": "2026-10-19",
-          "summary": "按本人反思，10月15日抢在突破新高前买入九阳股份，是龙头二波买点错误。提前下注容易在下杀时被洗出，也容易影响心态。10月19日卖出200股，这轮费用前亏损125元。",
+          "summary": "九阳二波尚未突破前高就抢先买入，10/19 卖出 200 股。价差亏损 125 元。10/15 两笔买费合计 10 元。按已知费用计亏 135 元，10/19 卖出费用未提供。",
           "errors": [
             {
               "category": "second_wave_entry",
@@ -13543,7 +13543,7 @@
           "code": "002242",
           "start": "2026-10-15",
           "end": "2026-10-19",
-          "summary": "按本人反思，10月15日抢在突破新高前买入九阳股份，是龙头二波买点错误。提前下注容易在下杀时被洗出，也容易影响心态。10月19日卖出200股，这轮费用前亏损125元。",
+          "summary": "九阳二波尚未突破前高就抢先买入，10/19 卖出 200 股。价差亏损 125 元。10/15 两笔买费合计 10 元。按已知费用计亏 135 元，10/19 卖出费用未提供。",
           "errors": [
             {
               "category": "second_wave_entry",
@@ -13878,11 +13878,11 @@
     {
       "date": "2026-10-23",
       "income": {
-        "rate": -0.12,
-        "amount": -13,
-        "source": "2026-10-19_2026-10-23/index.html#account",
+        "rate": -0.8295511034334331,
+        "amount": -87.11,
+        "source": "monthly-quarterly-trading-review/2026-10/index.html#basis",
         "kind": "estimated",
-        "basis": "原站账户估算 · 参考涨跌率 费用前（非券商确认）"
+        "basis": "费用前 −13 元，按次周期初权益衔接全周差额 −74.11 元。不能全部归为当天交易亏损"
       },
       "trades": [
         {
@@ -13998,7 +13998,9 @@
           ],
           "source": "large-loss-review/index.html#woge-bingshan-mode"
         }
-      ]
+      ],
+      "closingEquity": 10413.75,
+      "closingPositionPct": 29.82595126635458
     },
     {
       "date": "2026-10-26",
@@ -15524,8 +15526,13 @@
           "start": "2026-11-26",
           "end": "2026-11-27",
           "summary": "本人明确是交易计划外、被动跟风的随手单；这是本轮可确认的模式偏离，亏得少或低吸不构成豁免。",
-          "errors": [],
-          "assessment": "待归因"
+          "errors": [
+            {
+              "category": "mode",
+              "evidence": "长华已由本人确认是计划外被动跟风随手单"
+            }
+          ],
+          "assessment": "本人已确认计划外跟风"
         }
       ],
       "summary": "逐日账户与成交分列，操作归因以原周报为准。",
@@ -15587,8 +15594,13 @@
           "start": "2026-11-26",
           "end": "2026-11-27",
           "summary": "本人明确是交易计划外、被动跟风的随手单；这是本轮可确认的模式偏离，亏得少或低吸不构成豁免。",
-          "errors": [],
-          "assessment": "待归因"
+          "errors": [
+            {
+              "category": "mode",
+              "evidence": "长华已由本人确认是计划外被动跟风随手单"
+            }
+          ],
+          "assessment": "本人已确认计划外跟风"
         }
       ],
       "summary": "逐日账户与成交分列，操作归因以原周报为准。",
@@ -15765,9 +15777,34 @@
           "assessment": "待归因"
         }
       ],
-      "summary": "逐日账户与成交分列，操作归因以原周报为准。",
-      "assessment": "待归因",
-      "errors": []
+      "summary": "证通早盘从 200 股加到 1,000 股。09:54 已完成最后一次买入，10:40 才观察到周回撤超过 5%。只记买点与仓位问题，不追判触线后继续加仓。",
+      "assessment": "本人周报反思",
+      "errors": [
+        {
+          "category": "entry",
+          "evidence": "核心早盘分歧买点不好",
+          "source": "2026-11-30_2026-12-04/index.html#execution-review",
+          "scope": "当日操作",
+          "stocks": [
+            {
+              "name": "证通电子",
+              "code": "002197"
+            }
+          ]
+        },
+        {
+          "category": "size",
+          "evidence": "非龙头核心仓位过重",
+          "source": "2026-11-30_2026-12-04/index.html#execution-review",
+          "scope": "当日操作",
+          "stocks": [
+            {
+              "name": "证通电子",
+              "code": "002197"
+            }
+          ]
+        }
+      ]
     },
     {
       "date": "2026-12-04",
@@ -15903,9 +15940,34 @@
         }
       ],
       "relatedEpisodes": [],
-      "summary": "收盘总资产 10,827.12 元，收盘仓位 85.39%。",
-      "assessment": "本人周末复盘",
-      "errors": [],
+      "summary": "本人反思长虹只有低位横盘，尚未形成回拉。拓维冲高时却继续等，原有浮盈逐步回吐。",
+      "assessment": "本人周报反思",
+      "errors": [
+        {
+          "category": "entry",
+          "evidence": "我又把长虹低位横盘当成承接，没等回拉确认就买。",
+          "source": "2026-12-07_2026-12-11/index.html#day-9",
+          "scope": "当日操作",
+          "stocks": [
+            {
+              "name": "四川长虹",
+              "code": "600839"
+            }
+          ]
+        },
+        {
+          "category": "exit",
+          "scope": "持仓延续",
+          "stocks": [
+            {
+              "name": "拓维信息",
+              "code": "002261"
+            }
+          ],
+          "evidence": "拓维早盘冲高，我没高抛",
+          "source": "2026-12-07_2026-12-11/index.html#day-9"
+        }
+      ],
       "closingEquity": 10827.12,
       "closingPositionPct": 85.38743451628872
     },
@@ -15971,24 +16033,24 @@
       },
       "trades": [
         {
-          "code": "000158",
-          "name": "常山北明",
-          "side": "sell",
-          "qty": 300,
-          "count": null,
-          "sourceRows": []
-        },
-        {
           "code": "002261",
           "name": "拓维信息",
           "side": "sell",
           "qty": 100,
-          "count": null,
+          "count": 1,
+          "sourceRows": []
+        },
+        {
+          "code": "000158",
+          "name": "常山北明",
+          "side": "sell",
+          "qty": 300,
+          "count": 1,
           "sourceRows": []
         }
       ],
-      "tradeCount": null,
-      "summaryOnly": true,
+      "tradeCount": 2,
+      "summaryOnly": false,
       "source": "2026-12-07_2026-12-11/index.html",
       "notes": [
         {
@@ -15997,7 +16059,7 @@
         }
       ],
       "relatedEpisodes": [],
-      "summary": "收盘总资产 10,876.91 元，收盘仓位 0.00%。常山北明、拓维信息已清仓。",
+      "summary": "次周交割已补核。拓维信息 09:34:54 卖 100 股，常山北明 09:38:52 卖 300 股，收盘空仓。",
       "assessment": "本人周末复盘",
       "errors": [],
       "closingEquity": 10876.91,
@@ -16005,6 +16067,341 @@
       "displayedIncome": {
         "amount": 39,
         "rate": 0.36
+      }
+    },
+    {
+      "date": "2026-12-14",
+      "income": {
+        "rate": 1.572137675130161,
+        "amount": 171,
+        "source": "2026-12-14_2026-12-18/data/summary.json",
+        "kind": "estimated",
+        "basis": "按逐笔与收盘持仓重建相邻交易日权益变化"
+      },
+      "trades": [
+        {
+          "code": "000158",
+          "name": "常山北明",
+          "side": "buy",
+          "qty": 200,
+          "count": 2,
+          "sourceRows": []
+        },
+        {
+          "code": "000721",
+          "name": "西安饮食",
+          "side": "buy",
+          "qty": 500,
+          "count": 1,
+          "sourceRows": []
+        }
+      ],
+      "tradeCount": 3,
+      "summaryOnly": false,
+      "source": "2026-12-14_2026-12-18/index.html#day-14",
+      "notes": [
+        {
+          "text": "本人担心常山拉回后再杀，错过认可的二次回踩；认可消费分歧压到最高板后西安的预期，把次日重点放在修复兑现。",
+          "source": "2026-12-14_2026-12-18/index.html#day-14"
+        },
+        {
+          "text": "常山 09:30:02 买 100 股，13:15:56 再买 100 股；14:12:17 西安饮食买 500 股。两票收盘合计占 91.07%。",
+          "source": "2026-12-14_2026-12-18/index.html#day-14"
+        }
+      ],
+      "relatedEpisodes": [
+        {
+          "id": "000158-2026-12-15-closed",
+          "name": "常山北明",
+          "code": "000158",
+          "start": "2026-12-14",
+          "end": "2026-12-15",
+          "summary": "12/11 卖清后，14 日两笔重买 200 股，含费成本 4,860 元。当天收盘浮盈 176 元，次日平开转弱，09:40:53 在 22.66 元卖清，净亏 335.27 元。前一轮赚 394.11 元，两轮合计只剩 58.84 元。原计划遗漏了不冲高直接走弱时的退出。",
+          "errors": [
+            {
+              "category": "exit",
+              "evidence": "原计划依赖先冲高，开盘直接转弱时没有对应动作。"
+            }
+          ],
+          "assessment": "周报反思归类"
+        }
+      ],
+      "summary": "常山卖清后再入，西安六板换手参与。两只收盘总仓位超过九成。常山尚有浮盈，不计入已实现盈利。",
+      "assessment": "本人当周反思",
+      "errors": [],
+      "closingEquity": 11047.91,
+      "closingPositionPct": 91.0669981924183
+    },
+    {
+      "date": "2026-12-15",
+      "income": {
+        "rate": -4.397573839757927,
+        "amount": -485.84,
+        "source": "2026-12-14_2026-12-18/data/summary.json",
+        "kind": "estimated",
+        "basis": "按逐笔与收盘持仓重建相邻交易日权益变化"
+      },
+      "trades": [
+        {
+          "code": "000721",
+          "name": "西安饮食",
+          "side": "sell",
+          "qty": 500,
+          "count": 3,
+          "sourceRows": []
+        },
+        {
+          "code": "600797",
+          "name": "浙大网新",
+          "side": "buy",
+          "qty": 100,
+          "count": 1,
+          "sourceRows": []
+        },
+        {
+          "code": "000158",
+          "name": "常山北明",
+          "side": "sell",
+          "qty": 200,
+          "count": 1,
+          "sourceRows": []
+        }
+      ],
+      "tradeCount": 5,
+      "summaryOnly": false,
+      "source": "2026-12-14_2026-12-18/index.html#day-15",
+      "notes": [
+        {
+          "text": "本人原想围绕常山冲高做 T，复盘承认等到跌停才卖，也忽略了浙大与华为、国产链的情绪联系。盘后倾向次日空仓，另记首开已有预挂。",
+          "source": "2026-12-14_2026-12-18/index.html#day-15"
+        },
+        {
+          "text": "09:37:38 先卖西安 200 股，52 秒后买浙大 100 股；09:40:53 常山 200 股卖完。10:12:56 与 10:14:39 清掉西安余下 300 股。",
+          "source": "2026-12-14_2026-12-18/index.html#day-15"
+        }
+      ],
+      "relatedEpisodes": [
+        {
+          "id": "000158-2026-12-15-closed",
+          "name": "常山北明",
+          "code": "000158",
+          "start": "2026-12-14",
+          "end": "2026-12-15",
+          "summary": "12/11 卖清后，14 日两笔重买 200 股，含费成本 4,860 元。当天收盘浮盈 176 元，次日平开转弱，09:40:53 在 22.66 元卖清，净亏 335.27 元。前一轮赚 394.11 元，两轮合计只剩 58.84 元。原计划遗漏了不冲高直接走弱时的退出。",
+          "errors": [
+            {
+              "category": "exit",
+              "evidence": "原计划依赖先冲高，开盘直接转弱时没有对应动作。"
+            }
+          ],
+          "assessment": "周报反思归类"
+        },
+        {
+          "id": "600797-2026-12-16-closed",
+          "name": "浙大网新",
+          "code": "600797",
+          "start": "2026-12-15",
+          "end": "2026-12-16",
+          "summary": "12/15 09:38:30 以 9.78 元买入 100 股，比常山退出早 2 分 23 秒。两笔共用相近的题材风险。次日 09:49:34 在 8.29 元退出，净亏 159.43 元。开板后是否有承接要另查。18 日截图的 200 股另列，不冲抵前一轮。",
+          "errors": [
+            {
+              "category": "cycle",
+              "evidence": "入场问题是把退潮关联分支当成独立机会"
+            }
+          ],
+          "assessment": "周报反思归类"
+        }
+      ],
+      "summary": "常山直落时缺退出方案，浙大买入又早于常山退出。西安三笔兑现。账户变动按相邻收盘权益核算，个人持仓跨天，不能把两轮完整亏损相加当作当天损失。",
+      "assessment": "本人当周反思",
+      "errors": [
+        {
+          "category": "exit",
+          "scope": "当日操作",
+          "stocks": [
+            {
+              "code": "000158",
+              "name": "常山北明"
+            }
+          ],
+          "evidence": "原计划依赖先冲高，开盘直接转弱时没有对应动作。",
+          "source": "2026-12-14_2026-12-18/index.html#changshan"
+        },
+        {
+          "category": "cycle",
+          "scope": "当日操作",
+          "stocks": [
+            {
+              "code": "600797",
+              "name": "浙大网新"
+            }
+          ],
+          "evidence": "入场问题是把退潮关联分支当成独立机会",
+          "source": "2026-12-14_2026-12-18/index.html#zheda"
+        },
+        {
+          "category": "catch_up_height",
+          "scope": "当日操作",
+          "stocks": [
+            {
+              "code": "600797",
+              "name": "浙大网新"
+            }
+          ],
+          "source": "2026-12-14_2026-12-18/index.html#core-lessons",
+          "evidence": "补涨三板的资格不能顺延为追四板"
+        }
+      ],
+      "closingEquity": 10562.07,
+      "closingPositionPct": 8.653606726711715
+    },
+    {
+      "date": "2026-12-16",
+      "income": {
+        "rate": -0.9041788210076245,
+        "amount": -95.5,
+        "source": "2026-12-14_2026-12-18/data/summary.json",
+        "kind": "estimated",
+        "basis": "按逐笔与收盘持仓重建相邻交易日权益变化"
+      },
+      "trades": [
+        {
+          "code": "600797",
+          "name": "浙大网新",
+          "side": "sell",
+          "qty": 100,
+          "count": 1,
+          "sourceRows": []
+        },
+        {
+          "code": "600376",
+          "name": "首开股份",
+          "side": "buy",
+          "qty": 2600,
+          "count": 1,
+          "sourceRows": []
+        }
+      ],
+      "tradeCount": 2,
+      "summaryOnly": false,
+      "source": "2026-12-14_2026-12-18/index.html#day-16",
+      "notes": [
+        {
+          "text": "本人担心浙大再封跌停，也想把精力集中于机器人。日记写到担心错过造成两种着急：旧仓少看了承接，新仓过早把方向判断换成约八成仓位。",
+          "source": "2026-12-14_2026-12-18/index.html#day-16"
+        },
+        {
+          "text": "09:49:34 浙大 8.29 元卖清，36 秒后首开 3.17 元成交 2,600 股。此前日记已有隔夜挂单记录，成交先后不能证明是临时换票，也不能证明一定动用了卖出回款。",
+          "source": "2026-12-14_2026-12-18/index.html#day-16"
+        }
+      ],
+      "relatedEpisodes": [
+        {
+          "id": "600797-2026-12-16-closed",
+          "name": "浙大网新",
+          "code": "600797",
+          "start": "2026-12-15",
+          "end": "2026-12-16",
+          "summary": "12/15 09:38:30 以 9.78 元买入 100 股，比常山退出早 2 分 23 秒。两笔共用相近的题材风险。次日 09:49:34 在 8.29 元退出，净亏 159.43 元。开板后是否有承接要另查。18 日截图的 200 股另列，不冲抵前一轮。",
+          "errors": [
+            {
+              "category": "cycle",
+              "evidence": "入场问题是把退潮关联分支当成独立机会"
+            }
+          ],
+          "assessment": "周报反思归类"
+        }
+      ],
+      "summary": "浙大 09:49:34 卖清，36 秒后首开预挂成交。周回撤前一天已触线，不能用周四盈利证明这笔预挂符合计划。",
+      "assessment": "本人当周反思",
+      "errors": [],
+      "closingEquity": 10466.57,
+      "closingPositionPct": 78.74595020145091
+    },
+    {
+      "date": "2026-12-17",
+      "income": {
+        "rate": 8.073131885612957,
+        "amount": 844.98,
+        "source": "2026-12-14_2026-12-18/data/summary.json",
+        "kind": "estimated",
+        "basis": "按逐笔与收盘持仓重建相邻交易日权益变化"
+      },
+      "trades": [
+        {
+          "code": "600376",
+          "name": "首开股份",
+          "side": "buy",
+          "qty": 600,
+          "count": 1,
+          "sourceRows": []
+        }
+      ],
+      "tradeCount": 1,
+      "summaryOnly": false,
+      "source": "2026-12-14_2026-12-18/index.html#day-17",
+      "notes": [
+        {
+          "text": "本人满意的是提前考虑到一字开后仍需换手，第二轮下杀时没有慌卖，也没有为做差价卖出再接。原话提到在回封半路加仓。",
+          "source": "2026-12-14_2026-12-18/index.html#day-17"
+        },
+        {
+          "text": "09:30:44 首开 3.46 元买 600 股，合计 3,200 股。当天没有卖出。首分钟结束累计约 3.43 亿元，10:07 到 7.04 亿元，10:09 下探 3.27 元，10:26:04 最终封稳。",
+          "source": "2026-12-14_2026-12-18/index.html#day-17"
+        }
+      ],
+      "relatedEpisodes": [],
+      "summary": "首开原仓 2,600 股贡献 832.00 元，新增 600 股贡献 12.98 元。保留原仓和回封前加仓是两个决定。",
+      "assessment": "本人当周反思",
+      "errors": [],
+      "closingEquity": 11311.55,
+      "closingPositionPct": 98.73094315102705
+    },
+    {
+      "date": "2026-12-18",
+      "income": {
+        "rate": 9.75542697508299,
+        "amount": 1103.49,
+        "source": "2026-12-14_2026-12-18/data/summary.json",
+        "kind": "estimated",
+        "basis": "收盘截图减上日收盘估值。券商当日显示 +1,118.98 元，与权益变化相差 15.49 元，未作费用推断"
+      },
+      "trades": [],
+      "tradeCount": null,
+      "summaryOnly": true,
+      "source": "2026-12-14_2026-12-18/index.html#friday",
+      "notes": [
+        {
+          "text": "本人周五收盘资金持仓截图，已确认收盘且周五无额外资金变动。没有周五逐笔。",
+          "source": "2026-12-14_2026-12-18/index.html#friday"
+        }
+      ],
+      "relatedEpisodes": [],
+      "summary": "收盘截图显示首开股份余 0 股、盈亏 +1,865.68 元，浙大网新持仓 200 股、盈亏 +76.98 元。截图盈亏跨持有期，不能相加作为当日收益。",
+      "assessment": "收盘截图，逐笔待补",
+      "errors": [],
+      "closingEquity": 12415.04,
+      "closingPositionPct": 13.83805448874913,
+      "snapshotOnly": true,
+      "snapshotRows": [
+        {
+          "code": "600376",
+          "name": "首开股份",
+          "qty": 0,
+          "displayedPnl": 1865.68,
+          "close": 3.72
+        },
+        {
+          "code": "600797",
+          "name": "浙大网新",
+          "qty": 200,
+          "displayedPnl": 76.98,
+          "close": 8.59
+        }
+      ],
+      "displayedIncome": {
+        "amount": 1118.98,
+        "rate": 9.91
       }
     }
   ],
@@ -16018,7 +16415,8 @@
       "2026-11-16_2026-11-20/data/input.json",
       "2026-11-23_2026-11-27/data/input.json",
       "2026-11-30_2026-12-04/data/input.json",
-      "2026-12-07_2026-12-11/data/trades.json"
+      "2026-12-07_2026-12-11/data/trades.json",
+      "2026-12-14_2026-12-18/data/input.json"
     ],
     "calculatedIncomeSources": [
       "2026-10-26_2026-10-30/data/account-estimate.json",
@@ -16027,7 +16425,9 @@
       "2026-11-16_2026-11-20/data/summary.json",
       "2026-11-23_2026-11-27/data/summary.json",
       "2026-11-30_2026-12-04/data/summary.json",
-      "2026-12-07_2026-12-11/data/summary.json"
+      "2026-12-07_2026-12-11/data/summary.json",
+      "2026-12-14_2026-12-18/data/summary.json",
+      "monthly-quarterly-trading-review/2026-10/index.html#basis"
     ],
     "excludedEstimates": [
       {

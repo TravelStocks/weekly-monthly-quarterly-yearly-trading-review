@@ -74,11 +74,11 @@ for (const file of ['index.html', 'weekly-trading-review/index.html', 'monthly-q
     if (home) {
       update(/<a class="week-card" href="\.\/weekly-trading-review\/">[\s\S]*?<\/a>/,`<a class="week-card" href="./weekly-trading-review/"><div class="week-head"><h3>周度交割复盘</h3><span class="chip">时间 1</span></div><p>${headline}${detail}</p><div class="mini-grid"><span>周报 <b>${archiveCount} 篇</b></span><span>最新 <b>${label}</b></span><span>状态 <b>${status}</b></span></div></a>`);
       update(/<p id="(?:dec03-latest|latest-link)">.*?<\/p>/,`<p id="latest-link"><a href="${link}">${headline}查看本周交割明细</a></p>`);
-      update(/<p>从4月20日开始[^<]+<\/p>/,`<p>从4月20日开始，截至 ${audit.snapshotThrough.slice(5).replace('-', '/')} 已归档 ${audit.counts.fills} 笔逐笔交割、${audit.counts.rounds} 个交易轮次。区分模式意图和实际执行，待核项目单列，不用盈利替操作盖章。</p>`);
+      update(/<p>从4月20日开始[^<]+<\/p>/,`<p>从4月20日开始，截至 ${audit.snapshotThrough.slice(5).replace('-', '/')} 已归档 ${audit.counts.fills} 笔逐笔交割、${audit.counts.rounds} 个交易轮次。逐笔核到 ${audit.verifiedFillsThrough.slice(5).replace('-','/')}，持仓快照与成交分列。</p>`);
       update(/月度承接周度结果[^<]+/,`月度承接周度结果，季度检查模式和仓位。周报已汇总至 ${stamp}，自然月和季度另行结算。`);
       update(/年度层面聚焦[^<]+/,`年度层面聚焦账户变化、交易模式与纪律。已汇总 ${archiveCount} 篇周报，最新期末资产 ${last.equityLabel} 元。`);
-      update(/<p>筛出单轮[^<]+/,`<p>筛出单轮收益率超过 +2% 的个股与 ETF，已归档 ${totals[0]} 条。交易结果与操作反思分开统计。`);
-      update(/<p>个股视角[^<]+/,`<p>个股视角已归档 ${totals[1]} 条亏损记录，日期视角核对账户大亏日。盈亏日历已更新至 ${days.end.slice(5).replace('-', '/')}。`);
+      update(/<p>筛出单轮[^<]+/,`<p>筛出单轮收益率超过 +2% 的个股与 ETF，已归档 ${totals[0]} 条。${stamp} 仅见截图的盈亏单列，不计入已核闭环。`);
+      update(/<p>个股视角[^<]+/,`<p>个股视角已归档 ${totals[1]} 条亏损记录（含历史浮亏）。盈亏日历已更新至 ${days.end.slice(5).replace('-', '/')}。`);
     } else {
       const percent = value => Number.isFinite(value) ? value.toFixed(2)+'%' : '待核';
       const tone = value => value > 0 ? 'is-profit' : value < 0 ? 'is-loss' : '';

@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-12",
-  "reflectionUpdated": "2026-11-22",
+  "updated": "2026-12-19",
+  "reflectionUpdated": "2026-12-18",
   "threshold": -2,
   "records": [
     {
@@ -4803,15 +4803,15 @@
       "name": "九阳股份",
       "start": "2026-10-15",
       "end": "2026-10-19",
-      "cost": 3459,
-      "pnl": -125,
+      "cost": 3469,
+      "pnl": -135,
       "status": "closed",
-      "basis": "费用前闭环（费用未完整提供）",
+      "basis": "含买费，卖费待补",
       "sources": [
         "2026-10-08_2026-10-16/index.html",
         "2026-10-19_2026-10-23/index.html"
       ],
-      "rate": -3.613761202659728,
+      "rate": -3.891611415393485,
       "id": "002242-2026-10-19-closed",
       "instrument": "stock",
       "quotes": [
@@ -4953,7 +4953,7 @@
         }
       ],
       "assessment": "本人最新反思归类",
-      "summary": "按本人反思，10月15日抢在突破新高前买入九阳股份，是龙头二波买点错误。提前下注容易在下杀时被洗出，也容易影响心态。10月19日卖出200股，这轮费用前亏损125元。",
+      "summary": "九阳二波尚未突破前高就抢先买入，10/19 卖出 200 股。价差亏损 125 元。10/15 两笔买费合计 10 元。按已知费用计亏 135 元，10/19 卖出费用未提供。",
       "errors": [
         {
           "category": "second_wave_entry",
@@ -6247,17 +6247,27 @@
       "instrument": "stock",
       "sources": [
         "2026-11-23_2026-11-27/data/input.json",
-        "2026-11-30_2026-12-04/data/input.json"
+        "2026-11-30_2026-12-04/data/input.json",
+        "2026-11-23_2026-11-27/index.html#core-lessons"
       ],
       "quotes": [
         {
           "text": "不在交易计划内，随手买入的被动品种",
           "source": "2026-11-23_2026-11-27/index.html#weekly-reflection"
+        },
+        {
+          "source": "2026-11-23_2026-11-27/index.html#core-lessons",
+          "text": "长华已由本人确认是计划外被动跟风随手单"
         }
       ],
-      "assessment": "待归因",
+      "assessment": "本人已确认计划外跟风",
       "summary": "本人明确是交易计划外、被动跟风的随手单；这是本轮可确认的模式偏离，亏得少或低吸不构成豁免。",
-      "errors": []
+      "errors": [
+        {
+          "category": "mode",
+          "evidence": "长华已由本人确认是计划外被动跟风随手单"
+        }
+      ]
     },
     {
       "code": "000889",
@@ -6284,6 +6294,78 @@
       "assessment": "待归因",
       "summary": "本人明确为跟风股，不据此推定计划外交易。",
       "errors": []
+    },
+    {
+      "code": "000158",
+      "name": "常山北明",
+      "start": "2026-12-14",
+      "end": "2026-12-15",
+      "cost": 4860,
+      "pnl": -335.27,
+      "status": "closed",
+      "basis": "逐笔发生金额含费闭环",
+      "rate": -6.898559670781893,
+      "id": "000158-2026-12-15-closed",
+      "instrument": "stock",
+      "sources": [
+        "2026-12-14_2026-12-18/index.html#changshan",
+        "2026-12-14_2026-12-18/index.html#core-lessons",
+        "2026-12-14_2026-12-18/data/input.json"
+      ],
+      "assessment": "周报反思归类",
+      "summary": "12/11 卖清后，14 日两笔重买 200 股，含费成本 4,860 元。当天收盘浮盈 176 元，次日平开转弱，09:40:53 在 22.66 元卖清，净亏 335.27 元。前一轮赚 394.11 元，两轮合计只剩 58.84 元。原计划遗漏了不冲高直接走弱时的退出。",
+      "errors": [
+        {
+          "category": "exit",
+          "evidence": "原计划依赖先冲高，开盘直接转弱时没有对应动作。"
+        }
+      ],
+      "quotes": [
+        {
+          "text": "原计划依赖先冲高，开盘直接转弱时没有对应动作。",
+          "source": "2026-12-14_2026-12-18/index.html#changshan"
+        },
+        {
+          "text": "周一常山 09:34 回踩仍高于第一脚分钟末价；周二开盘只跌 0.12%，09:36 已跌 3.97%。原先只想过明显低开和冲高，没有覆盖平开直接走弱。",
+          "source": "2026-12-14_2026-12-18/index.html#core-lessons"
+        }
+      ]
+    },
+    {
+      "code": "600797",
+      "name": "浙大网新",
+      "start": "2026-12-15",
+      "end": "2026-12-16",
+      "cost": 983.01,
+      "pnl": -159.43,
+      "status": "closed",
+      "basis": "逐笔发生金额含费闭环",
+      "rate": -16.218553219194106,
+      "id": "600797-2026-12-16-closed",
+      "instrument": "stock",
+      "sources": [
+        "2026-12-14_2026-12-18/index.html#zheda",
+        "2026-12-14_2026-12-18/index.html#core-lessons",
+        "2026-12-14_2026-12-18/data/input.json"
+      ],
+      "assessment": "周报反思归类",
+      "summary": "12/15 09:38:30 以 9.78 元买入 100 股，比常山退出早 2 分 23 秒。两笔共用相近的题材风险。次日 09:49:34 在 8.29 元退出，净亏 159.43 元。开板后是否有承接要另查。18 日截图的 200 股另列，不冲抵前一轮。",
+      "errors": [
+        {
+          "category": "cycle",
+          "evidence": "入场问题是把退潮关联分支当成独立机会"
+        }
+      ],
+      "quotes": [
+        {
+          "text": "入场问题是把退潮关联分支当成独立机会",
+          "source": "2026-12-14_2026-12-18/index.html#zheda"
+        },
+        {
+          "text": "周二浙大网新开在涨停价，常山却一路走弱。09:38:30 买入浙大时常山还没卖，两票重叠 2 分 23 秒。浙大首开回拉没守住四板。",
+          "source": "2026-12-14_2026-12-18/index.html#core-lessons"
+        }
+      ]
     }
   ],
   "audit": {
@@ -6458,9 +6540,13 @@
       {
         "source": "2026-12-07_2026-12-11/index.html",
         "kind": "周报补充交割与账户核对"
+      },
+      {
+        "source": "2026-12-14_2026-12-18/index.html",
+        "kind": "周报逐笔及前周两笔卖出补核，周五只核收盘快照"
       }
     ],
-    "uniqueTrades": 549,
+    "uniqueTrades": 562,
     "unknownCostSales": [
       {
         "date": "2026-05-18",
@@ -6500,7 +6586,7 @@
       }
     ],
     "monthlySource": "monthly-quarterly-trading-review/2026-09/index.html",
-    "tradesThrough": "2026-12-10",
-    "snapshotThrough": "2026-12-11"
+    "tradesThrough": "2026-12-17",
+    "snapshotThrough": "2026-12-18"
   }
 }

@@ -193,7 +193,7 @@
     kpiStrip.innerHTML = [
       {
         primary: true,
-        label: '全量归档轮次（4/20–12/11）',
+        label: '全量归档轮次（4/20–12/18）',
         value: `${counts.rounds ?? rounds.length} 轮 / ${counts.fills ?? '—'} 笔`,
         sub: `个股 ${counts.stockRounds ?? stockRounds.length} 轮（含 4/20 前跨入 ${counts.carryIn ?? 0} 轮）· ETF ${counts.etfRounds ?? 0} 轮单列`
       },
@@ -213,7 +213,7 @@
         primary: false,
         label: '已知缺口与截点状态',
         value: `${missingCount} 轮待补逐笔`,
-        sub: `11/27 已补 6 笔，12/11 两标的已清仓，卖出逐笔待补`
+        sub: `12/11 已补 2 笔。12/18 首开清仓、浙大持仓待补逐笔。`
       }
     ].map((c) => `
       <article class="kpi-card${c.primary ? ' is-primary' : ''}">
@@ -489,7 +489,7 @@
 
     const scopePill = el('phases-scope-pill');
     if (scopePill) {
-      scopePill.textContent = `4/20 后新开个股共 ${tot.rounds} 轮（不含跨入与 ETF）`;
+      scopePill.textContent = `4/20 起个股 ${tot.rounds} 轮，含 1 轮仅见快照，剔除跨入与 ETF`;
     }
   }
 
@@ -669,11 +669,11 @@
     const mInfo = modeInfo(r.mode);
     const vInfo = verdictInfo(r.verdict);
     const stInfo = statusInfo(r.status);
-    const dateRange = `${r.start || '—'} → ${r.end || '期末持有'}`;
-    const rateText = fmtPct(r.rate, 2);
-    const pnlText = fmtSignedNum(r.pnl, 2);
+    const dateRange = r.status==='snapshot-only' ? r.start+' 首见持仓 · 买入日待核' : `${r.start || '—'} → ${r.end || '期末持有'}`;
+    const rateText = r.snapshot ? '待核' : fmtPct(r.rate, 2);
+    const pnlText = r.snapshot ? '截图 '+fmtSignedNum(r.snapshot.displayedPnl, 2) : fmtSignedNum(r.pnl, 2);
     const rateCls = pnlClass(typeof r.rate === 'number' ? r.rate : r.pnl);
-    const amountCls = pnlClass(r.pnl);
+    const amountCls = pnlClass(r.snapshot?.displayedPnl ?? r.pnl);
 
     const flags = [];
     if (r.instrument === 'etf') flags.push('<span class="tag tag-etf">ETF</span>');
@@ -684,7 +684,7 @@
     const costText = fmtNum(r.cost, 2);
     const tf = r.tradeFacts && typeof r.tradeFacts === 'object' ? r.tradeFacts : null;
     const tfHtml = tf ? (
-      `<span>买卖事实：<strong>买 ${escapeHtml(tf.buyFills ?? 0)} 笔 (${escapeHtml(tf.bought ?? 0)} 股) / 卖 ${escapeHtml(tf.sellFills ?? 0)} 笔 (${escapeHtml(tf.sold ?? 0)} 股)</strong></span>` +
+      `<span>已核逐笔：<strong>买 ${escapeHtml(tf.buyFills ?? 0)} 笔 (${escapeHtml(tf.bought ?? 0)} 股) / 卖 ${escapeHtml(tf.sellFills ?? 0)} 笔 (${escapeHtml(tf.sold ?? 0)} 股)</strong></span>` +
       (tf.firstBuy ? `<span>首买：<strong>${escapeHtml(tf.firstBuy.date || '')} ${escapeHtml(tf.firstBuy.time || '')}${typeof tf.firstBuy.price === 'number' ? ` @${fmtNum(tf.firstBuy.price, 3)}` : ''}</strong></span>` : '') +
       (tf.lastSell ? `<span>末卖：<strong>${escapeHtml(tf.lastSell.date || '')} ${escapeHtml(tf.lastSell.time || '')}${typeof tf.lastSell.price === 'number' ? ` @${fmtNum(tf.lastSell.price, 3)}` : ''}</strong></span>` : '')
     ) : '';
@@ -935,7 +935,7 @@
 
   async function loadData() {
     try {
-      const res = await fetch('./data.json', { cache: 'no-store' });
+      const res = await fetch('./data.json?v=20261219', { cache: 'no-store' });
       if (!res.ok) {
         throw new Error(`HTTP ${res.status} ${res.statusText}`);
       }

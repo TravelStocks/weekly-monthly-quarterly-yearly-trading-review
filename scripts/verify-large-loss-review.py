@@ -35,13 +35,15 @@ assert len([r for r in records if r['code']=='600396'])==2
 assert by_id['002076-2026-10-23-closed']['pnl']==-94.49
 assert by_id['002076-2026-10-23-closed']['cost']==1077
 # Do not mix partial fees with fee-free sales.
-assert by_id['002242-2026-10-19-closed']['pnl']==-125
-assert by_id['002242-2026-10-19-closed']['cost']==3459
+assert by_id['002242-2026-10-19-closed']['pnl']==-135
+assert by_id['002242-2026-10-19-closed']['cost']==3469
 assert not any(r['code']=='000678' and r['status']=='floating' for r in records)
 assert all(r['end']!='2026-10-30' for r in records if r['status']=='floating')
-# The latest settled trades and historical snapshot share the calendar cutoff.
-assert data['audit']['tradesThrough']=='2026-11-20'
-assert data['audit']['snapshotThrough']=='2026-11-20'
+# Friday's snapshot follows the last confirmed fills.
+assert data['audit']['tradesThrough']=='2026-12-17'
+assert data['audit']['snapshotThrough']=='2026-12-18'
+assert by_id['000158-2026-12-15-closed']['pnl']==-335.27
+assert by_id['600797-2026-12-16-closed']['pnl']==-159.43
 assert '600715-2026-11-04-floating' not in by_id
 for id,cost,pnl in [('603278-2026-11-02-closed',3928.04,-425.83),('603131-2026-11-03-closed',3872.04,-758.63),('600715-2026-11-05-closed',2178.02,-319.97),
                     ('002148-2026-11-17-closed',9630,-663.49),('002685-2026-11-20-closed',8926,-862.05),('002313-2026-11-13-closed',2246,-355.95)]:

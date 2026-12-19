@@ -47,12 +47,12 @@
     ).join('')+'</ul>' : holdings ? '<p>全天空仓且没有成交，持仓损益为0元。</p>' : '';
     const calculation=calc?`<details class="quote-archive"><summary>查看当日损益估算过程</summary><p>收盘总资产：现金 ${money(calc.cash)} + 持仓市值 ${money(calc.marketValue)} = ${money(calc.equity)} 元。</p><p>当日损益：${money(calc.equity)} − 上一交易日总资产 ${money(calc.previousEquity)} = ${money(income.amount)} 元。</p><p>日收益率：${money(income.amount)} ÷ ${money(calc.previousEquity)} × 100% = ${rateText(income.rate)}。</p>${contributions}<p class="subtle">含交易费用；假设没有遗漏持仓或额外出入金。<a href="${esc(sourceLink(calc.source))}">查看逐日核算与收盘价依据 ↗</a></p></details>`:'';
     const status=flagged?(income.kind==='estimated'?'估算大赚日':'大赚日'):income?(income.kind==='estimated'?(shown?'估算记录 · 未高于 +2%':'估算记录 · 尚未计入当前筛选'):'日收益未高于 +2%'):'日收益率未提供';
-    const trades=['buy','sell'].map(side=>{
+    const trades=d.snapshotOnly?`<p class="calendar-nothing">${esc(d.summary)}<br><a href="${esc(sourceLink(d.source))}">查看周五收盘依据 ↗</a></p>`:['buy','sell'].map(side=>{
       const group=d.trades.filter(t=>t.side===side);
       return group.length?`<div class="calendar-trade-group ${side}"><b>${side==='buy'?'买入':'卖出'}</b><ul>${group.map(t=>`<li>${esc(displayName(t))}<small>${t.code} · ${t.qty.toLocaleString('zh-CN')}${/^(15|51|58)/.test(t.code)?'份':'股'} · ${t.count==null?'卖出汇总':t.count+'笔'}</small></li>`).join('')}</ul></div>`:'';
     }).join('');
     const reviews=d.profits.map(r=>`<article class="calendar-error"><strong><a href="#${esc(r.id)}">${esc(r.name)} · ${rateText(r.rate)}</a></strong><p>${esc(r.start)} → ${esc(r.end)} · 整轮收益</p><p>${esc(r.summary)}</p>${r.factors.map(f=>`<p><b>${esc(CATEGORIES[f.category].name)}</b> · ${esc(f.evidence)}</p>`).join('')}${r.caveat?`<p>${esc(r.caveat)}</p>`:''}</article>`).join('');
-    el('calendar-day-detail').innerHTML=`<span class="eyebrow">DAILY REVIEW / 日期档案</span><h2>${d.date}</h2><span class="pill">${status}</span><div class="calendar-day-result">${income?`<strong class="${income.rate>0?'is-profit':''}">${rateText(income.rate)}${income.kind==='estimated'?' <small>估</small>':''}</strong><span>${income.amount===null?'日盈亏金额未提供':`${income.amount>0?'+':''}${money(income.amount)} 元`}</span>`:'<strong>—</strong><span>不以现金流计算日收益</span>'}</div>${income?`<p class="subtle">${esc(income.basis)}${!shown?'，未计入当前统计':''}。<a href="${esc(sourceLink(income.source))}">收益来源 ↗</a></p>`:''}${calculation}<h3>当天做了哪些标的 · ${d.summaryOnly?'卖出汇总':d.tradeCount+'笔'}</h3><div class="calendar-trades">${trades||'<p class="calendar-nothing">本次交割单当天无买卖记录。账户收益仍可能受此前持仓影响。</p>'}</div><h3>关联盈利交易与复盘 · ${d.profits.length}轮</h3>${reviews||'<p class="calendar-nothing">当天未关联到已收录的盈利交易轮次。</p>'}${d.notes.length?`<details class="quote-archive"><summary>当天日记与原记录 · ${d.notes.length}段</summary><p class="subtle">原文可能包含初步判断、后续修正或旧收益数字。日收益以上方指定来源为准。</p>${d.notes.map(n=>`<blockquote class="quote"><p>${esc(n.text)}</p><a href="${esc(sourceLink(n.source))}">原复盘 ↗</a></blockquote>`).join('')}</details>`:''}<p class="calendar-details-note">交割：${esc(archive.tradeSource)}。${d.source?'<a href="'+esc(sourceLink(d.source))+'">对应周报</a>。':d.trades.length?'对应原表行 '+d.trades.flatMap(t=>t.sourceRows).sort((a,b)=>a-b).join('、')+'。':''}账户日收益与整轮交易收益分别核算。</p>`;
+    el('calendar-day-detail').innerHTML=`<span class="eyebrow">DAILY REVIEW / 日期档案</span><h2>${d.date}</h2><span class="pill">${status}</span><div class="calendar-day-result">${income?`<strong class="${income.rate>0?'is-profit':''}">${rateText(income.rate)}${income.kind==='estimated'?' <small>估</small>':''}</strong><span>${income.amount===null?'日盈亏金额未提供':`${income.amount>0?'+':''}${money(income.amount)} 元`}</span>`:'<strong>—</strong><span>不以现金流计算日收益</span>'}</div>${income?`<p class="subtle">${esc(income.basis)}${!shown?'，未计入当前统计':''}。<a href="${esc(sourceLink(income.source))}">收益来源 ↗</a></p>`:''}${calculation}${!d.snapshotOnly&&d.date>='2026-12-11'?`<p class="subtle">${esc(d.summary)}</p>`:''}<h3>${d.snapshotOnly?'当日持仓':'当天做了哪些标的'} · ${d.snapshotOnly?'收盘截图 · 逐笔待补':d.summaryOnly?'卖出汇总':d.tradeCount+'笔'}</h3><div class="calendar-trades">${trades||'<p class="calendar-nothing">本次交割单当天无买卖记录。账户收益仍可能受此前持仓影响。</p>'}</div><h3>关联盈利交易与复盘 · ${d.profits.length}轮</h3>${reviews||'<p class="calendar-nothing">当天未关联到已收录的盈利交易轮次。</p>'}${d.notes.length?`<details class="quote-archive"><summary>当天日记与原记录 · ${d.notes.length}段</summary><p class="subtle">原文可能包含初步判断、后续修正或旧收益数字。日收益以上方指定来源为准。</p>${d.notes.map(n=>`<blockquote class="quote"><p>${esc(n.text)}</p><a href="${esc(sourceLink(n.source))}">原复盘 ↗</a></blockquote>`).join('')}</details>`:''}<p class="calendar-details-note">交割：${esc(archive.tradeSource)}。${d.source?'<a href="'+esc(sourceLink(d.source))+'">对应周报</a>。':d.trades.length?'对应原表行 '+d.trades.flatMap(t=>t.sourceRows).sort((a,b)=>a-b).join('、')+'。':''}账户日收益与整轮交易收益分别核算。</p>`;
   }
   function renderMonthFactors(gains) {
     const groups=new Map();
@@ -89,14 +89,14 @@
       const date=month+'-'+String(day).padStart(2,'0'),d=dates.get(date),income=d?.income,known=activeIncome(d),flagged=isGain(d);
       const total=d?new Set(d.trades.map(t=>t.code)).size:0;
       const value=known?rateText(income.rate):income?'估算隐藏':d?'未提供':'—';
-      const note=d?(total?`${total}只 / ${d.summaryOnly?'卖出汇总':d.tradeCount+'笔'}`:'无成交'):'';
+      const note=d?.snapshotOnly?'收盘截图':d?(total?`${total}只 / ${d.snapshotOnly?'收盘截图 · 逐笔待补':d.summaryOnly?'卖出汇总':d.tradeCount+'笔'}`:'无成交'):'';
       const label=`${date}，${known?'账户日收益 '+rateText(income.rate):income?'有估算记录':'未提供日收益'}${flagged?'，大赚日':''}${d?'，'+note:''}`;
       html+=`<button type="button" class="calendar-day ${!known?'is-missing':''} ${flagged?'is-gain':''} ${known&&income.kind==='estimated'?'is-estimated':''}" data-date="${date}" aria-label="${label}" aria-pressed="${selected===date}" ${!d?'disabled':''}><b>${day}</b><span class="day-rate">${value}</span><small>${note}</small>${flagged?`<span class="loss-mark">${income.kind==='estimated'?'估算大赚':'大赚日'}</span>`:''}</button>`;
     }
     el('calendar-grid').innerHTML=html;
     const monthly=archive.days.filter(d=>d.date.startsWith(month)), known=monthly.filter(activeIncome), losses=monthly.filter(isGain);
     el('calendar-month-note').textContent=`本月 ${known.length} 条当前口径日收益，${losses.length} 个大赚日。${monthly.filter(d=>d.tradeCount&&!d.income).length} 个成交日缺少日收益率。`;
-    el('calendar-loss-list').innerHTML=losses.map(d=>`<button type="button" data-date="${d.date}" aria-pressed="${selected===d.date}"><span>${d.date.slice(5)}${d.income.kind==='estimated'?'（估）':''}</span><small>${d.trades.length?[...new Set(d.trades.map(displayName))].map(esc).join('、'):'无成交 · 查看持仓周期'}</small><strong>${rateText(d.income.rate)}</strong></button>`).join('')||'<p class="calendar-nothing">本月当前口径没有已知大赚日。缺少日收益记录不代表没有盈利。</p>';
+    el('calendar-loss-list').innerHTML=losses.map(d=>`<button type="button" data-date="${d.date}" aria-pressed="${selected===d.date}"><span>${d.date.slice(5)}${d.income.kind==='estimated'?'（估）':''}</span><small>${d.snapshotOnly?'首开股份、浙大网新 · 截图':d.trades.length?[...new Set(d.trades.map(displayName))].map(esc).join('、'):'无成交 · 查看持仓周期'}</small><strong>${rateText(d.income.rate)}</strong></button>`).join('')||'<p class="calendar-nothing">本月当前口径没有已知大赚日。缺少日收益记录不代表没有盈利。</p>';
     renderMonthFactors(losses);
     renderDetail();
   }
@@ -115,7 +115,7 @@
   async function init() {
     loading=true;
     try {
-      const [response,profit]=await Promise.all([fetch('../large-loss-review/calendar-data.json',{cache:'no-cache'}),profitArchive]);
+      const [response,profit]=await Promise.all([fetch('../large-loss-review/calendar-data.json?v=20261219',{cache:'no-cache'}),profitArchive]);
       if(!response.ok) throw new Error('HTTP '+response.status);
       archive=await response.json();
       dates=new Map(archive.days.map(d=>[d.date,d]));
@@ -127,7 +127,7 @@
       months=[];let current=archive.start.slice(0,7),end=archive.end.slice(0,7);
       while(current<=end){months.push(current);let [y,m]=current.split('-').map(Number);m++;if(m===13){m=1;y++;}current=y+'-'+String(m).padStart(2,'0');}
       el('calendar-month').innerHTML=months.map(m=>`<option value="${m}">${m.replace('-','年')}月</option>`).join('');
-      selected=archive.days.at(-1).date;
+      selected=archive.days.filter(isGain).at(-1)?.date||archive.end;
       month=selected.slice(0,7);
       el('calendar-month').addEventListener('change',e=>changeMonth(e.target.value));
       el('calendar-prev').addEventListener('click',()=>changeMonth(months[months.indexOf(month)-1]));

@@ -10,14 +10,15 @@ records = data['records']
 by_id = {r['id']: r for r in records}
 assert len(by_id) == len(records)
 assert data['threshold'] == 2
-assert data['audit']['tradesThrough']=='2026-11-04'
-assert data['audit']['snapshotThrough']=='2026-11-04'
+assert data['audit']['tradesThrough']=='2026-12-17'
+assert data['audit']['snapshotThrough']=='2026-12-18'
+assert len(records)==55 and data['snapshot']['rows'][0]['displayedPnl']==1865.68
 categories = {'leader', 'entry', 'exit', 'cycle', 'size', 'holding'}
 for r in records:
     assert r['cost'] > 0 and r['pnl'] > 0 and r['rate'] > 2
     assert abs(r['pnl'] / r['cost'] * 100 - r['rate']) < 1e-10
     assert len({f['category'] for f in r['factors']}) == len(r['factors'])
-    assert r['assessment'] in {'有据可循', '盈利但不可复制', '待归因'}
+    assert r['assessment'] in {'有据可循', '盈利但不可复制', '待归因', '本人反思：卖点偏早'}
     if r['assessment'] != '有据可循':
         assert not r['factors']
     else:
@@ -25,7 +26,7 @@ for r in records:
     for f in r['factors']:
         assert f['category'] in categories
         assert any(f['evidence'] in q['text'] for q in r['quotes']), (r['id'], f)
-    if r['assessmentEvidence']:
+    if r.get('assessmentEvidence'):
         assert any(r['assessmentEvidence'] in q['text'] for q in r['quotes'])
     if r['assessment'] == '盈利但不可复制':
         assert r['assessmentEvidence']
@@ -44,7 +45,8 @@ for key, (cost, pnl) in expected.items():
 assert by_id['001258-2026-07-24-closed']['basis'].startswith('含费闭环')
 assert by_id['002412-2026-08-27-closed']['assessment'] == '盈利但不可复制'
 assert by_id['603758-2026-08-17-closed']['assessment'] == '盈利但不可复制'
-assert by_id['000678-2026-10-29-closed']['assessment'] == '待归因'
+assert by_id['000678-2026-10-29-closed']['assessment'] == '有据可循'
+assert by_id['603960-2026-11-30-closed']['factors'][0]['category']=='exit'
 assert {f['category'] for f in by_id['600241-2026-10-12-closed']['factors']} == {'exit'}
 assert {f['category'] for f in by_id['002119-2026-06-12-closed']['factors']} == {'size'}
 assert not any(r['code'] == '000678' and r['status'] == 'floating' for r in records)

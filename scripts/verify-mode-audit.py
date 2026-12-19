@@ -9,14 +9,14 @@ rounds = d['rounds']
 by_key = {r['code']+'|'+r['start']:r for r in rounds}
 stocks = [r for r in rounds if r['instrument']=='stock']
 tracked = [t for r in rounds for t in r['fills'] if t['date']>=d['start']]
-assert d['counts']==dict(fills=533,rounds=148,stockRounds=125,carryIn=2,etfRounds=23,fillStocks=105)
-assert len(tracked)==533==len({t['id'] for t in tracked})
+assert d['counts']==dict(fills=577,rounds=160,stockRounds=136,carryIn=2,etfRounds=24,fillStocks=113)
+assert len(tracked)==577==len({t['id'] for t in tracked})
 assert not d['audit']['unpairedFills']
 assert sum(r['carryIn'] for r in stocks)==2
-assert sum(p['rounds'] for p in d['phases'])==123
-assert Counter(r['verdict'] for r in stocks)==dict(deviation=59,pending=49,supported=17)
-assert [p['documentedMain'] for p in d['phases']]==[17,6,13,12]
-assert [p['unresolved'] for p in d['phases']]==[20,10,4,0]
+assert sum(p['rounds'] for p in d['phases'])==134
+assert Counter(r['verdict'] for r in stocks)==dict(deviation=67,pending=51,supported=18)
+assert [p['documentedMain'] for p in d['phases']]==[17,6,13,12,0]
+assert [p['unresolved'] for p in d['phases']]==[20,10,4,0,9]
 for p in d['phases']:
     assert sum(p['modes'].values())==p['rounds']==sum(p['decisions'].values())
     assert abs(p['documentedMainPct']-100*p['documentedMain']/p['rounds'])<1e-8
@@ -38,12 +38,14 @@ for k,pnl in [('601991|2026-05-18',45.73),('601991|2026-06-24',1.84),('603758|20
     assert by_key[k]['verdict']=='deviation' and by_key[k]['pnl']==pnl
 for code in ['002771','605018']:
     r=by_key[code+'|2026-11-26']
-    assert r['status']=='closed-missing-fills' and r['remaining']==0
-    assert not any(t['side']=='sell' for t in r['fills'])
-assert by_key['603960|2026-11-26']['remaining']==400
-assert sum(t['qty'] for t in by_key['603960|2026-11-26']['fills'])==100
-assert by_key['588170|2026-11-27']['fills']==[]
-assert max(t['date'] for t in tracked)=='2026-11-26'
+    assert r['status']=='closed' and r['remaining']==0
+    assert any(t['side']=='sell' for t in r['fills'])
+assert by_key['603960|2026-11-26']['remaining']==0
+assert sum(t['qty'] for t in by_key['603960|2026-11-26']['fills'] if t['side']=='buy')==400
+assert len(by_key['588170|2026-11-27']['fills'])==2
+assert max(t['date'] for t in tracked)=='2026-12-17'
+assert by_key['600376|2026-12-16']['status']=='closed-missing-fills'
+assert by_key['600797|2026-12-18']['status']=='snapshot-only'
 for key,pnl in [('600736|2026-04-22',-1768.25),('002361|2026-04-24',-972.72),('002580|2026-04-27',-126.44),('000925|2026-04-28',-711.05),('600488|2026-04-29',-432.13),('002082|2026-04-29',-3190.69),('603256|2026-04-30',760.40)]:
     assert by_key[key]['pnl']==pnl,(key,by_key[key]['pnl'])
     assert by_key[key]['aggregateCash']

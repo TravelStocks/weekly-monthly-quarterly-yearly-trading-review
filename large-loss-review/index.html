@@ -7,20 +7,29 @@
   <title>大亏损总结 · 个股与日期双视角</title>
   <link rel="stylesheet" href="./style.css">
   <link rel="stylesheet" href="./calendar.css?v=20261105-month-errors">
-  <script src="./app.js?v=20261212" defer></script>
-  <script src="./calendar.js?v=20261212" defer></script>
+  <link rel="stylesheet" href="../large-loss-review/dec-update.css?v=20261219">
+  <script src="./app.js?v=20261219" defer></script>
+  <script src="./calendar.js?v=20261219" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">跳到主要内容</a>
   <div class="shell">
-    <nav aria-label="复盘导航"><a href="../index.html">← 复盘总览</a><a href="../large-profit-review/">大利润个股总结</a><a href="../success-failure-trade-review/">成功与失败案例</a><a href="#ranking">错误排行榜</a><a href="#records">个股与反思</a></nav>
+    <nav aria-label="复盘导航"><a href="../index.html">← 复盘总览</a><a href="../large-profit-review/">大利润个股总结</a><a href="../success-failure-trade-review/">成功与失败案例</a><a href="#ranking">错误排行榜</a><a href="#records">个股与反思</a><a href="../mode-audit/">全交割模式审计</a><a href="../monthly-quarterly-trading-review/2026-q4/">Q4 复盘</a></nav>
     <main id="main">
       <header class="hero">
         <div><span class="eyebrow">LOSS REVIEW / 亏损复盘</span><h1>大亏损个股总结</h1><p class="intro">把每一次亏损，放回当时的判断。<br>先看反复犯的错，再逐笔回看反思。</p><p class="scope">筛选：单轮收益率 <strong>低于 −2%</strong> · 同一轮跨周、跨月只算一次</p></div>
-        <div class="hero-note"><span>统计边界</span><p>默认统计已平仓的个股和 ETF，可筛选单一类型或查看历史持仓浮亏。正常试错与待归因样本仍保留在明细中。</p><a href="#method">查看计算与归类口径 ↗</a></div>
+        <div class="hero-note"><span>统计边界</span><p>逐笔至 12/17，收盘截图至 12/18。默认统计已平仓的个股与 ETF，历史浮亏可单独筛选。</p><a href="#method">查看计算与归类口径 ↗</a></div>
       </header>
       <div class="view-switch" role="group" aria-label="复盘视角"><button id="view-stock" type="button" aria-pressed="true" aria-controls="stock-view">个股视角<span>单轮交易与错误排行榜</span></button><button id="view-date" type="button" aria-pressed="false" aria-controls="date-view">日期视角<span>账户大亏日历与当天操作</span></button></div>
       <div id="stock-view">
+<section class="dec-update loss-update" aria-label="最新两轮亏损">
+  <div class="dec-title"><b>12 月 14–18 日 · 两轮合亏 494.70 元</b><a href="#day=2026-12-15">查看 12/15 大亏日 ↗</a></div>
+  <div class="dec-grid">
+    <article><small>常山北明 · 12/14–15 · 退出预案</small><strong><a href="#000158-2026-12-15-closed">−335.27 元　−6.90%</a></strong><p>上轮盈利 394.11 元，卖清后下一交易日重买。预案只考虑冲高做 T，没写平开直接转弱怎么退出。</p></article>
+    <article><small>浙大网新 · 12/15–16 · 关联风险</small><strong><a href="#600797-2026-12-16-closed">−159.43 元　−16.22%</a></strong><p>买入时常山尚未卖清，两票重叠 2 分 23 秒。同一题材退潮时，换股未能分散风险。</p></article>
+  </div>
+  <p>按完整交易轮次计算。12/15 当日账户权益减少 485.84 元，与两轮累计损失分开。<a href="../monthly-quarterly-trading-review/2026-12/#wrong">回看 12 月复盘</a></p>
+</section>
       <div id="load-state" role="status">正在读取亏损档案…</div>
       <div id="content" hidden>
         <section class="controls" aria-label="筛选亏损记录">
@@ -74,7 +83,7 @@
             </section>
             <section id="calendar-day-detail" class="panel calendar-detail" tabindex="-1" aria-live="polite" aria-label="选中日期的操作与反思"></section>
           </div>
-          <section class="panel calendar-method" id="calendar-method"><h2>日期与个股，分别回答两个问题</h2><div class="method-grid"><div><h3>日期看账户，个股看一轮交易</h3><p>账户日收益包含持仓当日波动，不能用当天买卖现金流、各票完整交易盈亏或涨跌幅相加替代。一天没有买卖，也可能因持仓下跌成为大亏日。</p></div><div><h3>错误按发生范围标注</h3><p>“当日操作”对应当天动作；“持仓延续”来自此前风险；“本轮回看”表示反思未精确定位到一天。同一问题连续几天出现，不代表每天都重新犯了一次。</p></div><div><h3>未知日期保留空白</h3><p>没有日收益记录且缺少可靠估算依据时显示“未提供”，不写成0。成交逐笔覆盖3月11日至12月10日，12月11日仅有清仓汇总，日期空白也不据此推断休市。低于 −2% 才入选，刚好 −2% 不入选。</p></div><div><h3>估算与原记录分开</h3><p>默认显示并统计全部已收录日收益，包含估算；估算保留独立标记，不等同于券商确认。4月、5月缺失的日收益按交割还原持仓，以收盘市值变化及当日含费交易净额计算。无成交日按持仓涨跌计算，停牌沿用最近收盘价。10月30日已按实际成交和收盘持仓重算，替换旧持仓不变情景，并衔接11月2日至4日估算。7月13日至9月30日以已归档每日收益源表为准。11月5日起补入周报。12月7日至11日按相邻收盘权益变化估算，周五另列券商显示值。</p></div></div><p><a href="../large-profit-review/#calendar">查看大利润日历 ↗</a> · 盈亏日历共用账户日收益与成交记录。</p><p id="calendar-source-note" class="coverage"></p></section>
+          <section class="panel calendar-method" id="calendar-method"><h2>日期与个股，分别回答两个问题</h2><div class="method-grid"><div><h3>日期看账户，个股看一轮交易</h3><p>账户日收益包含持仓当日波动，不能用当天买卖现金流、各票完整交易盈亏或涨跌幅相加替代。一天没有买卖，也可能因持仓下跌成为大亏日。</p></div><div><h3>错误按发生范围标注</h3><p>“当日操作”对应当天动作；“持仓延续”来自此前风险；“本轮回看”表示反思未精确定位到一天。同一问题连续几天出现，不代表每天都重新犯了一次。</p></div><div><h3>未知日期保留空白</h3><p>没有日收益记录且缺少可靠估算依据时显示“未提供”，不写成0。成交逐笔覆盖3月11日至12月17日，12月18日仅有收盘截图，日期空白也不据此推断休市。低于 −2% 才入选，刚好 −2% 不入选。</p></div><div><h3>估算与原记录分开</h3><p>默认显示并统计全部已收录日收益，包含估算；估算保留独立标记，不等同于券商确认。4月、5月缺失的日收益按交割还原持仓，以收盘市值变化及当日含费交易净额计算。无成交日按持仓涨跌计算，停牌沿用最近收盘价。10月30日已按实际成交和收盘持仓重算，替换旧持仓不变情景，并衔接11月2日至4日估算。7月13日至9月30日以已归档每日收益源表为准。11月5日起补入周报。12月7日至18日按相邻收盘权益变化估算，周五另列券商显示值。</p></div></div><p><a href="../large-profit-review/#calendar">查看大利润日历 ↗</a> · 盈亏日历共用账户日收益与成交记录。</p><p id="calendar-source-note" class="coverage"></p></section>
         </div>
       </section>
       <section class="panel" id="weak-left-heavy-review">
@@ -254,7 +263,7 @@
         <details class="quote-archive"><summary>本人反思原话</summary><blockquote>这个9.11的桂林旅游属于是“操作失误，买卖按错”，是偶发性失误。</blockquote></details>
       </section>
       <noscript><p>此模块需要启用 JavaScript 展示筛选与排行榜。可直接查看<a href="./data.json">完整数据</a>。</p></noscript>
-    </main><footer>交易复盘档案 · <span id="updated">2026-12-12</span> 整理更新</footer>
+    </main><footer>交易复盘档案 · <span id="updated">2026-12-19</span> 整理更新</footer>
   </div>
 </body>
 </html>

@@ -50,7 +50,7 @@ function renderRecord(r) {
     const q=r.quotes.find(q=>q.text.includes(e.evidence));
     return `<div class="evidence"><strong>${escape(CATEGORIES[e.category].name)} · 归类依据</strong><blockquote>“${escape(e.evidence)}”</blockquote><a href="${escape(link(q.source))}">查看对应原文 ↗</a></div>`;
   }).join('');
-  return `<details class="record" id="${r.id}"><summary><span class="stock-name">${escape(r.name)}<small>${r.instrument==='ETF'?'ETF · ':''}${r.code} · ${escape(r.start)} → ${r.end}${r.status==='floating'?' · 浮亏快照':''}</small></span><span class="loss-rate">${r.rate.toFixed(2)}%<small>${money(r.pnl)} 元 · ${r.basis.startsWith('费用前')?'费用前':'含费成本'}</small></span><span class="tags">${tags}</span></summary>
+  return `<details class="record" id="${r.id}"><summary><span class="stock-name">${escape(r.name)}<small>${r.instrument==='ETF'?'ETF · ':''}${r.code} · ${escape(r.start)} → ${r.end}${r.status==='floating'?' · 浮亏快照':''}</small></span><span class="loss-rate">${r.rate.toFixed(2)}%<small>${money(r.pnl)} 元 · ${r.basis.startsWith('费用前')?'费用前':r.basis.includes('卖费待补')?'部分费用':'含费成本'}</small></span><span class="tags">${tags}</span></summary>
     <div class="record-body"><p>${escape(r.summary)}</p><div class="numbers"><span>对应成本<b>${money(r.cost)} 元</b></span><span>${r.status==='closed'?'该轮亏损':'快照浮亏'}<b>${money(r.pnl)} 元</b></span><span>计算口径<b>${escape(r.basis)}</b></span></div>${evidence}
     ${r.assessment==='正常试错'?'<p class="coverage">保留在亏损明细中，不纳入错误排行榜。</p>':''}
     <div class="source-links">${r.sources.map((s,i)=>`<a href="${escape(link(s))}">成交 / 核算来源 ${i+1} ↗</a>`).join('')}<a href="#${r.id}">此轮固定链接</a></div>
@@ -70,7 +70,7 @@ function render() {
   records.forEach(r=>{if(!groups.has(r.code))groups.set(r.code,{code:r.code,name:r.name,count:0,pnl:0});const g=groups.get(r.code);g.count++;g.pnl+=r.pnl;});
   $('stock-ranks').innerHTML=Array.from(groups.values()).sort((a,b)=>b.count-a.count||a.pnl-b.pnl).slice(0,7).map((r,i)=>`<div class="stock-rank"><span class="rank-number">${i+1}</span><button type="button" data-stock="${r.code}"><b>${escape(r.name)}</b><small>${r.code} · ${r.count} 轮入选</small></button><div class="amount">${money(r.pnl)}<small>亏损合计 / 元</small></div></div>`).join('')||'<div class="empty">当前范围无亏损样本。</div>';
   const category=$('category').value;
-  const visible=records.filter(r=>category==='all'||(category==='normal'?r.assessment==='正常试错':category==='pending'?r.assessment==='待归因':r.errors.some(e=>e.category===category)));
+  const visible=records.filter(r=>category==='all'||(category==='normal'?r.assessment==='正常试错':category==='pending'?!r.errors.length&&r.assessment!=='正常试错':r.errors.some(e=>e.category===category)));
   visible.sort($('sort').value==='amount'?(a,b)=>a.pnl-b.pnl:$('sort').value==='recent'?(a,b)=>b.end.localeCompare(a.end)||a.rate-b.rate:(a,b)=>a.rate-b.rate);
   $('record-count').textContent=`显示 ${visible.length} / ${records.length} 轮`;
   $('record-list').innerHTML=visible.map(renderRecord).join('')||'<div class="empty">没有符合条件的记录。可清除分类或重置筛选。</div>';
@@ -84,7 +84,7 @@ function openHash() {
 }
 async function init() {
   try {
-    const response=await fetch('./data.json?v=20261212',{cache:'no-cache'});
+    const response=await fetch('./data.json?v=20261219',{cache:'no-cache'});
     if(!response.ok)throw new Error('HTTP '+response.status);
     DATA=await response.json();
     Object.entries(CATEGORIES).forEach(([id,c])=>$('category').insertAdjacentHTML('beforeend',`<option value="${id}">${c.name}</option>`));
@@ -96,7 +96,7 @@ async function init() {
     $('error-ranks').addEventListener('click',e=>{const b=e.target.closest('[data-category]');if(b){$('category').value=b.dataset.category;render();$('records').scrollIntoView();$('category').focus({preventScroll:true});}});
     $('stock-ranks').addEventListener('click',e=>{const b=e.target.closest('[data-stock]');if(b){$('search').value=b.dataset.stock;$('category').value='all';render();$('records').scrollIntoView();}});
     const closed=DATA.records.filter(r=>r.status==='closed'), floating=DATA.records.filter(r=>r.status==='floating');
-    $('coverage').textContent=`已扫描 ${DATA.audit.scannedPages.length} 份周/月档案，成交覆盖至 ${DATA.audit.tradesThrough}；共有 ${closed.length} 轮可核算亏损、${floating.length} 条历史浮亏快照（含ETF）。12/11 两只股票仅有清仓汇总，未冒充逐笔成交。没有成本或退出记录不补造收益；缺少明确归因仍标待归因。`;
+    $('coverage').textContent=`已扫描 ${DATA.audit.scannedPages.length} 份周/月档案，成交覆盖至 ${DATA.audit.tradesThrough}；共有 ${closed.length} 轮可核算亏损、${floating.length} 条历史浮亏快照（含ETF）。12/11 两笔卖出已补核，12/18 仅列截图。没有成本或退出记录不补造收益；缺少明确归因仍标待归因。`;
     $('audit-details').innerHTML=`<h3>已扫描档案</h3><ul>${DATA.audit.scannedPages.map(p=>`<li><a href="${escape(link(p.source))}">${escape(p.source.replace('/index.html',''))}</a> · ${escape(p.kind)}</li>`).join('')}</ul><h3>未配齐成本的历史卖出</h3><p class="subtle">以下卖出不凭现金流计算亏损率。4月独立报告已核算的轮次另行使用其已补成本。</p><ul>${DATA.audit.unknownCostSales.map(t=>`<li>${t.date} · ${escape(t.name)} ${t.code} · <a href="${escape(link(t.source))}">来源</a></li>`).join('')||'<li>无</li>'}</ul>`;
     $('updated').textContent=DATA.updated;$('load-state').hidden=true;$('content').hidden=false;render();openHash();
     window.addEventListener('hashchange',openHash);
