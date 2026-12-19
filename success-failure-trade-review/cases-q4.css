@@ -1,0 +1,108 @@
+/* Quarterly case index and standalone evidence pages */
+.casefile {
+  margin:0;background:#f3f6f9;color:#17202a;
+  font-family:"Avenir Next","PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif;
+}
+.casefile *{box-sizing:border-box}
+.casefile h1,.casefile h2,.casefile h3,.casefile p{margin:0}
+.casefile a:focus-visible,.cf-scroll:focus-visible{outline:3px solid #1d4ed8;outline-offset:3px}
+.casefile a,.cf-brief a,#q4-weeks p a{color:#174f96;text-underline-offset:4px}
+.casefile [id],#recent [id]{scroll-margin-top:18px}
+.cf-wrap{max-width:1120px;margin:auto;padding:22px 20px 48px;display:grid;gap:18px}
+.cf-box,.cf-nav{min-width:0}
+.cf-nav,.cf-links,.cf-line,.cf-pnl{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}
+.cf-nav a,.cf-links a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-size:14px;font-weight:700}
+.cf-nav a:first-child{margin-right:auto}
+.cf-nav a:hover,.cf-brief a:hover{text-decoration:underline}
+.cf-box{background:#fff;border:1px solid #dfe4ea;border-radius:12px;padding:clamp(18px,3vw,34px);box-shadow:0 6px 20px #17202a08}
+.cf-box p,.cf-card p,.cf-brief p{color:#47586d;line-height:1.8;margin:9px 0 0}
+.cf-line{justify-content:space-between;font-size:14px;color:#52657b}
+.cf-label{font-size:14px;font-weight:700;padding:6px 12px;border-radius:20px;color:#1b4e95;background:#edf4ff}
+.cf-label.success{color:#a03326;background:#fff0ec}
+.cf-label.failure{color:#116446;background:#e8f7ef}
+.cf-label.missed,.warn{color:#935307;background:#fff6e8}
+.casefile h1{font-size:clamp(32px,4vw,46px);line-height:1.3;margin:20px 0 10px}
+.casefile h1 span{display:block;font-size:clamp(21px,2.7vw,29px);margin-top:5px;font-weight:600}
+.casefile h2{font-size:clamp(21px,3vw,26px)}
+.casefile h3{font-size:18px;color:#182739}
+.cf-pnl,.cf-total,.cf-card,.cf-brief,.cf-scroll,.cf-ledger{font-variant-numeric:tabular-nums}
+.cf-pnl{margin:15px 0 10px;font-size:14px;color:#52657b}
+.cf-pnl strong{font-size:26px}
+.cf-box .cf-intro{font-size:17px;color:#324661}
+.cf-total{margin-top:15px;padding-top:14px;border-top:1px solid #e0e7ef;color:#44566c;line-height:1.7}
+.cf-total b,.cf-brief a{white-space:nowrap}
+.cf-box .cf-exposure{font-size:14px;color:#52657b}
+.cf-steps{list-style:none;padding:0;margin:22px 0}
+.cf-steps li{position:relative;display:grid;grid-template-columns:170px 1fr;gap:5px 14px;padding:0 0 22px 24px;border-left:2px solid #dce4ed}
+.cf-steps li:last-child{padding-bottom:0;border-color:transparent}
+.cf-steps li:before{content:"";position:absolute;width:10px;height:10px;border-radius:50%;background:#245c9d;top:6px;left:-6px}
+.cf-steps li>b{color:#315983;font-size:15px;line-height:1.65}
+.cf-steps p,.cf-check p{margin-top:4px}
+.cf-check,.cf-brief{background:#f2f7fd;border:1px solid #d6e3f2;padding:18px;border-radius:9px}
+.cf-round{margin-top:20px;padding-top:18px;border-top:1px solid #dfe4ea}
+.cf-round .cf-line b{font-size:18px}
+.cf-scroll{margin-top:16px;overflow:auto;border:1px solid #dfe4ea;border-radius:8px}
+.cf-scroll table{border-collapse:collapse;white-space:nowrap;font-size:14px;width:100%}
+.cf-scroll th,.cf-scroll td{text-align:right;padding:11px 12px}
+.cf-scroll td{border-top:1px solid #e4e9ee}
+.cf-scroll th{background:#f4f7fa;color:#45566c}
+.cf-scroll tr:hover{background:#f6f9fc}
+.cf-scroll td:first-child,.cf-scroll th:first-child{position:sticky;left:0;background:#f4f7fa;text-align:left}
+.plots,.cf-grid,.cf-ledger{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.plots,.cf-box .cf-links{margin-top:18px}
+.plot{border-radius:8px;border:1px solid #e0e7ef;padding:12px;font-size:14px;min-width:0}
+.plot svg{display:block;width:100%;height:auto;margin:4px 0}
+.plot svg text{fill:#52657b;font-size:13px}
+.deal{display:inline-block;border-radius:4px;font-size:12px;margin:4px 5px 0 0;padding:2px 6px}
+.buy{color:#a02b32;background:#fef1ef}
+.sell{color:#096846;background:#e8f7ef}
+.cf-links{gap:9px}
+.cf-links a{border-radius:8px;border:1px solid #d7e2ee;padding:8px 14px;color:#254870;background:#f9fbfd}
+.cf-links a:hover,.cf-card:hover,.cf-ledger a:hover{border-color:#85a1c3;background:#f8fbff}
+.cf-brief{margin-top:18px}
+.cf-brief .mini-grid{margin:14px 0}
+.cf-brief .mini-grid span{background:#fff}
+.cf-brief p,.cf-group>p{font-size:15px}
+.cf-group{border-top:1px solid #dfe4ea;margin-top:24px;padding-top:22px}
+.cf-group h3{font-size:21px}
+.cf-card,.cf-ledger a{border:1px solid #dce4ed;border-radius:9px;min-width:0;text-decoration:none;padding:18px;background:white}
+.cf-card{display:flex;flex-direction:column}
+.cf-card:target{outline:2px solid #315983;outline-offset:2px}
+.cf-card h4{margin:0;color:#17202a;font-size:20px}
+.cf-card h4 small{font-size:12px;font-weight:500;color:#576a81}
+.cf-card strong{font-size:19px}
+.cf-card .cf-caption{margin-top:6px;font-size:13px}
+.cf-card h5{padding-top:13px;border-top:1px solid #e3e9ef;margin:14px 0 0;font-size:17px}
+.cf-card p{font-size:15px;margin:6px 0 14px}
+.cf-read{margin-top:auto;font-size:14px;font-weight:700;color:#174f96}
+.cf-card:only-child{grid-column:1/-1}
+.cf-ledger{gap:8px}
+.cf-ledger a{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 15px;padding:12px;font-size:14px}
+.cf-ledger small{margin-left:auto;color:#52657b;font-size:13px}
+.casefile .is-profit,.page-shell .mini-grid b.is-profit{color:#b83727}
+.casefile .is-loss,.page-shell .mini-grid b.is-loss{color:#0c7553}
+@media(max-width:980px){
+  .page-shell .metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .page-shell .profit-section .target-grid,.cf-ledger{grid-template-columns:1fr}
+  .cf-steps li{grid-template-columns:1fr}
+  .cf-brief .mini-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:740px){
+  .cf-grid,.plots,.cf-brief .mini-grid{grid-template-columns:minmax(0,1fr)}
+  .cf-wrap{padding:10px 9px 32px;gap:12px}
+  .cf-brief,.cf-card{padding:14px}
+  .cf-brief .mini-grid{gap:6px}
+  .cf-brief .mini-grid span{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:4px}
+  .cf-brief .mini-grid b{margin:0;font-size:16px}
+  .cf-ledger small{width:100%}
+  .cf-line{gap:6px}
+  .cf-card .cf-line strong{font-size:17px}
+  .cf-card .cf-line h4{font-size:18px}
+  .cf-card .cf-caption{font-size:12px}
+  .cf-links a{padding:8px 11px}
+  .cf-nav{gap:2px 15px}
+  .cf-nav a:first-child{width:100%}
+  .cf-steps li{padding-left:16px}
+  .plot{padding:8px}
+  .cf-scroll th,.cf-scroll td{padding:9px 8px}
+}

@@ -95,6 +95,7 @@
     @media(max-width:980px){.hero,.split-grid,.target-grid,.field-grid,.rule-grid,.thought-grid{grid-template-columns:1fr}.dimension-head,.case-head,.target-head,.target-section-head{display:grid}.metrics,.mini-grid,.trade-flow{grid-template-columns:1fr}.page-shell{width:min(calc(100vw - 16px),1180px);padding-top:22px}.hero,.panel{padding:20px}}
     @media(max-width:560px){h1{font-size:34px}.metric strong{font-size:19px}}
   </style>
+  <link rel="stylesheet" href="./cases-q4.css" />
 </head>
 <body>
   <a class="skip-link" href="#main-content">跳到主要内容</a>
@@ -103,24 +104,105 @@
       <div>
         <span class="label">Success & Failure Trade Review</span>
         <h1>成功与失败交割复盘</h1>
-        <p class="lead">以下为人工选取的案例，不是全部归档。周维度看成功周和失败周，标的维度看个股或ETF的大利润、大回撤、关键错过。同一只标的可以同时进入成功和失败样本，关键是把当时的买卖点、情绪周期和执行错误拆清楚。</p>
+        <p class="lead">四季度新增 13 只个股的交易记录。先看买入时的天时、题材和个股地位，再核对仓位、分时买卖点和退出预案。每个案例只评价有证据的动作。</p>
         <div class="button-row">
-          <a class="button" href="../index.html">返回总首页</a>
+          <a class="button" href="#recent">近期交割案例</a>
+          <a class="button secondary" href="../index.html">返回总首页</a>
           <a class="button secondary" href="#week-dimension">周维度</a>
-          <a class="button secondary" href="#target-dimension">个股 / ETF维度</a>
+          <a class="button secondary" href="#target-dimension">往期个股 / ETF</a>
           <a class="button secondary" href="../weekly-trading-review/">周度主页</a>
           <a class="button secondary" href="../large-loss-review/">大亏损个股总结</a>
           <a class="button secondary" href="../large-profit-review/">大利润个股总结</a>
+          <a class="button secondary" href="../mode-audit/">全交割模式审计</a>
         </div>
       </div>
       <div class="metrics">
-        <article class="metric"><span>成功周候选</span><strong>2 个</strong><small>按整周账户显著抬升收录</small></article>
-        <article class="metric"><span>失败周候选</span><strong>2 个</strong><small>按整周大回撤收录</small></article>
-        <article class="metric"><span>大利润标的</span><strong class="is-profit">4 个</strong><small>立新 / 百花 / 哈药 / 大有</small></article>
-        <article class="metric"><span>大回撤标的</span><strong class="is-loss">7 个</strong><small>立新 / 诺德 / 大有 / 华能 / 风范 / 亨通光电 / 亨通股份</small></article>
-        <article class="metric"><span>错过龙头</span><strong>1 个</strong><small>传智教育：4板发现晚，5板回风打慢</small></article>
+        <article class="metric"><span>成功周</span><strong>4 个</strong><small>新增 10/26、11/23 两周</small></article>
+        <article class="metric"><span>失败周</span><strong>4 个</strong><small>新增 11/02、11/16 两周</small></article>
+        <article class="metric"><span>成功案例</span><strong class="is-profit">8 个</strong><small>往期 4 个 · 新增 4 个</small></article>
+        <article class="metric"><span>失败案例</span><strong class="is-loss">13 个</strong><small>往期 7 个 · 新增 6 个</small></article>
+        <article class="metric"><span>盈利也要复查</span><strong>2 个</strong><small>首开股份、证通电子</small></article>
+        <article class="metric"><span>关键错过</span><strong>2 个</strong><small>闽发铝业、传智教育</small></article>
       </div>
-    </section><section class="panel" id="period-coverage"><h2>截至 2026-12-18 · 31 篇周报</h2><p>12.14–12.18 · 全周账户收益 +1538.13 元（+14.14%），期末总资产 12,415.04 元。平均收盘仓位 58.21%。截至 12-17 核对 11 笔，周五按收盘截图核算。期末仓位 13.84%。成交明细与核算范围见当周复盘。</p><p><a href="../2026-12-14_2026-12-18/">查看当周交割</a> · <a href="../weekly-trading-review/">周度账户曲线</a> · <a href="../mode-audit/">160 轮模式审计</a></p></section>
+    </section>
+<!-- q4-recent -->
+<section class="panel" id="recent">
+<div class="dimension-head"><div><span class="dimension-mark">2026 Q4 · 截至 12/18</span><h2>近期典型交割</h2></div>
+<p>13 只个股 · 66 笔成交 · 17 轮已核平仓。点开卡片，对照同一只股票的不同轮次。</p></div>
+<nav class="cf-links" aria-label="近期案例分类"><a href="#q4-success">成功动作 · 4</a><a href="#q4-failure">失败案例 · 6</a><a href="#q4-review">盈利也要复查 · 2</a><a href="#q4-missed">关键错过 · 1</a><a href="#q4-weeks">季度账户变化</a></nav>
+<article class="cf-brief">
+<h3>12/14–18　账户上涨，三轮平仓合计亏损</h3>
+<div class="mini-grid"><span>本周账户变化<b class="is-profit">+1,538.13 元</b></span><span>三轮已核平仓<b class="is-loss">-405.26 元</b></span><span>两项截图盈亏合计<b>+1,942.66 元</b></span></div>
+<p><a href="./stock-000721-success/">西安饮食</a>按预案分批卖出，赚 89.44 元。<a href="./stock-000158-failure/">常山北明</a>再入亏 335.27 元，<a href="./stock-600797-failure/">浙大网新</a>第一轮亏 159.43 元。浙大买入时常山尚未卖清，两笔风险重叠了 2 分 23 秒。</p>
+<p>12/18 仅有收盘截图。<a href="./stock-600376-review/">首开股份</a>余 0 股，显示 +1,865.68 元。浙大新仓 200 股，显示 +76.98 元。两项与已核三轮相加后，距账户变化仍差 0.73 元，暂不分摊。<a href="../2026-12-14_2026-12-18/index.html#friday">核对周五记录 →</a></p></article>
+<section class="cf-group" id="q4-success"><h3>成功动作</h3><p>保留做对的那一步。试仓、追加和卖出分别看，尤其留意卖清后又买回的第二轮。</p><div class="cf-grid"><a class="cf-card" id="case-000721" href="./stock-000721-success/index.html">
+<div class="cf-line"><h4>西安饮食 <small>000721</small></h4><strong class="is-profit">+89.44 元</strong></div>
+<div class="cf-line cf-caption"><span>12/14–12/15</span><span>第 1 轮净收益 · +1.78%</span></div>
+<h5>按修复预案分三笔兑现</h5><p>这笔只赚了 1.78%，最值得保留的是退出顺序。首笔卖出拿到大部分价差，后两笔在修复减弱时把余仓收回。</p>
+<span class="cf-read">查看 4 笔交割与买卖点 →</span></a>
+<a class="cf-card" id="case-603960" href="./stock-603960-success/index.html">
+<div class="cf-line"><h4>克来机电 <small>603960</small></h4><strong class="is-profit">+1,085.00 元</strong></div>
+<div class="cf-line cf-caption"><span>11/26–11/30</span><span>第 1 轮净收益 · +12.70%</span></div>
+<h5>从试仓到分批退出</h5><p>机器人回流时分步建仓，11 月 30 日分两次卖清。12 月再次交易同一只票，买入理由已经变成老龙反抽。</p>
+<span class="cf-read">查看 8 笔交割与买卖点 →</span></a>
+<a class="cf-card" id="case-000678" href="./stock-000678-success/index.html">
+<div class="cf-line"><h4>襄阳轴承 <small>000678</small></h4><strong class="is-profit">+1,510.19 元</strong></div>
+<div class="cf-line cf-caption"><span>10/27–10/29</span><span>第 1 轮净收益 · +14.95%</span></div>
+<h5>六板兑现，同价买回</h5><p>四板首仓、五板追加、六板卖清，第一轮净赚 1,510.19 元。13 分 48 秒后原价重买 600 股，次日回吐 86.78 元。</p>
+<span class="cf-read">查看 8 笔交割与买卖点 →</span></a>
+<a class="cf-card" id="case-600241" href="./stock-600241-success/index.html">
+<div class="cf-line"><h4>时代万恒 <small>600241</small></h4><strong class="is-profit">+720.45 元</strong></div>
+<div class="cf-line cf-caption"><span>10/08–10/12</span><span>第 1 轮净收益 · +8.97%</span></div>
+<h5>弱天时里兑现六板分歧</h5><p>本人认可的是弱天时出现分歧后主动退出。先买 200 股、再加 500 股与六板退出需要分开打分。</p>
+<span class="cf-read">查看 5 笔交割与买卖点 →</span></a></div></section>
+<section class="cf-group" id="q4-failure"><h3>失败案例</h3><p>从第一处可避免的错误往后看，区分买点失配、仓位过重、退出迟疑和卖清后再入。</p><div class="cf-grid"><a class="cf-card" id="case-000158" href="./stock-000158-failure/index.html">
+<div class="cf-line"><h4>常山北明 <small>000158</small></h4><strong class="is-loss">-335.27 元</strong></div>
+<div class="cf-line cf-caption"><span>12/14–12/15</span><span>第 2 轮净收益 · -6.90%</span></div>
+<h5>卖清后的下一轮回吐</h5><p>首轮赚 394.11 元，下一交易日重新买入后亏 335.27 元。两轮剩下 58.84 元。第一次卖早与第二次退晚，是两处不同的执行问题。</p>
+<span class="cf-read">查看 7 笔交割与买卖点 →</span></a>
+<a class="cf-card" id="case-600797" href="./stock-600797-failure/index.html">
+<div class="cf-line"><h4>浙大网新 <small>600797</small></h4><strong class="is-loss">-159.43 元</strong></div>
+<div class="cf-line cf-caption"><span>12/15–12/16</span><span>第 1 轮净收益 · -16.22%</span></div>
+<h5>换了股票，风险还在</h5><p>15 日买入时常山尚未退出。两票重叠 2 分 23 秒。浙大只买了 100 股，这一轮的含费损失仍达到投入的 16.22%。</p>
+<span class="cf-read">查看 2 笔交割与买卖点 →</span></a>
+<a class="cf-card" id="case-002261" href="./stock-002261-failure/index.html">
+<div class="cf-line"><h4>拓维信息 <small>002261</small></h4><strong class="is-loss">-57.54 元</strong></div>
+<div class="cf-line cf-caption"><span>12/08–12/11</span><span>第 1 轮净收益 · -1.84%</span></div>
+<h5>一次修复拿成了多日等待</h5><p>本人认可最初低吸。问题出在兑现，连续三个收盘的浮盈从 421 元降至 245 元、66 元，最后卖出净亏 57.54 元。</p>
+<span class="cf-read">查看 2 笔交割与买卖点 →</span></a>
+<a class="cf-card" id="case-002685" href="./stock-002685-failure/index.html">
+<div class="cf-line"><h4>华东重机 <small>002685</small></h4><strong class="is-loss">-862.05 元</strong></div>
+<div class="cf-line cf-caption"><span>11/19–11/20</span><span>第 1 轮净收益 · -9.66%</span></div>
+<h5>同一只票，两种入场条件</h5><p>弱市左侧重仓亏 862.05 元，等反包后再参与赚 323.86 元。两轮合计仍亏 538.19 元，后一次盈利不能消除前次风控问题。</p>
+<span class="cf-read">查看 9 笔交割与买卖点 →</span></a>
+<a class="cf-card" id="case-002148" href="./stock-002148-failure/index.html">
+<div class="cf-line"><h4>北纬科技 <small>002148</small></h4><strong class="is-loss">-663.49 元</strong></div>
+<div class="cf-line cf-caption"><span>11/16–11/17</span><span>第 1 轮净收益 · -6.89%</span></div>
+<h5>弱市试错用了九成以上仓位</h5><p>一笔买入让收盘仓位达到 96.45%。方向判断没有兑现，次日净亏 663.49 元。该周更大的代价来自随后再次以近满仓试错。</p>
+<span class="cf-read">查看 2 笔交割与买卖点 →</span></a>
+<a class="cf-card" id="case-603131" href="./stock-603131-failure/index.html">
+<div class="cf-line"><h4>上海沪工 <small>603131</small></h4><strong class="is-loss">-758.63 元</strong></div>
+<div class="cf-line cf-caption"><span>11/02–11/03</span><span>第 1 轮净收益 · -19.59%</span></div>
+<h5>补涨追到四板，第二笔仍缺确认</h5><p>两笔买入相隔 65 秒，价格相同，缺少第二次追加的独立依据。本人后来确认，想用这笔扳回大业的损失。</p>
+<span class="cf-read">查看 3 笔交割与买卖点 →</span></a></div></section>
+<section class="cf-group" id="q4-review"><h3>盈利也要复查</h3><p>把盈利来源拆到原仓和新增仓位，再看当时的预案是否允许下单。</p><div class="cf-grid"><a class="cf-card" id="case-600376" href="./stock-600376-review/index.html">
+<div class="cf-line"><h4>首开股份 <small>600376</small></h4><strong class="is-profit">+1,865.68 元</strong></div>
+<div class="cf-line cf-caption"><span>12/16–12/18</span><span>12/18 截图 · 待补卖单</span></div>
+<h5>原仓赚了多少，追加又赚了多少</h5><p>12 月 17 日账户增加 844.98 元，其中原仓贡献 832 元，新买 600 股只贡献 12.98 元。18 日截图显示盈利 1,865.68 元，卖出细节待补。</p>
+<span class="cf-read">查看 2 笔交割与买卖点 →</span></a>
+<a class="cf-card" id="case-002197" href="./stock-002197-review/index.html">
+<div class="cf-line"><h4>证通电子 <small>002197</small></h4><strong class="is-profit">+362.84 元</strong></div>
+<div class="cf-line cf-caption"><span>12/02–12/07</span><span>第 1 轮净收益 · +3.65%</span></div>
+<h5>赚了钱，买点和仓位仍需复查</h5><p>非龙头核心从 200 股加至 1,000 股，最终盈利 362.84 元。本人确认买早、仓位过重，同时明确否认急于回本。</p>
+<span class="cf-read">查看 8 笔交割与买卖点 →</span></a></div></section>
+<section class="cf-group" id="q4-missed"><h3>关键错过</h3><p>排单未成交只记录决策。后续真正成交的两轮单独算账。</p><div class="cf-grid"><a class="cf-card" id="case-002578" href="./stock-002578-missed/index.html">
+<div class="cf-line"><h4>闽发铝业 <small>002578</small></h4><strong class="warn">未成交</strong></div>
+<div class="cf-line cf-caption"><span>11/06</span><span>不计盈亏</span></div>
+<h5>五板回封看到了，订单没成交</h5><p>11 月 6 日的回封排慢，周五没有成交，也没有假设盈亏。11 月 9 日才实际买入，之后两轮均按交割独立核算。</p>
+<span class="cf-read">查看 6 笔交割与买卖点 →</span></a></div></section>
+</section>
+<!-- /q4-recent -->
+<section class="panel" id="period-coverage"><h2>截至 2026-12-18 · 31 篇周报</h2><p>12.14–12.18 · 全周账户收益 +1538.13 元（+14.14%），期末总资产 12,415.04 元。平均收盘仓位 58.21%。截至 12-17 核对 11 笔，周五按收盘截图核算。期末仓位 13.84%。成交明细与核算范围见当周复盘。</p><p><a href="../2026-12-14_2026-12-18/">查看当周交割</a> · <a href="../weekly-trading-review/">周度账户曲线</a> · <a href="../mode-audit/">160 轮模式审计</a></p></section>
 
     <section class="panel" id="week-dimension">
       <div class="dimension-head">
@@ -130,6 +212,14 @@
       <div class="split-grid">
         <div class="case-column">
           <h3>成功周</h3>
+<!-- q4-positive -->
+<a class="case-card success" href="../2026-11-23_2026-11-27/">
+<div class="case-head"><div><h3>11/23–11/27 · 华东等反包，克来分步买入</h3><p>华东重机第二轮赚 323.86 元。克来机电从 100 股加到 400 股，周五仍持有，11/30 才卖清，跨周利润只算一次。</p></div><span class="case-type success">成功周</span></div>
+<div class="mini-grid"><span>账户变化<b class="is-profit">+1,154.63</b></span><span>关键标的<b>华东、克来</b></span><span>复盘重点<b>确认后追加</b></span></div></a>
+<a class="case-card success" href="../2026-10-26_2026-10-30/">
+<div class="case-head"><div><h3>10/26–10/30 · 襄阳六板兑现后又买回</h3><p>襄阳轴承首轮赚 1,510.19 元。卖清后不到 14 分钟同价重买，第二轮亏 86.78 元。分别检查两次入场理由。</p></div><span class="case-type success">成功周</span></div>
+<div class="mini-grid"><span>账户变化<b class="is-profit">+1,386.61</b></span><span>关键标的<b>襄阳轴承</b></span><span>复盘重点<b>兑现与再入</b></span></div></a>
+<!-- /q4-positive -->
           <a class="case-card success" href="../2026-07-20_2026-07-24/">
             <div class="case-head"><div><h3>07.20-07.24：电力龙头做T兑现</h3><p>周二确认、周三部分兑现、周四回到核心、周五高位卖出，整周账户明显抬升。</p></div><span class="case-type success">成功周</span></div>
             <div class="mini-grid"><span>账户影响 <b class="is-profit">+1,816.40</b></span><span>关键标的 <b>立新能源</b></span><span>周内动作 <b>确认后加仓</b></span></div>
@@ -141,6 +231,14 @@
         </div>
         <div class="case-column">
           <h3>失败周</h3>
+<!-- q4-negative -->
+<a class="case-card failure" href="../2026-11-16_2026-11-20/">
+<div class="case-head"><div><h3>11/16–11/20 · 两次近满仓试错</h3><p>北纬科技亏 663.49 元后，华东重机又亏 862.05 元。两次买入日的收盘仓位都超过 95%，第一笔亏损后没有缩小风险。</p></div><span class="case-type failure">失败周</span></div>
+<div class="mini-grid"><span>账户变化<b class="is-loss">-1,525.54</b></span><span>关键标的<b>北纬、华东</b></span><span>复盘重点<b>周亏后再开仓</b></span></div></a>
+<a class="case-card failure" href="../2026-11-02_2026-11-06/">
+<div class="case-head"><div><h3>11/02–11/06 · 补涨追高，竞争未决先出手</h3><p>上海沪工在四板相隔 65 秒连续买入两笔，次日亏 758.63 元。文投控股另亏 319.97 元。周五闽发排单未成，未计盈亏。</p></div><span class="case-type failure">失败周</span></div>
+<div class="mini-grid"><span>账户变化<b class="is-loss">-1,480.39</b></span><span>关键标的<b>沪工、文投</b></span><span>复盘重点<b>阶段与确认</b></span></div></a>
+<!-- /q4-negative -->
           <a class="case-card failure" href="../2026-06-22_2026-06-26/">
             <div class="case-head"><div><h3>06.22-06.26：旧核心止损后继续重仓</h3><p>诺德大亏闭环后切入亨通系，期末接近满仓，暂估回撤继续扩大。</p></div><span class="case-type failure">失败周</span></div>
             <div class="mini-grid"><span>金额变化 <b class="is-loss">-4,839.42</b></span><span>最大源头 <b>诺德股份</b></span><span>风险点 <b>切仓后重仓</b></span></div>
@@ -155,8 +253,8 @@
 
     <section class="panel" id="target-dimension">
       <div class="dimension-head">
-        <div><span class="dimension-mark">个股 / ETF维度</span><h2>大利润标的与大回撤标的</h2></div>
-        <p>标的维度更细：记录买入点、卖出点、错过点、当时盘面判断、仓位处理和下一次同类交易的执行规则。</p>
+        <div><span class="dimension-mark">往期个股 / ETF</span><h2>大利润标的与大回撤标的</h2></div>
+        <p>以下保留早期样本，记录买点、卖点和错过的机会。<a href="#recent">返回四季度案例 ↑</a></p>
       </div>
       <div class="target-section">
         <div class="target-section-head">
@@ -185,7 +283,7 @@
       <div class="target-section profit-section" id="profit-targets">
         <div class="target-section-head">
           <h3><span class="section-num">1</span>大利润</h3>
-          <p>只放已经证明可复制的赚钱样本，重点看第一性、唯一性、仓位提升和兑现动作。收益率按卡片内可见买入支出口径粗算。</p>
+          <p>复查早期盈利样本的个股地位、仓位变化和兑现动作。收益率按卡片内可见买入支出估算。</p>
         </div>
         <div class="target-grid">
         <a class="target-card profit" href="./stock-001258-profit/index.html">
@@ -397,6 +495,21 @@
         <p>周维度问“这一周该进攻还是防守，账户为什么变成这样”；个股/ETF维度问“这一笔为什么买、为什么卖、为什么赚大钱或亏大钱”。两个维度分开，复盘才不会把账户结果和交易动作揉成一团。</p>
       </div>
     </section>
-  <section class="panel"><h2>第四季度 · 账户变化记录</h2><p>按各周归档口径列示。盈亏不代替操作归因，未补反思的周报不自动列为成功或失败案例。</p><p><a href="../2026-12-07_2026-12-11/">12.07–12.11</a> · 期末 10,876.91 元 · 周变化 +513.59 元</p><p><a href="../2026-11-30_2026-12-04/">11.30–12.04</a> · 期末 10,363.32 元 · 周变化 +749.91 元</p><p><a href="../2026-11-23_2026-11-27/">11.23–11.27</a> · 期末 9,613.41 元 · 周变化 +1,154.63 元</p><p><a href="../2026-11-16_2026-11-20/">11.16–11.20</a> · 期末 8,458.78 元 · 周变化 -1,525.54 元</p><p><a href="../2026-11-09_2026-11-13/">11.09–11.13</a> · 期末 9,984.32 元 · 周变化 -335.65 元</p><p><a href="../2026-11-02_2026-11-06/">11.02–11.06</a> · 期末 10,319.97 元 · 周变化 -1,480.39 元</p><p><a href="../2026-10-26_2026-10-30/">10.26–10.30</a> · 期末 11,800.36 元 · 周变化 +1,386.61 元</p><p><a href="../2026-10-19_2026-10-23/">10.19–10.23</a> · 期末 10,487.86 元 · 周变化 -636.00 元</p><p><a href="../2026-10-08_2026-10-16/">10.08–10.16（合并）</a> · 期末 11,123.86 元 · 周变化 +979.54 元</p></section></main>
+<!-- q4-records -->
+<section class="panel" id="q4-weeks"><h2>第四季度 · 账户变化记录</h2>
+<p>10/08 至 12/18 共 10 篇周报，125 笔成交核对至 12/17。账户从 10,144.32 元到 12,415.04 元，变化 <b class="is-profit">+2,270.72 元</b>。<a href="../monthly-quarterly-trading-review/2026-q4/">查看季度复盘 →</a></p>
+<div class="cf-ledger"><a href="../2026-12-14_2026-12-18/"><span>12/14–12/18</span><strong class="is-profit">+1,538.13 元</strong><small>期末 12,415.04 元 · 11 笔</small></a>
+<a href="../2026-12-07_2026-12-11/"><span>12/07–12/11</span><strong class="is-profit">+513.59 元</strong><small>期末 10,876.91 元 · 11 笔</small></a>
+<a href="../2026-11-30_2026-12-04/"><span>11/30–12/04</span><strong class="is-profit">+749.91 元</strong><small>期末 10,363.32 元 · 16 笔</small></a>
+<a href="../2026-11-23_2026-11-27/"><span>11/23–11/27</span><strong class="is-profit">+1,154.63 元</strong><small>期末 9,613.41 元 · 17 笔</small></a>
+<a href="../2026-11-16_2026-11-20/"><span>11/16–11/20</span><strong class="is-loss">-1,525.54 元</strong><small>期末 8,458.78 元 · 7 笔</small></a>
+<a href="../2026-11-09_2026-11-13/"><span>11/09–11/13</span><strong class="is-loss">-335.65 元</strong><small>期末 9,984.32 元 · 16 笔</small></a>
+<a href="../2026-11-02_2026-11-06/"><span>11/02–11/06</span><strong class="is-loss">-1,480.39 元</strong><small>期末 10,319.97 元 · 8 笔</small></a>
+<a href="../2026-10-26_2026-10-30/"><span>10/26–10/30</span><strong class="is-profit">+1,386.61 元</strong><small>期末 11,800.36 元 · 17 笔</small></a>
+<a href="../2026-10-19_2026-10-23/"><span>10/19–10/23</span><strong class="is-loss">-710.11 元</strong><small>期末 10,413.75 元 · 13 笔</small></a>
+<a href="../2026-10-08_2026-10-16/"><span>10/08–10/16（合并）</span><strong class="is-profit">+979.54 元</strong><small>期末 11,123.86 元 · 9 笔</small></a></div>
+<p>10/23 期末按后续交割衔接至 10,413.75 元，周变化修正为 −710.11 元。差额 −74.11 元未归给单日或个股。12/18 按账户截图衔接，未补造买卖单。</p></section>
+<!-- /q4-records -->
+</main>
 </body>
 </html>
