@@ -86,6 +86,14 @@ assert.deepEqual(auctionRows.map(row => {
 }), exitReview.auction);
 const [, previous, early, final] = exitReview.auction[0];
 for (const n of [previous,early]) assert(html.includes(((1 - final/n)*100).toFixed(2) + '%'));
+const plan = exitReview.expectationPlan;
+assert(html.includes('href="#' + plan.anchor + '"'));
+const block = html.split('id="' + plan.anchor + '"')[1].split('</article>')[0];
+assert.deepEqual(plan.levels.map(([name]) => name), ['超预期','符合预期','不及预期','严重不及预期']);
+assert.deepEqual([...block.matchAll(/<dt>([^<]+)<\/dt>/g)].map(m => m[1]),
+  plan.levels.map(([name, signal]) => name + ' · ' + signal));
+for (const [, , action] of plan.levels) assert(block.includes(action), action);
+for (const i of [4, 5]) assert(block.includes('href="#fill-' + (i + 1) + '">' + trades[i].time));
 const prior = require('../2026-12-07_2026-12-11/data/002261-5m.json').bars;
 assert.deepEqual(prior.filter(b=>b.day.endsWith('15:00:00')).slice(-2).map(b=>cents(b.close)),[3201,2881]);
 const dec15 = code => bars.get(code).filter(b=>b.day.startsWith('2026-12-15'));
