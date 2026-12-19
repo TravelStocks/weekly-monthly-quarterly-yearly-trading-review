@@ -70,7 +70,7 @@ for (const file of ['index.html', 'weekly-trading-review/index.html', 'monthly-q
     const close = summary.account?.days?.at(-1);
     const day = friday && Number.isFinite(close?.pnl)
       ? `周五权益变动 ${signed(close.pnl)} 元，券商显示 ${signed(friday.displayedDayPnl)} 元，差额待核。` : '';
-    const anchor = summary.reflection?.exitReview?.anchor ?? summary.reflection?.anchor;
+    const anchor = summary.reflection?.digest?.anchor ?? summary.reflection?.exitReview?.anchor ?? summary.reflection?.anchor;
     const jump = reflection && anchor ? ` <a class="button secondary" href="${link}#${anchor}">本周反思</a>` : '';
     update(/<section class="panel" id="latest-[^"]+">[\s\S]*?<\/section>/,`<section class="panel" id="latest-review"><h2>最新周：${label} · ${status}</h2>${metrics}<p>${day}${detail}</p><a class="button" href="${link}">查看最新交割复盘</a>${jump}</section>`);
     if (home) {
