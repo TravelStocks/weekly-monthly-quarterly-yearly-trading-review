@@ -71,6 +71,26 @@ for (const id of [reflection.anchor, reflection.leaderReplay.anchor]) {
   assert(html.includes('href="#' + id + '"'));
 }
 for (const text of [...reflection.topics, ...Object.values(reflection.lossReview)]) assert(html.includes(text), text);
+const exitReview = reflection.exitReview;
+assert(html.includes('id="' + exitReview.anchor + '"'));
+assert.equal(new Set(exitReview.images).size, 7);
+for (const image of exitReview.images) {
+  assert(require('node:fs').statSync(path.join(root, '..', image)).size > 0);
+  assert(html.includes('src="' + image + '"') && html.includes('href="' + image + '"'));
+}
+const table = html.split('class="auction-table"')[1].split('</table>')[0];
+const auctionRows = table.split('<tbody>')[1].match(/<tr>.*?<\/tr>/g);
+assert.deepEqual(auctionRows.map(row => {
+  const cells = [...row.matchAll(/<t[dh][^>]*>(.*?)<\/t[dh]>/g)].map(m => m[1].replace(/<[^>]+>|%/g, '').replace('−', '-'));
+  return [cells[0], ...cells.slice(1).map(Number)];
+}), exitReview.auction);
+const [, previous, early, final] = exitReview.auction[0];
+for (const n of [previous,early]) assert(html.includes(((1 - final/n)*100).toFixed(2) + '%'));
+const prior = require('../2026-12-07_2026-12-11/data/002261-5m.json').bars;
+assert.deepEqual(prior.filter(b=>b.day.endsWith('15:00:00')).slice(-2).map(b=>cents(b.close)),[3201,2881]);
+const dec15 = code => bars.get(code).filter(b=>b.day.startsWith('2026-12-15'));
+assert.deepEqual(['600797','000158'].map(code=>cents(dec15(code)[0].low)),[950,2405]);
+assert.deepEqual(bars.get('000158').filter(b=>b.day.endsWith('15:00:00')).map(b=>cents(b.close)),[2518,2266,2039,1840,1860]);
 
 // All prints in the 12/16 archive are at 3.17. Only executed volume, not queued orders, enters turnover.
 const shoukai = date => bars.get('600376').filter(row => row.day.startsWith(date));

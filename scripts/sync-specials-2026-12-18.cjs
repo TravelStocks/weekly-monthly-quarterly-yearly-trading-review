@@ -12,6 +12,10 @@ const loss=read(L+'data.json'),gain=read(P+'data.json'),cal=read(L+'calendar-dat
 const LA=read(L+'annotations.json'),PA=read(P+'annotations.json'),MA=read(M+'annotations.json'),CA=read(L+'calendar-annotations.json')
 const summary=read(snapPath), q=read(qPath), daily=read(week+'/data/daily-review.json'), lessons=read(week+'/data/core-lessons.json')
 const lossReview=summary.reflection.lossReview
+const exitSignal = {
+  '000158': '12/11 拓维跌停已是预警，周一不接回就能保住离场权。',
+  '600797': '课件显示三只同伴封单归零；09:35 前网新已开板，常山也在下杀。'
+}
 const snap=summary.fridaySnapshot,end=snap.date,through=summary.verifiedFillsThrough,cut='2026-12-11'
 const link=id=>src+'#'+id, roundKey=t=>t.code+'|'+t.start
 const unique=a=>[...new Set(a)]
@@ -51,8 +55,9 @@ for(const c of lossCases){
   assert.ok(pnl*100 < -2*cost)
   const id=code+'-'+end+'-closed'
   LA[id]={assessment:'本人二次反思整理',summary:c.summary,errors:[{category,evidence}],quotes:[quote(evidence,anchor),quote(lessons[code==='000158'?1:2].evidence,'core-lessons'),quote(lossReview[code],summary.reflection.anchor)]}
+  LA[id].summary += ' 第二波回看：' + exitSignal[code]
   const r={code,name:ts[0].name,start,end,cost:cost/100,pnl:pnl/100,status:'closed',basis:'逐笔发生金额含费闭环',rate:100*pnl/cost,id,instrument:'stock',
-    sources:[link(anchor),link('core-lessons'),link(summary.reflection.anchor),input],...LA[id]}
+    sources:[link(anchor),link('core-lessons'),link(summary.reflection.anchor),link('exit-clock'),link('auction-replay'),input],...LA[id]}
   if(byId(loss,id))Object.assign(byId(loss,id),r)
   else loss.records.push(r)
 }
@@ -253,6 +258,7 @@ for(const [i,x] of summary.account.days.entries()){
     relatedEpisodes:[],summary:dayNotes[i],assessment:last?'收盘截图，逐笔待补':'本人当周反思',errors:[],closingEquity:x.equity,closingPositionPct:x.position}
   if(last)Object.assign(day,{snapshotOnly:true,snapshotRows:marked,displayedIncome:{amount:snap.displayedDayPnl,rate:snap.displayedDayPct}})
   if(x.date==='2026-12-15'){
+    day.summary += ' 第二波回看：' + exitSignal['600797']
     day.notes.push(...lossCases.map(t=>quote(lossReview[t.code],summary.reflection.anchor)))
     day.errors=lossCases.map(t=>({category:t.category,scope:'当日操作',stocks:[{code:t.code,name:round(t.code,t.start).name}],evidence:t.evidence,source:link(t.anchor)}))
     day.errors.push({category:'catch_up_height',scope:'当日操作',stocks:[{code:'600797',name:'浙大网新'}],source:link('core-lessons'),evidence:'补涨三板的资格不能顺延为追四板'})

@@ -1,11 +1,33 @@
 {
   "status": "partial-with-friday-snapshot",
   "date": "2026-12-18",
-  "reason": "周度权益已核，二次反思第一波已整理。周五仅有收盘快照，逐笔与两项对账差异待核。",
+  "reason": "周度权益已核，二次反思已整理两波。周五仅有收盘快照，逐笔与两项对账差异待核。",
   "reflection": {
     "source": "本人二次反思第一波口述，含首开股份周五持仓预案及事后自评，非逐笔成交凭证。",
     "anchor": "second-review",
-    "synopsis": "老主线的核心开始掉队，就撤掉做 T 的预案。对照常山与浙大的关联风险，再看首开的竞价加单、四板持有和周五退出。",
+    "synopsis": "大主线后期，核心跌停就不再等龙头反弹做 T。七张图对照利好落地后的竞价、回封与常山破位，另看首开的竞价加单和周五退出。",
+    "exitReview": {
+      "anchor": "mainline-exit-review",
+      "source": "二次反思第二波，本人口述与七张学习截图。竞价金额按课件，不是本人委托或实际成交额。",
+      "scope": "只复盘大主线。深水难修复是预警，公认核心跌停是本人退出该线可卖持仓、停止做 T 与关联支线的信号；总龙首次触跌停不参与撬板。",
+      "cooldown": "总龙首触跌停当天起先观察三个交易日，第四天才重新评价，不是自动交易指令。",
+      "auctionUnits": "前日封单、09:15、09:25 均为亿元；最后一列为开盘涨跌幅百分数。简称按图 02。",
+      "auction": [
+        ["网新", 31.88, 23.67, 16.85, 9.96],
+        ["九安", 7.41, 0, 0, 0],
+        ["杭钢", 3.58, 0, 0, 0.31],
+        ["航锦", 1.63, 0, 0, -3.35]
+      ],
+      "images": [
+        "assets/mainline-exit/1-auction-start.jpg",
+        "assets/mainline-exit/2-auction-end.jpg",
+        "assets/mainline-exit/3-three-plans.jpg",
+        "assets/mainline-exit/4-practice.jpg",
+        "assets/mainline-exit/5-leader-break.jpg",
+        "assets/mainline-exit/6-after-break.jpg",
+        "assets/mainline-exit/7-cooldown.jpg"
+      ]
+    },
     "topics": [
       "常山北明：错在退潮后还等冲高做 T",
       "浙大网新：换了名字，没换掉风险",
