@@ -11,6 +11,7 @@ const L='large-loss-review/',P='large-profit-review/',M='mode-audit/'
 const loss=read(L+'data.json'),gain=read(P+'data.json'),cal=read(L+'calendar-data.json'),audit=read(M+'data.json')
 const LA=read(L+'annotations.json'),PA=read(P+'annotations.json'),MA=read(M+'annotations.json'),CA=read(L+'calendar-annotations.json')
 const summary=read(snapPath), q=read(qPath), daily=read(week+'/data/daily-review.json'), lessons=read(week+'/data/core-lessons.json')
+const lossReview=summary.reflection.lossReview
 const snap=summary.fridaySnapshot,end=snap.date,through=summary.verifiedFillsThrough,cut='2026-12-11'
 const link=id=>src+'#'+id, roundKey=t=>t.code+'|'+t.start
 const unique=a=>[...new Set(a)]
@@ -38,10 +39,10 @@ const quote=(text,id)=>({text,source:link(id)})
 const lossCases=[
   {code:'000158',start:'2026-12-14',end:'2026-12-15',anchor:'changshan',category:'exit',
    evidence:'原计划依赖先冲高，开盘直接转弱时没有对应动作。',
-   summary:'12/11 卖清后，14 日两笔重买 200 股，含费成本 4,860 元。当天收盘浮盈 176 元，次日平开转弱，09:40:53 在 22.66 元卖清，净亏 335.27 元。前一轮赚 394.11 元，两轮合计只剩 58.84 元。原计划遗漏了不冲高直接走弱时的退出。'},
+   summary:'12/11 卖清后，14 日两笔重买 200 股，含费成本 4,860 元。当天收盘浮盈 176 元，次日平开转弱，09:40:53 在 22.66 元卖清，净亏 335.27 元。前一轮赚 394.11 元，两轮合计只剩 58.84 元。本人二次反思：核心掉队时就该取消尾段做 T 的预案，周一原本可以不接回。'},
   {code:'600797',start:'2026-12-15',end:'2026-12-16',anchor:'zheda',category:'cycle',
    evidence:'入场问题是把退潮关联分支当成独立机会',
-   summary:'12/15 09:38:30 以 9.78 元买入 100 股，比常山退出早 2 分 23 秒。两笔共用相近的题材风险。次日 09:49:34 在 8.29 元退出，净亏 159.43 元。开板后是否有承接要另查。18 日截图的 200 股另列，不冲抵前一轮。'}
+   summary:'12/15 09:38:30 以 9.78 元买入 100 股，比常山退出早 2 分 23 秒。次日 09:49:34 在 8.29 元退出，净亏 159.43 元。本人二次反思：DeepSeek 分支仍受华为算力退潮牵连，应剔除这次入场，卖点另核。18 日截图的 200 股另列，不冲抵前一轮。'}
 ]
 for(const c of lossCases){
   const {code,start,end,category,evidence,anchor}=c
@@ -49,9 +50,9 @@ for(const c of lossCases){
   const cost=sum(ts.filter(t=>t.side==='buy'),t=>cents(t.netAbs)),pnl=sum(ts.filter(t=>t.side==='sell'),t=>cents(t.netAbs))-cost
   assert.ok(pnl*100 < -2*cost)
   const id=code+'-'+end+'-closed'
-  LA[id]={assessment:'周报反思归类',summary:c.summary,errors:[{category,evidence}],quotes:[quote(evidence,anchor),quote(lessons[code==='000158'?1:2].evidence,'core-lessons')]}
+  LA[id]={assessment:'本人二次反思整理',summary:c.summary,errors:[{category,evidence}],quotes:[quote(evidence,anchor),quote(lessons[code==='000158'?1:2].evidence,'core-lessons'),quote(lossReview[code],summary.reflection.anchor)]}
   const r={code,name:ts[0].name,start,end,cost:cost/100,pnl:pnl/100,status:'closed',basis:'逐笔发生金额含费闭环',rate:100*pnl/cost,id,instrument:'stock',
-    sources:[link(anchor),link('core-lessons'),input],...LA[id]}
+    sources:[link(anchor),link('core-lessons'),link(summary.reflection.anchor),input],...LA[id]}
   if(byId(loss,id))Object.assign(byId(loss,id),r)
   else loss.records.push(r)
 }
@@ -227,7 +228,7 @@ const friday=byDay(cut)
 Object.assign(friday,{trades:groups(sales),tradeCount:2,summaryOnly:false,summary:'次周交割已补核。拓维信息 09:34:54 卖 100 股，常山北明 09:38:52 卖 300 股，收盘空仓。'})
 const dayNotes=[
   '常山卖清后再入，西安六板换手参与。两只收盘总仓位超过九成。常山尚有浮盈，不计入已实现盈利。',
-  '常山直落时缺退出方案，浙大买入又早于常山退出。西安三笔兑现。账户变动按相邻收盘权益核算，个人持仓跨天，不能把两轮完整亏损相加当作当天损失。',
+  '常山直落时缺退出方案，浙大买入又早于常山退出。西安三笔兑现。二次反思：核心掉队就撤掉做 T 的预案，关联支线仍有同一风险。两轮完整亏损不能相加当作当日损失。',
   '浙大 09:49:34 卖清，36 秒后首开预挂成交。周回撤前一天已触线，不能用周四盈利证明这笔预挂符合计划。',
   '首开原仓 2,600 股贡献 832.00 元，新增 600 股贡献 12.98 元。保留原仓和回封前加仓是两个决定。',
   '收盘截图显示首开股份余 0 股、盈亏 +1,865.68 元，浙大网新持仓 200 股、盈亏 +76.98 元。截图盈亏跨持有期，不能相加作为当日收益。'
@@ -252,6 +253,7 @@ for(const [i,x] of summary.account.days.entries()){
     relatedEpisodes:[],summary:dayNotes[i],assessment:last?'收盘截图，逐笔待补':'本人当周反思',errors:[],closingEquity:x.equity,closingPositionPct:x.position}
   if(last)Object.assign(day,{snapshotOnly:true,snapshotRows:marked,displayedIncome:{amount:snap.displayedDayPnl,rate:snap.displayedDayPct}})
   if(x.date==='2026-12-15'){
+    day.notes.push(...lossCases.map(t=>quote(lossReview[t.code],summary.reflection.anchor)))
     day.errors=lossCases.map(t=>({category:t.category,scope:'当日操作',stocks:[{code:t.code,name:round(t.code,t.start).name}],evidence:t.evidence,source:link(t.anchor)}))
     day.errors.push({category:'catch_up_height',scope:'当日操作',stocks:[{code:'600797',name:'浙大网新'}],source:link('core-lessons'),evidence:'补涨三板的资格不能顺延为追四板'})
     CA[x.date]=pick(day,'summary assessment errors')

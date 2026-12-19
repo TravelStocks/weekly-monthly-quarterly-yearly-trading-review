@@ -64,4 +64,27 @@ assert.equal(sum(account.days, d => cents(d.pnl)),153813);
 assert.equal(cents(account.endingEquity) - cents(account.openingEquity),153813);
 assert.equal(account.weeklyReturnPct.toFixed(2),'14.14');
 assert.equal(account.averagePosition.toFixed(2),'58.21');
+const html = require('node:fs').readFileSync(path.join(root, '../index.html'), 'utf8');
+const reflection = report.reflection;
+for (const id of [reflection.anchor, reflection.leaderReplay.anchor]) {
+  assert.equal(html.split('id="' + id + '"').length, 2);
+  assert(html.includes('href="#' + id + '"'));
+}
+for (const text of [...reflection.topics, ...Object.values(reflection.lossReview)]) assert(html.includes(text), text);
+
+// All prints in the 12/16 archive are at 3.17. Only executed volume, not queued orders, enters turnover.
+const shoukai = date => bars.get('600376').filter(row => row.day.startsWith(date));
+const third = shoukai('2026-12-16');
+assert.equal(third.length, 48);
+assert(third.every(row => cents(row.low) === 317 && cents(row.high) === 317));
+const wan = rows => sum(rows, row => row.volume * cents(row.close)) / 1e6;
+const morning = third.filter(row => row.day.slice(11) <= '10:00:00');
+const queue = html.split('id="queue-review"')[1].split('</article>')[0];
+for (const rows of [third.slice(0, 1), morning, third]) {
+  assert(queue.includes((wan(rows) / 10000).toFixed(2) + ' 亿元'));
+}
+assert(queue.includes(Math.round(wan(third) - wan(morning)).toLocaleString('en-US') + ' 万元'));
+const fridayOpen = shoukai('2026-12-18')[0];
+const gap = (+fridayOpen.open / +shoukai('2026-12-17').at(-1).close - 1) * 100;
+assert(html.includes('+' + gap.toFixed(2) + '%'));
 console.log('Verified 11 executions, 196 valuations and Friday closing snapshot.');

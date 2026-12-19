@@ -16,7 +16,7 @@ const friday = summary.fridaySnapshot;
 const snapshotOnly = Boolean(friday && summary.verifiedFillsThrough && summary.verifiedFillsThrough < friday.date);
 const partial = snapshotOnly || friday?.rows?.some(r => r.fillCount == null && r.todaySellQty > 0);
 const reflection = summary.reflection?.synopsis;
-const status = snapshotOnly ? '周五收盘已核 · 逐笔待补' : partial ? (reflection ? '反思已补 · 周五逐笔待补' : '逐笔待补') : '查看周报';
+const status = partial && reflection ? '反思已补 · 周五逐笔待补' : snapshotOnly ? '周五收盘已核 · 逐笔待补' : partial ? '逐笔待补' : '查看周报';
 const average = Number.isFinite(last.avgPosition) ? `平均收盘仓位 ${last.avgPosition.toFixed(2)}%。` : '';
 const detail = average + (snapshotOnly ? `截至 ${summary.verifiedFillsThrough.slice(5)} 核对 ${summary.count} 笔，周五按收盘截图核算。期末仓位 ${friday.positionPct.toFixed(2)}%。` : partial ? `${summary.count} 笔逐笔交割，另有周五 ${friday.rows.length} 个标的卖出汇总。${friday.rows.map(r=>r.name+' '+r.todaySellQty+' 股').join('、')}，期末仓位 ${friday.positionPct.toFixed(2)}%。` : '') + (reflection ? '本周反思：'+reflection : '成交明细与核算范围见当周复盘。');
 const headline = `${label} · 全周账户收益 ${result}，期末总资产 ${last.equityLabel} 元。`;
@@ -70,7 +70,9 @@ for (const file of ['index.html', 'weekly-trading-review/index.html', 'monthly-q
     const close = summary.account?.days?.at(-1);
     const day = friday && Number.isFinite(close?.pnl)
       ? `周五权益变动 ${signed(close.pnl)} 元，券商显示 ${signed(friday.displayedDayPnl)} 元，差额待核。` : '';
-    update(/<section class="panel" id="latest-[^"]+">[\s\S]*?<\/section>/,`<section class="panel" id="latest-review"><h2>最新周：${label} · ${status}</h2>${metrics}<p>${day}${detail}</p><a class="button" href="${link}">查看最新交割复盘</a></section>`);
+    const anchor = summary.reflection?.anchor;
+    const jump = reflection && anchor ? ` <a class="button secondary" href="${link}#${anchor}">本周反思</a>` : '';
+    update(/<section class="panel" id="latest-[^"]+">[\s\S]*?<\/section>/,`<section class="panel" id="latest-review"><h2>最新周：${label} · ${status}</h2>${metrics}<p>${day}${detail}</p><a class="button" href="${link}">查看最新交割复盘</a>${jump}</section>`);
     if (home) {
       update(/<a class="week-card" href="\.\/weekly-trading-review\/">[\s\S]*?<\/a>/,`<a class="week-card" href="./weekly-trading-review/"><div class="week-head"><h3>周度交割复盘</h3><span class="chip">时间 1</span></div><p>${headline}${detail}</p><div class="mini-grid"><span>周报 <b>${archiveCount} 篇</b></span><span>最新 <b>${label}</b></span><span>状态 <b>${status}</b></span></div></a>`);
       update(/<p id="(?:dec03-latest|latest-link)">.*?<\/p>/,`<p id="latest-link"><a href="${link}">${headline}查看本周交割明细</a></p>`);
