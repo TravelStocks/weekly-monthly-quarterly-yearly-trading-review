@@ -41,7 +41,22 @@ assert.equal(point.pnl,a.pnl);assert.equal(point.weekPct,a.returnPct);assert.equ
 const svg=html.match(/<svg class="weekly-chart"[\s\S]*?<\/svg>/)[0];
 for(const value of ['11.09-11.13','-335.65','-3.25%','-67.82%'])assert(svg.includes(value));
 const lastRow=table.match(/<tr>[^]*?<\/tr>/g).find(r=>r.includes('11.09-11.13'));
-for(const value of [point.label,'-335.65','-3.25%','38.61%','9,984.32','-67.82%',point.bestDay,point.worstDay,'期末资产截图'])assert(lastRow.includes(value));
+const rowText = lastRow.replace(/<[^>]+>/g,'');
+for(const value of [point.label,'-335.65','-3.25%','38.61%','9,984.32','-67.82%',point.bestDay,point.worstDay,'期末资产截图','闽发铝业','+140.65'])assert(rowText.includes(value), value);
+assert.deepEqual(weeks[0].bestStock, {names:['神剑股份'],pnl:4216.07,status:'已核'});
+assert.equal(latest.bestStock.status, '无盈利个股');
+assert.equal(weeks.at(-1).bestStock.status,'待核');
+assert.equal(weeks.at(-1).bestStock.pnl,89.44);
+for (const [i, row] of table.match(/<tr>[^]*?<\/tr>/g).slice(1).entries()) {
+  const week = weeks[i];
+  const cells = [...row.matchAll(/<td data-label="([^"]+)">([^]*?)<\/td>/g)];
+  assert.equal(cells.length, 9);
+  assert.equal(cells[3][1], '最赚日');
+  assert.equal(cells[3][2].replace(/<[^>]+>/g,''), week.bestDay);
+  assert.equal(cells[4][1], '最赚个股');
+  assert(cells[4][2].includes(week.bestStock.names.join('、') || week.bestStock.status));
+  assert.equal(cells[5][2].replace(/<[^>]+>/g,''), week.worstDay);
+}
 const footer=html.match(/<div class="mini-grid chart-summary">([\s\S]*?)<\/div>/)[1];
 for(const value of ['-16,522.95','+1,810.00','-4,839.42','12.14-12.18 +14.14%','-72.74%','-59.99%','12,415.04'])assert(footer.includes(value),value);
 for(const value of ['12.14-12.18','+1,538.13','+14.14%','-59.99%'])assert(svg.includes(value),value);

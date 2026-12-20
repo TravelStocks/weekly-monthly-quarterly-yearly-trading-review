@@ -26,6 +26,13 @@
       "equityStatus": "已录入",
       "equityNote": "已提供账户期末金额 31,027.99 元",
       "dailySource": false,
+      "bestStock": {
+        "names": [
+          "神剑股份"
+        ],
+        "pnl": 4216.07,
+        "status": "已核"
+      },
       "weekPct": 5.497550244635529,
       "drawdown": 0
     },
@@ -41,6 +48,13 @@
       "equityStatus": "已录入",
       "equityNote": "已提供账户期末金额 26,545.73 元",
       "dailySource": false,
+      "bestStock": {
+        "names": [
+          "通鼎互联"
+        ],
+        "pnl": 1600.89,
+        "status": "已核"
+      },
       "weekPct": -14.445860012201885,
       "drawdown": -14.44586001220189
     },
@@ -56,6 +70,13 @@
       "equityStatus": "已录入",
       "equityNote": "已提供账户期末金额 24,991.97 元",
       "dailySource": false,
+      "bestStock": {
+        "names": [
+          "大唐发电"
+        ],
+        "pnl": 45.73,
+        "status": "已核"
+      },
       "weekPct": -5.853144743052837,
       "drawdown": -19.453467659361756
     },
@@ -71,6 +92,13 @@
       "equityStatus": "已录入",
       "equityNote": "已提供账户期末金额 23,629.74 元",
       "dailySource": false,
+      "bestStock": {
+        "names": [
+          "达实智能"
+        ],
+        "pnl": 1331.7,
+        "status": "已核"
+      },
       "weekPct": -5.45067075544665,
       "drawdown": -23.843793942179303
     },
@@ -86,6 +114,13 @@
       "equityStatus": "已录入",
       "equityNote": "已提供账户期末金额 23,598.74 元",
       "dailySource": false,
+      "bestStock": {
+        "names": [
+          "大有能源"
+        ],
+        "pnl": 1433.94,
+        "status": "已核"
+      },
       "weekPct": -0.13119060979934608,
       "drawdown": -23.943703733306602
     },
@@ -101,6 +136,13 @@
       "equityStatus": "已录入",
       "equityNote": "已提供账户期末金额 22,879.00 元",
       "dailySource": false,
+      "bestStock": {
+        "names": [
+          "康强电子"
+        ],
+        "pnl": 240.31,
+        "status": "已核"
+      },
       "weekPct": -1.9746816991076641,
       "drawdown": -26.26335125156351
     },
@@ -116,6 +158,13 @@
       "equityStatus": "已录入",
       "equityNote": "已提供账户期末金额 22,567.00 元",
       "dailySource": false,
+      "bestStock": {
+        "names": [
+          "光华科技"
+        ],
+        "pnl": 213.94,
+        "status": "已核"
+      },
       "weekPct": -1.3068753004939027,
       "drawdown": -27.268894955812485
     },
@@ -131,6 +180,13 @@
       "equityStatus": "收盘估值",
       "equityNote": "截至 2026-06-26：现金 272.22；亨通股份 600股 × 10.53 = 6,318.00；亨通光电 100股 × 110.81 = 11,081.00；合计 17,671.22 元",
       "dailySource": false,
+      "bestStock": {
+        "names": [
+          "大唐发电"
+        ],
+        "pnl": 1.84,
+        "status": "已核"
+      },
       "weekPct": -21.444675854123275,
       "drawdown": -43.0474871237228
     },
@@ -146,6 +202,13 @@
       "equityStatus": "已录入",
       "equityNote": "已提供账户期末金额 15,858.00 元",
       "dailySource": false,
+      "bestStock": {
+        "names": [
+          "海南海药"
+        ],
+        "pnl": 10.55,
+        "status": "已核"
+      },
       "weekPct": -9.852177721741905,
       "drawdown": -48.891307493653315
     },
@@ -161,6 +224,11 @@
       "equityStatus": "已录入",
       "equityNote": "已提供账户期末金额 15,596.00 元",
       "dailySource": false,
+      "bestStock": {
+        "names": [],
+        "pnl": null,
+        "status": "无盈利个股"
+      },
       "weekPct": -1.6521629461470553,
       "drawdown": -49.735706373503405
     },
@@ -176,6 +244,13 @@
       "dailySource": true,
       "bestDay": "周四 07-16 +395.00",
       "worstDay": "周一 07-13 -612.00",
+      "bestStock": {
+        "names": [
+          "哈药股份"
+        ],
+        "pnl": 855.03,
+        "status": "已核"
+      },
       "weekPct": 1.68,
       "drawdown": -48.95273590071416
     },
@@ -192,6 +267,13 @@
       "closedOnly": false,
       "equityNote": "已提供账户期末金额 17,648.65 元",
       "dailySource": true,
+      "bestStock": {
+        "names": [
+          "立新能源"
+        ],
+        "pnl": 1964.95,
+        "status": "待核"
+      },
       "weekPct": 11.1,
       "drawdown": -43.12022789745645
     },
@@ -207,6 +289,13 @@
       "dailySource": true,
       "bestDay": "周一 07-27 +7.00",
       "worstDay": "周二 07-28 -3,006.00",
+      "bestStock": {
+        "names": [
+          "哈药股份"
+        ],
+        "pnl": 6.7,
+        "status": "已核"
+      },
       "weekPct": -26.79,
       "drawdown": -57.41254912097109
     },
@@ -222,6 +311,13 @@
       "dailySource": true,
       "bestDay": "周二 08-04 +283.00",
       "worstDay": "周五 08-07 -1,296.00",
+      "bestStock": {
+        "names": [
+          "一鸣食品"
+        ],
+        "pnl": 15.97,
+        "status": "已核"
+      },
       "weekPct": -8.44,
       "drawdown": -61.06995651345769
     },
@@ -238,6 +334,13 @@
       "closedOnly": false,
       "equityNote": "已提供账户期末金额 13,594.00 元",
       "dailySource": true,
+      "bestStock": {
+        "names": [
+          "百花医药"
+        ],
+        "pnl": 1115.44,
+        "status": "待核"
+      },
       "weekPct": 12.63,
       "drawdown": -56.1879451424343
     },
@@ -253,6 +356,13 @@
       "dailySource": true,
       "bestDay": "周四 08-20 +74.00",
       "worstDay": "周一 08-17 -356.00",
+      "bestStock": {
+        "names": [
+          "秦安股份"
+        ],
+        "pnl": 64.31,
+        "status": "已核"
+      },
       "weekPct": -4.55,
       "drawdown": -58.15948761102475
     },
@@ -268,6 +378,13 @@
       "dailySource": true,
       "bestDay": "周四 08-27 +744.00",
       "worstDay": "周五 08-28 -592.00",
+      "bestStock": {
+        "names": [
+          "汉森制药"
+        ],
+        "pnl": 597.77,
+        "status": "已核"
+      },
       "weekPct": 0.9,
       "drawdown": -57.89131039426015
     },
@@ -283,6 +400,13 @@
       "dailySource": true,
       "bestDay": "周二 09-01 +172.00",
       "worstDay": "周一 08-31 -1,014.00",
+      "bestStock": {
+        "names": [
+          "金健米业"
+        ],
+        "pnl": 156.03,
+        "status": "已核"
+      },
       "weekPct": -15.08,
       "drawdown": -64.00053628997561
     },
@@ -298,6 +422,13 @@
       "dailySource": true,
       "bestDay": "周四 09-10 +79.00",
       "worstDay": "周五 09-11 -765.00",
+      "bestStock": {
+        "names": [
+          "百大集团"
+        ],
+        "pnl": 69.22,
+        "status": "已核"
+      },
       "weekPct": -11.84,
       "drawdown": -68.15385076506729
     },
@@ -313,6 +444,11 @@
       "dailySource": true,
       "bestDay": "周一 09-14 +733.00",
       "worstDay": "周四 09-17 -963.00",
+      "bestStock": {
+        "names": [],
+        "pnl": null,
+        "status": "无盈利个股"
+      },
       "weekPct": 2.21,
       "drawdown": -67.70277417260996
     },
@@ -328,6 +464,13 @@
       "dailySource": true,
       "bestDay": "周二 09-22 +352.00",
       "worstDay": "周一 09-28 -378.00",
+      "bestStock": {
+        "names": [
+          "内蒙新华"
+        ],
+        "pnl": 380.86,
+        "status": "已核"
+      },
       "weekPct": 1.35,
       "drawdown": -67.30590669908041
     },
@@ -346,6 +489,13 @@
       "rateBasis": "日收益率相加",
       "source": "../2026-10-08_2026-10-16/data/summary.json",
       "conditional": false,
+      "bestStock": {
+        "names": [
+          "时代万恒"
+        ],
+        "pnl": 720.45,
+        "status": "已核"
+      },
       "weekPct": 9.38018193884827,
       "drawdown": -64.14895067324696
     },
@@ -364,6 +514,11 @@
       "rateBasis": "期初期末口径",
       "source": "../2026-10-19_2026-10-23/data/summary.json",
       "conditional": false,
+      "bestStock": {
+        "names": [],
+        "pnl": null,
+        "status": "待核"
+      },
       "weekPct": -5.717439809562508,
       "drawdown": -66.19871283960063
     },
@@ -382,6 +537,13 @@
       "rateBasis": "期初期末口径",
       "source": "../2026-10-26_2026-10-30/data/summary.json",
       "conditional": false,
+      "bestStock": {
+        "names": [
+          "襄阳轴承"
+        ],
+        "pnl": 1423.41,
+        "status": "已核"
+      },
       "weekPct": 13.315184251590445,
       "drawdown": -61.9686611991302
     },
@@ -400,6 +562,11 @@
       "rateBasis": "期初期末口径",
       "source": "../2026-11-02_2026-11-06/data/summary.json",
       "conditional": false,
+      "bestStock": {
+        "names": [],
+        "pnl": null,
+        "status": "无盈利个股"
+      },
       "weekPct": -12.545295228281173,
       "drawdown": -66.73980493096718
     },
@@ -418,6 +585,13 @@
       "rateBasis": "期初期末口径",
       "source": "../2026-11-09_2026-11-13/data/summary.json",
       "conditional": false,
+      "bestStock": {
+        "names": [
+          "闽发铝业"
+        ],
+        "pnl": 140.65,
+        "status": "已核"
+      },
       "weekPct": -3.252431935364153,
       "drawdown": -67.82157013715681
     },
@@ -436,6 +610,11 @@
       "rateBasis": "期初期末口径",
       "source": "../2026-11-16_2026-11-20/data/summary.json",
       "conditional": false,
+      "bestStock": {
+        "names": [],
+        "pnl": null,
+        "status": "无盈利个股"
+      },
       "weekPct": -15.279358033396365,
       "drawdown": -72.73822764542595
     },
@@ -456,6 +635,13 @@
       "rateBasis": "截至11-27区间收益",
       "source": "../2026-11-23_2026-11-27/data/summary.json",
       "conditional": false,
+      "bestStock": {
+        "names": [
+          "华东重机"
+        ],
+        "pnl": 323.86,
+        "status": "待核"
+      },
       "weekPct": 13.650077197893786,
       "drawdown": -69.01697467351254
     },
@@ -474,6 +660,13 @@
       "rateBasis": "期初期末口径",
       "source": "../2026-11-30_2026-12-04/data/summary.json",
       "conditional": false,
+      "bestStock": {
+        "names": [
+          "克来机电"
+        ],
+        "pnl": 1085,
+        "status": "已核"
+      },
       "weekPct": 7.800665944758416,
       "drawdown": -66.60009236821335
     },
@@ -492,6 +685,13 @@
       "rateBasis": "期初期末口径",
       "source": "../2026-12-07_2026-12-11/data/summary.json",
       "conditional": false,
+      "bestStock": {
+        "names": [
+          "常山北明"
+        ],
+        "pnl": 394.11,
+        "status": "已核"
+      },
       "weekPct": 4.955844266123212,
       "drawdown": -64.94484496095299
     },
@@ -510,6 +710,13 @@
       "rateBasis": "期初期末口径",
       "source": "../2026-12-14_2026-12-18/data/summary.json",
       "conditional": false,
+      "bestStock": {
+        "names": [
+          "西安饮食"
+        ],
+        "pnl": 89.44,
+        "status": "待核"
+      },
       "weekPct": 14.141240480982193,
       "drawdown": -59.987611185900214
     }

@@ -7,6 +7,7 @@ const hubPath = path.join(repo, "weekly-trading-review", "index.html");
 const returnRates = require("./weekly-return-rates.cjs");
 const equityLedger = require("./weekly-equity.cjs");
 const accountIncome = require("./weekly-account-income.cjs");
+const audit = require("../mode-audit/data.json");
 
 const knownWeeks = [
   { label: "04.20-04.24", pnl: 1616.89, equity: 31027.99, avgPosition: 94.7, bestDay: "周二 04-21 +2,117.00", worstDay: "周五 04-24 -2,413.00", href: "../2026-04-20_2026-04-24/" },
@@ -64,9 +65,37 @@ for(const folder of recentFolders){
 }
 assert.equal(new Set(weeks.map(w=>w.href)).size,weeks.length,'Duplicate curve period');
 
+// Archive links can include adjoining Fridays. Use the displayed account period instead.
+function bestClosedStock(week) {
+  const year = week.href.slice(3, 7);
+  const [start, end] = week.label.slice(0, 11).split('-').map(day => year + '-' + day.replace('.', '-'));
+  const through = week.coveredThrough || end;
+  let partial = start < audit.start || through > audit.verifiedFillsThrough || !!week.provisional;
+  const totals = new Map();
+  for (const r of audit.rounds) {
+    if (r.instrument !== 'stock' || !r.end || r.end < start || r.end > through) continue;
+    const stock = totals.get(r.code) || {code:r.code, name:r.name, cents:0};
+    if (r.status !== 'closed' || !Number.isFinite(r.pnl) || !r.pnlBasis.includes('含费')) {
+      partial = true;
+      stock.incomplete = true;
+    } else {
+      stock.cents += Math.round(r.pnl * 100);
+    }
+    totals.set(r.code, stock);
+  }
+  const complete = [...totals.values()].filter(stock => !stock.incomplete);
+  const highest = Math.max(0, ...complete.map(stock => stock.cents));
+  const winners = complete.filter(stock => highest > 0 && stock.cents === highest);
+  return {
+    names: winners.map(stock => stock.name), pnl: highest ? highest / 100 : null,
+    status: partial ? '待核' : !complete.length ? '无平仓个股' : !highest ? '无盈利个股' : '已核',
+  };
+}
+
 let peak = -Infinity;
 let previousEquity = null;
 for (const week of weeks) {
+  week.bestStock = bestClosedStock(week);
   const startEquity = previousEquity ?? (week.equity - week.pnl);
   const supplied = returnRates.forFolder(week.href.split("/").filter(part => part !== "..").find(Boolean));
   week.weekPct = week.estimatedWeekPct ?? (supplied ? supplied.points / 100 : startEquity ? (week.pnl / startEquity) * 100 : 0);
@@ -169,8 +198,40 @@ function renderPanel() {
   const worst = completed.reduce((a, b) => (b.pnl < a.pnl ? b : a), completed[0]);
   const latest = weeks[weeks.length - 1];
   const maxDrawdown = weeks.reduce((min, week) => Math.min(min, week.drawdown), 0);
-  const rows = weeks.map((week) => `<tr><td><a href="${week.href}">${week.label}</a></td><td class="${trendClass(week.pnl)}">${money(week.pnl)}${week.dailySource ? '<small class="equity-caption">日盈亏合计（整数元）</small>' : week.closedOnly ? '<small class="equity-caption">已平仓口径</small>' : ''}</td><td class="${trendClass(week.weekPct)}">${pct(week.weekPct)}${week.rateBasis?`<small class="equity-caption">${week.rateBasis}</small>`:''}</td><td>${week.avgPosition == null ? '待补' : week.avgPosition.toFixed(2)+'%'}</td><td title="${week.equityNote}">${week.equityLabel}<small class="equity-caption">${week.equityStatus}</small>${week.source?`<small><a href="${week.source}">计算依据</a></small>`:''}</td><td class="${trendClass(week.drawdown)}">${pct(week.drawdown)}</td><td class="trade-up">${week.bestDay || '待补'}</td><td class="trade-down">${week.worstDay || '待补'}</td></tr>`).join("");
-  return `<section class="panel overview-panel"><div class="chart-head"><div><h2 id="weekly-equity-curve">每周资金曲线</h2><p>已同步至${weeks.at(-1).label}，共${weeks.length}期。${latest.provisional?'本期仅算至'+latest.coveredThrough+'，未提供的交易日不计零；合计及回撤含阶段估算，最大单周盈亏只比较完整周。':''}10/8–10/16沿用估算日收益率相加；10/19–10/23沿用原周报费用前估算；10/26–10/30已补周五实际卖出襄阳、买入大业的成交，按含费交割和实际持仓收盘估值还原，周收益率按期初期末计算。10/23新交割核实权益10,413.75元与上一期费用前估算10,487.86元差74.11元，属于跨口径衔接差，不额外计为10/26周亏损。金额变化合计是各期归档口径之和，不是已核实的累计投资收益；未按资金流调整的权益回撤也不等同于净值回撤。<a href="overview-data.json">完整曲线数据与来源</a>。</p><p>7/13–9/30 的金额变化采用每日收益明细中日盈亏整数元之和，收益率按每日相加；它们与交割闭环盈亏、现金净流入独立记录，不用于反推账户余额。<a href="daily-income.json">每日收益来源</a>。期末权益＝期末现金＋持仓数量×当期最后交易日不复权收盘价（多只标的分别相加）；已有账户总金额优先保留。估值以交割单可见现金、持仓及无额外资金变动为前提，不等于券商已确认资产，也不再累计已平仓盈亏替代权益。累计回撤按归档期末权益计算（含估值），并非每日最大回撤。各期收益率口径见表格标注，其余早期周沿用原口径；平均周仓位按已提供交易日仓位简单平均。<a href="equity-inputs.json">现金与持仓依据</a> · <a href="equity-quotes.json">历史收盘价来源</a></p></div><div class="legend-row"><span><i class="legend-line amount"></i>金额变化</span><span><i class="legend-line drawdown"></i>累计回撤（含估值）</span><span><i class="legend-line weekly"></i>周收益率</span></div></div>${renderChart()}<div class="weekly-data-wrap"><table class="weekly-data-table"><thead><tr><th>周区间</th><th>金额变化</th><th>周收益率</th><th>平均周仓位</th><th>期末权益</th><th>累计回撤<br>（含估值）</th><th>最赚日</th><th>最亏日</th></tr></thead><tbody>${rows}</tbody></table></div><div class="mini-grid chart-summary"><span>金额变化合计${latest.provisional?'（含暂估）':''} <b class="${cumulative >= 0 ? "pos" : "neg"}">${money(cumulative)}</b></span><span>最大单周盈利 <b class="pos">${best.label} ${money(best.pnl)}</b></span><span>最大单周亏损 <b class="neg">${worst.label} ${money(worst.pnl)}</b></span><span>最新入曲线${latest.provisional?'（至'+latest.coveredThrough.slice(5)+'）':''} <b class="${latest.weekPct >= 0 ? "pos" : "neg"}">${latest.label} ${pct(latest.weekPct)}</b></span><span>最新累计回撤（含估值） <b class="neg">${pct(latest.drawdown)}</b></span><span>最大累计回撤（含估值） <b class="neg">${pct(maxDrawdown)}</b></span><span>最新权益（${latest.equityStatus}） <b>${latest.equityLabel}</b></span></div></section>`;
+  return `<section class="panel overview-panel"><div class="chart-head"><div><h2 id="weekly-equity-curve">每周资金曲线</h2><p>已同步至${weeks.at(-1).label}，共${weeks.length}期。${latest.provisional?'本期仅算至'+latest.coveredThrough+'，未提供的交易日不计零；合计及回撤含阶段估算，最大单周盈亏只比较完整周。':''}10/8–10/16沿用估算日收益率相加；10/19–10/23沿用原周报费用前估算；10/26–10/30已补周五实际卖出襄阳、买入大业的成交，按含费交割和实际持仓收盘估值还原，周收益率按期初期末计算。10/23新交割核实权益10,413.75元与上一期费用前估算10,487.86元差74.11元，属于跨口径衔接差，不额外计为10/26周亏损。金额变化合计是各期归档口径之和，不是已核实的累计投资收益；未按资金流调整的权益回撤也不等同于净值回撤。<a href="overview-data.json">完整曲线数据与来源</a>。</p><p>7/13–9/30 的金额变化采用每日收益明细中日盈亏整数元之和，收益率按每日相加；它们与交割闭环盈亏、现金净流入独立记录，不用于反推账户余额。<a href="daily-income.json">每日收益来源</a>。期末权益＝期末现金＋持仓数量×当期最后交易日不复权收盘价（多只标的分别相加）；已有账户总金额优先保留。估值以交割单可见现金、持仓及无额外资金变动为前提，不等于券商已确认资产，也不再累计已平仓盈亏替代权益。累计回撤按归档期末权益计算（含估值），并非每日最大回撤。各期收益率口径见表格标注，其余早期周沿用原口径；平均周仓位按已提供交易日仓位简单平均。<a href="equity-inputs.json">现金与持仓依据</a> · <a href="equity-quotes.json">历史收盘价来源</a></p></div><div class="legend-row"><span><i class="legend-line amount"></i>金额变化</span><span><i class="legend-line drawdown"></i>累计回撤（含估值）</span><span><i class="legend-line weekly"></i>周收益率</span></div></div>${renderChart()}${weeklyTable()}<div class="mini-grid chart-summary"><span>金额变化合计${latest.provisional?'（含暂估）':''} <b class="${cumulative >= 0 ? "pos" : "neg"}">${money(cumulative)}</b></span><span>最大单周盈利 <b class="pos">${best.label} ${money(best.pnl)}</b></span><span>最大单周亏损 <b class="neg">${worst.label} ${money(worst.pnl)}</b></span><span>最新入曲线${latest.provisional?'（至'+latest.coveredThrough.slice(5)+'）':''} <b class="${latest.weekPct >= 0 ? "pos" : "neg"}">${latest.label} ${pct(latest.weekPct)}</b></span><span>最新累计回撤（含估值） <b class="neg">${pct(latest.drawdown)}</b></span><span>最大累计回撤（含估值） <b class="neg">${pct(maxDrawdown)}</b></span><span>最新权益（${latest.equityStatus}） <b>${latest.equityLabel}</b></span></div></section>`;
+}
+
+function dayCell(label) {
+  const match = label?.match(/^(周. \d{2}-\d{2}) ([+-]?[\d,.]+)(.*)$/);
+  if (!match) return label || '待补';
+  const [, date, amount, note] = match;
+  const value = Number(amount.replaceAll(',', ''));
+  return `<span class="day-label">${date}</span> <strong class="${value ? trendClass(value) : ''}">${amount}</strong>${note ? `<small class="equity-caption">${note}</small>` : ''}`;
+}
+
+function stockCell({names, pnl, status}) {
+  if (!names.length) return status;
+  return `${names.join('、')}<strong class="trade-up">${money(pnl)}</strong>${status === '待核' ? '<small class="equity-caption">部分交割待核</small>' : ''}`;
+}
+
+function weeklyTable() {
+  const headings = ['周区间', '金额变化', '周收益率', '最赚日', '最赚个股', '最亏日', '平均周仓位', '期末权益', '累计回撤（含估值）'];
+  const rows = weeks.map(week => {
+    const cells = [
+      `<a href="${week.href}">${week.label}</a>`,
+      `<span class="${trendClass(week.pnl)}">${money(week.pnl)}</span>${week.dailySource ? '<small class="equity-caption">日盈亏合计（整数元）</small>' : week.closedOnly ? '<small class="equity-caption">已平仓口径</small>' : ''}`,
+      `<span class="${trendClass(week.weekPct)}">${pct(week.weekPct)}</span>${week.rateBasis ? `<small class="equity-caption">${week.rateBasis}</small>` : ''}`,
+      dayCell(week.bestDay),
+      stockCell(week.bestStock),
+      dayCell(week.worstDay),
+      week.avgPosition == null ? '待补' : week.avgPosition.toFixed(2) + '%',
+      `<span title="${week.equityNote}">${week.equityLabel}</span><small class="equity-caption">${week.equityStatus}</small>${week.source ? `<small><a href="${week.source}">计算依据</a></small>` : ''}`,
+      `<span class="${trendClass(week.drawdown)}">${pct(week.drawdown)}</span>`,
+    ];
+    return '<tr>' + cells.map((cell, i) => `<td data-label="${headings[i]}">${cell}</td>`).join('') + '</tr>';
+  }).join('');
+  return `<p id="weekly-highlights"><b>最赚日</b>按账户当日盈亏最高值列示。<b>最赚个股</b>按<a href="../mode-audit/">平仓记录</a>归入平仓周，同股多轮合计含费盈亏，不含 ETF 和未平仓浮盈。标注待核时仅列已核部分。</p>
+    <div class="weekly-data-wrap"><table class="weekly-data-table"><thead><tr>${headings.map(h => '<th scope="col">' + h.replace('（', '<br>（') + '</th>').join('')}</tr></thead><tbody>${rows}</tbody></table></div>`;
 }
 
 function renderMotto() {
@@ -199,7 +260,29 @@ if (!html.includes(".cycle-motto{")) {
 const overviewPattern=/<section class="panel overview-panel">[\s\S]*?<\/section>/;
 assert(overviewPattern.test(html),'Weekly overview target missing; refusing a silent stale rebuild');
 html=html.replace(overviewPattern,renderPanel());
-const equityCss = `<style id="weekly-equity-style">.equity-caption{display:block;margin-top:4px;color:var(--muted);font-size:11px}.equity-basis{display:block;color:var(--muted);line-height:1.6;overflow-wrap:anywhere}.weekly-chart{min-width:${Math.max(1080,weeks.length*110+180)}px}.weekly-data-table th{vertical-align:middle}.overview-panel .chart-head{display:grid;gap:12px}.overview-panel .legend-row{justify-content:flex-start}.legend-row span{white-space:nowrap}.legend-line.amount{border-top:3px solid var(--red)}</style>`;
+const equityCss = `<style id="weekly-equity-style">.equity-caption{display:block;margin-top:4px;color:var(--muted);font-size:11px}.equity-basis{display:block;color:var(--muted);line-height:1.6;overflow-wrap:anywhere}.weekly-chart{min-width:${Math.max(1080,weeks.length*110+180)}px}.weekly-data-table th{vertical-align:middle}.overview-panel .chart-head{display:grid;gap:12px}.overview-panel .legend-row{justify-content:flex-start}.legend-row span{white-space:nowrap}.legend-line.amount{border-top:3px solid var(--red)}
+#weekly-highlights{color:var(--muted);line-height:1.7;font-size:13px;margin:6px 0 10px;scroll-margin-top:16px}
+#weekly-highlights b{color:var(--ink)}
+.weekly-data-table{min-width:0;font-variant-numeric:tabular-nums}
+.weekly-data-table :is(td,th){padding:11px 8px;white-space:normal;line-height:1.55}
+.weekly-data-table td{vertical-align:middle}
+.weekly-data-table :is(strong,.day-label,span){white-space:nowrap}
+.weekly-data-table strong{display:block}
+.weekly-data-table td:is(:nth-child(4),:nth-child(5)){background:#fff9f6}
+.weekly-data-table td:nth-child(8){max-width:130px}
+.weekly-data-table tr:hover td{background:#f1f6fb}
+@media(max-width:1040px){
+.weekly-data-table,.weekly-data-table tbody{display:block}
+.weekly-data-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.weekly-data-table tbody tr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid var(--line)}
+.weekly-data-table tbody tr:last-child{border:0}
+.weekly-data-table tbody td{display:block;max-width:none!important;border:0;text-align:left;padding:8px 12px}
+.weekly-data-table td:first-child{grid-column:1/-1;background:#f5f8fb}
+.weekly-data-table td:nth-child(4),.weekly-data-table td:nth-child(5){grid-row:2}
+.weekly-data-table td:not(:first-child)::before{content:attr(data-label);display:block;color:var(--muted);font-size:12px}
+}
+@media(max-width:620px){.weekly-data-table tbody tr{grid-template-columns:repeat(2,minmax(0,1fr))}.weekly-data-table tbody td{padding:7px 8px}}
+</style>`;
 html = html.replace(/<style id="weekly-equity-style">[\s\S]*?<\/style>/, "");
 html = html.replace("</head>", `${equityCss}</head>`);
 const latestChartScript = `<script id="weekly-chart-latest">const weeklyChart = document.querySelector(".overview-panel .chart-wrap"); if (weeklyChart) weeklyChart.scrollLeft = weeklyChart.scrollWidth;</script>`;
