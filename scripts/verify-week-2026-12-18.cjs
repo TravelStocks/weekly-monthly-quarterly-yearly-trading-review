@@ -147,7 +147,28 @@ assert.equal(peer.close, peer.low);
 assert(cycleHtml.includes('今天未触涨停') && cycleHtml.includes('不能认定是雷达触发了成交'));
 for (const price of [peer.previousClose, peer.high, peer.close]) assert(cycleHtml.includes(price.toFixed(2)));
 assert(cycleHtml.includes(((peer.close / peer.previousClose - 1) * 100).toFixed(2).replace('-', '−') + '%'));
-for (const [, target] of (overview + notes).matchAll(/href="#([^"]+)"/g)) {
+const repair = reflection.repairContext;
+const repairHtml = html.split('id="' + repair.anchor + '"')[1].split('</section>')[0];
+assert(notes.includes('href="#' + repair.anchor + '"'));
+assert(repairHtml.includes('低位支线转段失败') && repairHtml.includes('高位主线退潮'));
+assert(repairHtml.includes('两三天是观察窗口，不是买点'));
+assert.deepEqual(repair.codes, ['600797', '000158']);
+const dailyCloses = repair.codes.map(code => bars.get(code).filter(q => q.day.endsWith('15:00:00')));
+const repairRows = repairHtml.match(/<tr><th scope="row">.*?<\/tr>/g);
+assert.equal(repairRows.length, 4);
+for (const [i, row] of repairRows.entries()) {
+  const changes = dailyCloses.map(series => {
+    assert.equal(series[i + 1].day.slice(0, 10), account.days[i + 1].date);
+    const pct = 100 * (series[i + 1].close / series[i].close - 1);
+    return [pct < 0 ? 'loss' : 'profit', (pct < 0 ? '−' : '+') + Math.abs(pct).toFixed(2)];
+  });
+  assert(row.includes(account.days[i + 1].date.slice(5).replace('-', '/')));
+  assert.deepEqual([...row.matchAll(/<td class="is-(profit|loss)">([^<]+)%<\/td>/g)].map(m => m.slice(1)), changes);
+}
+const wxFriday = fri.rows.find(r => r.code === wxBuy.code);
+assert(repairHtml.includes('−' + Math.abs(wx.roundNet).toFixed(2)) && repairHtml.includes('+' + wxFriday.displayedPnl.toFixed(2)));
+assert(repairHtml.includes('周五收盘另持 ' + wxFriday.qty + ' 股') && repairHtml.includes('改变原计划的理由仍待核'));
+for (const [, target] of (overview + notes + repairHtml).matchAll(/href="#([^"]+)"/g)) {
   assert.equal(html.split('id="' + target + '"').length, 2, target);
 }
 const [entry, add] = trades.filter(t => t.code === '600376');

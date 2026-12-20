@@ -62,9 +62,13 @@ h2{font-size:23px}.review-page h3{font-size:18px;color:#183a56}.review-page .tab
 #comparison-title span{display:inline-block}
 #leader-comparison h3{text-wrap:balance}
 #theme-grade h2 span,#wangxin-exit span{display:inline-block}
-#cycle-title span{display:inline-block}
-#mainline-continuation h3{margin:20px 0 8px;text-wrap:balance}
-#mainline-continuation .dailygrid dt{font-size:16px}
+#cycle-title span,#repair-title span{display:inline-block}
+#mainline-continuation h3,#repair-context h3{margin:20px 0 8px;text-wrap:balance}
+#mainline-continuation .dailygrid dt,#repair-context .dailygrid dt{font-size:16px}
+#repair-context table{min-width:0;max-width:620px;font-size:15px}
+#repair-context .table-wrap{max-width:620px}
+#repair-context tbody th{background:#fff;font-weight:400}
+@media(max-width:480px){#repair-context th,#repair-context td{padding:9px 6px;font-size:14px}}
 .radar-sequence{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));list-style:none;margin:12px 0;padding:0;border-block:1px solid var(--line)}
 .radar-sequence li{padding:12px 0;text-align:center;color:#405366}
 .radar-sequence li+li{border-left:1px solid var(--line)}
@@ -114,7 +118,7 @@ h2{font-size:23px}.review-page h3{font-size:18px;color:#183a56}.review-page .tab
 @media(max-width:700px){.review-hero h1{font-size:24px}.side h2{display:none}.side{padding:0}.side nav a{padding:10px 8px}.side>a{padding:7px}.review-page h2,.review-page #preflight>h2{font-size:21px}.review-page>.panel{padding:20px 16px}.review-hero p{font-size:15px}}
 </style></head>
 <body><div class="review-shell">
-<aside class="side"><h2>12.14–12.18</h2><nav aria-label="本周目录"><a href="#top">本周概览</a><a href="#week-essence">本周三点精华</a><a href="#week-notes">其他心得</a><a href="#friday">周五收盘核对</a><a href="#preflight">回撤与盘前三问</a><a href="#learning-progress">交易成长 · 第 35 周</a><a href="#trading-discipline">三份交易清单</a><a href="#mainline-exit-review">大主线的离场权</a><a href="#auction-replay">利好兑现七图</a><a href="#exit-clock">退潮时间线</a><a href="#second-review">退潮与高低切</a><a href="#shoukai-replay">首开三天实盘</a><a href="#leader-comparison">北纬与首开二进三</a><a href="#theme-grade">主线分级与筹码</a><a href="#wangxin-exit">浙大网新卖点</a><a href="#mainline-continuation">主升二的确认与失效</a><a href="#return-reversal">周五回流后反杀</a><a href="#core-lessons">每日心得原稿</a><a href="#theme-notes">五个题材对照</a><a href="#daily-account">逐日资金与持仓</a><a href="#per-stock">四票盈亏归因</a><a href="#daily">每日复盘与 KISS</a><a href="#charts">五分钟买卖点</a><a href="#trades">11 笔交割</a><a href="#pending">待核与资料</a></nav><a href="../weekly-trading-review/index.html">周报归档</a><a href="../index.html">复盘首页</a></aside>
+<aside class="side"><h2>12.14–12.18</h2><nav aria-label="本周目录"><a href="#top">本周概览</a><a href="#week-essence">本周三点精华</a><a href="#week-notes">其他心得</a><a href="#friday">周五收盘核对</a><a href="#preflight">回撤与盘前三问</a><a href="#learning-progress">交易成长 · 第 35 周</a><a href="#trading-discipline">三份交易清单</a><a href="#mainline-exit-review">大主线的离场权</a><a href="#auction-replay">利好兑现七图</a><a href="#exit-clock">退潮时间线</a><a href="#second-review">退潮与高低切</a><a href="#shoukai-replay">首开三天实盘</a><a href="#leader-comparison">北纬与首开二进三</a><a href="#theme-grade">主线分级与筹码</a><a href="#wangxin-exit">浙大网新卖点</a><a href="#mainline-continuation">主升二的确认与失效</a><a href="#return-reversal">周五回流后反杀</a><a href="#repair-context">低位修复与高位反抽</a><a href="#core-lessons">每日心得原稿</a><a href="#theme-notes">五个题材对照</a><a href="#daily-account">逐日资金与持仓</a><a href="#per-stock">四票盈亏归因</a><a href="#daily">每日复盘与 KISS</a><a href="#charts">五分钟买卖点</a><a href="#trades">11 笔交割</a><a href="#pending">待核与资料</a></nav><a href="../weekly-trading-review/index.html">周报归档</a><a href="../index.html">复盘首页</a></aside>
 <main class="review-page">
 <header id="top" class="review-hero">
 <div class="eyebrow">2026 年 12 月 14 日至 18 日 <span class="status">周五收盘已核 · 逐笔待补</span></div>
@@ -148,6 +152,7 @@ h2{font-size:23px}.review-page h3{font-size:18px;color:#183a56}.review-page .tab
 <li><div><h3>共振卖点：开板后看谁在回应</h3><p>周三航锦先回封，我很快就把浙大卖了。回看我少问了一句：个股回踩有人接，同伴也在转强吗？有共振时看冲高何时乏力，负反馈扩散时先保护退出机会。少亏和整笔保本要分开算。</p></div><a href="#wangxin-exit">浙大卖点复盘</a></li>
 <li><div><h3>主升二：连强两天就算成立吗？</h3><p>我把连续两天强当作筛选题材的起点。北纬和首开都提醒我：龙头能晋级，板块却可能接不上。第一次大分歧后，得看核心能不能止跌、中军能不能稳住、低位有没有接力，才能判断下一段还在不在。</p></div><a href="#mainline-continuation">主升二的确认与失效</a></li>
 <li><div><h3>回流后反杀：哪一段修复没守住？</h3><p>周五我记得机器人昨日涨停股的溢价从约 2% 回到 4%，又退到 3%、2%。首开回封后再开板，北特也走弱。比起溢价还在红盘，我更在意回流的增量已经丢了，下一次反弹还有没有同伴响应。</p></div><a href="#return-reversal">周五雷达与个股</a></li>
+<li><div><h3>修复与反抽：同样弱了两三天，哪种可以接？</h3><p>浙大网新是低位支线从主升一转向主升二时没接上，常山北明是高位主线进入退潮。前者等连带抛压减弱、同伴重新响应后，我可以考虑做修复；后者我不接连续分歧，跌深后拉起也先按反抽看。</p></div><a href="#repair-context">浙大与常山四日对照</a></li>
 </ol>
 </section>
 <section class="panel" id="friday"><h2>周五收盘：首开清仓，浙大重新持有</h2>
@@ -312,7 +317,7 @@ h2{font-size:23px}.review-page h3{font-size:18px;color:#183a56}.review-page .tab
 <li id="linked-risk"><h3>浙大网新：换了名字，没换掉风险</h3>
 <p>我把 DeepSeek 分支当成了新机会，却没排除它对华为算力情绪的依赖。该剔除的是这轮买入，不是周三的退出。</p>
 <p><strong>周二 09:38:30 买浙大，09:40:53 才卖常山。</strong>两笔风险重叠了 2 分 23 秒。浙大周三 09:49:34 卖清，首轮净亏 <b class="is-loss">159.43 元</b>。它先开板，常山后来才触跌停，不能把共同退潮说成一只直接带崩另一只。</p>
-<p><strong>下次先问：</strong>把老主线的热度拿掉，这个分支靠什么吸引资金，谁在主动带队，谁在接力？老主线已经退潮、分支仍依赖它时，我就把这条支线从候选里划掉。周五重新持有的 200 股另算一轮。<a href="#day-15">核对周二先后顺序</a></p></li>
+<p><strong>下次先问：</strong>把老主线的热度拿掉，这个分支靠什么吸引资金，谁在主动带队，谁在接力？老主线已经退潮、分支仍依赖它时，我就把这条支线从候选里划掉。周五重新持有的 200 股另算一轮。<a href="#day-15">核对周二先后顺序</a> · <a href="#repair-context">分歧释放后，何时重新评估？</a></p></li>
 <li id="rotation-review"><h3>高低切：为什么把注意力转向机器人</h3>
 <p>华为算力和消费在出清，量子科技偏轮动，九阳股份、东方海洋这类高位人气股也在退。我当时更愿意看跟大盘一起企稳、连续四天有表现的机器人。五洲新春是我看承接的参照，首开才是我想跟踪的连板高度。席位带来的溢价，我不当成题材自身的持续性。</p>
 <p><strong>当时的判断：</strong>我把机器人看作低位切换出来的中等主线，按约八天的节奏观察，认为已进入主升第二阶段。周四仍是我眼里的退潮尾段；如果华为高辨识度个股不再封跌停、能在浅水稳住，才考虑情绪回到混沌。天时中等时我只想聚焦最强题材里的唯一龙头。</p>
@@ -473,6 +478,29 @@ h2{font-size:23px}.review-page h3{font-size:18px;color:#183a56}.review-page .tab
 <p><strong>撤掉的是这轮连板预期。</strong>断板后可能结束，也可能反包后走趋势、形成抱团。要重新看承接、走势和市场偏好，不能因为原来的判断失效，就把手里这只临时改叫趋势龙。<a href="#height-review">对照断板后的三种走法</a> · <a href="#news-plan">回到四档预案</a></p>
 <p class="sub">这是本人周末总结。周五首开已清仓，具体卖出时点和价格仍待核，不能认定是雷达触发了成交。<a href="#friday">周五收盘核对</a> · <a href="https://travelstocks.github.io/daily-trading-workbench/?date=2026-12-18">12 月 18 日每日工作台</a> · <a href="data/summary.json">分歧回流与行情核对</a></p>
 </section>
+<section class="panel" id="repair-context" aria-labelledby="repair-title">
+<h2 id="repair-title">第六波反思｜<span>低位修复，还是高位反抽？</span></h2>
+<p class="reflection-intro"><strong>同样是连续分歧，我先问：这轮主升是没走起来，还是已经走到尾声？</strong>前面撤掉的是连板主升的预期。撤掉以后，要不要再接一次修复，我得回到分歧发生前，看题材走到了哪一步。</p>
+<dl class="dailygrid">
+<div><dt>浙大网新｜低位支线转段失败</dt><dd>我把 DeepSeek 看作受华为算力影响的支线。启动、高潮后，前排刚走到三四板附近，老主线退潮，支线也从急涨转入急跌，主升一没能顺利接上主升二。<strong>我认为这种低位分歧比高位退潮更有修复机会。</strong>分歧释放两三天后，如果网新回踩有人接、同伴也主动走强，我可以单独评估这段修复，不再按连板加速去期待。</dd></div>
+<div><dt>常山北明｜高位主线退潮</dt><dd>华为算力已经走过一轮主升。先是后排掉队，再是核心接连承压，最后连抗跌的龙头也补跌。<strong>这种连续分歧我不接。</strong>从龙头首次触及跌停算起，前三个交易日我以防守为主。跌深后的拉起先按超跌反抽看，不能因为翻红就回去做 T，更不能把它当作新一轮主升。</dd></div>
+</dl>
+<h3>同一周，两种走法</h3>
+<div class="table-wrap"><table><caption>浙大网新和常山北明的收盘涨跌幅，相对上一交易日收盘价</caption>
+<thead><tr><th scope="col">日期</th><th scope="col">浙大网新</th><th scope="col">常山北明</th></tr></thead>
+<tbody>
+<tr><th scope="row">12/15 周二</th><td class="is-profit">+2.24%</td><td class="is-loss">−10.01%</td></tr>
+<tr><th scope="row">12/16 周三</th><td class="is-profit">+1.31%</td><td class="is-loss">−10.02%</td></tr>
+<tr><th scope="row">12/17 周四</th><td class="is-loss">−10.04%</td><td class="is-loss">−9.76%</td></tr>
+<tr><th scope="row">12/18 周五</th><td class="is-profit">+3.12%</td><td class="is-profit">+1.09%</td></tr>
+</tbody></table></div>
+<p class="sub">按两股五分钟线的当日收盘价与前收计算。这里比较的是个股表现，不是我的交易收益，也不是整个板块的涨跌幅。<a href="#quote-600797">网新五分钟线</a> · <a href="#quote-000158">常山五分钟线</a></p>
+<p><strong>周二两只票都在走弱，为什么网新收盘还是红的？</strong>网新从涨停价 9.83 元开盘，收在 9.14 元，丢掉了大半溢价。它开板在先，常山触及跌停在后。我说的“连带”是对共同情绪风险的判断，不是常山先跌停才把网新带开。</p>
+<p><strong>周三的分化比周五一起翻红更值得看。</strong>网新从跌停拉回到 9.26 元，常山却仍收在跌停。到了周四，网新又收跌停。一次拉起可以给出修复窗口，却不能证明板块已经恢复接力。周五两只都收涨，也不能只凭颜色把它们当成同一种机会。</p>
+<div class="note"><strong>先回避连带风险，再单独看修复。</strong>老主线还在拖累支线时，我不接正在扩大的分歧。等卖压缓下来，再问：如果常山没有反弹，网新和同伴还能不能自己走强？如果只有一只票急拉，回踩没人接，我就不做。两三天是观察窗口，不是买点。</div>
+<p>这和交割要分开。<a href="#linked-risk">周二买入、周三卖出的 100 股</a>已实现 <b class="is-loss">−159.43 元</b>；<a href="#friday">周五收盘另持 200 股</a>，浮盈 <b class="is-profit">+76.98 元</b>。周五的成交时点、买前信号和改变原计划的理由仍待核。不能用这条事后心得替第二轮补理由，也不能据此绕过<a href="#preflight">周内回撤限制</a>。</p>
+<nav class="jump" aria-label="两种修复对照"><a href="#mainline-continuation">主升二为什么失效</a><a href="#wangxin-exit">周三卖出时的承接</a><a href="#exit-clock">老主线退潮顺序</a></nav>
+</section>
 <section class="panel" id="core-lessons"><h2>每日复盘原稿｜六条观察</h2>
 <p>以下保留四天日记和交割形成的初稿。对照<a href="#second-review">第一波</a>和<a href="#mainline-exit-review">第二波</a>，看哪些判断当时就有，哪些是在周末才想清楚的。</p>
 <ol class="weekly-core-lessons"><li><h3>先看谁在掉队，再决定还能不能围绕老龙做 T</h3><p class="lesson-focus"><strong>龙头抗跌不等于板块止跌。</strong></p><p>12/11 拓维、四川长虹先弱；周一华胜天成跌 7.34%，常山却涨 5.71%。周二常山近乎平开后直落，等不到预案里的冲高。</p><p><strong>下次：</strong>把后排、中位、容量核心、龙头分排记录。主升途中首次分歧看修复；高位震荡后若确认退潮，按本人纪律首日就收回风险，不再等反弹做 T。日数是这次的顺序，不是倒计时。</p></li>
@@ -577,7 +605,7 @@ h2{font-size:23px}.review-page h3{font-size:18px;color:#183a56}.review-page .tab
 <div class="note"><strong>12/16 余额为什么有两列？</strong> 按成交时间，先卖浙大：9,648.07 + 823.58 = 10,471.65 元，再买首开：10,471.65 − 8,247.08 = 2,224.57 元。截图先后显示 2,224.57 与 1,400.99 元，后者恰好等于前日余额先扣首开支出。这里只核算差异，不推断冻结或入账机制。2,224.57 − 2,081.02 = 143.55，与周四余额相符。</div>
 <p>第一张交割图查询范围 12/10 至 12/17，前 6 笔属于上周，不并入本周。12/11 末行余额显示不全，由 3,109.80 + 7,767.11 和周一首笔反推均为 10,876.91 元，本人已确认。</p>
 </section>
-<section class="panel" id="pending"><h2>五波反思之后，还要核对什么？</h2>
+<section class="panel" id="pending"><h2>六波反思之后，还要核对什么？</h2>
 <ol><li><strong>常山：</strong><a href="#exit-clock">拓维上周五跌停已核</a>。周一两次买入前，是否已把拓维列为公认核心、是否检查过华胜天成的承接与异动压力？</li>
 <li><strong>西安与浙大：</strong>西安三次卖出的具体触发是什么？周二买入浙大前，是否检查过它与老主线的关联？</li>
 <li><strong>首开初仓：</strong>原委托何时提交、是否撤改？用委托回报和竞价队列核对封单变化、成交时点与开板回忆。买前有无重核回撤及预算？</li>
@@ -586,6 +614,7 @@ h2{font-size:23px}.review-page h3{font-size:18px;color:#183a56}.review-page .tab
 <p><strong>北纬与首开：</strong>补核 11 月 16、17 日机器人首板、前排竞价和板块排名。九、十月举例的具体交易日及龙版传媒同身位比较中的第三只名称待核。<a href="#leader-comparison">返回二进三对照</a></p>
 <p><strong>浙大卖点：</strong>“分针断线”具体指哪种分时变化？“一个点左右”指账户贡献还是其他口径？<a href="#wangxin-ledger">对照前收和整轮成本</a>。</p>
 <p><strong>周五回流后反杀：</strong>待补雷达样本、时间序列及首开卖出明细，再对照北特跌破 −5% 的时点和其他个股的开板顺序。<a href="#return-reversal">返回雷达与个股对照</a></p>
-<p class="sub">交割来自本人截图，未保存账号、合同号、成交编号及原始截图。日记依据 12/11、12/14 至 12/17 每日预案、复盘口述整理、12/16 仓位节奏增补与 12/17 首开案例。已补入五波二次反思、首开周五预案与七张学习图。后续口述不覆盖当日记录。仅作本人历史复盘。</p>
+<p><strong>浙大第二轮：</strong>周五重新买入前，能否从当时的记录看到支线独立修复、同伴响应和回踩承接？当时的开仓依据和风控条件是什么？<a href="#repair-context">返回低位修复与高位反抽</a></p>
+<p class="sub">交割来自本人截图，未保存账号、合同号、成交编号及原始截图。日记依据 12/11、12/14 至 12/17 每日预案、复盘口述整理、12/16 仓位节奏增补与 12/17 首开案例。已补入六波二次反思、首开周五预案与七张学习图。后续口述不覆盖当日记录。仅作本人历史复盘。</p>
 <nav class="jump"><a href="data/input.json">脱敏交割</a><a href="data/summary.json">核算明细</a><a href="data/core-lessons.json">核心心得</a><a href="data/daily-review.json">四日整理</a><a href="../weekly-trading-review/index.html">返回周报归档</a></nav>
 </section></main></div></body></html>
