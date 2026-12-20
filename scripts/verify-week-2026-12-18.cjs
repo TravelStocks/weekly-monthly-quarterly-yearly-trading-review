@@ -101,6 +101,41 @@ assert.equal(sum(north, t => cents(t.net)), -66349);
 for (const t of north) assert(study.includes(t.time) && study.includes(t.price.toFixed(2)));
 assert(study.includes('663.49 元') && study.includes('当天没有可卖旧仓'));
 assert(!trades.some(t => t.code === '002148'));
+const pk = reflection.peerPk;
+const groups = require(path.join(root, pk.evidence));
+const pkHtml = html.split('id="' + pk.anchor + '"')[1].split('</section>')[0];
+assert(notes.includes('href="#' + pk.anchor + '"'));
+assert(pkHtml.includes('大晟文化') && pkHtml.includes('先后顺序仍按回忆'));
+for (const [key, group] of [['media', groups.september], ['robot', groups.october]]) {
+  const markup = pkHtml.split('id="pk-' + key + '"')[1].split('</table>')[0];
+  const cells = [...markup.matchAll(/<tr>(.*?)<\/tr>/g)].map(row =>
+    [...row[1].matchAll(/<t[hd][^>]*>(.*?)<\/t[hd]>/g)].map(cell => cell[1].replace(/<[^>]+>/g, '')));
+  assert.deepEqual(cells.shift().slice(1), group.stocks.map(s => s.name));
+  const winners = [];
+  assert.equal(cells.length, 3);
+  for (const [i, date] of pk.dates[key].entries()) {
+    const results = [];
+    const openMoves = group.stocks.map(({bars: series, code}) => {
+      const j = series.findIndex(row => row[0] === date);
+      assert(j > 0);
+      const previous = cents(series[j - 1][4]);
+      const change = (cents(series[j][1]) - previous) * 100 / previous;
+      if (cents(series[j][4]) === Math.floor((previous * 11 + 5) / 10)) results.push(code);
+      return change === 0 ? '平开' : (change > 0 ? '+' : '−') + Math.abs(change).toFixed(2) + '%';
+    });
+    assert.deepEqual(cells[i], [date.slice(5).replace('-', '/') + ' ' + ['二进三','三进四','四进五'][i], ...openMoves]);
+    winners.push(results);
+  }
+  const all = group.stocks.map(s => s.code);
+  assert.deepEqual(winners, key === 'media' ? [all, ['605577'], ['605577', '000892']] : [all, all, ['000678']]);
+}
+const xiangyang = require(path.join(root, groups.october.minutes)).bars;
+assert.deepEqual(xiangyang.filter(b => ['2026-10-27 09:35:00','2026-10-27 09:40:00','2026-10-28 09:35:00'].includes(b.dt)).map(b => b.close), [15.86,16.01,17.61]);
+const oldBuys = require(path.join(root, groups.october.archive)).rows.filter(t => t.code === '000678' && t.side === '买入');
+assert.deepEqual(oldBuys.slice(0, 3).map(t => [t.date,t.qty,t.price]), [['2026-10-27',100,16.01],['2026-10-27',200,16.01],['2026-10-28',300,17.61]]);
+assert(pkHtml.includes(oldBuys[2].time));
+const septemberReport = require('node:fs').readFileSync(path.join(root, groups.september.archive), 'utf8');
+for (const value of ['11:20:37','11:21:56','09:38:56','476.34']) assert(septemberReport.includes(value) && pkHtml.includes(value));
 const { anchor: gradeAnchor, grades, exit: wx } = reflection.themeAndExit;
 const gradeSection = html.split('id="' + gradeAnchor + '"')[1].split('</section>')[0];
 const levels = reflection.themeAndExit.levelTable;
