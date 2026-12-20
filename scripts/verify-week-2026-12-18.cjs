@@ -103,6 +103,14 @@ assert(study.includes('663.49 元') && study.includes('当天没有可卖旧仓'
 assert(!trades.some(t => t.code === '002148'));
 const { anchor: gradeAnchor, grades, exit: wx } = reflection.themeAndExit;
 const gradeSection = html.split('id="' + gradeAnchor + '"')[1].split('</section>')[0];
+const levels = reflection.themeAndExit.levelTable;
+const levelTable = gradeSection.split('id="theme-levels"')[1].split('</table>')[0];
+assert(notes.includes('href="#' + levels.anchor + '"') && gradeSection.includes(levels.note));
+assert.deepEqual([...levelTable.matchAll(/<tr>(.*?)<\/tr>/g)].map(row =>
+  [...row[1].matchAll(/<t[hd][^>]*>([^<]+)</g)].map(cell => cell[1])
+), [levels.columns, ...levels.rows]);
+assert.equal(levels.rows.length, 6);
+assert.deepEqual(levels.rows.at(-1), ['弱', '任意', '无主线，空仓等待']);
 assert.deepEqual(grades.map(g => g.level), ['大主线', '中主线', '小主线']);
 for (const grade of grades) assert(gradeSection.includes('<dt>' + grade.level + '</dt>'));
 const exitSection = gradeSection.split('id="' + wx.anchor + '"')[1];

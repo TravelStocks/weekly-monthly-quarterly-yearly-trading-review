@@ -81,6 +81,13 @@ h2{font-size:23px}.review-page h3{font-size:18px;color:#183a56}.review-page .tab
 #theme-grade h3{text-wrap:balance}
 #theme-grade h3{margin:20px 0 8px}
 #theme-grade .dailygrid dt{font-size:16px}
+#theme-grade .level-wrap{max-width:640px}
+#theme-levels{min-width:0;font-size:16px;table-layout:fixed}
+#theme-levels th,#theme-levels td{padding:9px 4px;text-align:center;white-space:normal}
+#theme-levels th:last-child{width:50%}
+#theme-levels td:last-child{font-weight:700;color:#21547a}
+#theme-levels tbody tr:last-child td{background:#fff5e2;color:#804509;font-weight:700}
+@media(max-width:480px){#theme-levels{font-size:14px}}
 .grade-rows,.exit-times{margin:14px 0}
 .grade-rows>div,.exit-times>div{display:grid;grid-template-columns:7em 1fr;gap:6px 18px;padding:13px 0;border-top:1px solid var(--line)}
 .grade-rows dt,.exit-times dt{font-size:16px;font-weight:700;color:#21547a}
@@ -151,7 +158,7 @@ h2{font-size:23px}.review-page h3{font-size:18px;color:#183a56}.review-page .tab
 <li><div><h3>同身位 PK：先看胜负，再谈唯一</h3><p>11 月 13 日，北纬高开 7.05%，中重低开 2.36%。一个转强，一个掉队，和两只都往板上冲不同。北纬当时胜在机器人内部，首开后来则是全市场唯一三板。我要分清的是哪一层竞争已经结束。</p></div><a href="#leader-comparison">两次二进三</a></li>
 <li><div><h3>分歧延续：龙头封住了，谁还跟得上？</h3><p>北纬 16 日成了全市场唯一四板，我却没等到预期中的板块回流。再遇到这种情况，收盘前先看首板有没有补上、核心有没有止跌。若隔天竞价依旧没有助攻，龙头又低开，我就不再等它独自扭转板块。</p></div><a href="#leader-exit">四个离场信号</a></li>
 <li><div><h3>弱天时：看懂买点，也可以空仓</h3><p>先看大盘是横盘企稳还是进入下降段，再看题材能否持续。大盘转弱、反弹又受五日线压制时，我宁可把好票记进观察单。没有持续的强题材，就不勉强做主升连板龙。</p></div><a href="#leader-weather">空仓与重启条件</a></li>
-<li><div><h3>主线分级：指数和题材一起走强了吗？</h3><p>我先看大盘方向、量能、情绪和监管压力，再看涨停面、中军和容量股。大盘放量上行，题材也有成片的资金响应，我才往大主线想。天时一般时，即使连强三天，也要看分歧后谁能回来。</p></div><a href="#theme-grade">大中小主线对照</a></li>
+<li><div><h3>主线分级：指数和题材一起走强了吗？</h3><p>我先看大盘方向、量能、情绪和监管压力，再看涨停面、中军和容量股。天时强、地利中，我按中大主线看；天时中、地利强，我按中主线看。天时弱时，不论地利强弱，我都空仓等待。</p></div><a href="#grade-signals">主线级别速查表</a></li>
 <li><div><h3>筹码与高低切：尾段差价值不值？</h3><p>低位拿到筹码的人和刚追进来的人，能承受的回撤不同。高位震荡时，如果冲高越来越难、回落时接力越来越少，我就不为最后一段差价重新买回。新方向能不能接力，还得另看。</p></div><a href="#chip-rotation">持筹与兑现压力</a></li>
 <li><div><h3>共振卖点：开板后看谁在回应</h3><p>周三航锦先回封，我很快就把浙大卖了。回看我少问了一句：个股回踩有人接，同伴也在转强吗？有共振时看冲高何时乏力，负反馈扩散时先保护退出机会。少亏和整笔保本要分开算。</p></div><a href="#wangxin-exit">浙大卖点复盘</a></li>
 <li><div><h3>主升二：连强两天就算成立吗？</h3><p>我把连续两天强当作筛选题材的起点。北纬和首开都提醒我：龙头能晋级，板块却可能接不上。第一次大分歧后，得看核心能不能止跌、中军能不能稳住、低位有没有接力，才能判断下一段还在不在。</p></div><a href="#mainline-continuation">主升二的确认与失效</a></li>
@@ -410,11 +417,25 @@ h2{font-size:23px}.review-page h3{font-size:18px;color:#183a56}.review-page .tab
 <h2 id="grade-title">第四波反思｜<span>从主线分级到浙大网新的卖点</span></h2>
 <p class="reflection-intro">以前我问的是“今天谁最强”。这次想再问两句：大盘有没有一起走强？遇到抛压时，是一只票在拉，还是整个题材有人接？前一句决定我给主线多高的预期，后一句决定我怎么看这次反抽。</p>
 <nav class="jump" aria-label="主线分级与卖点"><a href="#grade-signals">主线分级</a><a href="#chip-rotation">筹码逻辑</a><a href="#wangxin-exit">卖点回放</a><a href="#wangxin-ledger">盈亏核对</a></nav>
-<h3 id="grade-signals">先看天时与地利，再用分歧后的表现校正判断</h3>
+<h3 id="grade-signals">主线级别速查表</h3>
+<div class="table-wrap level-wrap">
+<table id="theme-levels" aria-labelledby="grade-signals">
+<thead><tr><th scope="col">天时</th><th scope="col">地利</th><th scope="col">主线级别</th></tr></thead>
+<tbody>
+<tr><td>强</td><td>强</td><td>大主线</td></tr>
+<tr><td>强</td><td>中</td><td>中大主线</td></tr>
+<tr><td>中</td><td>强</td><td>中主线</td></tr>
+<tr><td>中</td><td>中</td><td>中小主线</td></tr>
+<tr><td>中</td><td>弱</td><td>小主线</td></tr>
+<tr><td>弱</td><td>任意</td><td>无主线，空仓等待</td></tr>
+</tbody></table>
+</div>
+<p class="sub">天时看大盘、量能、情绪和监管压力；地利看题材强度、容量和持续性。天时强、地利弱的组合暂未定级。</p>
+<h3>三组行情案例：用分歧后的表现校正判断</h3>
 <dl class="grade-rows">
 <div><dt>大主线</dt><dd><strong>好天时与强地利共振</strong>大盘上行且放量，情绪周期好，监管压力相对小。题材里不仅涨停多，中军也上攻甚至涨停，多只容量股一起走高。我回看华为算力和机器人两轮大行情，最看重的是分歧后能成片修复。常见节奏是“强强弱强”。</dd></div>
-<div><dt>中主线</dt><dd><strong>天时不差，题材很强</strong>指数横盘时，题材连续两三天走强，我先按中主线候选观察。它可能强弱交替，也可能强强弱强，或者一直不弱。时代万恒、克来机电以及这次机器人连强三天，是我回看的样本。能否走完主升第二阶段，取决于分歧后接力能否延续。</dd></div>
-<div><dt>小主线</dt><dd><strong>中等天时，局部强，持续性偏轮动</strong>可能启动偏弱，高潮时迅速强化，接着分化、分歧，再出现回流。强弱强弱的切换更频繁。即使某一天很强，若中军和后排接不住，我也不把一次高潮当作持续主升。</dd></div>
+<div><dt>中主线</dt><dd><strong>天时中，地利强</strong>指数横盘时，题材连续两三天走强，我先按中主线候选观察。它可能强弱交替，也可能强强弱强，或者一直不弱。时代万恒、克来机电以及这次机器人连强三天，是我回看的样本。能否走完主升第二阶段，取决于分歧后接力能否延续。</dd></div>
+<div><dt>小主线</dt><dd><strong>天时中，地利弱，持续性偏轮动</strong>可能启动偏弱，高潮时迅速强化，接着分化、分歧，再出现回流。强弱强弱的切换更频繁。即使某一天很强，若中军和后排接不住，我也不把一次高潮当作持续主升。</dd></div>
 </dl>
 <p><strong>同一个节奏，级别可以不同。</strong>强强弱强在中、大主线里都可能出现。我要把指数放量、涨停覆盖面、中军表现和修复持续性放在一起看。机器人也要按具体轮次和阶段判断，不能因为过去出过大行情，就给这次同样的预期。</p>
 <dl class="dailygrid">
