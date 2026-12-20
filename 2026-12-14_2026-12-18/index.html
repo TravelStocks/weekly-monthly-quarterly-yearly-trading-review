@@ -33,7 +33,26 @@ h2{font-size:23px}.review-page h3{font-size:18px;color:#183a56}.review-page .tab
 .jump{display:flex;gap:6px 19px;flex-wrap:wrap;margin:10px 0}.jump a{display:inline-block;padding:7px 0}
 .fill-links{display:flex;flex-wrap:wrap;gap:5px 24px;margin-top:4px}.fill-links a{font-size:14px;padding:9px 0;color:#315375;text-decoration:none}
 .fill-links a:hover{text-decoration:underline}#pending li{padding:6px 0}
-.side nav a[href="#week-essence"]{font-weight:700;color:#21547a}
+.side nav a[href="#week-essence"],.side nav a[href="#learning-progress"]{font-weight:700;color:#21547a}
+#learning-progress .eyebrow{color:#94500c;margin-bottom:6px}
+#growth-title span{display:inline-block}
+#learning-progress figure{margin:18px 0}
+.learning-plot{position:relative;background:#f6f9fb}
+.learning-plot svg{display:block;width:100%;height:90px}
+.learning-plot b{position:absolute;top:10px;transform:translateX(-50%);color:#874400;font-size:13px}
+.learning-plot b:before{content:"";display:block;position:absolute;top:26px;left:50%;width:1px;height:46px;background:#ac600a}
+.learning-plot b:after{content:"";position:absolute;top:72px;left:50%;transform:translate(-50%,-50%);width:11px;height:11px;background:#ac600a;border:2px solid #fff;border-radius:50%}
+#learning-progress ol{display:grid;grid-template-columns:16fr 33fr 27fr 24fr;list-style:none;padding:0;margin:3px 0 5px;text-align:center;font-size:14px;color:#445972}
+#learning-progress li{padding-top:5px;border-top:4px solid #95acc7}
+#learning-progress li:nth-child(3){border-color:#657ed1}
+#learning-progress li:last-child{border-color:#399977}
+#learning-progress li[aria-current]{border-color:#e4a52d;color:#874400;font-weight:700}
+#learning-progress figcaption{font-size:13px;color:#54677b}
+.learning-evidence{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:16px 0;border-block:1px solid var(--line)}
+.learning-evidence h3{margin:0 0 6px}
+.learning-evidence p{margin:0}
+#learning-progress .practice{margin:16px 0 0}
+@media(max-width:880px){.learning-evidence{grid-template-columns:1fr;gap:14px}#learning-progress ol{font-size:13px}}
 #week-essence{padding-top:22px;padding-bottom:18px}
 #week-essence h2{margin-bottom:10px}
 .takeaways{margin:0;padding:0;list-style:none;counter-reset:takeaway}
@@ -77,7 +96,7 @@ h2{font-size:23px}.review-page h3{font-size:18px;color:#183a56}.review-page .tab
 @media(max-width:700px){.review-hero h1{font-size:24px}.side h2{display:none}.side{padding:0}.side nav a{padding:10px 8px}.side>a{padding:7px}.review-page h2,.review-page #preflight>h2{font-size:21px}.review-page>.panel{padding:20px 16px}.review-hero p{font-size:15px}}
 </style></head>
 <body><div class="review-shell">
-<aside class="side"><h2>12.14–12.18</h2><nav aria-label="本周目录"><a href="#top">本周概览</a><a href="#week-essence">本周三点精华</a><a href="#friday">周五收盘核对</a><a href="#preflight">回撤与盘前三问</a><a href="#trading-discipline">三份交易清单</a><a href="#mainline-exit-review">大主线的离场权</a><a href="#auction-replay">利好兑现七图</a><a href="#exit-clock">退潮时间线</a><a href="#second-review">退潮与高低切</a><a href="#shoukai-replay">首开三天实盘</a><a href="#core-lessons">每日心得原稿</a><a href="#theme-notes">五个题材对照</a><a href="#daily-account">逐日资金与持仓</a><a href="#per-stock">四票盈亏归因</a><a href="#daily">每日复盘与 KISS</a><a href="#charts">五分钟买卖点</a><a href="#trades">11 笔交割</a><a href="#pending">待核与资料</a></nav><a href="../weekly-trading-review/index.html">周报归档</a><a href="../index.html">复盘首页</a></aside>
+<aside class="side"><h2>12.14–12.18</h2><nav aria-label="本周目录"><a href="#top">本周概览</a><a href="#week-essence">本周三点精华</a><a href="#friday">周五收盘核对</a><a href="#preflight">回撤与盘前三问</a><a href="#learning-progress">交易成长 · 第 35 周</a><a href="#trading-discipline">三份交易清单</a><a href="#mainline-exit-review">大主线的离场权</a><a href="#auction-replay">利好兑现七图</a><a href="#exit-clock">退潮时间线</a><a href="#second-review">退潮与高低切</a><a href="#shoukai-replay">首开三天实盘</a><a href="#core-lessons">每日心得原稿</a><a href="#theme-notes">五个题材对照</a><a href="#daily-account">逐日资金与持仓</a><a href="#per-stock">四票盈亏归因</a><a href="#daily">每日复盘与 KISS</a><a href="#charts">五分钟买卖点</a><a href="#trades">11 笔交割</a><a href="#pending">待核与资料</a></nav><a href="../weekly-trading-review/index.html">周报归档</a><a href="../index.html">复盘首页</a></aside>
 <main class="review-page">
 <header id="top" class="review-hero">
 <div class="eyebrow">2026 年 12 月 14 日至 18 日 <span class="status">周五收盘已核 · 逐笔待补</span></div>
@@ -121,6 +140,30 @@ h2{font-size:23px}.review-page h3{font-size:18px;color:#183a56}.review-page .tab
 <ol><li><strong>周内是否触线？</strong> 按重建数据已达到。换票、空仓或净值回升不自动解锁。周三 09:35 估值已较此前高点低 7.47%，早于 09:50:10 成交。隔夜委托的实际提交、撤单机会仍需看委托回报。</li>
 <li><strong>有没有急于回本？</strong> 这次本人说得最清楚的是舍不得尾段差价、容易把等待当成“格局”。日记还写过怕错过、怕再封跌停。是否存在急于回本的动机，仍未明确。</li>
 <li><strong>天时、题材支持这笔仓位吗？</strong> 周三自评弱天时，左侧排板与约八成仓位冲突。周四自评中等，原计划以持有为主，收盘已近满仓。两天均缺符合周风控的新增依据。</li></ol>
+</section>
+<section class="panel" id="learning-progress" aria-labelledby="growth-title">
+<div class="eyebrow">交易成长 · 第 35 周 · 近四周复盘研判</div>
+<h2 id="growth-title">第 2/4 段：绝望之谷后段，<span>向成长期过渡</span></h2>
+<p><strong>退出更接近预案，但“只退不开”还没守住。</strong>本周账户收益 +14.14%。前三轮合计亏损，周四主要靠<a href="#hold-review">首开原仓</a>扭亏。认知已到成长期初段，执行还没跟稳：能认出龙头，也要能在风控不允许时放弃。</p>
+<figure>
+<div class="learning-plot" aria-hidden="true">
+<svg viewBox="0 0 1000 100" preserveAspectRatio="none">
+<rect x="160" width="330" height="100" fill="#fff6df"/>
+<path d="M160 0V100 M490 0V100 M760 0V100" stroke="#bac6d1" stroke-dasharray="3 4" vector-effect="non-scaling-stroke"/>
+<path d="M0 6 C85 85 180 92 350 92 Q400 92 430 91 C610 85 825 55 1000 14" fill="none" stroke="#304e73" stroke-width="3" vector-effect="non-scaling-stroke"/>
+</svg>
+<b style="left:43%">本周位置</b>
+</div>
+<ol aria-label="交易成长阶段"><li>入门</li><li aria-current="step">绝望之谷</li><li>成长期</li><li>谦逊平原</li></ol>
+<figcaption>与第 34 周同阶段。位置依据决策与交割记录估计，曲线不代表收益或练习时长。</figcaption>
+</figure>
+<div class="learning-evidence">
+<div><h3>进步：两次退出都有前夜预案</h3>
+<p><a href="#day-15">12 月 15 日</a>，西安饮食按前夜的修复退出思路分三次卖清。<a href="#sell-review">12 月 18 日</a>，首开股份收盘已清仓，分批卖点待核。对照<a href="../2026-12-07_2026-12-11/#kiss">上周训练</a>，能核实退出方向，还缺每次决定卖或等时写下的理由。</p></div>
+<div><h3>卡点：选对龙头，仍然超出了计划</h3>
+<p><a href="#preflight">12 月 15 日 09:45</a>，采样回撤已达 5.24%，超过周内 5% 风控线。周三首开买入成交，<a href="#day-17">周四又加仓</a>，未见符合例外的事前依据。周五原定只退出，<a href="#friday">收盘却重新持有浙大网新</a>，改计划的理由待核。</p></div>
+</div>
+<p class="practice"><strong>下周只练一件事：把卖不卖和能不能再买分开写。</strong>每次决定前记一行「时间｜原定条件｜当时信号｜卖或等的理由｜周回撤与新增权限」。周末对照交割和当时笔记，逐次标记按计划、偏离或缺记录。连续几周在不同情境下都能守住预案，再评是否进入成长期。</p>
 </section>
 <section class="trading-discipline" id="trading-discipline" data-trading-discipline>
 <h2>三份交易清单</h2>
