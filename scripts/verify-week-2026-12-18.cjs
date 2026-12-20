@@ -167,8 +167,42 @@ for (const [i, row] of repairRows.entries()) {
 }
 const wxFriday = fri.rows.find(r => r.code === wxBuy.code);
 assert(repairHtml.includes('−' + Math.abs(wx.roundNet).toFixed(2)) && repairHtml.includes('+' + wxFriday.displayedPnl.toFixed(2)));
-assert(repairHtml.includes('周五收盘另持 ' + wxFriday.qty + ' 股') && repairHtml.includes('改变原计划的理由仍待核'));
-for (const [, target] of (overview + notes + repairHtml).matchAll(/href="#([^"]+)"/g)) {
+assert(repairHtml.includes('周五收盘另持 ' + wxFriday.qty + ' 股') && repairHtml.includes('成交时点和买前信号仍待核'));
+const pullback = reflection.firstPullback;
+const maHtml = html.split('id="' + pullback.anchor + '"')[1].split('</section>')[0];
+assert(notes.includes('href="#' + pullback.anchor + '"'));
+assert.deepEqual(pullback.confirmation, { date: fri.date, boughtOnly: wxFriday.code, notFilled: '000721', fillsVerified: false });
+assert(maHtml.includes('竞价想买，没有成交') && maHtml.includes('周五唯一新买入的标的'));
+assert(maHtml.includes('不改总手册') && maHtml.includes('不等于满足例外'));
+const replay = require(path.join(root, pullback.evidence));
+const maRows = [];
+for (const stock of replay.series) {
+  const {code, rows} = stock;
+  assert.equal(rows[9][0], stock.scanFrom);
+  let first;
+  for (let i = 9; i < rows.length; i++) {
+    const [day, low, finish] = rows[i];
+    assert(day > rows[i-1][0]);
+    // At the session low the tenth quote is that low, not the later closing price.
+    const maAtLow = (sum(rows.slice(i - 9, i), r => cents(r[2])) + cents(low)) / 1000;
+    if (!first && low <= maAtLow) first = day;
+    if (day < account.days[0].date) continue;
+    const session = bars.get(code).filter(r => r.day.startsWith(day));
+    assert.equal(session.length, 48);
+    assert.equal(Math.min(...session.map(r => Number(r.low))), low);
+    assert.equal(Number(session.at(-1).close), finish);
+    if (day === first || (code === '000721' && day === fri.date)) {
+      maRows.push([stock.name, day.slice(5).replace('-', '/'), low.toFixed(2), maAtLow.toFixed(3)]);
+    }
+  }
+  assert.equal(first, stock.firstTouch);
+}
+assert.deepEqual(replay.series.map(s => s.firstTouch), ['2026-12-14', '2026-12-17', '2026-12-18']);
+assert.deepEqual([...maHtml.matchAll(/<tr><th scope="row">([^<]+)<\/th><td>([^<]+)<\/td><td>([^<]+)<\/td><td>([^<]+)<\/td><\/tr>/g)].map(m => m.slice(1)), maRows);
+const fridayBars = bars.get(wxFriday.code).filter(r => r.day.startsWith(fri.date));
+assert.deepEqual([+fridayBars[0].open, +fridayBars[0].close], [7.89, 8.09]);
+assert.deepEqual(fridayBars.filter(r => +r.low === 7.56).map(r => r.day.slice(11, 16)), ['10:20', '10:25']);
+for (const [, target] of (overview + notes + repairHtml + maHtml).matchAll(/href="#([^"]+)"/g)) {
   assert.equal(html.split('id="' + target + '"').length, 2, target);
 }
 const [entry, add] = trades.filter(t => t.code === '600376');
