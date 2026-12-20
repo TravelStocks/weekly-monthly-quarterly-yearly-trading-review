@@ -126,6 +126,27 @@ for (const key of ['previousClose', 'dayContribution', 'dayContributionPct', 'ro
   assert(exitSection.includes(Math.abs(wx[key]).toFixed(2)), key);
 }
 assert(exitSection.includes(wxSell.time) && exitSection.includes('回到昨收不等于回到买入成本'));
+const cycle = reflection.continuation;
+const cycleHtml = html.split('id="' + cycle.anchor + '"')[1].split('</section>')[0];
+const radarHtml = cycleHtml.split('class="radar-sequence"')[1].split('</ol>')[0];
+assert.deepEqual(cycle.radar.recalledApproxPct, [2, 4, 3, 2]);
+assert.deepEqual([...radarHtml.matchAll(/>\+(\d+)%<\/b>/g)].map(m => Number(m[1])), cycle.radar.recalledApproxPct);
+assert(cycleHtml.includes('本人读盘回忆') && cycleHtml.includes('不能与下面的五分钟行情逐点对时'));
+const {leader, peer, date: replayDate} = cycle.evidence;
+const shFriday = bars.get(leader.code).filter(row => row.day.startsWith(replayDate));
+assert.equal(shFriday.length, 48);
+assert.equal(Number(shFriday[0].high), leader.limitPrice);
+assert.equal(Number(shFriday.at(-1).close), leader.close);
+const testTimes = ['10:00', '10:05', '10:10'];
+const replayCloses = testTimes.map(t => Number(shFriday.find(row => row.day.endsWith(t + ':00')).close));
+assert.deepEqual(replayCloses, [3.83, 3.84, 3.78]);
+assert(cycleHtml.includes(testTimes.join('、')) && cycleHtml.includes(replayCloses.join('、')));
+assert.equal(peer.touchedUpperLimit, false);
+assert.equal(peer.open, peer.previousClose);
+assert.equal(peer.close, peer.low);
+assert(cycleHtml.includes('今天未触涨停') && cycleHtml.includes('不能认定是雷达触发了成交'));
+for (const price of [peer.previousClose, peer.high, peer.close]) assert(cycleHtml.includes(price.toFixed(2)));
+assert(cycleHtml.includes(((peer.close / peer.previousClose - 1) * 100).toFixed(2).replace('-', '−') + '%'));
 for (const [, target] of (overview + notes).matchAll(/href="#([^"]+)"/g)) {
   assert.equal(html.split('id="' + target + '"').length, 2, target);
 }
