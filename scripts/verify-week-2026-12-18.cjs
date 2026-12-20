@@ -122,6 +122,10 @@ assert(third.every(row => cents(row.low) === 317 && cents(row.high) === 317));
 const wan = rows => sum(rows, row => row.volume * cents(row.close)) / 1e6;
 const morning = third.filter(row => row.day.slice(11) <= '10:00:00');
 const queue = html.split('id="queue-review"')[1].split('</article>')[0];
+assert.match(digest.highlights[2], /竞价排队.*一进二.*二进三.*提前定龙/);
+assert(overview.split('</ol>')[0].includes('href="#queue-review"'));
+assert(queue.replace(/<[^>]+>/g, '').includes(reflection.leaderReplay.queue));
+assert(queue.includes(entry.time) && queue.includes('成交时间，不是委托时间'));
 for (const rows of [third.slice(0, 1), morning, third]) {
   assert(queue.includes((wan(rows) / 10000).toFixed(2) + ' 亿元'));
 }

@@ -44,7 +44,7 @@ h2{font-size:23px}.review-page h3{font-size:18px;color:#183a56}.review-page .tab
 .takeaways a{align-self:center;font-size:14px;padding:10px 0}
 .review-page #week-essence .secondary-title{font-size:15px;color:#526474;border-top:1px solid var(--line);margin:0;padding:14px 0 4px}
 .other-notes{display:grid;grid-template-columns:1fr 1fr;gap:6px 24px;font-size:14px;color:#526474;margin:4px 0}
-.other-notes div{display:grid;grid-template-columns:5em 1fr;align-items:baseline}
+.other-notes div{display:grid;grid-template-columns:5em 1fr;column-gap:1em;align-items:baseline}
 .other-notes a{color:#315e75}
 .other-notes dd{margin:0}
 @media(max-width:950px){.takeaways li{grid-template-columns:30px 1fr;gap:0 6px;padding:12px 0 0}.takeaways a{grid-column:2;justify-self:start}.other-notes{grid-template-columns:1fr}.other-notes a{display:inline-block;min-height:44px}}
@@ -91,12 +91,12 @@ h2{font-size:23px}.review-page h3{font-size:18px;color:#183a56}.review-page .tab
 <ol class="takeaways">
 <li><div><h3>主线后期核心跌停，放弃尾段做 T</h3><p>上周五收盘，拓维信息跌停，我已卖清常山北明。周一该做的是不再买回。我却接回 200 股，周二没等到冲高，这一轮亏了 335.27 元。</p></div><a href="#exit-clock">常山退潮时间线</a></li>
 <li><div><h3>利好后看整个梯队，别只看一只涨停</h3><p>浙大网新高开 9.96%，同梯队三只封单却归零。随后网新开板，常山也在跌。按四档预案，这是严重不及预期：先处理旧仓，不再买进受同一轮退潮影响的支线。</p></div><a href="#news-plan">浙大网新四档预案</a></li>
-<li><div><h3>先手给我选择权，不是加仓理由</h3><p>首开炸板后，鸣志先回封，容量股没有一起跳水，原仓有理由继续拿。可我在 09:30:44 就加了 600 股，当时还看不到这些信号。周四原仓贡献 832 元，加仓贡献 12.98 元。</p></div><a href="#hold-review">首开炸板与回封</a></li>
+<li><div><h3>竞价排队：一进二、二进三提前定龙</h3><p>我不想等到四进五才找龙头。题材够强时，先看谁主动领涨、谁有唯一性，再看竞价封单是否持续增加。排得早，地位还没看清；等到强度更明确，又可能排不到。</p></div><a href="#queue-review">首开二进三复盘</a></li>
 </ol>
 <h3 class="secondary-title">其他心得</h3>
 <dl class="other-notes">
 <div><dt><a href="#theme-notes">高低切</a></dt><dd>旧线退潮，先找有独立催化和持续性的低位题材。首开看高度，五洲看趋势，中军看资金能否留下。</dd></div>
-<div><dt><a href="#queue-review">竞价排队</a></dt><dd>先辨认主动性与唯一性。封单是委托，不是成交；复盘记得的六千万元不是固定买点。</dd></div>
+<div><dt><a href="#hold-review">持有与加仓</a></dt><dd>周四原仓贡献 832 元，加仓贡献 12.98 元。十点后的回封能解释持有，不能证明 09:30:44 就该加仓。</dd></div>
 <div><dt><a href="#day-16">深水开板</a></dt><dd>跌停打开先看能否退出。再看回踩、承接和同伴响应，不为等翻红撤掉保护。</dd></div>
 <div><dt><a href="#second-review">断板之后</a></dt><dd>连板、反包转趋势和平台突破分开判断。西安饮食后来修复，不否定周二按计划分批兑现。</dd></div>
 <div><dt><a href="#preflight">仓位节奏</a></dt><dd>正金字塔讲早晚轻重，不给额外额度。周二已采样到 5.24% 回撤，周末盈利不能解除当周 5% 纪律。</dd></div>
@@ -257,12 +257,18 @@ h2{font-size:23px}.review-page h3{font-size:18px;color:#183a56}.review-page .tab
 <section class="panel" id="shoukai-replay" aria-labelledby="replay-title">
 <h2 id="replay-title">首开股份三天实盘｜先手给了我什么选择？</h2>
 <p class="reflection-intro">我最满意的是三板就开始辨认谁在领涨，四板炸开时不用先卖再赌能不能接回，到了五板预期很一致时，也知道自己要的是退出。</p>
-<nav class="jump" aria-label="首开三日对照"><a href="#queue-review">三板排队</a><a href="#hold-review">四板持有</a><a href="#sell-review">五板兑现预案</a><a href="#quote-600376">五分钟 K 线</a><a href="#preflight">账户回撤</a></nav>
-<article class="replay-step" id="queue-review"><h3><time datetime="2026-12-16">周三 12/16</time>二进三<br>排队与成交</h3>
+<nav class="jump" aria-label="首开三日对照"><a href="#queue-review">竞价排队与提前定龙</a><a href="#hold-review">四板持有</a><a href="#sell-review">五板兑现预案</a><a href="#quote-600376">五分钟 K 线</a><a href="#preflight">账户回撤</a></nav>
+<article class="replay-step" id="queue-review"><h3><time datetime="2026-12-16">周三 12/16</time>竞价排队<br>提前定龙</h3>
 <div>
-<p><strong>我为什么提前看它？</strong> 我不想等到四进五、五进六才开始找龙头。首开有主动性、领涨性和抗跌表现，股价、市值、人气也符合我的筛选。它后来成了题材内和全市场唯一晋级的三板，但在竞价时，我押的是这种可能，地位还没完全确认。</p>
+<p><strong>我把一进二、二进三的竞价排队看作提前定龙、争取先手的买点。</strong>首开股份是二进三案例，一进二是这次补充的心得。</p>
+<dl class="dailygrid">
+<div><dt>一进二｜谁在主动带队？</dt><dd>回看首板是自己先走强，还是被板块带上去。再看次日竞价，题材有没有同伴响应，领涨的那只是否继续吸引买盘。</dd></div>
+<div><dt>二进三｜谁开始显出唯一性？</dt><dd>把题材内和全市场同身位的候选放在一起，比较主动性、领涨性和抗跌性。若还分不清谁在带队，封单再大也不能替我定龙。</dd></div>
+</dl>
+<p><strong>首开当时能看见什么？</strong>股价、市值、人气符合我的筛选，前两板的表现让我把它列为候选。后来它是全市场唯一晋级的三板，但这个结果在竞价时还不知道。</p>
 <p><strong>盘口回忆：</strong>约 09:20 封单还少，随后从一两千万元逐渐加到约八千万元。大单持续排队是我看好的信号。等到七八千万元，看起来更强，但队伍已长；回头看，我更想在约六千万元时就评估排队机会。前提还包括题材强、候选唯一、量没有缩到极端。金额是这次的观察，不是通用门槛，也看不出是谁在维护。</p>
-<p><strong>交割：</strong><a href="#fill-10">09:50:10，3.17 元买入 2,600 股</a>。这是成交时间。前夜日记已有预挂记录，不能认定委托就下在封单达到六千万元的瞬间。</p>
+<p><strong>实际成交：</strong><a href="#fill-10">09:50:10，3.17 元买入 2,600 股</a>。这是成交时间，不是委托时间。前夜日记已有预挂记录，实际何时排队、有没有撤改，仍需委托回报核对。</p>
+<p class="sub">提前识别和能否下单分开评。周二已采样到周内高点回撤 5.24%，没有查到盘前定义的例外。这个案例不改变<a href="#preflight">账户风控和仓位约束</a>。</p>
 <div class="note"><strong>封单是排着的委托，成交额是已经成交的钱。</strong>口述还记得开盘成交约八千万元。按当日归档量价计算，至 09:35 累计约 0.89 亿元，10:00 约 1.25 亿元，全天约 1.55 亿元。十点后约再成交 3,028 万元。五分钟线的高低价全天均为 3.17 元，不能据此确认竞价队列、撤单，或回忆中的那次炸板。</div>
 </div></article>
 <article class="replay-step" id="hold-review"><h3><time datetime="2026-12-17">周四 12/17</time>三进四<br>持有与加仓</h3>
