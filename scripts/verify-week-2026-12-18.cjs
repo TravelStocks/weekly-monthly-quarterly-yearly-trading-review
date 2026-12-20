@@ -299,6 +299,18 @@ const queue = html.split('id="queue-review"')[1].split('</article>')[0];
 assert.match(digest.highlights[2], /竞价排队.*一进二.*二进三.*提前定龙/);
 assert(overview.split('</ol>')[0].includes('href="#queue-review"'));
 assert(queue.replace(/<[^>]+>/g, '').includes(reflection.leaderReplay.queue));
+const keep = reflection.leaderReplay.keep;
+assert.equal(keep.date, entry.date);
+assert.equal(keep.code, entry.code);
+assert(html.includes('href="#' + keep.anchor + '"') && queue.includes('id="' + keep.anchor + '"'));
+assert(overview.includes('继续保持') && queue.includes(keep.focus));
+assert.equal(keep.auctionNote, '竞价加单，提前排队');
+for (const text of [reflection.synopsis, overview.split('</ol>')[0], queue]) {
+  assert(text.includes(keep.auctionNote));
+}
+assert.deepEqual(comparison.promotions.find(d => d.day === keep.date).rows
+  .filter(row => ['2进3','3进4'].includes(row[0])).map(row => row.slice(0, 3)),
+  [['2进3', 1, 5], ['3进4', 0, 1]]);
 assert(queue.includes(entry.time) && queue.includes('成交时间，不是委托时间'));
 for (const rows of [third.slice(0, 1), morning, third]) {
   assert(queue.includes((wan(rows) / 10000).toFixed(2) + ' 亿元'));
