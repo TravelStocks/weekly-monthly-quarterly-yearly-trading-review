@@ -1,0 +1,72 @@
+{
+  "title": "北纬科技与首开股份：二进三的唯一性和分歧延续",
+  "scope": "2026 年第 35 周第三波反思。仅作跨周对照，旧周成交不并入本周。",
+  "sources": {
+    "market": "12 月 18 日每日复盘归档的市场基线：收盘最高板、沪指、题材涨停结构、机器人概念强度排序与连板晋级表；为选取的观测日，非连续行情。",
+    "quotes": "同一基线的个股日线缓存，沪深行情收录自东方财富、腾讯、搜狐；价格为元，volume 为归档成交量（手）。开盘涨幅按前收计算。没有竞价增撤单逐笔数据。",
+    "daily": [
+      "https://travelstocks.github.io/daily-trading-review/pages/A%E8%82%A1%E8%B6%85%E7%9F%AD%E5%85%A8%E6%99%AF%E5%A4%8D%E7%9B%98%EF%BC%882026.11.12%20%E5%91%A8%E5%9B%9B%EF%BC%89%2B%2011.13%E4%B8%AA%E8%82%A1%E6%9D%BF%E5%9D%97%E9%A2%84%E6%A1%88.html",
+      "https://travelstocks.github.io/daily-trading-review/pages/A%E8%82%A1%E8%B6%85%E7%9F%AD%E5%85%A8%E6%99%AF%E5%A4%8D%E7%9B%98%EF%BC%882026.11.13%20%E5%91%A8%E4%BA%94%EF%BC%89%2B%2011.16%E4%B8%AA%E8%82%A1%E6%9D%BF%E5%9D%97%E9%A2%84%E6%A1%88.html"
+    ],
+    "novemberFriday": "../../2026-11-09_2026-11-13/data/friday-trades.json",
+    "novemberTrades": "../../2026-11-16_2026-11-20/data/input.json",
+    "novemberBars": "../../2026-11-16_2026-11-20/data/002148-5m.json",
+    "thisWeek": "input.json"
+  },
+  "definitions": {
+    "rank": "机器人概念在归档题材因子中的名次，不能代替强度绝对值。",
+    "limitUps": "题材涨停结构中机器人一组的涨停家数，与盘前候选范围不必完全相同。",
+    "highest": "收盘连板高度及对应个股，不代表竞价时已知。",
+    "shChange": "沪指当日涨跌幅（%）",
+    "missing": "null 为该日该口径未收录或待核，不作 0。",
+    "promotionColumns": [
+      "梯队",
+      "晋级数",
+      "候选数",
+      "晋级率（%）",
+      "晋级名单"
+    ]
+  },
+  "comparisons": [
+    {"code":"002148","name":"北纬科技","date":"2026-11-13","openChange":7.05,"role":"机器人题材内唯一三板；当天没有本人买单。"},
+    {"code":"603135","name":"中重科技","date":"2026-11-13","openChange":-2.36,"role":"同题材二进三对照。盘前原稿还包括日上集团。"},
+    {"code":"600376","name":"首开股份","date":"2026-12-16","openChange":10.07,"role":"当日收盘全市场唯一三板，竞价时尚不能确认。"}
+  ],
+  "boundaries": [
+    "本人把 11 月 13 日列作事后候选。实际 11 月 16 日买入，17 日卖出。",
+    "11 月 16、17 日有无首板和一字助攻、是否跌出题材前三仍待完整榜单核实。",
+    "12 月 21 日先弱后修复为本人周末情景设想，不作为走势记录。"
+  ],
+  "market": [
+    {"day":"2026-11-09","rank":1,"limitUps":12,"highest":{"count":6,"names":["闽发铝业"]},"shClose":3660.79,"shChange":0.32},
+    {"day":"2026-11-10","rank":1,"limitUps":29,"highest":{"count":7,"names":["闽发铝业"]},"shClose":3663.72,"shChange":0.08},
+    {"day":"2026-11-11","rank":1,"limitUps":26,"highest":{"count":4,"names":["大东方","日出东方"]},"shClose":3680.64,"shChange":0.46},
+    {"day":"2026-11-12","rank":1,"limitUps":5,"highest":{"count":5,"names":["大东方","日出东方"]},"shClose":3655.83,"shChange":-0.67},
+    {"day":"2026-11-13","rank":null,"limitUps":6,"highest":{"count":4,"names":["天普股份"]},"shClose":3634.35,"shChange":-0.59},
+    {"day":"2026-11-16","rank":null,"limitUps":null,"highest":{"count":4,"names":["北纬科技"]},"shClose":3602.57,"shChange":-0.87},
+    {"day":"2026-11-17","rank":null,"limitUps":null,"highest":{"count":3,"names":["华东重机"]},"shClose":3584.58,"shChange":-0.5},
+    {"day":"2026-11-27","rank":3,"limitUps":62,"highest":{"count":6,"names":["克来机电"]},"shClose":3606.49,"shChange":3.73},
+    {"day":"2026-12-15","rank":1,"limitUps":null,"highest":{"count":3,"names":["大连热电"]},"shClose":3627.56,"shChange":-0.14},
+    {"day":"2026-12-16","rank":1,"limitUps":12,"highest":{"count":3,"names":["首开股份"]},"shClose":3622.14,"shChange":-0.15},
+    {"day":"2026-12-17","rank":null,"limitUps":null,"highest":{"count":4,"names":["首开股份"]},"shClose":3616.04,"shChange":-0.17},
+    {"day":"2026-12-18","rank":null,"limitUps":null,"highest":{"count":3,"names":["国光电器","汇源通信"]},"shClose":3619.74,"shChange":0.1}
+  ],
+  "quotes": [
+    {"code":"002148","date":"2026-11-12","open":7.23,"high":7.23,"low":6.7,"close":7.23,"volume":1353441},
+    {"code":"002148","date":"2026-11-13","open":7.74,"high":7.95,"low":7.74,"close":7.95,"volume":525159},
+    {"code":"002148","date":"2026-11-16","open":8.75,"high":8.75,"low":7.95,"close":8.75,"volume":1920713},
+    {"code":"002148","date":"2026-11-17","open":8.58,"high":8.77,"low":7.88,"close":8.11,"volume":1928807},
+    {"code":"603135","date":"2026-11-12","open":10.16,"high":10.18,"low":9.26,"close":10.18,"volume":707530},
+    {"code":"603135","date":"2026-11-13","open":9.94,"high":10.49,"low":9.16,"close":9.16,"volume":563705},
+    {"code":"600376","date":"2026-12-15","open":2.85,"high":2.88,"low":2.8,"close":2.88,"volume":675462},
+    {"code":"600376","date":"2026-12-16","open":3.17,"high":3.17,"low":3.17,"close":3.17,"volume":488407},
+    {"code":"600376","date":"2026-12-17","open":3.49,"high":3.49,"low":3.27,"close":3.49,"volume":3262762},
+    {"code":"600376","date":"2026-12-18","open":3.8,"high":3.84,"low":3.55,"close":3.72,"volume":5071524}
+  ],
+  "promotions": [
+    {"day":"2026-11-13","rows":[["2进3",2,5,40,"北纬科技 / 金辰股份"],["3进4",1,2,50,"天普股份"],["4进5",0,2,0,""]]},
+    {"day":"2026-12-16","rows":[["2进3",1,5,20,"首开股份"],["3进4",0,1,0,""],["4进5",0,0,null,""]]},
+    {"day":"2026-12-17","rows":[["2进3",1,4,25,"电科芯片"],["3进4",1,1,100,"首开股份"],["4进5",0,0,null,""]]},
+    {"day":"2026-12-18","rows":[["2进3",2,6,33.33,"汇源通信 / 国光电器"],["3进4",0,1,0,""],["4进5",0,1,0,""]]}
+  ]
+}

@@ -76,6 +76,31 @@ assert(notes.includes('<ol class="takeaways other-notes" start="' + (digest.high
 assert.doesNotMatch(notes, /<details\b|\shidden\b/);
 const noteRows = [...notes.matchAll(/<li><div><h3>([^：]+)：[^<]+<\/h3><p>[^<]+<\/p><\/div><a href="#[^"]+">[^<]+<\/a><\/li>/g)];
 assert.deepEqual(noteRows.map(m => m[1]), digest.otherTopics);
+const comparison = require(path.join(root, reflection.leaderComparison.evidence));
+const study = html.split('id="' + reflection.leaderComparison.anchor + '"')[1].split('</section>')[0];
+for (const url of comparison.sources.daily) assert(study.includes('href="' + url + '"'));
+for (const example of comparison.comparisons) {
+  const quotes = comparison.quotes.filter(q => q.code === example.code);
+  const i = quotes.findIndex(q => q.date === example.date);
+  assert(i > 0);
+  assert.equal(Number(((quotes[i].open / quotes[i - 1].close - 1) * 100).toFixed(2)), example.openChange);
+  if (example.date === '2026-11-13') assert(study.includes(Math.abs(example.openChange) + '%'));
+}
+const leaders = date => comparison.market.find(row => row.day === date).highest;
+assert.deepEqual(leaders('2026-11-13'), {count: 4, names: ['天普股份']});
+assert.deepEqual(leaders('2026-11-16'), {count: 4, names: ['北纬科技']});
+assert.deepEqual(leaders('2026-12-16'), {count: 3, names: ['首开股份']});
+const promoted = date => comparison.promotions.find(day => day.day === date).rows.find(row => row[0] === '2进3');
+assert.deepEqual(promoted('2026-11-13').slice(1, 3), [2, 5]);
+assert.deepEqual(promoted('2026-12-16').slice(1, 3), [1, 5]);
+const oldTrades = file => require(path.resolve(root, file)).trades.filter(t => t.code === '002148');
+assert.equal(oldTrades(comparison.sources.novemberFriday).length, 0);
+const north = oldTrades(comparison.sources.novemberTrades);
+assert.deepEqual(north.map(t => [t.date, t.side, t.qty]), [['2026-11-16', '买入', 1100], ['2026-11-17', '卖出', 1100]]);
+assert.equal(sum(north, t => cents(t.net)), -66349);
+for (const t of north) assert(study.includes(t.time) && study.includes(t.price.toFixed(2)));
+assert(study.includes('663.49 元') && study.includes('当天没有可卖旧仓'));
+assert(!trades.some(t => t.code === '002148'));
 for (const [, target] of (overview + notes).matchAll(/href="#([^"]+)"/g)) {
   assert.equal(html.split('id="' + target + '"').length, 2, target);
 }
