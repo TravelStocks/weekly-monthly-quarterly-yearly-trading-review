@@ -30,7 +30,8 @@ assert.deepEqual(trades.slice(8, 10).map(t => cents(t.statementCash)), [222457, 
 assert.deepEqual(trades.slice(8, 10).map((_, i) => cash(trades.slice(0, i + 9))), [1047165, 222457]);
 
 // Reconstruct each point from the original fills, not the running ledger.
-let peak = 1087691;
+const opening = cents(report.account.openingEquity);
+assert.equal(opening, 1087691);
 const nav = read('nav-5m').withOpen.filter(p => p.day < '2026-12-18');
 assert.equal(nav.length, 196);
 for (const point of nav) {
@@ -42,13 +43,18 @@ for (const point of nav) {
     const bar = quotes.find(r => r.day === point.day.replace('09:30:00','09:35:00'));
     equity += held * cents(point.day.endsWith('09:30:00') ? bar.open : bar.close);
   }
-  peak = Math.max(peak, equity);
   assert.equal(equity, cents(point.equity));
-  assert(Math.abs(point.dd - (1 - equity / peak) * 100) < 1e-8);
+  assert(Math.abs(point.returnPct - (equity / opening - 1) * 100) < 1e-8);
+  assert.equal(point.dd, Math.max(0, -point.returnPct));
 }
 assert.equal(nav.at(-1).equity, 11311.55);
-assert.equal(nav.find(p => p.dd >= 5).day, '2026-12-15 09:45:00');
-assert.equal(Math.max(...nav.map(p => p.dd)).toFixed(2), '7.51');
+assert.deepEqual(read('nav-5m').samples, nav.filter(p => !p.day.endsWith('09:30:00')));
+assert.equal(nav.find(p => p.day === '2026-12-15 09:45:00').dd.toFixed(2), '1.41');
+assert(nav.every(p => p.dd < 5));
+assert.equal(report.throughThursday.first, null);
+assert.equal(report.throughThursday.max.day, '2026-12-16 09:55:00');
+assert.equal(Math.max(...nav.map(p => p.dd)).toFixed(2), '3.77');
+assert.equal(report.throughThursday.max.dd.toFixed(2), '3.77');
 const {account, fridaySnapshot: fri, differences} = report;
 assert.equal(cents(fri.cash) + cents(fri.marketValue), cents(fri.equity));
 assert.deepEqual(fri.rows.map(r => r.qty), [0, 200]);
@@ -66,6 +72,15 @@ assert.equal(account.weeklyReturnPct.toFixed(2),'14.14');
 assert.equal(account.averagePosition.toFixed(2),'58.21');
 const html = require('node:fs').readFileSync(path.join(root, '../index.html'), 'utf8');
 const reflection = report.reflection;
+const risk = reflection.weeklyRisk;
+assert.equal(risk.basis, 'weekly-opening-unit-nav');
+assert.equal(risk.thresholdEquity, 10333.06);
+assert.equal(risk.weather.level, '中等');
+assert.equal(risk.weather.date, '2026-12-16');
+assert.deepEqual(risk.closes.map(r => r.returnPct.toFixed(2)), ['1.57','-2.89','-3.77','4.00','14.14']);
+assert.match(html, /class="weekly-loss-line" x1="[^"]+" y1="([\d.]+)" x2="[^"]+" y2="\1"/);
+assert.match(html, /周三是<strong>中等天时/);
+assert.doesNotMatch(html, /首见超线|当周单位净值高点回撤|周三自评弱天时|弱市预挂|周二已采样到周内高点|未见盘前例外/);
 const digest = reflection.digest;
 const overview = html.split('id="' + digest.anchor + '"')[1].split('</section>')[0];
 assert.equal(digest.highlights.length, 3);
@@ -216,7 +231,7 @@ const maHtml = html.split('id="' + pullback.anchor + '"')[1].split('</section>')
 assert(notes.includes('href="#' + pullback.anchor + '"'));
 assert.deepEqual(pullback.confirmation, { date: fri.date, boughtOnly: wxFriday.code, notFilled: '000721', fillsVerified: false });
 assert(maHtml.includes('竞价想买，没有成交') && maHtml.includes('周五唯一新买入的标的'));
-assert(maHtml.includes('不改总手册') && maHtml.includes('不等于满足例外'));
+assert(maHtml.includes('不改总手册') && maHtml.includes('周五原定只退出') && maHtml.includes('未触及周亏 5% 线'));
 const replay = require(path.join(root, pullback.evidence));
 const maRows = [];
 for (const stock of replay.series) {

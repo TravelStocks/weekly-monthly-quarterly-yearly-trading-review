@@ -1,6 +1,6 @@
 const fs = require('fs');
 const path = require('path');
-const weeklyRisk = require('./weekly-risk-rule.cjs');
+const weeklyRisk = require('./weekly-risk-rule.cjs').historical;
 
 module.exports = function finalize(root, summary, helpers) {
   const folder = '2026-11-23_2026-11-27';

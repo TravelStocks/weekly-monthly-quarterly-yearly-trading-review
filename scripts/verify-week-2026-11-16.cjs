@@ -25,7 +25,7 @@ assert.equal((html.match(/class="preflight-list"/g)||[]).length,1);
 for(const text of ['当周单位净值高点回撤是否达到5%？','我现在是不是急着回本，才想买得更早、买得更重？','现在的天时和题材，是否真正支持这个买点及仓位？'])assert(html.includes(text),text);
 for(const text of ['急于扳回亏损','启动时题材最强','不及预期','如果这周没有亏损'])assert(html.includes(text),text);
 assert(!html.includes('不推断急于回本等未表达的心理动机'));
-for(const text of ['周亏损已经超过5%，还近满仓开新仓','95.76%','96.45%','164.27','38.40%','id="second-review"','14:56:47','8.58',require('./weekly-risk-rule.cjs').summary])assert(html.includes(text),text);
+for(const text of ['周亏损已经超过5%，还近满仓开新仓','95.76%','96.45%','164.27','38.40%','id="second-review"','14:56:47','8.58',require('./weekly-risk-rule.cjs').historical.summary])assert(html.includes(text),text);
 for(const doc of [html,hub]){
  assert(doc.includes('<b class="is-loss">-1,525.54</b>'));
  assert(doc.includes('<b class="is-loss">-15.28%</b>'));
