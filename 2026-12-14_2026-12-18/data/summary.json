@@ -1,11 +1,11 @@
 {
   "status": "partial-with-friday-snapshot",
   "date": "2026-12-18",
-  "reason": "周度权益已核，二次反思已整理三波。周五仅有收盘快照，逐笔与两项对账差异待核。",
+  "reason": "周度权益已核，二次反思已整理四波。周五仅有收盘快照，逐笔与两项对账差异待核。",
   "reflection": {
     "source": "本人二次反思第一波口述，含首开股份周五持仓预案及事后自评，非逐笔成交凭证。",
     "anchor": "second-review",
-    "synopsis": "十二条心得，三点精华：退潮后放弃尾段做 T，利好落地按四档预案看梯队，竞价排队提前定龙。对照北纬与首开：二进三看谁胜出，分歧延续看谁还跟得上。",
+    "synopsis": "十五条心得，三点精华：退潮后放弃尾段做 T，利好落地按四档预案看梯队，竞价排队提前定龙。从北纬与首开的二进三，到浙大网新开板后的卖点，复盘主线级别、筹码与板块共振。",
     "digest": {
       "anchor": "week-essence",
       "highlights": [
@@ -14,7 +14,31 @@
         "竞价排队：一进二、二进三提前定龙"
       ],
       "otherAnchor": "week-notes",
-      "otherTopics": ["高低切", "持有与加仓", "深水开板", "断板之后", "仓位节奏", "卖完之后", "同身位 PK", "分歧延续", "弱天时"]
+      "otherTopics": ["高低切", "持有与加仓", "深水开板", "断板之后", "仓位节奏", "卖完之后", "同身位 PK", "分歧延续", "弱天时", "主线分级", "筹码与高低切", "共振卖点"]
+    },
+    "themeAndExit": {
+      "anchor": "theme-grade",
+      "source": "本人第四波反思，个人观察框架，不调整现行总手册或账户风控。",
+      "grades": [
+        {"level": "大主线", "environment": "好天时与强地利共振", "rhythm": "强强弱强", "examples": "华为算力、机器人两轮大行情"},
+        {"level": "中主线", "environment": "天时不差，题材很强", "rhythm": "强弱交替、强强弱强或一直不弱", "examples": "时代万恒、克来机电、本轮机器人早期"},
+        {"level": "小主线", "environment": "中等天时，局部强度够，持续性偏轮动", "rhythm": "弱启动后强化，再分化、分歧、回流"}
+      ],
+      "rotation": "不同持筹时间可能产生不同的兑现压力。10% 至 20%、30% 以上只是口述假设，不能识别持有人、确定出货或证明同一笔资金转向新题材。",
+      "exit": {
+        "anchor": "wangxin-exit",
+        "scope": "仅浙大网新 12 月 15 日至 16 日第一轮，不并入 18 日持仓。",
+        "plan": "板块共振、回踩有承接且没有严重负反馈时观察冲高乏力；若负反馈扩散，利用可退出的反抽保护。分针断线的精确定义待核。",
+        "previousEquity": 10562.07,
+        "previousClose": 9.14,
+        "dayContribution": -90.42,
+        "dayContributionPct": -0.86,
+        "roundNet": -159.43,
+        "roundPct": -16.22,
+        "sessionHigh": 9.56,
+        "shortfallBeforeSaleFeesAtHigh": 27.01,
+        "evidence": ["input.json", "daily-review.json", "600797-5m.json"]
+      }
     },
     "leaderComparison": {
       "anchor": "leader-comparison",

@@ -101,6 +101,31 @@ assert.equal(sum(north, t => cents(t.net)), -66349);
 for (const t of north) assert(study.includes(t.time) && study.includes(t.price.toFixed(2)));
 assert(study.includes('663.49 元') && study.includes('当天没有可卖旧仓'));
 assert(!trades.some(t => t.code === '002148'));
+const { anchor: gradeAnchor, grades, exit: wx } = reflection.themeAndExit;
+const gradeSection = html.split('id="' + gradeAnchor + '"')[1].split('</section>')[0];
+assert.deepEqual(grades.map(g => g.level), ['大主线', '中主线', '小主线']);
+for (const grade of grades) assert(gradeSection.includes('<dt>' + grade.level + '</dt>'));
+const exitSection = gradeSection.split('id="' + wx.anchor + '"')[1];
+const [wxBuy, wxSell] = trades.filter(t => t.code === '600797');
+const wxPrev = days.find(d => d.date === wxBuy.date);
+const wxBars = bars.get(wxSell.code).filter(row => row.day.startsWith(wxSell.date));
+assert.equal(wxBars.length, 48);
+assert.equal(wxSell.qty, wxBuy.qty);
+assert.equal(wx.previousEquity, wxPrev.equity);
+assert.equal(wx.previousClose, wxPrev.holdings.find(h => h.code === wxBuy.code).close);
+// Daily contribution starts at Tuesday's mark; the closed trade starts at the actual purchase cost.
+assert.equal(cents(wx.dayContribution), cents(wxSell.net) - wxSell.qty * cents(wx.previousClose));
+assert.equal(wx.dayContributionPct, Number((100 * wx.dayContribution / wx.previousEquity).toFixed(2)));
+assert.equal(cents(wx.roundNet), cents(wxBuy.net) + cents(wxSell.net));
+assert.equal(wx.roundPct, Number((100 * wx.roundNet / -wxBuy.net).toFixed(2)));
+assert.equal(wx.sessionHigh, Math.max(...wxBars.map(row => Number(row.high))));
+assert.equal(cents(wx.shortfallBeforeSaleFeesAtHigh), -cents(wxBuy.net) - wxBuy.qty * cents(wx.sessionHigh));
+const openBar = wxBars.find(row => row.day.endsWith('09:50:00'));
+assert(exitSection.includes(((openBar.high - openBar.low) * 100 / wx.previousClose).toFixed(2) + ' 个百分点'));
+for (const key of ['previousClose', 'dayContribution', 'dayContributionPct', 'roundNet', 'roundPct', 'sessionHigh', 'shortfallBeforeSaleFeesAtHigh']) {
+  assert(exitSection.includes(Math.abs(wx[key]).toFixed(2)), key);
+}
+assert(exitSection.includes(wxSell.time) && exitSection.includes('回到昨收不等于回到买入成本'));
 for (const [, target] of (overview + notes).matchAll(/href="#([^"]+)"/g)) {
   assert.equal(html.split('id="' + target + '"').length, 2, target);
 }
