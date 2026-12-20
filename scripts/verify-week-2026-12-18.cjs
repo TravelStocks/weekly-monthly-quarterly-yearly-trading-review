@@ -70,8 +70,13 @@ const digest = reflection.digest;
 const overview = html.split('id="' + digest.anchor + '"')[1].split('</section>')[0];
 assert.equal(digest.highlights.length, 3);
 assert.deepEqual([...overview.matchAll(/<li><div><h3>([^<]+)<\/h3>/g)].map(m => m[1]), digest.highlights);
-assert.deepEqual([...overview.matchAll(/<dt><a [^>]+>([^<]+)<\/a>/g)].map(m => m[1]), digest.otherTopics);
-for (const [, target] of overview.matchAll(/href="#([^"]+)"/g)) {
+const notes = html.split('id="' + digest.otherAnchor + '"')[1].split('</section>')[0];
+assert(html.includes('href="#' + digest.otherAnchor + '"'));
+assert(notes.includes('<ol class="takeaways other-notes" start="' + (digest.highlights.length + 1) + '">'));
+assert.doesNotMatch(notes, /<details\b|\shidden\b/);
+const noteRows = [...notes.matchAll(/<li><div><h3>([^：]+)：[^<]+<\/h3><p>[^<]+<\/p><\/div><a href="#[^"]+">[^<]+<\/a><\/li>/g)];
+assert.deepEqual(noteRows.map(m => m[1]), digest.otherTopics);
+for (const [, target] of (overview + notes).matchAll(/href="#([^"]+)"/g)) {
   assert.equal(html.split('id="' + target + '"').length, 2, target);
 }
 const [entry, add] = trades.filter(t => t.code === '600376');
@@ -79,7 +84,7 @@ const close = day => cents(bars.get('600376').find(row => row.day === day + ' 15
 const heldPnl = entry.qty * (close(add.date) - close(entry.date));
 const addedPnl = add.qty * close(add.date) + cents(add.net);
 assert.equal(heldPnl + addedPnl, cents(days[3].pnl));
-assert(overview.includes('原仓贡献 ' + heldPnl/100 + ' 元，加仓贡献 ' + addedPnl/100 + ' 元'));
+assert(notes.includes('原仓贡献 ' + heldPnl/100 + ' 元，加仓贡献 ' + addedPnl/100 + ' 元'));
 for (const id of [reflection.anchor, reflection.leaderReplay.anchor]) {
   assert.equal(html.split('id="' + id + '"').length, 2);
   assert(html.includes('href="#' + id + '"'));
