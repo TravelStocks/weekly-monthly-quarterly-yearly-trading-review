@@ -101,10 +101,17 @@ function system(){
   <table><thead><tr><th>能力</th><th>阶段走势</th>${scores.map(s=>`<th>${Number(s.month.slice(-2))} 月<small>${s.stage}</small></th>`).join('')}</tr></thead><tbody>${growth}</tbody></table></div>
   <p><a href="../2026-12-14_2026-12-18/index.html#learning-progress">交易成长记录</a> · <a href="../mode-audit/index.html">全交割模式审计</a></p></section>`,'../');
 }
+function removeFrame($){
+  $('#ui-scrim,#ui-side,#ui-bar,#ui-dialog').each((_,n)=>{
+    const gap=n.prev;
+    if(gap?.type==='text'&&!gap.data.trim())$(gap).remove();
+  });
+  $('.ui-skip,#ui-scrim,#ui-side,#ui-bar,#ui-dialog').remove();
+}
 function refreshFrame($,file,active){
   if(!$('#ui-side').length)return false;
   const nav=$('#ui-side .ui-local').toString();
-  $('.ui-skip,#ui-scrim,#ui-side,#ui-bar,#ui-dialog').remove();
+  removeFrame($);
   $('body').prepend(chrome('../',active,active,nav));
   write(file,$.html());
   return true;
@@ -254,7 +261,7 @@ function weekly(){
 function analysis(isLoss){
   const dir=isLoss?'large-loss-review':'large-profit-review';
   const $=doc(dir+'/index.html');
-  write(dir+'/data.json',JSON.stringify(analysisData[dir]));
+  write(dir+'/data.json',JSON.stringify(analysisData[dir],null,2)+'\n');
   if(refreshFrame($,dir+'/index.html',headings[2]))return;
   $('head').append(head('../'));
   $('body').addClass('ui-root ui-analysis').prepend(chrome('../',headings[2],headings[2]));
@@ -350,12 +357,12 @@ write('index.html',home());
 write('system/index.html',system());
 analysis(true);
 analysis(false);
-write('large-loss-review/calendar-data.json',JSON.stringify(calendar));
+write('large-loss-review/calendar-data.json',JSON.stringify(calendar,null,2)+'\n');
 write('mode-audit/data.json',JSON.stringify(audit,null,2)+'\n');
 write('mode-audit/conclusions.json',JSON.stringify(audit.conclusions,null,2)+'\n');
 const archive=require('./archive.cjs');
 const custom=new Set(['index.html',...(decUpdate?[week.dir+'/index.html',weeks.at(-2).dir+'/index.html']:[]),'large-profit-review/index.html','large-loss-review/index.html','system/index.html']);
-for(const file of html)if(!custom.has(file))archive(file,{write,head,chrome,esc,kpis,money,icon});
+for(const file of html)if(!custom.has(file))archive(file,{write,head,chrome,esc,kpis,money,icon,removeFrame});
 const count=search();
 write('ui/account.js','window.reviewData='+JSON.stringify(data).replaceAll('<','\\u003c')+';');
 if(process.argv.includes('--publish')){

@@ -1,6 +1,4 @@
-<!doctype html>
-<html lang="zh-CN">
-<head>
+<!DOCTYPE html><html lang="zh-CN"><head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="个股视角筛选单轮亏损超过2%的交易，日期视角用日历标记账户日收益低于-2%的日期，关联买卖个股、错误及反思。">
@@ -8,30 +6,38 @@
   <link rel="stylesheet" href="./style.css">
   <link rel="stylesheet" href="./calendar.css?v=20261105-month-errors">
   <link rel="stylesheet" href="../large-loss-review/dec-update.css?v=20261219">
-  <script src="./app.js?v=20261219" defer></script>
-  <script src="./calendar.js?v=20261219" defer></script>
-</head>
-<body>
+  <script src="./app.js?v=20261219" defer=""></script>
+  <script src="./calendar.js?v=20261219" defer=""></script>
+<script>try{if(localStorage.getItem('review-skin')==='dark')document.documentElement.dataset.skin='dark'}catch{}</script>
+  <link rel="stylesheet" href="../ui/workbench.css">
+  <script src="../ui/common.js" defer="" data-root="../"></script><script src="../ui/recurrence.js" defer=""></script></head>
+<body class="ui-root ui-analysis"><a class="ui-skip" href="#ui-main">跳到主要内容</a>
+  <div id="ui-scrim" hidden=""></div><aside id="ui-side" aria-label="站点目录">
+  <a class="ui-logo" href="../index.html"><svg class="ui-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 7h6v6"></path><path d="m22 7-8.5 8.5-5-5L2 17"></path></svg><span>交易复盘</span></a>
+  <nav aria-label="主导航"><div class="ui-navgroup"><span>复盘周期</span><a href="../index.html" title="账户总览" aria-label="账户总览"><svg class="ui-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"></path><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg><span>账户总览</span></a><a href="../weekly-trading-review/index.html" title="周度复盘" aria-label="周度复盘"><svg class="ui-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v4"></path><path d="M16 2v4"></path><rect width="18" height="18" x="3" y="4" rx="2"></rect><path d="M3 10h18"></path><path d="M8 14h.01"></path><path d="M12 14h.01"></path><path d="M16 14h.01"></path><path d="M8 18h.01"></path><path d="M12 18h.01"></path><path d="M16 18h.01"></path></svg><span>周度复盘</span></a><a href="../monthly-quarterly-trading-review/index.html#months" title="月度复盘" aria-label="月度复盘"><svg class="ui-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="4" rx="2"></rect><path d="M16 2v4"></path><path d="M3 10h18"></path><path d="M8 2v4"></path><path d="M17 14h-6"></path><path d="M13 18H7"></path><path d="M7 14h.01"></path><path d="M17 18h.01"></path></svg><span>月度复盘</span></a><a href="../monthly-quarterly-trading-review/index.html#quarters" title="季度复盘" aria-label="季度复盘"><svg class="ui-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21v-6"></path><path d="M12 21V3"></path><path d="M19 21V9"></path></svg><span>季度复盘</span></a><a href="../yearly-trading-review/index.html" title="年度复盘" aria-label="年度复盘"><svg class="ui-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"></path><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"></path><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"></path></svg><span>年度复盘</span></a></div><div class="ui-navgroup"><span>交易分析</span><a href="../large-loss-review/index.html" aria-current="page" title="盈亏分析" aria-label="盈亏分析"><svg class="ui-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12c.552 0 1.005-.449.95-.998a10 10 0 0 0-8.953-8.951c-.55-.055-.998.398-.998.95v8a1 1 0 0 0 1 1z"></path><path d="M21.21 15.89A10 10 0 1 1 8 2.83"></path></svg><span>盈亏分析</span></a><a href="../success-failure-trade-review/index.html" title="案例库" aria-label="案例库"><svg class="ui-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14"></path><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"></path></svg><span>案例库</span></a><a href="../mode-audit/index.html" title="模式审计" aria-label="模式审计"><svg class="ui-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12 2 2 4-4"></path></svg><span>模式审计</span></a></div><div class="ui-navgroup"><span>体系建设</span><a href="../system/index.html" title="我的交易体系" aria-label="我的交易体系"><svg class="ui-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="16" y="16" width="6" height="6" rx="1"></rect><rect x="2" y="16" width="6" height="6" rx="1"></rect><rect x="9" y="2" width="6" height="6" rx="1"></rect><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"></path><path d="M12 12V8"></path></svg><span>我的交易体系</span></a></div></nav></aside>
+  <header id="ui-bar"><button type="button" class="ui-btn" id="ui-menu" aria-label="切换导航" title="切换导航"><svg class="ui-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"></rect><path d="M9 3v18"></path></svg></button><h1>盈亏分析</h1><div class="ui-spacer"></div>
+  <button id="ui-search" aria-label="全站搜索" title="全站搜索"><svg class="ui-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34"></path><circle cx="11" cy="11" r="8"></circle></svg><span>搜索股票、模式、反思</span></button>
+  <span class="ui-date" title="账户收盘 2026-12-25，逐笔已核至 2026-12-25"><svg class="ui-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v4"></path><path d="M16 2v4"></path><rect width="18" height="18" x="3" y="4" rx="2"></rect><path d="M3 10h18"></path><path d="M8 14h.01"></path><path d="M12 14h.01"></path><path d="M16 14h.01"></path><path d="M8 18h.01"></path><path d="M12 18h.01"></path><path d="M16 18h.01"></path></svg>数据至 12月25日</span>
+  <button id="ui-theme" class="ui-btn" aria-label="切换深色模式" title="切换深色模式"><svg class="ui-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"></path></svg><svg class="ui-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg></button></header>
+  <dialog id="ui-dialog" aria-label="全站搜索"><div class="ui-row"><svg class="ui-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34"></path><circle cx="11" cy="11" r="8"></circle></svg><input type="search" id="ui-query" aria-label="搜索股票、模式、反思" placeholder="搜索股票、代码、模式、反思" autofocus=""><button type="button" class="ui-btn" id="ui-close" aria-label="关闭搜索" title="关闭搜索"><svg class="ui-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button></div>
+  <div id="ui-results" aria-live="polite"></div></dialog>
   <a class="skip" href="#main">跳到主要内容</a>
-  <div class="shell">
-    <nav aria-label="复盘导航"><a href="../index.html">← 复盘总览</a><a href="../large-profit-review/">大利润个股总结</a><a href="../success-failure-trade-review/">成功与失败案例</a><a href="#ranking">错误排行榜</a><a href="#records">个股与反思</a><a href="../mode-audit/">全交割模式审计</a><a href="../monthly-quarterly-trading-review/2026-q4/">Q4 复盘</a></nav>
-    <main id="main">
+  <div class="shell" id="ui-main" tabindex="-1">
+    
+    <main id="main"><nav class="ui-tabs ui-analysis-tabs" aria-label="盈亏方向"><a href="../large-profit-review/index.html">大利润</a><a href="../large-loss-review/index.html" aria-current="page">大亏损</a><a href="#ranking">错误追踪</a><a href="#records">个股反思</a></nav>
       <header class="hero">
-        <div><span class="eyebrow">LOSS REVIEW / 亏损复盘</span><h1>大亏损个股总结</h1><p class="intro">把每一次亏损，放回当时的判断。<br>先看反复犯的错，再逐笔回看反思。</p><p class="scope">筛选：单轮收益率 <strong>低于 −2%</strong> · 同一轮跨周、跨月只算一次</p></div>
-        <div class="hero-note"><span>统计边界</span><p>逐笔至 12/17，收盘截图至 12/18。默认统计已平仓的个股与 ETF，历史浮亏可单独筛选。</p><a href="#method">查看计算与归类口径 ↗</a></div>
+        <div><p class="scope">筛选：单轮收益率 <strong>低于 −2%</strong> · 同一轮跨周、跨月只算一次</p></div>
+        <div class="hero-note"><span>统计边界</span><p>交割已核至 12/25。个股按整轮含费盈亏统计，跨周只算一次。</p><a href="#method">查看计算与归类口径 ↗</a></div>
       </header>
       <div class="view-switch" role="group" aria-label="复盘视角"><button id="view-stock" type="button" aria-pressed="true" aria-controls="stock-view">个股视角<span>单轮交易与错误排行榜</span></button><button id="view-date" type="button" aria-pressed="false" aria-controls="date-view">日期视角<span>账户大亏日历与当天操作</span></button></div>
       <div id="stock-view">
-<section class="dec-update loss-update" aria-label="最新两轮亏损">
-  <div class="dec-title"><b>12 月 14–18 日 · 两轮合亏 494.70 元</b><a href="#day=2026-12-15">查看 12/15 大亏日 ↗</a></div>
-  <div class="dec-grid">
-    <article><small>常山北明 · 12/14–15 · 退出预案</small><strong><a href="#000158-2026-12-15-closed">−335.27 元　−6.90%</a></strong><p>上轮盈利 394.11 元，卖清后下一交易日重买。预案只考虑冲高做 T，没写平开直接转弱怎么退出。</p></article>
-    <article><small>浙大网新 · 12/15–16 · 关联风险</small><strong><a href="#600797-2026-12-16-closed">−159.43 元　−16.22%</a></strong><p>买入时常山尚未卖清，两票重叠 2 分 23 秒。同一题材退潮时，换股未能分散风险。</p></article>
-  </div>
-  <p>按完整交易轮次计算。12/15 当日账户权益减少 485.84 元，与两轮累计损失分开。<a href="../monthly-quarterly-trading-review/2026-12/#wrong">回看 12 月复盘</a></p>
+<section class="dec-update loss-update" aria-label="最新闭环">
+  <div class="dec-title"><b>本周两轮亏损</b><a href="../2026-12-21_2026-12-25/index.html#account">查看周报</a></div>
+  <div class="dec-grid"><article><small>海能达 · 12/22 至 12/23</small><strong><a href="#002583-2026-12-23-closed">-1,075.06 元　-9.63%</a></strong><p>海能达回封时，已有三只不同核心触及跌停。先核题材是否仍能参与，再看个股买点。</p></article><article><small>首开股份 · 12/21 至 12/22</small><strong><a href="#600376-2026-12-22-closed">-282.02 元　-12.64%</a></strong><p>周一四笔买回 600 股，周二卖清。与前周盈利分属两轮。</p></article></div>
+  
 </section>
       <div id="load-state" role="status">正在读取亏损档案…</div>
-      <div id="content" hidden>
+      <div id="content" hidden="">
         <section class="controls" aria-label="筛选亏损记录">
           <label>标的范围<select id="instrument"><option value="all">个股 + ETF</option><option value="stock">仅个股</option><option value="ETF">仅 ETF</option></select></label>
           <label>盈亏状态<select id="status"><option value="closed">已平仓</option><option value="floating">历史持仓浮亏</option><option value="all">已平仓 + 浮亏</option></select></label>
@@ -42,11 +48,11 @@
         <section id="metrics" class="metrics" aria-label="筛选结果概览" aria-live="polite"></section>
         <section class="insight" aria-labelledby="insight-title"><span class="eyebrow">反复出现的问题</span><h2 id="insight-title"></h2><p id="insight-copy"></p></section>
         <div class="ranking-layout">
-          <section class="panel" id="ranking"><div class="section-head"><div><span class="eyebrow">01 / ERROR FREQUENCY</span><h2>错误频次排行榜</h2></div><span class="pill">按交易轮次计数</span></div><p class="subtle">一轮可有多类错误，每类只计一次。占比以当前范围全部亏损样本为分母；多标签占比不相加。点击分类查看对应的个股和 ETF。</p><div id="error-ranks"></div></section>
+          <section class="panel" id="ranking"><div class="section-head"><div><span class="eyebrow">01 / ERROR FREQUENCY</span><h2>错误频次与复发记录</h2></div><span class="pill">按交易轮次计数</span></div><p class="subtle">按结束日或浮亏快照日统计。同一轮每类计一次，占比以筛选后的亏损轮次为准。多类金额有重叠，不可相加。</p><div id="error-ranks"></div></section>
           <section class="panel" aria-labelledby="repeat-title"><span class="eyebrow">02 / REPEATED LOSSES</span><h2 id="repeat-title">标的重复亏损榜</h2><p class="subtle">先按亏损轮次，再按亏损金额排序。仅合计入选亏损轮次，不代表该标的历史净收益。</p><div id="stock-ranks"></div></section>
         </div>
         <section class="panel" id="records"><div class="section-head"><div><span class="eyebrow">03 / EVIDENCE ARCHIVE</span><h2>亏损标的与对应反思</h2></div><span id="record-count" class="pill" role="status"></span></div>
-          <div class="detail-controls"><label>反思 / 错误分类<select id="category"><option value="all">全部记录</option><option value="normal">正常试错</option><option value="pending">待归因</option></select></label><label>明细排序<select id="sort"><option value="rate">亏损率由大到小</option><option value="amount">亏损金额由大到小</option><option value="recent">最近发生优先</option></select></label><button id="clear-category" type="button" hidden>清除分类筛选</button></div>
+          <div class="detail-controls"><label>反思 / 错误分类<select id="category"><option value="all">全部记录</option><option value="normal">正常试错</option><option value="pending">待归因</option></select></label><label>明细排序<select id="sort"><option value="rate">亏损率由大到小</option><option value="amount">亏损金额由大到小</option><option value="recent">最近发生优先</option></select></label><button id="clear-category" type="button" hidden="">清除分类筛选</button></div>
           <p class="subtle">摘要与分类为依据既有复盘的整理判断。展开每条记录可查看归类依据、关联原文及成交来源。</p><div id="record-list"></div>
         </section>
         <section class="panel" id="method"><span class="eyebrow">04 / COUNTING RULES</span><h2>怎样算，哪些不计错</h2>
@@ -60,12 +66,12 @@
         </section>
       </div>
       </div>
-      <section id="date-view" hidden aria-label="日期视角">
+      <section id="date-view" hidden="" aria-label="日期视角">
         <div id="calendar-loading" role="status">正在读取每日账户记录与交割…</div>
-        <div id="calendar-content" hidden>
+        <div id="calendar-content" hidden="">
           <p class="calendar-intro">按<strong>账户当日收益率低于 −2%</strong>标记大亏日。点击日期查看当天买卖、持仓延续问题及对应反思。已有日收益取自账户记录。4月、5月缺少的交易日按每日持仓和收盘价估算。</p>
           <div id="calendar-metrics" class="metrics" aria-live="polite"></div>
-          <div class="calendar-controls"><label>查看月份<select id="calendar-month"></select></label><label class="calendar-jump">跳转大亏日<select id="calendar-loss-picker"></select></label><label class="estimate-toggle"><input id="calendar-estimates" type="checkbox" checked>同时显示估算日收益<span>默认全部显示，估算单独标记</span></label></div>
+          <div class="calendar-controls"><label>查看月份<select id="calendar-month"></select></label><label class="calendar-jump">跳转大亏日<select id="calendar-loss-picker"></select></label><label class="estimate-toggle"><input id="calendar-estimates" type="checkbox" checked="">同时显示估算日收益<span>默认全部显示，估算单独标记</span></label></div>
           <div class="calendar-layout">
             <section class="panel calendar-panel" aria-labelledby="calendar-heading">
               <div class="calendar-heading"><button id="calendar-prev" type="button" aria-label="上个月">←</button><h2 id="calendar-heading"></h2><button id="calendar-next" type="button" aria-label="下个月">→</button></div>
@@ -93,7 +99,7 @@
         <p>11月17日是北纬科技前一日入场风险的兑现；11月19日是华东重机当日重仓入场，20日是同一轮风险延续后的退出。不是把三天都算成新的买入错误，也不把正常退出另外判错。</p>
         <p><strong>排行榜计2轮，11月大亏日总结计3天。</strong>同一主因统一为一类，不再将这两轮拆成“入场过早”和“仓位超过确定性”重复铺列；此前反思保留在原文。</p>
         <p>华东重机另叠加两项已确认错误：<strong>周亏达到5%后仍开新仓</strong>、<strong>想要快速扳平亏损</strong>。这两项各计1轮；11月20日回看同一入场问题，不新增犯错轮次。</p>
-        <p data-weekly-risk-rule><strong>现行周规则：</strong>从周一开盘前的单位净值起算，扣费并剔除出入金影响。当周累计亏损达到5%，暂停本周常规试错与计划外新开仓；唯一例外是盘前明确定义的冰点转暖强信号，可用1–2成极小仓验证；其他更严风控优先。下方错误证据保留当时归因，不以新例外追认历史重仓操作，不改变错误轮次和收益数据。</p>
+        <p data-weekly-risk-rule=""><strong>现行周规则：</strong>从周一开盘前的单位净值起算，扣费并剔除出入金影响。当周累计亏损达到5%，暂停本周常规试错与计划外新开仓；唯一例外是盘前明确定义的冰点转暖强信号，可用1–2成极小仓验证；其他更严风控优先。下方错误证据保留当时归因，不以新例外追认历史重仓操作，不改变错误轮次和收益数据。</p>
         <p><a href="#day=2026-11-17">11月17日 · 北纬科技</a> · <a href="#day=2026-11-19">11月19日 · 华东重机买入</a> · <a href="#day=2026-11-20">11月20日 · 华东重机退出</a> · <a href="../2026-11-16_2026-11-20/#second-review">本周二次反思</a></p>
       </section>
       <section class="panel" id="pk-reclassification" aria-labelledby="pk-reclassification-title">
@@ -265,5 +271,6 @@
       <noscript><p>此模块需要启用 JavaScript 展示筛选与排行榜。可直接查看<a href="./data.json">完整数据</a>。</p></noscript>
     </main><footer>交易复盘档案 · <span id="updated">2026-12-19</span> 整理更新</footer>
   </div>
-</body>
-</html>
+
+
+</body></html>

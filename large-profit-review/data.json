@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-19",
+  "updated": "2026-12-25",
   "reflectionUpdated": "2026-12-18",
   "threshold": 2,
   "records": [
@@ -2846,6 +2846,58 @@
       "factors": [],
       "caveat": "成交时间和净额已补核。14 日重开另算一轮，随后亏 335.27 元。两轮合计 +58.84 元。",
       "assessmentEvidence": ""
+    },
+    {
+      "name": "首开股份",
+      "code": "600376",
+      "start": "2026-12-16",
+      "end": "2026-12-18",
+      "cost": 10328.1,
+      "roundPnl": 1865.68,
+      "id": "600376-2026-12-18-closed",
+      "rate": 18.064116342792964,
+      "pnl": 1865.68,
+      "status": "closed",
+      "basis": "含费闭环",
+      "instrument": "stock",
+      "sources": [
+        "2026-12-14_2026-12-18/index.html#shoukai-replay",
+        "2026-12-21_2026-12-25/data/input.json"
+      ],
+      "assessment": "已核交割",
+      "summary": "12/18 09:30:00、09:30:11 分两笔清仓。原仓贡献与周四加仓分开复盘。",
+      "quotes": [],
+      "errors": [],
+      "factors": [],
+      "caveat": ""
+    },
+    {
+      "code": "600797",
+      "name": "浙大网新",
+      "qty": 200,
+      "cost": 1641.02,
+      "proceeds": 1719.12,
+      "roundPnl": 78.1,
+      "carriedPnl": 76.98,
+      "weekPnl": 1.12,
+      "start": "2026-12-18",
+      "end": "2026-12-21",
+      "id": "600797-2026-12-21-closed",
+      "rate": 4.75923510987069,
+      "pnl": 78.1,
+      "status": "closed",
+      "basis": "含费闭环",
+      "instrument": "stock",
+      "sources": [
+        "2026-12-21_2026-12-25/index.html#quote-600797",
+        "2026-12-21_2026-12-25/data/input.json"
+      ],
+      "assessment": "已核交割",
+      "summary": "上周末已计浮盈 76.98 元，周一卖清，本周新增 1.12 元。",
+      "quotes": [],
+      "errors": [],
+      "factors": [],
+      "caveat": ""
     }
   ],
   "audit": {
@@ -3022,13 +3074,17 @@
       {
         "source": "2026-12-14_2026-12-18/index.html",
         "kind": "周报逐笔及前周两笔卖出补核，周五只核收盘快照"
+      },
+      {
+        "source": "2026-12-21_2026-12-25/index.html",
+        "kind": "周报"
       }
     ],
-    "uniqueTrades": 562,
+    "uniqueTrades": 576,
     "unknownCostSales": [],
     "monthlySource": "monthly-quarterly-trading-review/2026-09/index.html",
-    "tradesThrough": "2026-12-17",
-    "snapshotThrough": "2026-12-18",
+    "tradesThrough": "2026-12-25",
+    "snapshotThrough": "2026-12-25",
     "statement": {
       "start": "2026-03-11",
       "end": "2026-11-04",

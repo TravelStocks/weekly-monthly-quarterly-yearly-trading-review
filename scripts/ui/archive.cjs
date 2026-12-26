@@ -4,7 +4,7 @@ const activeFor=file=>file.startsWith('monthly-')?(file.includes('-q')&&/\/\d{4}
   /^(yearly|quarter)/.test(file)?'年度复盘':file.startsWith('mode-')?'模式审计':/^(research|success)/.test(file)?'案例库':'周度复盘';
 const directory='monthly-quarterly-trading-review/index.html';
 
-module.exports=function archive(file,{write,head,chrome,esc,kpis,money,icon}){
+module.exports=function archive(file,{write,head,chrome,esc,kpis,money,icon,removeFrame}){
   const $=doc('scripts/ui/preview/'+file),prefix='../'.repeat(file.split('/').length-1),active=activeFor(file);
   const body=$('body');
   const hub=file===directory;
@@ -17,7 +17,7 @@ module.exports=function archive(file,{write,head,chrome,esc,kpis,money,icon}){
   if(existing){
     if(!body.hasClass('ui-archive'))return;
     const nav=$('#ui-side .ui-local').toString();
-    $('.ui-skip,#ui-scrim,#ui-side,#ui-bar,#ui-dialog').remove();
+    removeFrame($);
     body.prepend(chrome(prefix,active,hub?'月度 / 季度复盘':active,nav));
     write(file,$.html());return;
   }

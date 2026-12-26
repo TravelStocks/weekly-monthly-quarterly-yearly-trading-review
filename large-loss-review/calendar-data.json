@@ -1,11 +1,11 @@
 {
-  "updated": "2026-12-19",
+  "updated": "2026-12-25",
   "reflectionUpdated": "2026-12-18",
   "threshold": -2,
   "start": "2026-03-11",
-  "end": "2026-12-18",
-  "tradeSource": "3/11 至 12/17 的脱敏交割，12/11 两笔卖出已补。12/18 仅有收盘快照，未计入成交笔数",
-  "tradeCount": 799,
+  "end": "2026-12-25",
+  "tradeSource": "3/11 起的脱敏交割及 12/18 补单，已剔除 12/17 重复记录",
+  "tradeCount": 813,
   "days": [
     {
       "date": "2026-03-11",
@@ -16372,25 +16372,37 @@
         "amount": 1103.49,
         "source": "2026-12-14_2026-12-18/data/summary.json",
         "kind": "estimated",
-        "basis": "收盘截图减上日收盘估值。券商当日显示 +1,118.98 元，与权益变化相差 15.49 元，未作费用推断"
+        "basis": "按相邻收盘权益计算，券商当日显示多 15.49 元。三笔成交推算现金较实收少 0.73 元，未调入盈亏。"
       },
-      "trades": [],
-      "tradeCount": null,
-      "summaryOnly": true,
-      "source": "2026-12-14_2026-12-18/index.html#friday",
-      "notes": [
+      "trades": [
         {
-          "text": "本人周五收盘资金持仓截图，已确认收盘且周五无额外资金变动。没有周五逐笔。",
-          "source": "2026-12-14_2026-12-18/index.html#friday"
+          "code": "600376",
+          "name": "首开股份",
+          "qty": 3200,
+          "count": 2,
+          "side": "sell",
+          "sourceRows": []
+        },
+        {
+          "code": "600797",
+          "name": "浙大网新",
+          "qty": 200,
+          "count": 1,
+          "side": "buy",
+          "sourceRows": []
         }
       ],
+      "tradeCount": 3,
+      "summaryOnly": false,
+      "source": "2026-12-21_2026-12-25/index.html#trade-carry",
+      "notes": [],
       "relatedEpisodes": [],
-      "summary": "收盘截图显示首开股份余 0 股、盈亏 +1,865.68 元，浙大网新持仓 200 股、盈亏 +76.98 元。截图盈亏跨持有期，不能相加作为当日收益。",
-      "assessment": "收盘截图，逐笔待补",
+      "summary": "首开股份两笔卖清，含费闭环 +1,865.68 元。浙大网新新买 200 股，收盘浮盈 +76.98 元。",
+      "assessment": "周报核对",
       "errors": [],
       "closingEquity": 12415.04,
       "closingPositionPct": 13.83805448874913,
-      "snapshotOnly": true,
+      "snapshotOnly": false,
       "snapshotRows": [
         {
           "code": "600376",
@@ -16411,6 +16423,172 @@
         "amount": 1118.98,
         "rate": 9.91
       }
+    },
+    {
+      "date": "2026-12-21",
+      "trades": [
+        {
+          "code": "600797",
+          "name": "浙大网新",
+          "qty": 200,
+          "count": 2,
+          "side": "sell",
+          "sourceRows": []
+        },
+        {
+          "code": "600376",
+          "name": "首开股份",
+          "qty": 600,
+          "count": 4,
+          "side": "buy",
+          "sourceRows": []
+        }
+      ],
+      "tradeCount": 6,
+      "source": "2026-12-21_2026-12-25/index.html#day-21",
+      "notes": [],
+      "relatedEpisodes": [],
+      "summaryOnly": false,
+      "snapshotOnly": false,
+      "errors": [],
+      "assessment": "周报核对",
+      "income": {
+        "rate": -0.522753047916076,
+        "amount": -64.9,
+        "source": "2026-12-21_2026-12-25/data/summary.json",
+        "basis": "周报逐笔现金与收盘持仓估值，按相邻交易日权益计算。",
+        "kind": "recorded"
+      },
+      "summary": "4,389 家上涨，昨日连板 10 只全部收红，但昨日首板只有 3/40 晋级。两笔卖清浙大网新后，四笔买回首开股份。次日预案关注海能达，也写了核心同步补跌就撤销。",
+      "closingEquity": 12350.14,
+      "closingPositionPct": 17.538262724147256
+    },
+    {
+      "date": "2026-12-22",
+      "trades": [
+        {
+          "code": "600376",
+          "name": "首开股份",
+          "qty": 600,
+          "count": 1,
+          "side": "sell",
+          "sourceRows": []
+        },
+        {
+          "code": "002583",
+          "name": "海能达",
+          "qty": 900,
+          "count": 1,
+          "side": "buy",
+          "sourceRows": []
+        }
+      ],
+      "tradeCount": 2,
+      "source": "2026-12-21_2026-12-25/index.html#day-22",
+      "notes": [],
+      "relatedEpisodes": [],
+      "summaryOnly": false,
+      "snapshotOnly": false,
+      "errors": [
+        {
+          "category": "theme_support",
+          "evidence": "周一晚预案既有“海能达看换手后主动回封”，也有“核心同步补跌撤销假设”。周二我只盯着海能达开板，没把同伴的下跌和隔夜澄清放在一起看。",
+          "source": "2026-12-21_2026-12-25/index.html#core-lessons",
+          "stocks": [
+            {
+              "name": "海能达",
+              "code": "002583"
+            }
+          ],
+          "scope": "当日操作"
+        }
+      ],
+      "assessment": "周报核对",
+      "income": {
+        "rate": -13.08487191238318,
+        "amount": -1616,
+        "source": "2026-12-21_2026-12-25/data/summary.json",
+        "basis": "周报逐笔现金与收盘持仓估值，按相邻交易日权益计算。",
+        "kind": "recorded"
+      },
+      "summary": "收盘看，沪深成交增加 741.26 亿元，4,078 家下跌。首开相对周一收盘少收 216.00 元，海能达浮亏 1,400.00 元。盘中真正可用的提醒是 09:34 的第二只触板，不是收盘后才知道的全市场统计。",
+      "closingEquity": 10734.14,
+      "closingPositionPct": 90.97142388677621
+    },
+    {
+      "date": "2026-12-23",
+      "trades": [
+        {
+          "code": "002583",
+          "name": "海能达",
+          "qty": 900,
+          "count": 3,
+          "side": "sell",
+          "sourceRows": []
+        }
+      ],
+      "tradeCount": 3,
+      "source": "2026-12-21_2026-12-25/index.html#day-23",
+      "notes": [],
+      "relatedEpisodes": [],
+      "summaryOnly": false,
+      "snapshotOnly": false,
+      "errors": [],
+      "assessment": "周报核对",
+      "income": {
+        "rate": 3.0271637970065606,
+        "amount": 324.94,
+        "source": "2026-12-21_2026-12-25/data/summary.json",
+        "basis": "周报逐笔现金与收盘持仓估值，按相邻交易日权益计算。",
+        "kind": "recorded"
+      },
+      "summary": "696 家上涨，4,478 家下跌，沪深缩量 1,229.96 亿元。10:41 至 10:50 三笔清掉海能达，之后没有再开仓。收盘预案明确周四、周五空仓观察。",
+      "closingEquity": 11059.08,
+      "closingPositionPct": 0
+    },
+    {
+      "date": "2026-12-24",
+      "trades": [],
+      "tradeCount": 0,
+      "source": "2026-12-21_2026-12-25/index.html#day-24",
+      "notes": [],
+      "relatedEpisodes": [],
+      "summaryOnly": false,
+      "snapshotOnly": false,
+      "errors": [],
+      "assessment": "周报核对",
+      "income": {
+        "rate": 0,
+        "amount": 0,
+        "source": "2026-12-21_2026-12-25/data/summary.json",
+        "basis": "周报逐笔现金与收盘持仓估值，按相邻交易日权益计算。",
+        "kind": "recorded"
+      },
+      "summary": "按当日复盘，机器人回流，广东鸿图先于板块封住，但机器人二板仍空缺。把“看到了个股表现”和“账户可以开仓”分开。交割查询当日没有成交。",
+      "closingEquity": 11059.08,
+      "closingPositionPct": 0
+    },
+    {
+      "date": "2026-12-25",
+      "trades": [],
+      "tradeCount": 0,
+      "source": "2026-12-21_2026-12-25/index.html#day-25",
+      "notes": [],
+      "relatedEpisodes": [],
+      "summaryOnly": false,
+      "snapshotOnly": false,
+      "errors": [],
+      "assessment": "周报核对",
+      "income": {
+        "rate": 0,
+        "amount": 0,
+        "source": "2026-12-21_2026-12-25/data/summary.json",
+        "basis": "周报逐笔现金与收盘持仓估值，按相邻交易日权益计算。",
+        "kind": "recorded"
+      },
+      "summary": "当日市场底表记录沪指 −0.72%、创业板指 −2.18%。本人确认空仓，当日成交列表为空，资产与可用资金同为 11,059.08 元，当日盈亏 0.00 元。没有把观察标的记成实盘。",
+      "closingEquity": 11059.08,
+      "closingPositionPct": 0
     }
   ],
   "audit": {

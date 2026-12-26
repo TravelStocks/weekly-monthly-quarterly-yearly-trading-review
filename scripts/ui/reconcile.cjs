@@ -125,6 +125,7 @@ module.exports=function reconcile({audit,calendar,week,ledger,latest,json,doc}){
     calendar.tradeCount+=verified.length;calendar.end=end;
     calendar.tradeSource='3/11 起的脱敏交割及 12/18 补单，已剔除 12/17 重复记录';
   }
+  if(calendar.updated<end)calendar.updated=end;
   ledger.series.push(...extra);
   ledger.last=ledger.series.at(-1);
   latest.account.coveredThrough=w.week[1];

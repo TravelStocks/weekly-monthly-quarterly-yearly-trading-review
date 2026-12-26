@@ -1,189 +1,36 @@
-<!DOCTYPE html>
-<html lang="zh-CN">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>周度 / 月度 / 季度 / 年度交易复盘总览</title>
-  <style>
-    :root{--ink:#17202a;--muted:#667085;--line:#dfe4ea;--paper:#ffffff;--wash:#f5f7fa;--red:#c2412d;--green:#14845f;--blue:#1d4ed8;--amber:#b45309;--violet:#6d5bd0;--shadow:0 18px 44px rgba(23,32,42,.08);--radius:10px}
-    *{box-sizing:border-box}
-    html{scroll-behavior:smooth}
-    body{margin:0;color:var(--ink);background:linear-gradient(180deg,#f7f8fa 0%,#eef2f5 100%);font-family:"Avenir Next","PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif;overflow-x:hidden}
-    a{color:inherit;-webkit-tap-highlight-color:rgba(194,65,45,.12);touch-action:manipulation}
-    a:focus-visible{outline:3px solid rgba(29,78,216,.38);outline-offset:3px}
-    p,li{color:var(--muted);line-height:1.72}
-    h1,h2,h3,p{margin-top:0;letter-spacing:0}
-    h1{margin:14px 0 14px;font-size:clamp(38px,5vw,68px);line-height:1.04;text-wrap:balance}
-    .date-range,.title-line{display:grid;gap:0}
-    h2{font-size:28px;margin-bottom:12px}
-    h3{font-size:18px;margin-bottom:8px}
-    .page-shell{width:min(1180px,calc(100vw - 28px));margin:0 auto;padding:34px 0 56px;display:grid;gap:20px}
-    section[id]{scroll-margin-top:18px}
-    .skip-link{position:absolute;left:16px;top:12px;z-index:5;transform:translateY(-140%);border-radius:8px;background:var(--ink);color:#fff;padding:10px 14px;text-decoration:none;font-weight:800}
-    .skip-link:focus-visible{transform:translateY(0)}
-    .page-shell > *,.hero > *,.panel > *,.account-placeholder > *,.metric,.week-card,.stock-card,.day-card{min-width:0}
-    .rail{position:fixed;left:18px;top:18px;z-index:2;display:flex;flex-direction:column;gap:7px}
-    .rail a{width:78px;min-height:34px;display:flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:8px;background:rgba(255,255,255,.9);text-decoration:none;color:var(--muted);font-size:12px;font-weight:800;box-shadow:0 10px 28px rgba(23,32,42,.06)}
-    .hero,.panel,.metric,.week-card,.stock-card,.loss-banner{background:rgba(255,255,255,.96);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
-    .hero{padding:30px;display:grid;grid-template-columns:1.08fr .92fr;gap:26px;align-items:end}
-    .panel{padding:24px}
-    .loss-banner{padding:28px;border:2px solid rgba(194,65,45,.24);background:linear-gradient(135deg,#fff1ed 0%,#fff 64%)}
-    .loss-banner h1{font-size:clamp(34px,4vw,54px);line-height:1.05;margin:8px 0 16px}
-    .loss-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-    .loss-grid article{background:#fff;border:1px solid rgba(194,65,45,.16);border-radius:8px;padding:16px}
-    .loss-grid b{display:block;margin-bottom:7px;font-size:17px}
-    .loss-grid p{margin-bottom:0}
-    .label{display:inline-flex;width:max-content;color:var(--red);background:#fff1ed;padding:7px 10px;border-radius:999px;font-size:12px;font-weight:800}
-    .button-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
-    .button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:8px;background:var(--ink);color:#fff;text-decoration:none;font-weight:800;transition:transform .16s ease,border-color .16s ease,background-color .16s ease}
-    .button:hover{transform:translateY(-1px);background:#0f1720}
-    .button.secondary{background:#fff;color:var(--ink);border:1px solid var(--line)}
-    .button.secondary:hover{background:#f8fafc;border-color:#c6d0dc}
-    .metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-    .metric{padding:16px;min-height:106px;display:grid;align-content:space-between}
-    .metric span,.metric small{color:var(--muted);font-size:12px}
-    .metric strong{font-size:22px;line-height:1.18;word-break:break-word;font-variant-numeric:tabular-nums}
-    .lead{font-size:17px;color:#334155}
-    .thesis-grid,.summary-grid,.stock-metrics,.day-numbers,.missing-list,.entrance-grid,.dimension-stack,.dimension-grid{display:grid;gap:12px}
-    .thesis-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
-    .thesis-grid article,.rules article,.missing-list article{background:#fff;border:1px solid var(--line);border-radius:8px;padding:16px}
-    .thesis-grid b,.rules b,.missing-list b{display:block;margin-bottom:7px}
-    .data-panel{display:grid;grid-template-columns:.95fr 1.05fr;gap:22px;align-items:center}
-    .summary-grid,.latest-summary,.account-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-    .summary-grid span,.latest-summary span,.mini-grid span,.day-numbers span,.stock-metrics span,.mini-ledger span,.account-summary span,.account-strip span{background:#f8fafc;border:1px solid var(--line);border-radius:8px;padding:10px;color:var(--muted);font-size:13px}
-    .summary-grid b,.latest-summary b,.mini-grid b,.day-numbers b,.stock-metrics b,.mini-ledger b,.account-summary b,.account-strip b{display:block;color:var(--ink);font-size:17px;margin-top:4px}
-    .stock-metrics{grid-template-columns:repeat(4,minmax(0,1fr))}
-    .stock-metrics em{display:block;font-style:normal;font-size:12px;color:var(--muted);margin-top:3px}
-    .table-wrap{width:100%;overflow-x:auto;border:1px solid var(--line);border-radius:9px;background:#fff;margin:14px 0}
-    table{width:100%;min-width:920px;border-collapse:collapse;font-size:13px}
-    th,td{padding:11px 12px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
-    th:first-child,td:first-child{text-align:left}
-    th{background:#f8fafc;color:var(--muted)}
-    .reflection-cell{text-align:left;white-space:normal;min-width:260px;color:var(--ink)}
-    .compact-table table{min-width:760px}
-    .is-profit,.is-buy{color:var(--red)}
-    .is-loss{color:var(--green)}
-    .is-sell{color:var(--blue)}
-    .account-placeholder{display:grid;grid-template-columns:1.15fr .85fr;gap:18px;align-items:center;border:1px dashed #b8c1cc;border-radius:10px;background:#f8fafc;padding:18px}
-    .account-placeholder strong{font-size:22px}
-    .account-bars{display:grid;grid-template-columns:repeat(auto-fit,minmax(138px,1fr));gap:12px;margin:18px 0}
-    .account-day{border:1px solid var(--line);border-radius:8px;background:#fff;padding:12px;display:grid;gap:8px;min-height:236px}
-    .account-day-head{display:flex;justify-content:space-between;gap:8px;color:var(--muted);font-size:12px}
-    .account-day-head b{color:var(--ink);font-size:15px}
-    .account-bar-track{height:92px;border-radius:7px;background:#f1f5f9;display:flex;align-items:end;overflow:hidden}
-    .account-bar-track i{display:block;width:100%;border-radius:7px 7px 0 0;background:linear-gradient(180deg,#c2412d,#e8917f)}
-    .account-day strong{font-size:19px}
-    .account-day small{color:var(--muted);line-height:1.45}
-    .position-meter{height:8px;border-radius:999px;background:#edf2f7;overflow:hidden}
-    .position-meter i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#1d4ed8,#7fb0ff)}
-    .mini-ledger,.mini-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-    .stock-grid{display:grid;gap:16px;margin-top:18px}
-    .stock-card{padding:18px;box-shadow:none}
-    .stock-card-head,.week-head,.day-card-head{display:flex;justify-content:space-between;gap:16px;align-items:flex-start}
-    .code,.chip{display:inline-flex;white-space:nowrap;border:1px solid var(--line);border-radius:999px;background:#f8fafc;padding:7px 10px;color:var(--muted);font-size:12px;font-weight:800}
-    .chart-frame{margin-top:14px;border:1px solid var(--line);border-radius:10px;overflow-x:auto;background:#fff}
-    .stock-chart{display:block;width:100%;min-width:860px;height:auto}
-    .stock-chart rect{fill:#fff}
-    .stock-chart .axis line,.stock-chart .day-grid line{stroke:rgba(23,32,42,.10);stroke-dasharray:4 6}
-    .stock-chart .axis text,.stock-chart .day-grid text{fill:var(--muted);font-size:12px}
-    .stock-chart path{stroke:var(--ink);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-    .trade-marker.buy circle{fill:var(--red);stroke:#fff;stroke-width:2}
-    .trade-marker.sell circle{fill:var(--blue);stroke:#fff;stroke-width:2}
-    .trade-marker text{font-size:11px;font-weight:900;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
-    .trade-marker.buy text{fill:var(--red)}
-    .trade-marker.sell text{fill:var(--blue)}
-    .chart-empty{padding:22px;display:grid;gap:6px;color:var(--muted)}
-    .chart-empty b{color:var(--ink)}
-    .day-grid-cards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
-    .day-card{border:1px solid var(--line);border-radius:8px;background:#fff;padding:15px;display:grid;gap:10px}
-    .day-card-head{display:grid;gap:8px}
-    .day-card-head span{display:block;color:var(--muted);font-size:12px;margin-top:3px}
-    .day-numbers{grid-template-columns:repeat(2,minmax(0,1fr))}
-    .account-strip{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-    .day-card p{margin-bottom:0}
-    .source-line{display:grid;gap:5px;border-top:1px solid var(--line);padding-top:10px;color:var(--blue);font-size:13px;font-weight:800}
-    .source-line small{color:var(--muted);font-weight:500;line-height:1.55}
-    .rules{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-    .rules article span{display:inline-flex;color:var(--blue);font-size:12px;font-weight:900;margin-bottom:8px}
-    .missing-list{grid-template-columns:repeat(4,minmax(0,1fr))}
-    .archive{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-    .week-card{padding:20px;display:grid;gap:14px;text-decoration:none;color:inherit;transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease}
-    .week-card:hover{border-color:#c6d0dc;box-shadow:0 20px 48px rgba(23,32,42,.1);transform:translateY(-1px)}
-    .latest-link{border-color:rgba(29,78,216,.28)}
-    .entrance-grid,.dimension-grid.time{grid-template-columns:repeat(3,minmax(0,1fr))}
-    .dimension-grid.outcome{grid-template-columns:repeat(3,minmax(0,1fr))}
-    .dimension-head{display:flex;justify-content:space-between;gap:14px;align-items:end;margin-top:10px}
-    .dimension-head h3{margin:0;font-size:20px}
-    .dimension-head p{margin:0;max-width:620px;font-size:14px}
-    .dimension-mark{display:inline-flex;white-space:nowrap;border:1px solid var(--line);border-radius:999px;background:#f8fafc;padding:7px 10px;color:var(--muted);font-size:12px;font-weight:800}
-    .entrance-grid .mini-grid{grid-template-columns:1fr}
-    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.button,.week-card{transition:none}.button:hover,.week-card:hover{transform:none}}
-    @media(max-width:1260px){.rail{position:static;width:min(1180px,calc(100vw - 28px));margin:18px auto 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}.rail a{width:auto}}
-    @media(max-width:920px){.hero,.data-panel,.account-placeholder{grid-template-columns:1fr}.metrics,.summary-grid,.latest-summary,.account-summary,.stock-metrics,.mini-ledger,.mini-grid,.thesis-grid,.rules,.missing-list,.archive,.entrance-grid,.dimension-grid.time,.dimension-grid.outcome,.loss-grid{grid-template-columns:1fr}.dimension-head{display:grid}.account-bars{grid-template-columns:repeat(2,minmax(0,1fr))}.day-grid-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.page-shell{width:min(calc(100vw - 16px),1180px);padding-top:22px}.hero,.panel,.loss-banner{padding:20px}}
-    .summary-grid b.is-loss,.stock-metrics b.is-loss,.mini-grid b.is-loss,.account-summary b.is-loss{color:var(--green)}.summary-grid b.is-profit,.stock-metrics b.is-profit,.mini-grid b.is-profit,.account-summary b.is-profit{color:var(--red)}h1{font-size:46px}.label{max-width:100%;white-space:normal;overflow-wrap:anywhere}.ticket-analysis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.ticket-analysis article{border-top:1px solid var(--line);padding-top:16px}.ticket-analysis .code{margin-bottom:10px}.day-grid-cards{grid-template-columns:1fr}.day-card-head{display:flex;flex-wrap:wrap;align-items:center}.day-numbers{grid-template-columns:repeat(4,minmax(0,1fr))}.kiss-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.kiss-grid>div{border-top:2px solid #dce3ea;padding-top:12px}.source-excerpt{white-space:pre-wrap;line-height:1.8;color:var(--muted);padding:14px 0}.source-line a{overflow-wrap:anywhere}details summary{cursor:pointer;font-weight:700;padding:8px 0}.chart-heading{display:flex;justify-content:space-between;gap:16px}.chart-heading i{font-style:normal;font-size:13px}.stock-chart{min-width:1100px}.stock-chart .trade-marker text{font-size:12px}.trade-points{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}.trade-point{padding:10px;border:1px solid var(--line);border-radius:6px;font-size:13px}.trade-point strong{display:block;color:var(--ink);margin-top:4px}.stock-metrics b{font-size:16px}.rules{grid-template-columns:repeat(3,minmax(0,1fr))}@media(max-width:1400px){.rail{position:static;width:min(1180px,calc(100% - 28px));margin:18px auto 0;display:flex;flex-direction:row;flex-wrap:wrap}.rail a{width:auto;padding:8px 12px}}@media(max-width:800px){h1{font-size:36px}.kiss-grid,.ticket-analysis,.rules{grid-template-columns:1fr 1fr}}@media(max-width:560px){h1{font-size:32px}h2{font-size:24px}.kiss-grid,.ticket-analysis,.rules,.day-numbers{grid-template-columns:1fr}.hero,.panel{padding:18px}.loss-banner h1{font-size:34px}}
-    @media(max-width:560px){.page-shell,.rail{width:calc(100% - 16px);max-width:100%;margin-left:auto;margin-right:auto}.rail{grid-template-columns:repeat(2,minmax(0,1fr))}.day-grid-cards,.account-bars,.account-strip{grid-template-columns:1fr}h1{font-size:34px}.metric strong{font-size:19px}}
-  </style>
-<style>#latest-review h2{font-size:21px}#latest-review p{margin-top:12px}#latest-review .mini-grid{grid-template-columns:repeat(4,minmax(0,1fr))}#latest-review .mini-grid b{overflow-wrap:anywhere}.week-card .mini-grid span,.metrics .metric{min-width:0;overflow-wrap:anywhere}@media(max-width:900px){#latest-review .mini-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}</style></head>
-<body>
-  <a class="skip-link" href="#main-content">跳到主要内容</a>
-  <main class="page-shell" id="main-content"><section class="panel" id="latest-review"><h2>最新周：12.21–12.25 · 查看周报</h2><div class="mini-grid"><span>全周账户收益<b class="is-loss">-1355.96 元</b></span><span>全周收益率<b class="is-loss">-10.92%</b></span><span>期末总资产<b>11,059.08</b></span><span>期末仓位<b>0.00%</b></span></div><p>本周成交 11 笔，周五权益变动 0.00 元，与券商显示一致。平均收盘仓位 21.70%。本周反思：海能达回封时，已有三只不同核心触及跌停。先核题材是否仍能参与，再看个股买点。</p><a class="button" href="./2026-12-21_2026-12-25/">查看最新交割复盘</a> <a class="button secondary" href="./2026-12-21_2026-12-25/#replay">本周反思</a></section>
-    <section class="hero">
-      <div>
-        <span class="label">weekly-monthly-quarterly-yearly-trading-review</span>
-        <h1><span class="title-line">周度 / 月度 / 季度</span><span class="title-line">年度交易复盘</span></h1>
-        <p>这里是总入口：周度独立成页；月度和季度放在同一个复盘主页；年度复盘沉淀交易体系；成功与失败案例单独回看。</p>
-        <div class="button-row">
-          <a class="button" href="./weekly-trading-review/">周度主页</a>
-          <a class="button" href="./2026-12-21_2026-12-25/">最新周复盘</a>
-          <a class="button secondary" href="./monthly-quarterly-trading-review/">月度 / 季度主页</a>
-          <a class="button secondary" href="./yearly-trading-review/">年度主页</a>
-          <a class="button secondary" href="./success-failure-trade-review/">成功与失败交割复盘</a>
-          <a class="button secondary" href="./large-loss-review/">大亏损个股总结</a>
-          <a class="button secondary" href="./large-profit-review/">大利润个股总结</a>
-          <a class="button secondary" href="./mode-audit/">全交割模式审计 · 4.20起</a>
-        </div>
+<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>账户总览 · 交易复盘</title><script>try{if(localStorage.getItem('review-skin')==='dark')document.documentElement.dataset.skin='dark'}catch{}</script>
+  <link rel="stylesheet" href="ui/workbench.css">
+  <script src="ui/common.js" defer data-root=""></script></head>
+  <body class="ui-root"><a class="ui-skip" href="#ui-main">跳到主要内容</a>
+  <div id="ui-scrim" hidden></div><aside id="ui-side" aria-label="站点目录">
+  <a class="ui-logo" href="index.html"><svg class="ui-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 7h6v6"/><path d="m22 7-8.5 8.5-5-5L2 17"/></svg><span>交易复盘</span></a>
+  <nav aria-label="主导航"><div class="ui-navgroup"><span>复盘周期</span><a href="index.html" aria-current="page" title="账户总览" aria-label="账户总览"><svg class="ui-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span>账户总览</span></a><a href="weekly-trading-review/index.html" title="周度复盘" aria-label="周度复盘"><svg class="ui-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/><path d="M8 18h.01"/><path d="M12 18h.01"/><path d="M16 18h.01"/></svg><span>周度复盘</span></a><a href="monthly-quarterly-trading-review/index.html#months" title="月度复盘" aria-label="月度复盘"><svg class="ui-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4"/><path d="M3 10h18"/><path d="M8 2v4"/><path d="M17 14h-6"/><path d="M13 18H7"/><path d="M7 14h.01"/><path d="M17 18h.01"/></svg><span>月度复盘</span></a><a href="monthly-quarterly-trading-review/index.html#quarters" title="季度复盘" aria-label="季度复盘"><svg class="ui-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21v-6"/><path d="M12 21V3"/><path d="M19 21V9"/></svg><span>季度复盘</span></a><a href="yearly-trading-review/index.html" title="年度复盘" aria-label="年度复盘"><svg class="ui-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/></svg><span>年度复盘</span></a></div><div class="ui-navgroup"><span>交易分析</span><a href="large-loss-review/index.html" title="盈亏分析" aria-label="盈亏分析"><svg class="ui-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12c.552 0 1.005-.449.95-.998a10 10 0 0 0-8.953-8.951c-.55-.055-.998.398-.998.95v8a1 1 0 0 0 1 1z"/><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/></svg><span>盈亏分析</span></a><a href="success-failure-trade-review/index.html" title="案例库" aria-label="案例库"><svg class="ui-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg><span>案例库</span></a><a href="mode-audit/index.html" title="模式审计" aria-label="模式审计"><svg class="ui-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg><span>模式审计</span></a></div><div class="ui-navgroup"><span>体系建设</span><a href="system/index.html" title="我的交易体系" aria-label="我的交易体系"><svg class="ui-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="16" y="16" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"/><path d="M12 12V8"/></svg><span>我的交易体系</span></a></div></nav></aside>
+  <header id="ui-bar"><button type="button" class="ui-btn" id="ui-menu" aria-label="切换导航" title="切换导航"><svg class="ui-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg></button><h1>账户总览</h1><div class="ui-spacer"></div>
+  <button id="ui-search" aria-label="全站搜索" title="全站搜索"><svg class="ui-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg><span>搜索股票、模式、反思</span></button>
+  <span class="ui-date" title="账户收盘 2026-12-25，逐笔已核至 2026-12-25"><svg class="ui-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/><path d="M8 18h.01"/><path d="M12 18h.01"/><path d="M16 18h.01"/></svg>数据至 12月25日</span>
+  <button id="ui-theme" class="ui-btn" aria-label="切换深色模式" title="切换深色模式"><svg class="ui-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg><svg class="ui-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></button></header>
+  <dialog id="ui-dialog" aria-label="全站搜索"><div class="ui-row"><svg class="ui-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg><input type="search" id="ui-query" aria-label="搜索股票、模式、反思" placeholder="搜索股票、代码、模式、反思" autofocus><button type="button" class="ui-btn" id="ui-close" aria-label="关闭搜索" title="关闭搜索"><svg class="ui-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
+  <div id="ui-results" aria-live="polite"></div></dialog><main id="ui-main" tabindex="-1"><dl class="ui-kpis"><div><dt>总资产（元）</dt><dd class="">11,059.08</dd></div><div><dt>本周盈亏</dt><dd class="loss">-1,355.96</dd></div><div><dt>本周收益率</dt><dd class="loss">-10.92%</dd></div><div><dt>周末权益最大回撤</dt><dd class="loss">-72.74%</dd></div><div><dt>期末仓位</dt><dd class="">0.00%</dd></div></dl>
+    <section class="ui-plot" id="weekly-profit">
+      <div class="ui-row ui-controls"><div class="ui-tabs ui-periods" id="ui-plot-mode" role="group" aria-label="走势"><button aria-pressed="true" data-mode="0">资金曲线</button><button aria-pressed="false" data-mode="1">周盈亏曲线</button></div>
+        <select id="ui-field" aria-label="曲线指标"><option value="asset">总资产</option><option value="rate">收益率</option><option value="draw">回撤</option><option value="position">仓位</option><option value="profit">盈亏金额</option></select>
+        <div id="ui-range" role="group" aria-label="时间范围"><button aria-pressed="false" data-scope="0">近一月</button><button aria-pressed="true" data-scope="1">本季度</button><button aria-pressed="false" data-scope="2">今年</button><button aria-pressed="false" data-scope="3">全部</button></div>
       </div>
-      <div class="metrics">
-        <article class="metric"><span>周度归档</span><strong class="">32</strong><small>已发布/草稿周复盘</small></article>
-        <article class="metric"><span>最新复盘区间</span><strong>12.21–12.25</strong><small>查看周报</small></article>
-        <article class="metric"><span>最新期末总资产</span><strong>11,059.08</strong><small>截至 12/25 · 周五空仓，余额已核</small></article>
-        <article class="metric"><span>长期结构</span><strong class="">7 个主页</strong><small>周度 / 月季 / 年度 / 案例 / 盈亏总结 / 模式审计</small></article>
-      </div>
+      <div id="ui-graph" tabindex="0" role="group" aria-label="资金与盈亏走势" aria-describedby="ui-basis"></div>
+      <div class="ui-chart-foot"><span id="ui-basis"></span><button id="ui-table-toggle" aria-expanded="false" aria-controls="ui-numbers">曲线明细 <svg class="ui-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div>
+      <div class="ui-scroll" id="ui-numbers" hidden></div>
     </section>
-    <section class="panel" id="mode-audit-entry">
-      <span class="label">全交割 · 三主模式审计</span>
-      <h2>交割有没有更纯粹、更专注？</h2>
-      <p>从4月20日开始，截至 12/18 已归档 577 笔逐笔交割、160 个交易轮次。逐笔核到 12/17，持仓快照与成交分列。</p>
-      <div class="button-row"><a class="button" href="./mode-audit/">查看完整审计与六点结论</a></div>
-    </section>
-    <section class="loss-banner">
-      <span class="label">Loss Roots</span>
-      <h1>亏损源头</h1>
-      <div class="loss-grid">
-        <article><b>1. 分歧接面</b><p>刚分歧不要那么快进去。</p></article>
-        <article><b>2. 主升空仓</b><p>主升期要贪婪重仓。</p></article>
-        <article><b>3. 冰点割肉</b><p>冰点还割肉，次日修复没先手，直接亏上加亏。</p></article>
-        <article><b>4. 退潮追涨</b><p>退潮期追涨，没等进入混沌就大出手，这就容易死。</p></article>
-      </div>
-    </section>
-    <section class="panel">
-      <span class="label">Review Entrances</span>
-      <h2>复盘主页</h2>
-      <div class="dimension-stack">
-        <div class="dimension-head"><div><span class="dimension-mark">时间维度</span><h3>按周期看账户曲线</h3></div><p>周度记录交割动作，月度/季度检查模式变化，年度沉淀交易体系。</p></div>
-        <div class="entrance-grid dimension-grid time">
-          <a class="week-card" href="./weekly-trading-review/"><div class="week-head"><h3>周度交割复盘</h3><span class="chip">时间 1</span></div><p>12.21–12.25 · 全周账户收益 -1355.96 元（-10.92%），期末总资产 11,059.08 元。平均收盘仓位 21.70%。本周反思：海能达回封时，已有三只不同核心触及跌停。先核题材是否仍能参与，再看个股买点。</p><div class="mini-grid"><span>周报 <b>32 篇</b></span><span>最新 <b>12.21–12.25</b></span><span>状态 <b>查看周报</b></span></div></a>
-          <a class="week-card" href="./monthly-quarterly-trading-review/"><div class="week-head"><h3>月度 / 季度复盘</h3><span class="chip">时间 2</span></div><p>月度承接周度结果，季度检查模式和仓位。周报已汇总至 12/25，自然月和季度另行结算。</p><div class="mini-grid"><span>月度 <b>1-12 月</b></span><span>季度 <b>Q1-Q4</b></span><span>状态 <b>滚动汇总</b></span></div></a>
-          <a class="week-card" href="./yearly-trading-review/"><div class="week-head"><h3>年度交易复盘</h3><span class="chip">时间 3</span></div><p>年度层面聚焦账户变化、交易模式与纪律。已汇总 32 篇周报，最新期末资产 11,059.08 元。</p><div class="mini-grid"><span>年度 <b>自然年</b></span><span>核心 <b>体系沉淀</b></span><span>状态 <b>滚动汇总</b></span></div></a>
-        </div>
-        <div class="dimension-head"><div><span class="dimension-mark">成功与失败维度</span><h3>按结果拆成功周、失败周和关键标的</h3></div><p>单独沉淀大盈利、大回撤样本，把周级账户影响和个股/ETF买卖点分开复盘。</p></div>
-        <div class="entrance-grid dimension-grid outcome">
-          <a class="week-card" href="./large-profit-review/"><div class="week-head"><h3>大利润个股总结</h3><span class="chip">结果 3</span></div><p>筛出单轮收益率超过 +2% 的个股与 ETF，已归档 55 条。12/18 仅见截图的盈亏单列，不计入已核闭环。</p><div class="mini-grid"><span>筛选 <b>收益超过 2%</b></span><span>反思 <b>逐笔对应原文</b></span><span>排行 <b>有效做法 / 重复盈利</b></span></div></a>
-          <a class="week-card" href="./large-loss-review/"><div class="week-head"><h3>大亏损个股总结</h3><span class="chip">结果 2</span></div><p>个股视角已归档 78 条亏损记录（含历史浮亏）。盈亏日历已更新至 12/18。</p><div class="mini-grid"><span>个股 <b>交易轮次 / 错误排行榜</b></span><span>日期 <b>账户大亏日历</b></span><span>反思 <b>当天操作 / 持仓延续</b></span></div></a>
-          <a class="week-card" href="./success-failure-trade-review/"><div class="week-head"><h3>成功与失败交割复盘</h3><span class="chip">结果 1</span></div><p>四季度新增 13 只股票、66 笔成交。对照西安饮食分批兑现、常山北明再入回吐和首开股份的加仓时点。</p><div class="mini-grid"><span>周维度 <b>成功/失败周</b></span><span>标的维度 <b>个股/ETF</b></span><span>重点 <b>买卖点复盘</b></span></div></a>
-        </div>
-      </div>
-    </section>
-  <p id="latest-link"><a href="./2026-12-21_2026-12-25/">12.21–12.25 · 全周账户收益 -1355.96 元（-10.92%），期末总资产 11,059.08 元。查看本周交割明细</a></p></main>
-</body>
-</html>
+    <div class="ui-pair"><section id="weekly-calendar"><div class="ui-row ui-cal-head"><div class="ui-tabs ui-periods" id="ui-cal-mode" role="group" aria-label="盈亏日历视图"><button data-mode="0" aria-pressed="true">盈亏日历</button><button data-mode="1" aria-pressed="false">盈亏周历</button></div>
+      <div class="ui-row ui-month"><button type="button" class="ui-btn" id="ui-prev" aria-label="上一月" title="上一月"><svg class="ui-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button><strong id="ui-month"></strong><button type="button" class="ui-btn" id="ui-next" aria-label="下一月" title="下一月"><svg class="ui-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></div></div>
+      <div id="ui-days"></div><div id="ui-weeks" hidden></div></section>
+      <section><div class="ui-row"><h2>本周复盘</h2><small>12/21 – 12/25</small><a class="ui-more" href="2026-12-21_2026-12-25/index.html">查看周报 <svg class="ui-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></div>
+      <ol class="ui-points"><li><a href="2026-12-21_2026-12-25/index.html#replay"><b>一只核心触跌停就警戒，第二只触及就停手</b><p>看今、昨两个交易日累计碰过跌停的不同核心，不只看此刻还封住几只。</p></a></li><li><a href="2026-12-21_2026-12-25/index.html#core-lessons"><b>预案写了回封，也写了什么情况下必须放弃</b><p>先问昨晚的消息有没有改变题材，再问眼前的回封能不能做。</p></a></li><li><a href="2026-12-21_2026-12-25/index.html#resonance"><b>重仓之前，把反对这笔交易的证据说出来</b><p>手机负责成交，电脑看共振，两台 iPad 对照预案和梯队。看到变化就口述它对计划的影响。</p></a></li></ol></section></div>
+    <section class="ui-records"><div class="ui-row"><h2>原始记录</h2><div id="ui-view" class="ui-tabs"><button aria-pressed="true" data-view="0">交易记录</button><button aria-pressed="false" data-view="1">操作反思</button><button aria-pressed="false" data-view="2">周报归档</button></div>
+    <a href="2026-12-21_2026-12-25/index.html#trades" class="ui-more" id="ui-all">查看本周交割 <svg class="ui-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></div>
+    <div id="ui-rows" class="ui-scroll"></div></section>
+    <section id="ui-summary"><h2>账户核对</h2><div class="ui-stats"><div><b>成交胜率 36.77%</b><p>04/20 起 155 轮含费闭环，57 轮盈利。排除缺金额、费用不全和未闭环记录。</p></div>
+    <div><b>归档周盈亏合计 -17,953.02 元</b><p>计 32 期，包含历史估值。</p></div>
+    <div><b>累计收益率待核</b><p>从 29,411.10 元至 11,059.08 元，权益变化 -18,352.02 元，与周盈亏合计差 -399.00 元。出入金和缺周待核。</p></div></div>
+    <p>周末权益回撤以归档周末权益相对历史周末峰值计算。12/18 三笔成交已补，推算现金比确认余额少 0.73 元，未调入本周。<a href="2026-12-21_2026-12-25/index.html#trade-carry">查看核对记录</a></p></section>
+    <dialog id="ui-day-detail" aria-label="当日交割与反思"><div class="ui-row"><h2 id="ui-day-title"></h2><button type="button" class="ui-btn" id="ui-back" aria-label="关闭日历详情" title="关闭日历详情"><svg class="ui-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div><div id="ui-detail"></div></dialog>
+    <script src="ui/account.js"></script><script src="ui/home.js" defer></script></main></body></html>

@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-19",
+  "updated": "2026-12-25",
   "reflectionUpdated": "2026-12-18",
   "threshold": -2,
   "records": [
@@ -6380,6 +6380,72 @@
           "source": "2026-12-14_2026-12-18/index.html#second-review"
         }
       ]
+    },
+    {
+      "code": "600376",
+      "name": "首开股份",
+      "qty": 600,
+      "cost": 2232.02,
+      "proceeds": 1950,
+      "roundPnl": -282.02,
+      "carriedPnl": 0,
+      "weekPnl": -282.02,
+      "start": "2026-12-21",
+      "end": "2026-12-22",
+      "id": "600376-2026-12-22-closed",
+      "rate": -12.635191440936907,
+      "pnl": -282.02,
+      "status": "closed",
+      "basis": "含费闭环",
+      "instrument": "stock",
+      "sources": [
+        "2026-12-21_2026-12-25/index.html#quote-600376",
+        "2026-12-21_2026-12-25/data/input.json"
+      ],
+      "assessment": "已核交割",
+      "summary": "周一四笔买回 600 股，周二卖清。与前周盈利分属两轮。",
+      "quotes": [],
+      "errors": [],
+      "factors": [],
+      "caveat": ""
+    },
+    {
+      "code": "002583",
+      "name": "海能达",
+      "qty": 900,
+      "cost": 11165,
+      "proceeds": 10089.94,
+      "roundPnl": -1075.06,
+      "carriedPnl": 0,
+      "weekPnl": -1075.06,
+      "start": "2026-12-22",
+      "end": "2026-12-23",
+      "id": "002583-2026-12-23-closed",
+      "rate": -9.62884012539185,
+      "pnl": -1075.06,
+      "status": "closed",
+      "basis": "含费闭环",
+      "instrument": "stock",
+      "sources": [
+        "2026-12-21_2026-12-25/index.html#quote-002583",
+        "2026-12-21_2026-12-25/data/input.json"
+      ],
+      "assessment": "本人二次反思整理",
+      "summary": "海能达回封时，已有三只不同核心触及跌停。先核题材是否仍能参与，再看个股买点。",
+      "quotes": [
+        {
+          "text": "周一晚预案既有“海能达看换手后主动回封”，也有“核心同步补跌撤销假设”。周二我只盯着海能达开板，没把同伴的下跌和隔夜澄清放在一起看。",
+          "source": "2026-12-21_2026-12-25/index.html#core-lessons"
+        }
+      ],
+      "errors": [
+        {
+          "category": "theme_support",
+          "evidence": "周一晚预案既有“海能达看换手后主动回封”，也有“核心同步补跌撤销假设”。周二我只盯着海能达开板，没把同伴的下跌和隔夜澄清放在一起看。"
+        }
+      ],
+      "factors": [],
+      "caveat": ""
     }
   ],
   "audit": {
@@ -6558,9 +6624,13 @@
       {
         "source": "2026-12-14_2026-12-18/index.html",
         "kind": "周报逐笔及前周两笔卖出补核，周五只核收盘快照"
+      },
+      {
+        "source": "2026-12-21_2026-12-25/index.html",
+        "kind": "周报"
       }
     ],
-    "uniqueTrades": 562,
+    "uniqueTrades": 576,
     "unknownCostSales": [
       {
         "date": "2026-05-18",
@@ -6600,7 +6670,7 @@
       }
     ],
     "monthlySource": "monthly-quarterly-trading-review/2026-09/index.html",
-    "tradesThrough": "2026-12-17",
-    "snapshotThrough": "2026-12-18"
+    "tradesThrough": "2026-12-25",
+    "snapshotThrough": "2026-12-25"
   }
 }
