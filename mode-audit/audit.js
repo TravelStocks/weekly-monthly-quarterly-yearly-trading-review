@@ -193,7 +193,7 @@
     kpiStrip.innerHTML = [
       {
         primary: true,
-        label: '全量归档轮次（4/20–12/18）',
+        label: '全量归档轮次（4/20–12/25）',
         value: `${counts.rounds ?? rounds.length} 轮 / ${counts.fills ?? '—'} 笔`,
         sub: `个股 ${counts.stockRounds ?? stockRounds.length} 轮（含 4/20 前跨入 ${counts.carryIn ?? 0} 轮）· ETF ${counts.etfRounds ?? 0} 轮单列`
       },
@@ -213,7 +213,7 @@
         primary: false,
         label: '已知缺口与截点状态',
         value: `${missingCount} 轮待补逐笔`,
-        sub: `12/11 已补 2 笔。12/18 首开清仓、浙大持仓待补逐笔。`
+        sub: `12/11、12/18 已补核。12/25 收盘空仓。`
       }
     ].map((c) => `
       <article class="kpi-card${c.primary ? ' is-primary' : ''}">

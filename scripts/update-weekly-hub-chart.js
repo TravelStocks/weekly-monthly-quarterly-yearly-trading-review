@@ -7,7 +7,8 @@ const hubPath = path.join(repo, "weekly-trading-review", "index.html");
 const returnRates = require("./weekly-return-rates.cjs");
 const equityLedger = require("./weekly-equity.cjs");
 const accountIncome = require("./weekly-account-income.cjs");
-const audit = require("../mode-audit/data.json");
+const uiBuild=process.argv.includes('--ui');
+const audit = uiBuild?require('./ui/data.cjs').audit:require("../mode-audit/data.json");
 
 const knownWeeks = [
   { label: "04.20-04.24", pnl: 1616.89, equity: 31027.99, avgPosition: 94.7, bestDay: "周二 04-21 +2,117.00", worstDay: "周五 04-24 -2,413.00", href: "../2026-04-20_2026-04-24/" },
@@ -92,6 +93,12 @@ function bestClosedStock(week) {
   };
 }
 
+const amended=weeks.find(w=>w.href.includes('2026-10-19_'));
+const corrected=require('../monthly-quarterly-trading-review/2026-q4/data/summary.json').weeks.find(w=>w.to==='2026-10-23');
+if(amended&&corrected){
+  const {equity,pnl}=corrected;
+  Object.assign(amended,{pnl:pnl/100,equity:equity/100,equityLabel:(equity/100).toLocaleString('en-US',{minimumFractionDigits:2}),estimatedWeekPct:pnl/(equity-pnl)*100,equityStatus:'次周期初校正',equityNote:'原估值 10,487.86 元，按次周期初校正。',source:'../monthly-quarterly-trading-review/2026-q4/data/summary.json'});
+}
 let peak = -Infinity;
 let previousEquity = null;
 for (const week of weeks) {
@@ -198,7 +205,7 @@ function renderPanel() {
   const worst = completed.reduce((a, b) => (b.pnl < a.pnl ? b : a), completed[0]);
   const latest = weeks[weeks.length - 1];
   const maxDrawdown = weeks.reduce((min, week) => Math.min(min, week.drawdown), 0);
-  return `<section class="panel overview-panel"><div class="chart-head"><div><h2 id="weekly-equity-curve">每周资金曲线</h2><p>已同步至${weeks.at(-1).label}，共${weeks.length}期。${latest.provisional?'本期仅算至'+latest.coveredThrough+'，未提供的交易日不计零；合计及回撤含阶段估算，最大单周盈亏只比较完整周。':''}10/8–10/16沿用估算日收益率相加；10/19–10/23沿用原周报费用前估算；10/26–10/30已补周五实际卖出襄阳、买入大业的成交，按含费交割和实际持仓收盘估值还原，周收益率按期初期末计算。10/23新交割核实权益10,413.75元与上一期费用前估算10,487.86元差74.11元，属于跨口径衔接差，不额外计为10/26周亏损。金额变化合计是各期归档口径之和，不是已核实的累计投资收益；未按资金流调整的权益回撤也不等同于净值回撤。<a href="overview-data.json">完整曲线数据与来源</a>。</p><p>7/13–9/30 的金额变化采用每日收益明细中日盈亏整数元之和，收益率按每日相加；它们与交割闭环盈亏、现金净流入独立记录，不用于反推账户余额。<a href="daily-income.json">每日收益来源</a>。期末权益＝期末现金＋持仓数量×当期最后交易日不复权收盘价（多只标的分别相加）；已有账户总金额优先保留。估值以交割单可见现金、持仓及无额外资金变动为前提，不等于券商已确认资产，也不再累计已平仓盈亏替代权益。累计回撤按归档期末权益计算（含估值），并非每日最大回撤。各期收益率口径见表格标注，其余早期周沿用原口径；平均周仓位按已提供交易日仓位简单平均。<a href="equity-inputs.json">现金与持仓依据</a> · <a href="equity-quotes.json">历史收盘价来源</a></p></div><div class="legend-row"><span><i class="legend-line amount"></i>金额变化</span><span><i class="legend-line drawdown"></i>累计回撤（含估值）</span><span><i class="legend-line weekly"></i>周收益率</span></div></div>${renderChart()}${weeklyTable()}<div class="mini-grid chart-summary"><span>金额变化合计${latest.provisional?'（含暂估）':''} <b class="${cumulative >= 0 ? "pos" : "neg"}">${money(cumulative)}</b></span><span>最大单周盈利 <b class="pos">${best.label} ${money(best.pnl)}</b></span><span>最大单周亏损 <b class="neg">${worst.label} ${money(worst.pnl)}</b></span><span>最新入曲线${latest.provisional?'（至'+latest.coveredThrough.slice(5)+'）':''} <b class="${latest.weekPct >= 0 ? "pos" : "neg"}">${latest.label} ${pct(latest.weekPct)}</b></span><span>最新累计回撤（含估值） <b class="neg">${pct(latest.drawdown)}</b></span><span>最大累计回撤（含估值） <b class="neg">${pct(maxDrawdown)}</b></span><span>最新权益（${latest.equityStatus}） <b>${latest.equityLabel}</b></span></div></section>`;
+  return `<section class="panel overview-panel"><div class="chart-head"><div><h2 id="weekly-equity-curve">每周资金曲线</h2><p>已同步至${weeks.at(-1).label}，共${weeks.length}期。${latest.provisional?'本期仅算至'+latest.coveredThrough+'，未提供的交易日不计零；合计及回撤含阶段估算，最大单周盈亏只比较完整周。':''}10/8–10/16沿用估算日收益率相加；10/19–10/23按次周期初校正；10/26–10/30已补周五实际卖出襄阳、买入大业的成交，按含费交割和实际持仓收盘估值还原，周收益率按期初期末计算。10/23新交割核实权益10,413.75元与上一期费用前估算10,487.86元差74.11元，属于跨口径衔接差，不额外计为10/26周亏损。金额变化合计是各期归档口径之和，不是已核实的累计投资收益；未按资金流调整的权益回撤也不等同于净值回撤。<a href="overview-data.json">完整曲线数据与来源</a>。</p><p>7/13–9/30 的金额变化采用每日收益明细中日盈亏整数元之和，收益率按每日相加；它们与交割闭环盈亏、现金净流入独立记录，不用于反推账户余额。<a href="daily-income.json">每日收益来源</a>。期末权益＝期末现金＋持仓数量×当期最后交易日不复权收盘价（多只标的分别相加）；已有账户总金额优先保留。估值以交割单可见现金、持仓及无额外资金变动为前提，不等于券商已确认资产，也不再累计已平仓盈亏替代权益。累计回撤按归档期末权益计算（含估值），并非每日最大回撤。各期收益率口径见表格标注，其余早期周沿用原口径；平均周仓位按已提供交易日仓位简单平均。<a href="equity-inputs.json">现金与持仓依据</a> · <a href="equity-quotes.json">历史收盘价来源</a></p></div><div class="legend-row"><span><i class="legend-line amount"></i>金额变化</span><span><i class="legend-line drawdown"></i>累计回撤（含估值）</span><span><i class="legend-line weekly"></i>周收益率</span></div></div>${renderChart()}${weeklyTable()}<div class="mini-grid chart-summary"><span>金额变化合计${latest.provisional?'（含暂估）':''} <b class="${cumulative >= 0 ? "pos" : "neg"}">${money(cumulative)}</b></span><span>最大单周盈利 <b class="pos">${best.label} ${money(best.pnl)}</b></span><span>最大单周亏损 <b class="neg">${worst.label} ${money(worst.pnl)}</b></span><span>最新入曲线${latest.provisional?'（至'+latest.coveredThrough.slice(5)+'）':''} <b class="${latest.weekPct >= 0 ? "pos" : "neg"}">${latest.label} ${pct(latest.weekPct)}</b></span><span>最新累计回撤（含估值） <b class="neg">${pct(latest.drawdown)}</b></span><span>最大累计回撤（含估值） <b class="neg">${pct(maxDrawdown)}</b></span><span>最新权益（${latest.equityStatus}） <b>${latest.equityLabel}</b></span></div></section>`;
 }
 
 function dayCell(label) {
@@ -303,4 +310,4 @@ home=home.replace(/<span>周度归档<\/span><strong[^>]*>\d+<\/strong>/,`<span>
 home=home.replace(/<span>期末权益参考[^<]*<\/span><strong[^>]*>[\s\S]*?<\/strong><small>[\s\S]*?<\/small>/,`<span>期末权益参考（${latest.equityStatus}）</span><strong class="">${latest.equityLabel}</strong><small>账户数据截至${latest.label}，非券商确认权益</small>`);
 fs.writeFileSync(homePath,home,'utf8');
 console.log(JSON.stringify({periods:weeks.length,latest:latest.label,totalChange:overview.totalChange,latestDrawdown:latest.drawdown,equity:latest.equity}));
-require('./sync-review-entrances.cjs');
+if(!uiBuild)require('./sync-review-entrances.cjs');

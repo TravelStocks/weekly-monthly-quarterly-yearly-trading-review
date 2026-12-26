@@ -1,0 +1,122 @@
+body.ui-archive{
+  --ink:inherit;--muted:inherit;--blue:inherit;--paper:inherit;--accent:inherit;--line:inherit;--brand:inherit;
+  --bg:var(--paper);--card:var(--paper);--text:var(--ink);--panel:var(--paper);--soft:var(--wash);
+  --primary:var(--accent);--red:var(--up);--green:var(--down);--border:var(--edge);
+  max-width:none;width:auto;padding:0;display:block;min-height:100vh;overflow-wrap:break-word;
+}
+.ui-archive #ui-main{isolation:isolate;padding-top:12px}
+.ui-archive #ui-side,.ui-archive #ui-bar{max-width:none;box-shadow:none;border-radius:0}
+.ui-archive #ui-side{top:0;max-height:none;text-align:left}
+.ui-archive #ui-side :is(nav,details,summary,a){box-shadow:none;background-color:transparent;border:none;text-indent:0;text-transform:none;line-height:1.5;min-width:0}
+.ui-archive #ui-side nav{height:auto;max-height:none;overflow:visible}
+.ui-archive #ui-side nav a{margin:0;width:100%;overflow-wrap:anywhere}
+.ui-archive #ui-side nav details{margin:0;padding:0;display:block;border-radius:0}
+.ui-archive #ui-side summary{list-style:revert;display:list-item;white-space:normal}
+.ui-archive #ui-side summary:after,.ui-archive #ui-side summary:before{content:none}
+.ui-archive #ui-bar{margin:0;max-height:none;border-top:0;justify-content:flex-start;text-align:left}
+.ui-archive #ui-bar h1{margin:0;padding:0;text-align:left;background:none;white-space:nowrap}
+.ui-archive #ui-bar button,.ui-archive #ui-menu{margin:0;box-shadow:none}
+.ui-archive #ui-dialog{color:var(--ink);background:var(--paper)}
+.ui-archive .ui-old-nav{display:none!important}
+.ui-archive #ui-main>:is(.shell,.review-shell,.layout,.app-shell,.page-shell,.cf-wrap),
+.ui-archive #ui-main :is(main,.page-layout,.page-layout>.content,.app-shell>.page,.shell>.page,.page-shell,.review-page,.shell>.content,.cf-wrap){
+  background:var(--paper);color:var(--ink);width:100%;min-width:0;max-width:none;padding:0;margin:0;display:block;border:0;box-shadow:none;
+}
+.ui-archive #ui-main>:is(header,nav){position:static;width:100%;max-width:none;border:0;padding:0;background:var(--paper);margin:0}
+.ui-archive #ui-main>header>div{padding:6px 0;max-width:none;min-width:0;overflow:auto}
+.ui-archive #ui-main>header a{color:var(--accent)}
+.ui-archive #ui-main>header nav a.sel{color:var(--ink);background:var(--tint)}
+.ui-archive #ui-main :is(main,.page,.content,.page-layout)>:is(.hero,.review-hero,section,.panel,header,.overview,.masthead,.cf-hero,.cf-section,.card),
+.ui-archive #ui-main .ui-archive-fold>:is(section,.panel,.card,.hero){
+  box-shadow:none;border:0;border-bottom:1px solid var(--edge);border-radius:0;background:var(--paper);margin:0;padding:22px 0;color:var(--ink);min-width:0;max-width:100%;
+}
+.ui-archive #ui-main :is(main,.page,.content)>:is(header,section,.hero,.review-hero):before{content:none}
+.ui-archive #ui-main :is(.hero,.review-hero,.masthead,.cf-hero) :is(h1,h2,strong,h3){color:var(--ink);text-shadow:none}
+.ui-archive #ui-main :is(.hero,.review-hero,.masthead,.cf-hero) :is(p,small,.label,.eyebrow,.lead,.sub,.subtitle){color:var(--muted);background:none}
+.ui-archive #ui-main :is(.hero,.review-hero,.cf-hero) .label,.ui-archive #ui-main .panel>.label{display:none}
+.ui-archive #ui-main h1{font-size:25px;line-height:1.4;font-weight:700;margin:4px 0 12px}
+.ui-archive #ui-main h2{font-size:20px;line-height:1.5;margin:0 0 12px;color:var(--ink)}
+.ui-archive #ui-main h3{font-size:16px;margin:6px 0}
+.ui-archive #ui-main :is(p,li){line-height:1.75}
+.ui-archive #ui-main :is(.hero,.cf-hero,.review-hero) p{font-size:15px}
+.ui-archive #ui-main :is(.panel,.card,.hero-side,.hero-main,.metric,.week-card,.stock-card,.month-card,.quarter-card,.note,.box,.case-card,.cf-card,.tile,.kpi,.mini,.score-card,.summary-card,.rule-card,.lesson,.event,.plot,.stat,.mini-grid>span,.metrics>div,.entry,.week,.rank,.data-box){
+  box-shadow:none;border-radius:6px;border-color:var(--edge);min-width:0;max-width:100%;
+}
+.ui-archive #ui-main :is(.hero-side,.hero-main,.metric,.metrics>div,.metric-card,.summary-card,.kpi,.mini-grid>span,.hero-card,.tile,.hero .box,.hero .stat,.hero .mini){background:var(--wash);color:var(--ink);border:0}
+.ui-archive #ui-main :is(.metrics,.hero-side,.mini-grid,.kpi,.metric,.hero-card) :is(small,span,label){color:var(--muted)}
+.ui-archive #ui-main :is(.metrics,.hero-side,.mini-grid,.kpi,.metric,.hero-card) :is(b,strong){color:var(--ink)}
+.ui-archive #ui-main :is(.ui-kpis dd,.up,.down,.is-profit,.is-loss,.pos,.neg,.positive,.negative,.trade-up,.trade-down){font-variant-numeric:tabular-nums}
+.ui-archive #ui-main :is(.num.up,.trade-up,.pos,.positive,.is-profit,.profit-text,.side-buy){color:var(--up)!important}
+.ui-archive #ui-main :is(.num.down,.trade-down,.neg,.negative,.is-loss,.loss-text,.side-sell){color:var(--down)!important}
+.ui-archive #ui-main :is(.button-row,.actions,.filters){display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.ui-archive #ui-main :is(a.button,button:not(.ui-btn,.rank,.stock-link),.button-row a,.actions a){background:var(--wash);color:var(--accent);border:1px solid var(--edge);border-radius:5px;min-height:36px;padding:7px 11px;line-height:1.5;font-size:14px;font-weight:600;white-space:normal}
+.ui-archive #ui-main :is(.button-row a,.actions a,button):hover{background:var(--tint);text-decoration:none}
+.ui-archive #ui-main :is(.table-wrap,.table-shell,.table-scroll,.table-box,.chart-wrap,.weekly-data-wrap,.scroller,.chart-scroll,.svg-wrap,.chart-box,.curve-wrap,.scroll,.stock-table,.chart-panel,.table-container,.data-table-wrap){overflow:auto;max-width:100%;box-shadow:none;border-radius:4px;min-width:0;scrollbar-width:thin}
+.ui-archive #ui-main table{background:var(--paper);font-size:14px;color:var(--ink);font-variant-numeric:tabular-nums}
+.ui-archive #ui-main :is(th,td){border-color:var(--edge);line-height:1.6}
+.ui-archive #ui-main th{background:var(--wash);color:var(--muted);font-weight:600}
+.ui-archive #ui-main img{max-width:100%}
+.ui-archive #ui-main :is(article,div,section,figure,details,header,aside,.chart){min-width:0}
+.ui-archive #ui-main .ui-section-title{display:flex;align-items:center;flex-wrap:wrap;gap:8px 18px}
+.ui-archive #ui-main .ui-section-title>:first-child{margin:0 auto 0 0}
+.ui-archive #ui-main .ui-section-title a{display:inline-flex;gap:6px;align-items:center}
+.ui-archive #ui-main .ui-dated{font-size:14px;padding-top:8px}
+.ui-archive #ui-main .ui-revised{border-left:3px solid var(--brand);background:var(--wash);padding:10px}
+.ui-archive #ui-main .ui-archive-fold{background:none;border:0;border-radius:0;border-bottom:1px solid var(--edge);padding:0;margin:0}
+.ui-archive #ui-main .ui-archive-fold>summary{cursor:pointer;font-weight:600;color:var(--ink);font-size:15px;background:none;display:list-item;padding:15px 5px;list-style:revert}
+.ui-archive #ui-main .ui-archive-fold>summary:hover{color:var(--accent)}
+.ui-archive #ui-main .ui-archive-fold>section>h2:first-of-type{display:none}
+.ui-archive #ui-main :is(.archive,.monthly-list){display:block}
+.ui-archive #ui-main .ui-archive-line{display:grid;grid-template-columns:160px 220px 1fr 24px;min-height:68px;align-items:center;gap:16px;color:var(--ink);background:none;padding:12px 8px;border:0;border-radius:0;border-bottom:1px solid var(--edge);font-size:14px}
+.ui-archive #ui-main .ui-archive-line:hover{background:var(--wash);transform:none;text-decoration:none}
+.ui-archive #ui-main .ui-archive-line span+span{color:var(--muted)}
+.ui-archive #ui-main .ui-archive-line .ui-icon{color:var(--accent)}
+.ui-archive #ui-main .ui-week-hub .chart-summary{grid-template-columns:repeat(auto-fit,minmax(134px,1fr))}
+.ui-archive #ui-main .ui-week-hub .chart-summary b{font-size:16px}
+.ui-archive #ui-main .ui-week-hub .chart-head{margin-bottom:12px}
+.ui-archive #ui-main .ui-week-hub .chart-head h2{display:inline-block;margin-right:22px}
+.ui-archive #ui-main :is(.quarter-grid,.month-grid){grid-template-columns:repeat(auto-fit,minmax(min(100%,265px),1fr));gap:12px}
+.ui-archive #ui-main :is(.month-card,.quarter-card){height:auto;background:var(--wash);border:1px solid var(--edge);padding:15px}
+.ui-archive #ui-main :is(.month-card,.quarter-card).active{background:var(--paper);border-color:var(--brand);color:var(--accent)}
+.ui-archive #ui-main .ui-unavailable{min-height:0}
+.ui-archive #ui-main .ui-unavailable p{display:none}
+.ui-archive #ui-main .ui-index-header{display:block}
+.ui-archive #ui-main .ui-index-header>div:not(:first-child){display:none}
+.ui-archive #ui-main .ui-index-header p{margin-bottom:0}
+.ui-archive #ui-main .ui-index-header h1{margin-top:0}
+.ui-archive #ui-main .ui-table-scroll{overflow:auto;max-width:100%}
+:root[data-skin=dark] body.ui-archive #ui-main :is(div,article,header,section,p,aside,details,summary,blockquote,button,a,small,li,ol,ul,h1,h2,h3,h4,b,strong,span,td,th,label,dl,dt,dd,nav,figure,footer,figcaption,pre,code,em,i,time,mark,output){
+  background-color:transparent;border-color:var(--edge);box-shadow:none;background-image:none;color:var(--ink);text-shadow:none;
+}
+:root[data-skin=dark] body.ui-archive #ui-main :is(p,li,small,dt,.muted,.hint,.help,.source){color:var(--muted)}
+:root[data-skin=dark] body.ui-archive #ui-main :is(a,button,summary){color:var(--accent)}
+:root[data-skin=dark] body.ui-archive #ui-main :is(th,tr:hover,.rank:hover,.ui-archive-line:hover,button:hover,.chip,button[aria-pressed=true],.hero .metric,.hero .metrics>div,.tag,.ui-revised){background-color:var(--wash)}
+:root[data-skin=dark] body.ui-archive #ui-main :is(.bar,.track){background:var(--edge)}
+:root[data-skin=dark] body.ui-archive #ui-main :is(.bar,.track)>*{background:var(--brand)}
+:root[data-skin=dark] body.ui-archive #ui-main :is(.chart-wrap,.weekly-chart,.plot,.chart,.chart-scroll,.svg-wrap,figure,.curve-wrap) svg:not(.ui-icon){background:#fafbfd;color:#243246;--muted:#44566a;--ink:#171d27}
+:root[data-skin=dark] body.ui-archive #ui-main .weekly-data-wrap{background:var(--paper)}
+@media(max-width:1100px){
+  .ui-archive #ui-main .ui-archive-line{grid-template-columns:120px 175px 1fr 20px;gap:10px}
+  .ui-archive #ui-main .ui-kpis dd{font-size:21px}
+  .ui-archive #ui-main .ui-kpis>div{padding-left:5%}
+}
+@media(max-width:700px){
+  .ui-archive #ui-main .ui-archive-line{grid-template-columns:1fr auto;gap:5px}
+  .ui-archive #ui-main .ui-archive-line span+span{grid-column:1/-1}
+  .ui-archive #ui-main .ui-archive-line svg{display:none}
+  .ui-archive #ui-main .ui-kpis dd{font-size:17px}
+  .ui-archive #ui-main .ui-kpis>div{padding-left:0}
+  .ui-archive #ui-main h1{font-size:21px}
+  .ui-archive #ui-main h2{font-size:18px}
+  .ui-archive #ui-main .ui-dated{font-size:12px;gap:8px}
+  .ui-archive #ui-main .ui-section-title{gap:8px}
+  .ui-archive #ui-main :is(.hero,.review-hero,.cf-hero,.grid-2,.grid-3,.grid-4,.overview-grid,.hero-grid,.hero-stats,.twin,.duo,.compare,.metrics,.kpi-grid,.metric-grid,.period-grid,.highlights,.trio,.cf-grid,.chart-grid,.stock-grid,.score-grid,.plots,.dashboard,.card-grid,.case-grid,.quick-grid){grid-template-columns:minmax(0,1fr);max-width:100%}
+  .ui-archive #ui-main :is(.metrics,.kpi-grid,.metric-grid,.hero-stats){grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ui-archive #ui-main :is(.metrics,.kpi-grid,.metric-grid,.hero-stats) :is(strong,b){font-size:17px;white-space:normal}
+  .ui-archive #ui-main .ui-archive-fold summary{padding-block:13px}
+  .ui-archive #ui-main :is(.hero,.review-hero,.cf-hero,header,section,article){overflow-wrap:anywhere}
+}
+@media print{
+  #ui-side,#ui-bar,#ui-scrim{display:none!important}
+  #ui-main{padding:0;margin:0;width:auto}
+}

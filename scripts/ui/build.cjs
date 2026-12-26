@@ -5,7 +5,9 @@ const {icons}=require('lucide');
 const {root,files,html,read,json,doc,flat,week,weeks,latest,stats,data,scores,audit,dayByDate}=require('./data.cjs');
 const out=path.join(__dirname,'preview');
 const {analysisData,calendar,rounds}=require('./data.cjs');
+const outputs=new Set();
 const write=(name,body)=>{
+  outputs.add(name);
   const target=path.join(out,name);
   fs.mkdirSync(path.dirname(target),{recursive:true});
   fs.writeFileSync(target,body);
@@ -27,7 +29,7 @@ const navGroups=[
 ];
 const headings=['账户总览','周度复盘','盈亏分析','我的交易体系'];
 function chrome(prefix,active,title,local=''){
-  const links=navGroups.map(([label,...items])=>`<div class="ui-navgroup"><span>${label}</span>${items.map(([ic,name,url])=>`<a href="${prefix+url}"${active===name?' aria-current="page"':''} title="${name}">${icon(ic)}<span>${name}</span></a>`).join('')}</div>`).join('');
+  const links=navGroups.map(([label,...items])=>`<div class="ui-navgroup"><span>${label}</span>${items.map(([ic,name,url])=>`<a href="${prefix+url}"${active===name?' aria-current="page"':''} title="${name}" aria-label="${name}">${icon(ic)}<span>${name}</span></a>`).join('')}</div>`).join('');
   return `<a class="ui-skip" href="#ui-main">跳到主要内容</a>
   <div id="ui-scrim" hidden></div><aside id="ui-side" aria-label="站点目录">
   <a class="ui-logo" href="${prefix}index.html">${icon('TrendingUp')}<span>交易复盘</span></a>
@@ -55,11 +57,11 @@ function home(){
   const change=stats.changes.map(c=>`${md(c.date)} 原周报费用前估算 ${money(c.old)} 元，按次周期初校正为 ${money(c.equity)} 元。差额 ${money(c.equity-c.old,true)} 元计入周度衔接。`).join(' ');
   const metrics=kpis([['总资产（元）',money(week.equity)],['本周盈亏',money(week.pnl,true),week.pnl],['本周收益率',money(week.weekPct,true)+'%',week.weekPct],['周末权益最大回撤',money(stats.draw)+'%',stats.draw],['期末仓位',money(latest.endPositionPct)+'%']]);
   const $=doc(folder+'/index.html');
-  const lessons=$('#core-lessons li').map((i,n)=>`<li><a href="${folder}/index.html#${eventLinks[i]}"><b>${esc($(n).find('h3').text())}</b><p>${esc(flat($(n).find('.lesson-focus').text()))}</p></a></li>`).get().join('');
+  const lessons=$('#core-lessons li').slice(0,3).map((i,n)=>`<li><a href="${folder}/index.html#${$('#'+eventLinks[i]).length?eventLinks[i]:'core-lessons'}"><b>${esc($(n).find('h3').text())}</b><p>${esc(flat($(n).find('.lesson-focus').text()))}</p></a></li>`).get().join('');
   const delta=week.equity-stats.opening;
   return page(headings[0],`${metrics}
-    <section class="ui-plot">
-      <div class="ui-row ui-controls"><h2>资金曲线</h2>
+    <section class="ui-plot" id="weekly-profit">
+      <div class="ui-row ui-controls"><div class="ui-tabs ui-periods" id="ui-plot-mode" role="group" aria-label="走势"><button aria-pressed="true" data-mode="0">资金曲线</button><button aria-pressed="false" data-mode="1">周盈亏曲线</button></div>
         <select id="ui-field" aria-label="曲线指标"><option value="asset">总资产</option><option value="rate">收益率</option><option value="draw">回撤</option><option value="position">仓位</option><option value="profit">盈亏金额</option></select>
         <div id="ui-range" role="group" aria-label="时间范围">${['近一月','本季度','今年','全部'].map((label,i)=>`<button aria-pressed="${i===1}" data-scope="${i}">${label}</button>`).join('')}</div>
       </div>
@@ -67,9 +69,9 @@ function home(){
       <div class="ui-chart-foot"><span id="ui-basis"></span><button id="ui-table-toggle" aria-expanded="false" aria-controls="ui-numbers">曲线明细 ${icon('ChevronDown')}</button></div>
       <div class="ui-scroll" id="ui-numbers" hidden></div>
     </section>
-    <div class="ui-pair"><section><div class="ui-row"><h2>盈亏日历</h2>
+    <div class="ui-pair"><section id="weekly-calendar"><div class="ui-row ui-cal-head"><div class="ui-tabs ui-periods" id="ui-cal-mode" role="group" aria-label="盈亏日历视图"><button data-mode="0" aria-pressed="true">盈亏日历</button><button data-mode="1" aria-pressed="false">盈亏周历</button></div>
       <div class="ui-row ui-month">${button('ui-prev','ChevronLeft','上一月')}<strong id="ui-month"></strong>${button('ui-next','ChevronRight','下一月')}</div></div>
-      <div id="ui-days"></div></section>
+      <div id="ui-days"></div><div id="ui-weeks" hidden></div></section>
       <section><div class="ui-row"><h2>本周复盘</h2><small>${period}</small><a class="ui-more" href="${folder}/index.html">查看周报 ${icon('ArrowRight')}</a></div>
       <ol class="ui-points">${lessons}</ol></section></div>
     <section class="ui-records"><div class="ui-row"><h2>原始记录</h2><div id="ui-view" class="ui-tabs">${['交易记录','操作反思','周报归档'].map((t,i)=>`<button aria-pressed="${i===0}" data-view="${i}">${t}</button>`).join('')}</div>
@@ -95,9 +97,17 @@ function system(){
   }).join('');
   return page(headings[3],`<section><h2>每周风险预算</h2><p>${esc(risk.summary)}</p><p>${esc(risk.basis)}</p><a href="../${folder}/index.html#preflight">最近一次盘前核对</a></section>
   ${discipline('body').html()}
-  <section id="growth"><h2>交易能力成长曲线</h2><p>满分 5 分。仅列有完整评分的阶段，9 月含 8 月 15 日至 9 月底，12 月截至 18 日。</p><div class="ui-scroll">
+  <section id="growth"><h2>交易能力成长曲线</h2><p>满分 5 分。仅列有完整评分的阶段，9 月含 8 月 15 日至 9 月底，12 月评分沿用 12/18，账表已核至 12/25。</p><div class="ui-scroll">
   <table><thead><tr><th>能力</th><th>阶段走势</th>${scores.map(s=>`<th>${Number(s.month.slice(-2))} 月<small>${s.stage}</small></th>`).join('')}</tr></thead><tbody>${growth}</tbody></table></div>
   <p><a href="../2026-12-14_2026-12-18/index.html#learning-progress">交易成长记录</a> · <a href="../mode-audit/index.html">全交割模式审计</a></p></section>`,'../');
+}
+function refreshFrame($,file,active){
+  if(!$('#ui-side').length)return false;
+  const nav=$('#ui-side .ui-local').toString();
+  $('.ui-skip,#ui-scrim,#ui-side,#ui-bar,#ui-dialog').remove();
+  $('body').prepend(chrome('../',active,active,nav));
+  write(file,$.html());
+  return true;
 }
 function previousWeek(){
   const week=weeks.at(-2),folder=week.dir;
@@ -105,6 +115,7 @@ function previousWeek(){
   const latest=json(folder+'/data/summary.json'),period='12/14 – 12/18';
   const file=folder+'/index.html';
   const $=doc(file);
+  if(refreshFrame($,file,headings[1]))return;
   const originalIds=$('[id]').map((_,n)=>n.attribs.id).get();
   const labels=new Map($('.side nav a').toArray().map(n=>[$(n).attr('href').slice(1),$(n).text()]));
   const groups=[
@@ -182,6 +193,7 @@ function previousWeek(){
 }
 function weekly(){
   const file=folder+'/index.html',$=doc(file);
+  if(refreshFrame($,file,headings[1]))return;
   const labels=new Map($('.side nav a').toArray().map(n=>[$(n).attr('href').slice(1),$(n).text()]));
   const groups=[['本周重点',['overview','preflight','core-lessons','account']],['买卖点与成交',['charts','trades','daily']],['反思与执行',['replay','resonance','trading-discipline','kiss']]];
   const fold=(node,label,open=false)=>{
@@ -242,6 +254,8 @@ function weekly(){
 function analysis(isLoss){
   const dir=isLoss?'large-loss-review':'large-profit-review';
   const $=doc(dir+'/index.html');
+  write(dir+'/data.json',JSON.stringify(analysisData[dir]));
+  if(refreshFrame($,dir+'/index.html',headings[2]))return;
   $('head').append(head('../'));
   $('body').addClass('ui-root ui-analysis').prepend(chrome('../',headings[2],headings[2]));
   $('.shell').attr('id','ui-main').attr('tabindex','-1');
@@ -256,7 +270,6 @@ function analysis(isLoss){
   $('.dec-title').html(`<b>${isLoss?'本周两轮亏损':'本次补齐的盈利闭环'}</b><a href="../${folder}/index.html#account">查看周报</a>`);
   $('.dec-update article').first().parent().html(recent);
   $('.dec-update>p').remove();
-  write(dir+'/data.json',JSON.stringify(analysisData[dir]));
   const app=read(dir+'/app.js').replace(/\$\('coverage'\)\.textContent=.+?;\r?\n/,()=>"$('coverage').textContent='交割核对至 12/25，12/18 三笔已补。当前已平仓样本 '+closed.length+' 轮，历史浮动样本 '+floating.length+' 轮。';\n");
   write(dir+'/app.js',app);
   if(isLoss){
@@ -276,8 +289,8 @@ function search(){
   };
   const anchors=new Map();
   for(const file of html.slice().sort().reverse()){
-    if(file==='index.html'||aliases.has(file.split('/')[0])||file.includes('/data/'))continue;
-    const $=file===folder+'/index.html'||file===weeks.at(-2).dir+'/index.html'?doc('scripts/ui/preview/'+file):doc(file);
+    if(file==='index.html'||file==='system/index.html'||aliases.has(file.split('/')[0])||file.includes('/data/'))continue;
+    const $=doc('scripts/ui/preview/'+file);
     const dir=file.split('/')[0];
     const w=weeks.find(item=>dir===item.dir);
     const title=w?w.label+' 周报':flat($('title').text()).split('|')[0].slice(0,48);
@@ -321,7 +334,8 @@ for(const file of files){
   fs.mkdirSync(path.dirname(path.join(out,file)),{recursive:true});
   fs.copyFileSync(path.join(root,file),path.join(out,file));
 }
-for(const file of ['common.js','home.js','workbench.css','recurrence.js']) write('ui/'+file,read('scripts/ui/'+file));
+for(const file of ['common.js','home.js','recurrence.js']) write('ui/'+file,read('scripts/ui/'+file));
+write('ui/workbench.css',read('scripts/ui/workbench.css')+'\n'+read('scripts/ui/archive.css'));
 write('ui/lucide-license.txt',read('scripts/ui/node_modules/lucide/LICENSE'));
 const hub=doc(monthRoot+'index.html');
 hub('h2').each((_,n)=>{
@@ -329,13 +343,27 @@ hub('h2').each((_,n)=>{
   if(t==='月份'||t==='季度')hub(n).attr('id',t==='月份'?'months':'quarters');
 });
 write(monthRoot+'index.html',hub.html());
-previousWeek();
-weekly();
-const count=search();
-write('ui/account.js','window.reviewData='+JSON.stringify(data).replaceAll('<','\\u003c')+';');
+const decUpdate=folder==='2026-12-21_2026-12-25';
+if(decUpdate)previousWeek();
+if(decUpdate)weekly();
 write('index.html',home());
 write('system/index.html',system());
 analysis(true);
 analysis(false);
 write('large-loss-review/calendar-data.json',JSON.stringify(calendar));
-console.log({out,pages:html.length,searchEntries:count,days:data.days.length,weekly:data.weekly.length,scores:scores.length});
+write('mode-audit/data.json',JSON.stringify(audit,null,2)+'\n');
+write('mode-audit/conclusions.json',JSON.stringify(audit.conclusions,null,2)+'\n');
+const archive=require('./archive.cjs');
+const custom=new Set(['index.html',...(decUpdate?[week.dir+'/index.html',weeks.at(-2).dir+'/index.html']:[]),'large-profit-review/index.html','large-loss-review/index.html','system/index.html']);
+for(const file of html)if(!custom.has(file))archive(file,{write,head,chrome,esc,kpis,money,icon});
+const count=search();
+write('ui/account.js','window.reviewData='+JSON.stringify(data).replaceAll('<','\\u003c')+';');
+if(process.argv.includes('--publish')){
+  for(const name of outputs){
+    const target=path.resolve(root,name);
+    assert(target.startsWith(root+path.sep)&&!name.startsWith('scripts/'),name);
+    fs.mkdirSync(path.dirname(target),{recursive:true});
+    if(!fs.existsSync(target)||read(name)!==read('scripts/ui/preview/'+name))fs.copyFileSync(path.join(out,name),target);
+  }
+}
+console.log({out,pages:new Set([...html,'system/index.html']).size,searchEntries:count,days:data.days.length,weekly:data.weekly.length,scores:scores.length});

@@ -10,7 +10,7 @@
     }
   ],
   "latest": "12.21-12.25",
-  "totalChange": -17878.91,
+  "totalChange": -17953.02,
   "latestDrawdown": -64.35772990773815,
   "maxDrawdown": -72.73822764542595,
   "weeks": [
@@ -502,25 +502,25 @@
     {
       "label": "10.19-10.23",
       "href": "../2026-10-19_2026-10-23/",
-      "pnl": -636,
-      "equity": 10487.86,
-      "equityLabel": "10,487.86",
-      "equityStatus": "费用前估算",
-      "equityNote": "费用前估算；无出入金、其他持仓或漏单；万丰400股暂归10/19。非券商日表。",
+      "pnl": -710.11,
+      "equity": 10413.75,
+      "equityLabel": "10,413.75",
+      "equityStatus": "次周期初校正",
+      "equityNote": "原估值 10,487.86 元，按次周期初校正。",
       "avgPosition": 29.98218679258347,
       "bestDay": "周四 10-22 +8.00",
       "worstDay": "周一 10-19 -299.00",
-      "estimatedWeekPct": -5.717439809562508,
+      "estimatedWeekPct": -6.383665382340303,
       "rateBasis": "期初期末口径",
-      "source": "../2026-10-19_2026-10-23/data/summary.json",
+      "source": "../monthly-quarterly-trading-review/2026-q4/data/summary.json",
       "conditional": false,
       "bestStock": {
         "names": [],
         "pnl": null,
         "status": "待核"
       },
-      "weekPct": -5.717439809562508,
-      "drawdown": -66.19871283960063
+      "weekPct": -6.383665382340303,
+      "drawdown": -66.43756169832464
     },
     {
       "label": "10.26-10.30",

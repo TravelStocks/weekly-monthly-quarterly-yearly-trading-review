@@ -6,6 +6,12 @@ const side=t=>t.side==='买'?'buy':'sell';
 // Dec 21-25 also supplies the three missing Dec 18 executions and a repeated Dec 17 buy.
 module.exports=function reconcile({audit,calendar,week,ledger,latest,json,doc}){
   const dir='2026-12-21_2026-12-25',file=dir+'/index.html';
+  if(week.dir>dir){
+    const sections=['large-loss-review','large-profit-review'];
+    const analysis=Object.fromEntries(sections.map(s=>[s,json(s+'/data.json')]));
+    for(const s of sections)assert.equal(analysis[s].audit.snapshotThrough,week.date,s+' needs reconciliation');
+    return {analysis,rounds:[]};
+  }
   const input=json(dir+'/data/input.json'),w=json(dir+'/data/summary.json');
   const $=doc(file);
   const cutoff='2026-12-18',end=w.week[1];
@@ -37,16 +43,45 @@ module.exports=function reconcile({audit,calendar,week,ledger,latest,json,doc}){
     const existing=original.filter(t=>t.code===first.code&&t.date>=first.start);
     assert.equal(existing.reduce((v,t)=>v+cents(t.netAbs),0),cents(first.cost));
     assert(existing.some(t=>t.date===rows[0].date&&t.time===rows[0].time&&t.qty===rows[0].qty));
-    audit.rounds=audit.rounds.filter(r=>!(r.code===first.code&&r.start===first.start||r.code==='600797'&&r.start===cutoff));
+    const prior=audit.rounds.filter(r=>r.code===first.code&&r.start===first.start||r.code==='600797'&&r.start===cutoff);
+    audit.rounds=audit.rounds.filter(r=>!prior.includes(r));
     for(const r of rounds){
       const fills=verified.filter(t=>t.code===r.code&&t.date>=r.start&&t.date<=r.end).map(t=>({
-        ...t,id:`${t.date}-${t.code}-${t.time}`,gross:t.amount,side:side(t)
+        date:t.date,code:t.code,name:t.name,time:t.time,price:t.price,qty:t.qty,netAbs:Math.abs(t.net),
+        id:`${t.date}-${t.code}-${t.time}`,gross:t.amount,side:side(t),sources:[dir+'/data/input.json']
       }));
       if(r===first)fills.unshift(...existing);
-      audit.rounds.push({...r,fills,pnl:r.roundPnl,pnlBasis:'含费闭环',status:'closed',sources:[file+'#trades'],analysis:`${r.start} 至 ${r.end} · 含费 ${r.roundPnl} 元`,entry:'',exit:''});
+      const old=prior.find(x=>x.code===r.code&&x.start===r.start);
+      const buys=fills.filter(t=>t.side==='buy'),sells=fills.filter(t=>t.side==='sell');
+      const isHnd=r.code==='002583';
+      const analysis=isHnd?w.reflection.synopsis:r===first?old.analysis:r.code==='600797'?'12/18 另买 200 股，12/21 两次卖清，跨周盈利 78.10 元。':'前轮已清仓，隔周重新买入首开 600 股，独立计算。';
+      const id=old?.id||r.code+'-'+r.start+'-'+buys[0].time.replaceAll(':','');
+      audit.rounds.push({...r,id,instrument:'stock',carryIn:false,remaining:0,mode:'pending',verdict:isHnd?'deviation':old?.verdict||'pending',evidenceLevel:isHnd?'本人二次反思':'逐笔已核',
+        fills,pnl:r.roundPnl,rate:r.roundPnl/r.cost*100,pnlBasis:'含费闭环',status:'closed',sources:[file+'#trades',file+'#core-lessons',...(old?.sources||[])],
+        quotes:old?.quotes||[],priorAssessment:old?.priorAssessment||[],analysis,entry:r===first?old.entry:`${r.start} ${buys[0].time} 起，${buys.length} 笔买入。`,
+        exit:`${r.end} ${sells.at(-1).time} 卖清，净回款 ${amount(sells.reduce((v,t)=>v+t.netAbs,0))} 元。`,size:r===first?old.size:`买入 ${r.qty} 股。`,
+        fillCount:fills.length,buyCount:buys.length,sellCount:sells.length,tradeFacts:{buyFills:buys.length,sellFills:sells.length,bought:buys.reduce((v,t)=>v+t.qty,0),sold:sells.reduce((v,t)=>v+t.qty,0),firstBuy:buys[0].date+' '+buys[0].time,lastSell:sells.at(-1).date+' '+sells.at(-1).time}});
     }
     audit.counts.fills+=verified.length;
     audit.snapshotThrough=audit.verifiedFillsThrough=end;
+    const stocks=audit.rounds.filter(r=>r.instrument==='stock'),dec=stocks.filter(r=>r.start>='2026-12-01');
+    const fy=stocks.flatMap(r=>r.fills).filter(t=>t.date>='2026-12-01'),buys=fy.filter(t=>t.side==='buy');
+    const count=a=>new Set(a.map(t=>t.code)).size;
+    const tally=(a,k)=>a.reduce((o,x)=>{o[x[k]]=(o[x[k]]||0)+1;return o;},{});
+    const buying=Array.from(new Set(buys.map(t=>t.date)),date=>count(buys.filter(t=>t.date===date)));
+    const modes=tally(dec,'mode'),v=tally(stocks,'verdict');
+    Object.assign(audit.phases.at(-1),{label:'12月（至12/25）',end,rounds:dec.length,fills:fy.length,uniqueStocks:count(dec),buyDays:buying.length,
+      avgBuyStocks:buying.reduce((s,x)=>s+x,0)/buying.length,maxBuyStocks:Math.max(...buying),modes,decisions:tally(dec,'verdict'),unresolved:modes.pending});
+    Object.assign(audit.counts,{rounds:audit.rounds.length,stockRounds:stocks.length,fillStocks:count(audit.rounds.flatMap(x=>x.fills).filter(t=>t.date>=audit.start))});
+    audit.updated=end;
+    audit.scope='逐笔和收盘核至 12/25，12/18 首开两笔卖出和浙大一笔买入均已补。';
+    audit.audit.supplementalFillCount+=verified.length;
+    audit.audit.missing=audit.audit.missing.filter(x=>!x.includes('两轮缺周五逐笔'));
+    const c=audit.conclusions;
+    c.summary=`12 月至 25 日共 ${dec.length} 轮个股。首开首次交易与重开分列。海能达买入前题材已走弱，账户首次采样触线在成交之后。`;
+    c.methodology[0]=audit.scope;
+    c.methodology[1]=`清仓重开另计。${stocks.length} 轮股票含 2 轮跨入，按首次入场月份归档，ETF 另列。`;
+    for(const x of c.items)x.detail=x.detail.replace('12月新增 11 轮，9 轮意图待核',`12月新增 ${dec.length} 轮，${modes.pending} 轮意图待核`).replace('136 轮，67 轮有明确执行偏离，18 轮有局部过程依据，51 轮待补证',`${stocks.length} 轮，${v.deviation} 轮有明确执行偏离，${v.supported} 轮有局部过程依据，${v.pending} 轮待补证`);
   }
   const evidence=$('#core-lessons li').eq(1).find('p').eq(1).clone().children('b').remove().end().text();
   assert(evidence.includes('海能达'));

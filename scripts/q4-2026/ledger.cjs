@@ -1,20 +1,23 @@
-// Rebuild each natural month from the ten archived reports. Monetary arithmetic uses cents.
+// Rebuild each natural month from the archived reports. Monetary arithmetic uses cents.
 const f=require('node:fs'), path=require('node:path'), assert=require('node:assert/strict')
 const root=path.resolve(__dirname,'../..')
-const D=f.readdirSync(root).filter(d=>/^2026-1\d-\d\d_2026-1\d-\d\d$/.test(d)&&d<='2026-12-14_2026-12-18').sort()
-assert.equal(D.length,10)
+const D=f.readdirSync(root).filter(d=>/^2026-1\d-\d\d_2026-1\d-\d\d$/.test(d)&&d<='2026-12-21_2026-12-25').sort()
+assert.equal(D.length,11)
 const get=p=>JSON.parse(f.readFileSync(path.join(root,p),'utf8').replace(/^\uFEFF/,''))
 const getW=(i,s='summary')=>get(D[i]+'/data/'+s+'.json')
 const S=D.map((_,i)=>getW(i))
+const statement=getW(10,'input')
+const supplement=statement.rows.filter(r=>r[0]==='2026-12-18').map(r=>Object.fromEntries(statement.fields.map((name,i)=>[name,r[i]])))
+assert.equal(supplement.length,3)
 const A=[S[0].transactions,getW(1,'statement').trades,S[2].trades,getW(3,'trades-partial').trades,
   [...getW(4,'trades-partial').trades,...getW(4,'friday-trades').trades],getW(5,'input').trades,
-  getW(6,'input').trades,getW(7,'input').trades,[...getW(8,'trades').trades,...getW(9,'input').carryOnly.filter(t=>t.date==='2026-12-11')],getW(9,'input').trades]
+  getW(6,'input').trades,getW(7,'input').trades,[...getW(8,'trades').trades,...getW(9,'input').carryOnly.filter(t=>t.date==='2026-12-11')],[...getW(9,'input').trades,...supplement],S[10].trades]
 const calendar=get('large-loss-review/calendar-trades.json').rows
 const cents=v=>Math.round(Number(v)*100),sum=(a,fn)=>a.reduce((n,r)=>n+fn(r),0)
 const days=S.flatMap((s,w)=>(s.account||s.partialAccount||s).days.map(d=>{
   const fix=d.date==='2026-10-23',x=fix?S[2].account.opening:d
   return {w,date:d.date,equity:cents(x.equity),cash:cents(x.cash),mv:cents(x.marketValue??x.market),pos:x.position,
-    note:fix?'以次周期初校正全周':w===1?'费用前估算':({'2026-11-27':'截图市值差 12 元','2026-11-30':'空仓，跨月周拆分','2026-12-03':'界面显示 −600 元','2026-12-11':'界面 +39 元，后补两笔','2026-12-18':'仅截图，界面 +1,118.98 元'})[d.date]||''}
+    note:fix?'以次周期初校正全周':w===1?'费用前估算':({'2026-11-27':'截图市值差 12 元','2026-11-30':'空仓，跨月周拆分','2026-12-03':'界面显示 −600 元','2026-12-11':'界面 +39 元，后补两笔','2026-12-18':'补单三笔，现金差 0.73 元'})[d.date]||''}
 }))
 const index=d=>days.findIndex(x=>x.date===d)
 const prev=d=>index(d)>0?days[index(d)-1]:{date:'2026-09-30',equity:1014432,mv:170900}
@@ -32,7 +35,7 @@ const fills=A.flatMap((rows,w)=>rows.map(t=>{
   const note=[ref?'后周交割补核':cal?'成交日历':'',time!==t.time?'委托 '+t.time:'',date==='2026-12-11'?'次周交割补录':'',net==null?(w===5?'四笔合扣 24.05':'费用缺失'):''].filter(Boolean).join(' · ')
   return {w,date,time,code,name,side,buy,qty,price,amount,net,fee,note}
 })).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time))
-assert.equal(fills.length,125)
+assert.equal(fills.length,139)
 const b5={}
 function collect(code,bars,date){
   for(const t of bars){
@@ -63,7 +66,7 @@ for(const d of days){
 const friday=S[5].closed.find(t=>t.code==='002685')
 const aggregateFee=sum(fills.filter(t=>t.date==='2026-11-20'),t=>t.amount)-cents(friday.net)
 assert.equal(aggregateFee,2405)
-const snap=S[9].fridaySnapshot.rows,carry=getW(0,'review').opening.positions[0]
+const carry=getW(0,'review').opening.positions[0]
 const rounds=[],open={},sold={}
 function start(code,name,date){
   const r={code,name,start:date,end:date,qty:0,flow:0,rows:[],missing:false,again:sold[code]!=null&&index(date)-index(sold[code])<=1}
@@ -85,11 +88,7 @@ for(const t of fills){
     delete open[t.code]
   }
 }
-assert.deepEqual(Object.keys(open),['600376'])
-for(const item of snap){
-  const r=open[item.code]||start(item.code,item.name,'2026-12-18')
-  Object.assign(r,{end:'2026-12-18',qty:item.qty,snapshot:true,display:cents(item.displayedPnl),again:false})
-}
+assert.deepEqual(Object.keys(open),[])
 function period(key){
   const inPeriod=d=>key==='q4'||d.slice(5,7)===key
   const daily=days.filter(d=>inPeriod(d.date)),ts=fills.filter(t=>inPeriod(t.date)),first=prev(daily[0].date),last=daily.at(-1)

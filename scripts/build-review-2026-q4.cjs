@@ -87,7 +87,7 @@ function account(p){
   return `<div class="row"><h2>账户权益与仓位</h2><span class="muted">人民币元 · 收盘口径</span></div>
   ${curve(p)}<p class="help">蓝线为收盘权益，浅红底标出最大回撤区间。下方红柱代表收盘仓位达到 90%。</p>
   <div class="trio">${arr([['最大收盘回撤',pct(p.dd),dateRange(p.peak.date,p.low.date)+'　'+signed(p.low.equity-p.peak.equity)+' 元'],['平均收盘仓位',pct(p.avg),p.heavy+' 天达到九成，'+a.filter(t=>!t.pos).length+' 天空仓收盘'],['最大单日增减',amt(best.change)+' / '+amt(worst.change),md(best.date)+' 增幅最大，'+md(worst.date)+' 降幅最大']],([a,b,c])=>`<div><small>${a}</small><strong>${b}</strong><span>${c}</span></div>`)}</div>
-  ${fold('逐日核账 · '+a.length+' 个交易日，含无成交日',tbl('日期|成交笔数|现金|持仓市值|收盘权益|权益变化|仓位|距收盘高点|备注',a.map(d=>[md(d.date),d.date==='2026-12-18'?'待补':d.n,money(d.cash),money(d.mv),money(d.equity),amt(d.change),pct(d.pos),pct(d.draw),d.note||'—'])))}
+  ${fold('逐日核账 · '+a.length+' 个交易日，含无成交日',tbl('日期|成交笔数|现金|持仓市值|收盘权益|权益变化|仓位|距收盘高点|备注',a.map(d=>[md(d.date),d.n,money(d.cash),money(d.mv),money(d.equity),amt(d.change),pct(d.pos),pct(d.draw),d.note||'—'])))}
   <p class="help">以 ${md(first.date)} 权益 ${money(first.equity)} 元为起点。收盘值取自周报截图或现金加持仓估值，含浮动盈亏。区间变动率按无额外出入金计算，不代表券商核定的净收益率。</p>`
 }
 // Keep the archived first-person lessons behind a disclosure, distinct from the monthly assessment.
@@ -102,7 +102,7 @@ function archive(w,id){
   if(w.w===7)assert.equal(items.length,17)
   if(w.w===2)items=[['模式边界','弱题材切换只练习，抱团先看启动或修复，真正的题材龙确认后再谈追加。'],['题材支撑','连续两天的板块强度是观察线索，分歧后要看核心能否带动回流。若后排与容量持续掉队，撤销原假设。'],['复盘范围','本人提到的 2% 和 1% 未明确是单笔还是账户贡献，保留为观察，不当作统计规律。']]
   if(w.w===4)items=[['回撤口径','这周按期初亏 3.25%，从周三收盘高点到周五已跌 5.78%。当时的周亏口径与后来修订的净值回撤口径要分开。'],['本人事后设想','周三观察襄阳轴承二波，周四兑现，周五空仓。只作理想节奏对照，不是实际成交。'],['预案三种分支','主升二阶段分歧回流、龙头二波首次突破分别写超预期、符合预期与不及预期。']]
-  if([6,9].includes(w.w))items=getW(w.w,'core-lessons').map(t=>[esc(t.title),esc(t.action)])
+  if([6,9,10].includes(w.w))items=getW(w.w,'core-lessons').map(t=>[esc(t.title),esc(t.action??t.next)])
   if(w.w===8)items=items.slice(0,3)
   return fold((w.w===7?'跨月周的 17 条心得与下次动作':'回看周报心得 · '+items.length+' 项'),arr(items,([h,t])=>`<p><b>${h.replaceAll('：',' · ')}</b><br>${t.replaceAll('；','。')}</p>`)+link('../../'+w.dir+'/index.html#'+id,'阅读当周完整反思 ↗'))
 }
@@ -112,7 +112,7 @@ function sources(p){
     const [title,what,action,id]=week[w.w],href='../../'+w.dir+'/index.html'
     const part=w.w===7&&p.key==='11'?'11 月只计 30 日。克来机电 400 股分两次兑现，科创半导 ETF 同日清仓。当天权益增加 651.68 元，12 月交易另计。':what
     const arc=archive(w,id)
-    return `<article class="week"><div class="row"><span>${link(href,dateRange(w.from,w.to))} · ${w.n} 笔${w.w===9?' + 周五截图':''}</span>${amt(w.pnl)}</div>
+    return `<article class="week"><div class="row"><span>${link(href,dateRange(w.from,w.to))} · ${w.n} 笔</span>${amt(w.pnl)}</div>
     <h3>${title}</h3><p>${part}</p><p class="hint">${action}</p>
     ${arc}${fold('核对周内交割 · 收盘 '+money(w.equity)+' 元',fillTable(p.ts.filter(t=>t.w===w.w),p))}</article>`
   })}`
@@ -154,7 +154,7 @@ function analysis(p,v){
   <h3>${lessons[p.key][0]}</h3><p>${lessons[p.key][1]}</p><h3>心理偏差与证据</h3><p>${lessons[p.key][2]}</p>
   <h3>${p.key==='q4'?'三个月的重复问题':'上期清单执行情况'}</h3>
   ${arr(v.audit,([item,status,why])=>`<div class="audit"><b>${item}</b><span>${status}</span><p>${why}</p></div>`)}
-  ${['12','q4'].includes(p.key)?`<aside class="warn"><h3>盘中风控要按时间顺序核对</h3><p>12/03 证通最后一买在 09:54:09。旧报告的 5.49% 和 8.47% 衡量从盘中高点的跌幅，不用于判断周初以来的累计亏损。</p><p>周初 10,876.91 元。12/15 09:45 累计亏损 1.41%，12/16 09:55 最大采样亏损 3.77%。周一至周四的 196 个估值点未达到 5% 线。周三按大盘环境评为中等天时。周五仅核收盘。</p></aside>`:''}
+  ${['12','q4'].includes(p.key)?`<aside class="warn"><h3>盘中风控要按时间顺序核对</h3><p>12/03 证通最后一买在 09:54:09。旧报告的 5.49% 和 8.47% 衡量从盘中高点的跌幅，不用于判断周初以来的累计亏损。</p><p>周初 10,876.91 元。12/15 09:45 累计亏损 1.41%，12/16 09:55 最大采样亏损 3.77%。周一至周四的 196 个估值点未达到 5% 线。周三按大盘环境评为中等天时。周五三笔成交已补。下周 12/22 海能达成交在 09:36:29，首个触线采样在 09:40，之后未见新增。</p></aside>`:''}
   <h3>执行评分　${(v.scores.reduce((s,x,i)=>s+x*[30,25,20,15,10][i],0)/5).toFixed(0)} / 100</h3>
   <p class="help">以下为复盘判断。每项 1 至 5 分，按权重折算，2 分和 4 分表示介于相邻标准之间。</p>
   ${arr(['风控质量','定龙质量','执行纪律','买卖点质量','仓位集中度'],(s,i)=>`<div class="score"><b>${s} · ${[30,25,20,15,10][i]}%</b><span>${v.scores[i]} / 5</span><p>${v.reasons[i]}</p></div>`)}
@@ -178,7 +178,7 @@ function reconciliation(p){
   ${show('11')?`<p><b>11 月 · 月度差额 0.00 元</b>　大业 11/2 净收 3,502.21 元，本月贡献 −401.79 元。华东 11/20 四笔卖出合计费用 24.05 元按资产衔接，只扣一次。11/23 日出东方成交价与五分钟行情不符，金额按交割，买点待核。11/27 截图市值比持仓推算多 12 元，30 日空仓抵销，保留两天账户原值。</p>`:''}
   ${show('11')||show('12')?`<p><b>跨月周</b>　11/30 至 12/04 全周 +749.91 元，其中 11/30 空仓收盘，贡献 +651.68 元。12/01 至 04 日贡献 +98.23 元。季度只算一篇。</p>`:''}
   ${show('12')?`<p><b>12 月 · 截图差额 +0.73 元</b>　12/11 两笔卖出已由次周补核。18 日现金 10,697.04 元、浙大网新 200 股市值 1,718 元。首开余 0 股，显示 +1,865.68 元，浙大显示 +76.98 元。加上当周前三轮 −405.26 元，合计 +1,537.40 元，与周权益变化 +1,538.13 元差 0.73 元。两项显示值不再加持仓市值，不计作已核实平仓收益。</p>
-  <p>12/03、11、18 日按相邻收盘权益分别变动 −482.27、+23.57、+1,103.49 元。券商界面分别为 −600.00、+39.00、+1,118.98 元。差异保留，未推定为费用。12/18 缺逐笔，之后日期不作零成交处理。</p>`:''}`
+  <p>12/03、11、18 日按相邻收盘权益分别变动 −482.27、+23.57、+1,103.49 元。券商界面分别为 −600.00、+39.00、+1,118.98 元。差异保留，未推定为费用。12/18 三笔成交已补，12/25 空仓。</p>`:''}`
 }
 function build(p){
   const {key:k,ts,series,last,first}=p,v=reviews[k],q=k==='q4',stage=q||k==='12'
@@ -187,8 +187,8 @@ function build(p){
   const quick=arr(keys,k2=>link('../2026-'+k2+'/index.html',name(k2),k===k2?'sel':''))
   const sorted=p.stocks.toSorted((a,b)=>a.rows[0].date.localeCompare(b.rows[0].date))
   const knownFees=sum(ts,t=>t.fee||0)+(p.weeks.some(w=>w.w===5)?aggregateFee:0)
-  const monthly=q?`<section><h2>三个月的盈亏从哪里来</h2><div class="compare">${arr(ps.slice(0,3),m=>`<a href="../2026-${m.key}/index.html"><b>${name(m.key)}${m.key==='12'?'至 18 日':''} ↗</b>${amt(m.change)}<span>${sign(m.rate)} · ${m.ts.length} 笔<br>最大回撤 ${pct(m.dd)}</span><p>${reviews[m.key].title}</p></a>`)}</div>
-  <h3>同一只票，下一轮条件变了吗？</h3>${tbl('个股|首轮|后轮|两轮合计|关键变化',['000678','002578','002685','603960','000158'].map((c,i)=>{const s=p.stocks.find(t=>t.code===c);return [link(lookup(s),s.name),...s.rs.map(r=>amt(r.pnl)),amt(s.pnl),['六板兑现后同价追回','主升切换为抱团','弱市抢先转为反包后参与','主升转为老龙反抽','做 T 预案缺平开转弱分支'][i]]}))}</section>`:''
+  const monthly=q?`<section><h2>三个月的盈亏从哪里来</h2><div class="compare">${arr(ps.slice(0,3),m=>`<a href="../2026-${m.key}/index.html"><b>${name(m.key)}${m.key==='12'?'至 25 日':''} ↗</b>${amt(m.change)}<span>${sign(m.rate)} · ${m.ts.length} 笔<br>最大回撤 ${pct(m.dd)}</span><p>${reviews[m.key].title}</p></a>`)}</div>
+  <h3>同一只票，下一轮条件变了吗？</h3>${tbl('个股|首轮|后轮|两轮合计|关键变化',['000678','002578','002685','603960','000158','600376'].map((c,i)=>{const s=p.stocks.find(t=>t.code===c);return [link(lookup(s),s.name),...s.rs.map(r=>amt(r.pnl)),amt(s.pnl),['六板兑现后同价追回','主升切换为抱团','弱市抢先转为反包后参与','主升转为老龙反抽','做 T 预案缺平开转弱分支','前轮清仓后隔日买回，重新判断题材'][i]]}))}</section>`:''
   const html=`<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${label} · 交易复盘</title><link rel="stylesheet" href="../q4-2026.css"><script src="../q4-2026.js" defer></script></head><body>
   <header><div>${link('../index.html','← 月度 / 季度复盘')}<nav>${quick}</nav></div></header>
   <div class="shell"><aside class="rail"><button aria-expanded="false" id="menu">本页目录　☰</button><nav id="nav"><strong>2026 / ${name(k)}</strong>${arr(nav,([id,s],i)=>link('#'+id,'<small>'+String(i+1).padStart(2,'0')+'</small>'+s))}
@@ -196,7 +196,7 @@ function build(p){
   <main><section class="hero" id="overview"><div class="row"><h1>${label}</h1><small>${dateRange(series[0].date,last.date)} · ${p.weeks.length} 篇周报</small></div>
   <h2>${v.title}</h2><p>${v.lead}</p>
   <div class="metrics">${arr([['期末权益',money(last.equity),'期初 '+money(first.equity)],['权益变化',amt(p.change),sign(p.rate)],['最大收盘回撤',pct(p.dd),dateRange(p.peak.date,p.low.date)],['已核成交明细',ts.length+' 笔',p.stocks.length+' 只 · '+series.length+' 个交易日']],([s,n,t])=>`<div><small>${s}</small><strong>${n}</strong><span>${t}</span></div>`)}</div>
-  ${stage?'<p class="cut">截至 2026/12/18，逐笔到 12/17。18 日仅有收盘截图，12 月和 Q4 均为阶段数据。</p>':''}
+  ${stage?'<p class="cut">截至 2026/12/25，周五空仓。12/18 三笔已补，现金差额 0.73 元单列。</p>':''}
   <div class="actions">${link('#ranking','查看大额盈亏 ↓')+link('#fills','逐笔交割 ↓')+link('#basis','核账差异 ↓')}</div></section>
   ${monthly}<section id="balance">${account(p)}</section><section id="weeks">${sources(p)}</section><section id="ranking">${ranking(p)}</section>
   <section id="core"><h2>${q?'各阶段':'本月'}真正应该做的核心票</h2><p class="help">按周报当时信息与事后反思区分。未成交候选只用于检查选股，不计模拟收益。</p>
@@ -224,11 +224,11 @@ function build(p){
 ps.forEach(build)
 const index=path.join(base,'index.html')
 let page=f.readFileSync(index,'utf8')
-page=page.replace('第四季度先汇总各期账户记录，逐笔明细见对应周报。','第四季度逐笔核到 12 月 17 日，12 月 18 日按收盘截图核账。各期可查看大额盈亏、逐笔成交和周报心得。')
+page=page.replace('第四季度逐笔核到 12 月 17 日，12 月 18 日按收盘截图核账。','第四季度已核到 12 月 25 日，含 12 月 18 日补单。')
 for(const [i,p] of ps.entries()){
   const k=p.key,q=k==='q4',type=q?'quarter':'month',id='period-'+k
   const re=new RegExp('<a class="'+type+'-card active" (?:id="'+id+'" )?href="(?:#'+id+'|\\./2026-'+k+'/index\\.html)">[\\s\\S]*?</a>')
-  const card=`<a class="${type}-card active" id="${id}" href="./2026-${k}/index.html"><div class="card-head"><h3>${q?'2026 Q4':'2026年'+k+'月'}</h3><span class="chip${i>=2?' warn':''}">${i>=2?'阶段复盘':'月度复盘'}</span></div><p>${i>=2?'截至 12/18 ':'月末'}资产 ${money(p.last.equity)} 元<br>权益 ${signed(p.change)} 元（${sign(p.rate)}）<br>${p.ts.length} 笔成交 · ${q?'10 篇周报':p.stocks.length+' 只证券'}</p></a>`
+  const card=`<a class="${type}-card active" id="${id}" href="./2026-${k}/index.html"><div class="card-head"><h3>${q?'2026 Q4':'2026年'+k+'月'}</h3><span class="chip${i>=2?' warn':''}">${i>=2?'阶段复盘':'月度复盘'}</span></div><p>${i>=2?'截至 12/25 ':'月末'}资产 ${money(p.last.equity)} 元<br>权益 ${signed(p.change)} 元（${sign(p.rate)}）<br>${p.ts.length} 笔成交 · ${q?p.weeks.length+' 篇周报':p.stocks.length+' 只证券'}</p></a>`
   assert.ok(re.test(page),id)
   page=page.replace(re,card)
 }
