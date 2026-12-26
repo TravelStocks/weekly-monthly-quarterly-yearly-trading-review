@@ -1,0 +1,2162 @@
+[
+  {
+    "time": "2026-12-21 09:35:00",
+    "equity": 12387.04,
+    "cash": 10697.04,
+    "marketValue": 1690,
+    "returnPct": -0.22553290202850737,
+    "lossPct": 0.22553290202850737,
+    "reached": false
+  },
+  {
+    "time": "2026-12-21 09:40:00",
+    "equity": 12410.16,
+    "cash": 12040.16,
+    "marketValue": 370,
+    "returnPct": -0.03930716292496843,
+    "lossPct": 0.03930716292496843,
+    "reached": false
+  },
+  {
+    "time": "2026-12-21 09:45:00",
+    "equity": 12413.16,
+    "cash": 12040.16,
+    "marketValue": 373,
+    "returnPct": -0.015142923421914065,
+    "lossPct": 0.015142923421914065,
+    "reached": false
+  },
+  {
+    "time": "2026-12-21 09:50:00",
+    "equity": 12408.16,
+    "cash": 11662.16,
+    "marketValue": 746,
+    "returnPct": -0.05541665592700466,
+    "lossPct": 0.05541665592700466,
+    "reached": false
+  },
+  {
+    "time": "2026-12-21 09:55:00",
+    "equity": 12400.16,
+    "cash": 11662.16,
+    "marketValue": 738,
+    "returnPct": -0.11985462793514963,
+    "lossPct": 0.11985462793514963,
+    "reached": false
+  },
+  {
+    "time": "2026-12-21 10:00:00",
+    "equity": 12407.15,
+    "cash": 10923.15,
+    "marketValue": 1484,
+    "returnPct": -0.06355194989303296,
+    "lossPct": 0.06355194989303296,
+    "reached": false
+  },
+  {
+    "time": "2026-12-21 10:05:00",
+    "equity": 12423.15,
+    "cash": 10923.15,
+    "marketValue": 1500,
+    "returnPct": 0.06532399412325696,
+    "lossPct": 0,
+    "reached": false
+  },
+  {
+    "time": "2026-12-21 10:10:00",
+    "equity": 12407.15,
+    "cash": 10923.15,
+    "marketValue": 1484,
+    "returnPct": -0.06355194989303296,
+    "lossPct": 0.06355194989303296,
+    "reached": false
+  },
+  {
+    "time": "2026-12-21 10:15:00",
+    "equity": 12411.15,
+    "cash": 10923.15,
+    "marketValue": 1488,
+    "returnPct": -0.03133296388896049,
+    "lossPct": 0.03133296388896049,
+    "reached": false
+  },
+  {
+    "time": "2026-12-21 10:20:00",
+    "equity": 12395.15,
+    "cash": 10923.15,
+    "marketValue": 1472,
+    "returnPct": -0.16020890790525041,
+    "lossPct": 0.16020890790525041,
+    "reached": false
+  },
+  {
+    "time": "2026-12-21 10:25:00",
+    "equity": 12387.15,
+    "cash": 10923.15,
+    "marketValue": 1464,
+    "returnPct": -0.22464687991339535,
+    "lossPct": 0.22464687991339535,
+    "reached": false
+  },
+  {
+    "time": "2026-12-21 10:30:00",
+    "equity": 12391.15,
+    "cash": 10923.15,
+    "marketValue": 1468,
+    "returnPct": -0.19242789390932288,
+    "lossPct": 0.19242789390932288,
+    "reached": false
+  },
+  {
+    "time": "2026-12-21 10:35:00",
+    "equity": 12391.15,
+    "cash": 10923.15,
+    "marketValue": 1468,
+    "returnPct": -0.19242789390932288,
+    "lossPct": 0.19242789390932288,
+    "reached": false
+  },
+  {
+    "time": "2026-12-21 10:40:00",
+    "equity": 12399.15,
+    "cash": 10923.15,
+    "marketValue": 1476,
+    "returnPct": -0.12798992190117792,
+    "lossPct": 0.12798992190117792,
+    "reached": false
+  },
+  {
+    "time": "2026-12-21 10:45:00",
+    "equity": 12387.15,
+    "cash": 10923.15,
+    "marketValue": 1464,
+    "returnPct": -0.22464687991339535,
+    "lossPct": 0.22464687991339535,
+    "reached": false
+  },
+  {
+    "time": "2026-12-21 10:50:00",
+    "equity": 12404.14,
+    "cash": 10184.14,
+    "marketValue": 2220,
+    "returnPct": -0.08779673686109751,
+    "lossPct": 0.08779673686109751,
+    "reached": false
+  },
+  {
+    "time": "2026-12-21 10:55:00",
+    "equity": 12392.14,
+    "cash": 10184.14,
+    "marketValue": 2208,
+    "returnPct": -0.18445369487331495,
+    "lossPct": 0.18445369487331495,
+    "reached": false
+  },
+  {
+    "time": "2026-12-21 11:00:00",
+    "equity": 12392.14,
+    "cash": 10184.14,
+    "marketValue": 2208,
+    "returnPct": -0.18445369487331495,
+    "lossPct": 0.18445369487331495,
+    "reached": false
+  },
+  {
+    "time": "2026-12-21 11:05:00",
+    "equity": 12422.14,
+    "cash": 10184.14,
+    "marketValue": 2238,
+    "returnPct": 0.05718870015722865,
+    "lossPct": 0,
+    "reached": false
+  },
+  {
+    "time": "2026-12-21 11:10:00",
+    "equity": 12416.14,
+    "cash": 10184.14,
+    "marketValue": 2232,
+    "returnPct": 0.008860221151119932,
+    "lossPct": 0,
+    "reached": false
+  },
+  {
+    "time": "2026-12-21 11:15:00",
+    "equity": 12392.14,
+    "cash": 10184.14,
+    "marketValue": 2208,
+    "returnPct": -0.18445369487331495,
+    "lossPct": 0.18445369487331495,
+    "reached": false
+  },
+  {
+    "time": "2026-12-21 11:20:00",
+    "equity": 12422.14,
+    "cash": 10184.14,
+    "marketValue": 2238,
+    "returnPct": 0.05718870015722865,
+    "lossPct": 0,
+    "reached": false
+  },
+  {
+    "time": "2026-12-21 11:25:00",
+    "equity": 12434.14,
+    "cash": 10184.14,
+    "marketValue": 2250,
+    "returnPct": 0.1538456581694461,
+    "lossPct": 0,
+    "reached": false
+  },
+  {
+    "time": "2026-12-21 11:30:00",
+    "equity": 12440.14,
+    "cash": 10184.14,
+    "marketValue": 2256,
+    "returnPct": 0.20217413717555482,
+    "lossPct": 0,
+    "reached": false
+  },
+  {
+    "time": "2026-12-21 13:05:00",
+    "equity": 12422.14,
+    "cash": 10184.14,
+    "marketValue": 2238,
+    "returnPct": 0.05718870015722865,
+    "lossPct": 0,
+    "reached": false
+  },
+  {
+    "time": "2026-12-21 13:10:00",
+    "equity": 12428.14,
+    "cash": 10184.14,
+    "marketValue": 2244,
+    "returnPct": 0.10551717916333737,
+    "lossPct": 0,
+    "reached": false
+  },
+  {
+    "time": "2026-12-21 13:15:00",
+    "equity": 12410.14,
+    "cash": 10184.14,
+    "marketValue": 2226,
+    "returnPct": -0.03946825785498879,
+    "lossPct": 0.03946825785498879,
+    "reached": false
+  },
+  {
+    "time": "2026-12-21 13:20:00",
+    "equity": 12398.14,
+    "cash": 10184.14,
+    "marketValue": 2214,
+    "returnPct": -0.13612521586720622,
+    "lossPct": 0.13612521586720622,
+    "reached": false
+  },
+  {
+    "time": "2026-12-21 13:25:00",
+    "equity": 12398.14,
+    "cash": 10184.14,
+    "marketValue": 2214,
+    "returnPct": -0.13612521586720622,
+    "lossPct": 0.13612521586720622,
+    "reached": false
+  },
+  {
+    "time": "2026-12-21 13:30:00",
+    "equity": 12392.14,
+    "cash": 10184.14,
+    "marketValue": 2208,
+    "returnPct": -0.18445369487331495,
+    "lossPct": 0.18445369487331495,
+    "reached": false
+  },
+  {
+    "time": "2026-12-21 13:35:00",
+    "equity": 12398.14,
+    "cash": 10184.14,
+    "marketValue": 2214,
+    "returnPct": -0.13612521586720622,
+    "lossPct": 0.13612521586720622,
+    "reached": false
+  },
+  {
+    "time": "2026-12-21 13:40:00",
+    "equity": 12404.14,
+    "cash": 10184.14,
+    "marketValue": 2220,
+    "returnPct": -0.08779673686109751,
+    "lossPct": 0.08779673686109751,
+    "reached": false
+  },
+  {
+    "time": "2026-12-21 13:45:00",
+    "equity": 12410.14,
+    "cash": 10184.14,
+    "marketValue": 2226,
+    "returnPct": -0.03946825785498879,
+    "lossPct": 0.03946825785498879,
+    "reached": false
+  },
+  {
+    "time": "2026-12-21 13:50:00",
+    "equity": 12404.14,
+    "cash": 10184.14,
+    "marketValue": 2220,
+    "returnPct": -0.08779673686109751,
+    "lossPct": 0.08779673686109751,
+    "reached": false
+  },
+  {
+    "time": "2026-12-21 13:55:00",
+    "equity": 12410.14,
+    "cash": 10184.14,
+    "marketValue": 2226,
+    "returnPct": -0.03946825785498879,
+    "lossPct": 0.03946825785498879,
+    "reached": false
+  },
+  {
+    "time": "2026-12-21 14:00:00",
+    "equity": 12410.14,
+    "cash": 10184.14,
+    "marketValue": 2226,
+    "returnPct": -0.03946825785498879,
+    "lossPct": 0.03946825785498879,
+    "reached": false
+  },
+  {
+    "time": "2026-12-21 14:05:00",
+    "equity": 12404.14,
+    "cash": 10184.14,
+    "marketValue": 2220,
+    "returnPct": -0.08779673686109751,
+    "lossPct": 0.08779673686109751,
+    "reached": false
+  },
+  {
+    "time": "2026-12-21 14:10:00",
+    "equity": 12398.14,
+    "cash": 10184.14,
+    "marketValue": 2214,
+    "returnPct": -0.13612521586720622,
+    "lossPct": 0.13612521586720622,
+    "reached": false
+  },
+  {
+    "time": "2026-12-21 14:15:00",
+    "equity": 12398.14,
+    "cash": 10184.14,
+    "marketValue": 2214,
+    "returnPct": -0.13612521586720622,
+    "lossPct": 0.13612521586720622,
+    "reached": false
+  },
+  {
+    "time": "2026-12-21 14:20:00",
+    "equity": 12410.14,
+    "cash": 10184.14,
+    "marketValue": 2226,
+    "returnPct": -0.03946825785498879,
+    "lossPct": 0.03946825785498879,
+    "reached": false
+  },
+  {
+    "time": "2026-12-21 14:25:00",
+    "equity": 12404.14,
+    "cash": 10184.14,
+    "marketValue": 2220,
+    "returnPct": -0.08779673686109751,
+    "lossPct": 0.08779673686109751,
+    "reached": false
+  },
+  {
+    "time": "2026-12-21 14:30:00",
+    "equity": 12416.14,
+    "cash": 10184.14,
+    "marketValue": 2232,
+    "returnPct": 0.008860221151119932,
+    "lossPct": 0,
+    "reached": false
+  },
+  {
+    "time": "2026-12-21 14:35:00",
+    "equity": 12410.14,
+    "cash": 10184.14,
+    "marketValue": 2226,
+    "returnPct": -0.03946825785498879,
+    "lossPct": 0.03946825785498879,
+    "reached": false
+  },
+  {
+    "time": "2026-12-21 14:40:00",
+    "equity": 12392.14,
+    "cash": 10184.14,
+    "marketValue": 2208,
+    "returnPct": -0.18445369487331495,
+    "lossPct": 0.18445369487331495,
+    "reached": false
+  },
+  {
+    "time": "2026-12-21 14:45:00",
+    "equity": 12392.14,
+    "cash": 10184.14,
+    "marketValue": 2208,
+    "returnPct": -0.18445369487331495,
+    "lossPct": 0.18445369487331495,
+    "reached": false
+  },
+  {
+    "time": "2026-12-21 14:50:00",
+    "equity": 12380.14,
+    "cash": 10184.14,
+    "marketValue": 2196,
+    "returnPct": -0.2811106528855324,
+    "lossPct": 0.2811106528855324,
+    "reached": false
+  },
+  {
+    "time": "2026-12-21 14:55:00",
+    "equity": 12386.14,
+    "cash": 10184.14,
+    "marketValue": 2202,
+    "returnPct": -0.23278217387942365,
+    "lossPct": 0.23278217387942365,
+    "reached": false
+  },
+  {
+    "time": "2026-12-21 15:00:00",
+    "equity": 12350.14,
+    "cash": 10184.14,
+    "marketValue": 2166,
+    "returnPct": -0.522753047916076,
+    "lossPct": 0.522753047916076,
+    "reached": false
+  },
+  {
+    "time": "2026-12-22 09:35:00",
+    "equity": 12170.14,
+    "cash": 10184.14,
+    "marketValue": 1986,
+    "returnPct": -1.9726074180993376,
+    "lossPct": 1.9726074180993376,
+    "reached": false
+  },
+  {
+    "time": "2026-12-22 09:40:00",
+    "equity": 11760.14,
+    "cash": 969.14,
+    "marketValue": 10791,
+    "returnPct": -5.275053483516767,
+    "lossPct": 5.275053483516767,
+    "reached": true
+  },
+  {
+    "time": "2026-12-22 09:45:00",
+    "equity": 11769.14,
+    "cash": 969.14,
+    "marketValue": 10800,
+    "returnPct": -5.202560765007604,
+    "lossPct": 5.202560765007604,
+    "reached": true
+  },
+  {
+    "time": "2026-12-22 09:50:00",
+    "equity": 11580.14,
+    "cash": 969.14,
+    "marketValue": 10611,
+    "returnPct": -6.724907853700028,
+    "lossPct": 6.724907853700028,
+    "reached": true
+  },
+  {
+    "time": "2026-12-22 09:55:00",
+    "equity": 11319.14,
+    "cash": 969.14,
+    "marketValue": 10350,
+    "returnPct": -8.827196690465758,
+    "lossPct": 8.827196690465758,
+    "reached": true
+  },
+  {
+    "time": "2026-12-22 10:00:00",
+    "equity": 11481.14,
+    "cash": 969.14,
+    "marketValue": 10512,
+    "returnPct": -7.522327757300822,
+    "lossPct": 7.522327757300822,
+    "reached": true
+  },
+  {
+    "time": "2026-12-22 10:05:00",
+    "equity": 11409.14,
+    "cash": 969.14,
+    "marketValue": 10440,
+    "returnPct": -8.102269505374126,
+    "lossPct": 8.102269505374126,
+    "reached": true
+  },
+  {
+    "time": "2026-12-22 10:10:00",
+    "equity": 11427.14,
+    "cash": 969.14,
+    "marketValue": 10458,
+    "returnPct": -7.957284068355801,
+    "lossPct": 7.957284068355801,
+    "reached": true
+  },
+  {
+    "time": "2026-12-22 10:15:00",
+    "equity": 11427.14,
+    "cash": 969.14,
+    "marketValue": 10458,
+    "returnPct": -7.957284068355801,
+    "lossPct": 7.957284068355801,
+    "reached": true
+  },
+  {
+    "time": "2026-12-22 10:20:00",
+    "equity": 11364.14,
+    "cash": 969.14,
+    "marketValue": 10395,
+    "returnPct": -8.464733097919943,
+    "lossPct": 8.464733097919943,
+    "reached": true
+  },
+  {
+    "time": "2026-12-22 10:25:00",
+    "equity": 11328.14,
+    "cash": 969.14,
+    "marketValue": 10359,
+    "returnPct": -8.754703971956594,
+    "lossPct": 8.754703971956594,
+    "reached": true
+  },
+  {
+    "time": "2026-12-22 10:30:00",
+    "equity": 11391.14,
+    "cash": 969.14,
+    "marketValue": 10422,
+    "returnPct": -8.247254942392454,
+    "lossPct": 8.247254942392454,
+    "reached": true
+  },
+  {
+    "time": "2026-12-22 10:35:00",
+    "equity": 11292.14,
+    "cash": 969.14,
+    "marketValue": 10323,
+    "returnPct": -9.044674845993248,
+    "lossPct": 9.044674845993248,
+    "reached": true
+  },
+  {
+    "time": "2026-12-22 10:40:00",
+    "equity": 11301.14,
+    "cash": 969.14,
+    "marketValue": 10332,
+    "returnPct": -8.972182127484084,
+    "lossPct": 8.972182127484084,
+    "reached": true
+  },
+  {
+    "time": "2026-12-22 10:45:00",
+    "equity": 11220.14,
+    "cash": 969.14,
+    "marketValue": 10251,
+    "returnPct": -9.624616594066552,
+    "lossPct": 9.624616594066552,
+    "reached": true
+  },
+  {
+    "time": "2026-12-22 10:50:00",
+    "equity": 11292.14,
+    "cash": 969.14,
+    "marketValue": 10323,
+    "returnPct": -9.044674845993248,
+    "lossPct": 9.044674845993248,
+    "reached": true
+  },
+  {
+    "time": "2026-12-22 10:55:00",
+    "equity": 11409.14,
+    "cash": 969.14,
+    "marketValue": 10440,
+    "returnPct": -8.102269505374126,
+    "lossPct": 8.102269505374126,
+    "reached": true
+  },
+  {
+    "time": "2026-12-22 11:00:00",
+    "equity": 11355.14,
+    "cash": 969.14,
+    "marketValue": 10386,
+    "returnPct": -8.537225816429105,
+    "lossPct": 8.537225816429105,
+    "reached": true
+  },
+  {
+    "time": "2026-12-22 11:05:00",
+    "equity": 11355.14,
+    "cash": 969.14,
+    "marketValue": 10386,
+    "returnPct": -8.537225816429105,
+    "lossPct": 8.537225816429105,
+    "reached": true
+  },
+  {
+    "time": "2026-12-22 11:10:00",
+    "equity": 11292.14,
+    "cash": 969.14,
+    "marketValue": 10323,
+    "returnPct": -9.044674845993248,
+    "lossPct": 9.044674845993248,
+    "reached": true
+  },
+  {
+    "time": "2026-12-22 11:15:00",
+    "equity": 11337.14,
+    "cash": 969.14,
+    "marketValue": 10368,
+    "returnPct": -8.68221125344743,
+    "lossPct": 8.68221125344743,
+    "reached": true
+  },
+  {
+    "time": "2026-12-22 11:20:00",
+    "equity": 11292.14,
+    "cash": 969.14,
+    "marketValue": 10323,
+    "returnPct": -9.044674845993248,
+    "lossPct": 9.044674845993248,
+    "reached": true
+  },
+  {
+    "time": "2026-12-22 11:25:00",
+    "equity": 11310.14,
+    "cash": 969.14,
+    "marketValue": 10341,
+    "returnPct": -8.89968940897492,
+    "lossPct": 8.89968940897492,
+    "reached": true
+  },
+  {
+    "time": "2026-12-22 11:30:00",
+    "equity": 11301.14,
+    "cash": 969.14,
+    "marketValue": 10332,
+    "returnPct": -8.972182127484084,
+    "lossPct": 8.972182127484084,
+    "reached": true
+  },
+  {
+    "time": "2026-12-22 13:05:00",
+    "equity": 11193.14,
+    "cash": 969.14,
+    "marketValue": 10224,
+    "returnPct": -9.842094749594041,
+    "lossPct": 9.842094749594041,
+    "reached": true
+  },
+  {
+    "time": "2026-12-22 13:10:00",
+    "equity": 11247.14,
+    "cash": 969.14,
+    "marketValue": 10278,
+    "returnPct": -9.407138438539063,
+    "lossPct": 9.407138438539063,
+    "reached": true
+  },
+  {
+    "time": "2026-12-22 13:15:00",
+    "equity": 11202.14,
+    "cash": 969.14,
+    "marketValue": 10233,
+    "returnPct": -9.769602031084878,
+    "lossPct": 9.769602031084878,
+    "reached": true
+  },
+  {
+    "time": "2026-12-22 13:20:00",
+    "equity": 10878.14,
+    "cash": 969.14,
+    "marketValue": 9909,
+    "returnPct": -12.379339897414749,
+    "lossPct": 12.379339897414749,
+    "reached": true
+  },
+  {
+    "time": "2026-12-22 13:25:00",
+    "equity": 10941.14,
+    "cash": 969.14,
+    "marketValue": 9972,
+    "returnPct": -11.871890867850608,
+    "lossPct": 11.871890867850608,
+    "reached": true
+  },
+  {
+    "time": "2026-12-22 13:30:00",
+    "equity": 11427.14,
+    "cash": 969.14,
+    "marketValue": 10458,
+    "returnPct": -7.957284068355801,
+    "lossPct": 7.957284068355801,
+    "reached": true
+  },
+  {
+    "time": "2026-12-22 13:35:00",
+    "equity": 11220.14,
+    "cash": 969.14,
+    "marketValue": 10251,
+    "returnPct": -9.624616594066552,
+    "lossPct": 9.624616594066552,
+    "reached": true
+  },
+  {
+    "time": "2026-12-22 13:40:00",
+    "equity": 11121.14,
+    "cash": 969.14,
+    "marketValue": 10152,
+    "returnPct": -10.422036497667346,
+    "lossPct": 10.422036497667346,
+    "reached": true
+  },
+  {
+    "time": "2026-12-22 13:45:00",
+    "equity": 11157.14,
+    "cash": 969.14,
+    "marketValue": 10188,
+    "returnPct": -10.132065623630693,
+    "lossPct": 10.132065623630693,
+    "reached": true
+  },
+  {
+    "time": "2026-12-22 13:50:00",
+    "equity": 11094.14,
+    "cash": 969.14,
+    "marketValue": 10125,
+    "returnPct": -10.639514653194835,
+    "lossPct": 10.639514653194835,
+    "reached": true
+  },
+  {
+    "time": "2026-12-22 13:55:00",
+    "equity": 11076.14,
+    "cash": 969.14,
+    "marketValue": 10107,
+    "returnPct": -10.784500090213161,
+    "lossPct": 10.784500090213161,
+    "reached": true
+  },
+  {
+    "time": "2026-12-22 14:00:00",
+    "equity": 10977.14,
+    "cash": 969.14,
+    "marketValue": 10008,
+    "returnPct": -11.581919993813955,
+    "lossPct": 11.581919993813955,
+    "reached": true
+  },
+  {
+    "time": "2026-12-22 14:05:00",
+    "equity": 10905.14,
+    "cash": 969.14,
+    "marketValue": 9936,
+    "returnPct": -12.16186174188726,
+    "lossPct": 12.16186174188726,
+    "reached": true
+  },
+  {
+    "time": "2026-12-22 14:10:00",
+    "equity": 10914.14,
+    "cash": 969.14,
+    "marketValue": 9945,
+    "returnPct": -12.089369023378095,
+    "lossPct": 12.089369023378095,
+    "reached": true
+  },
+  {
+    "time": "2026-12-22 14:15:00",
+    "equity": 10914.14,
+    "cash": 969.14,
+    "marketValue": 9945,
+    "returnPct": -12.089369023378095,
+    "lossPct": 12.089369023378095,
+    "reached": true
+  },
+  {
+    "time": "2026-12-22 14:20:00",
+    "equity": 10878.14,
+    "cash": 969.14,
+    "marketValue": 9909,
+    "returnPct": -12.379339897414749,
+    "lossPct": 12.379339897414749,
+    "reached": true
+  },
+  {
+    "time": "2026-12-22 14:25:00",
+    "equity": 10824.14,
+    "cash": 969.14,
+    "marketValue": 9855,
+    "returnPct": -12.814296208469727,
+    "lossPct": 12.814296208469727,
+    "reached": true
+  },
+  {
+    "time": "2026-12-22 14:30:00",
+    "equity": 10878.14,
+    "cash": 969.14,
+    "marketValue": 9909,
+    "returnPct": -12.379339897414749,
+    "lossPct": 12.379339897414749,
+    "reached": true
+  },
+  {
+    "time": "2026-12-22 14:35:00",
+    "equity": 10797.14,
+    "cash": 969.14,
+    "marketValue": 9828,
+    "returnPct": -13.031774363997217,
+    "lossPct": 13.031774363997217,
+    "reached": true
+  },
+  {
+    "time": "2026-12-22 14:40:00",
+    "equity": 10788.14,
+    "cash": 969.14,
+    "marketValue": 9819,
+    "returnPct": -13.104267082506379,
+    "lossPct": 13.104267082506379,
+    "reached": true
+  },
+  {
+    "time": "2026-12-22 14:45:00",
+    "equity": 10698.14,
+    "cash": 969.14,
+    "marketValue": 9729,
+    "returnPct": -13.82919426759801,
+    "lossPct": 13.82919426759801,
+    "reached": true
+  },
+  {
+    "time": "2026-12-22 14:50:00",
+    "equity": 10734.14,
+    "cash": 969.14,
+    "marketValue": 9765,
+    "returnPct": -13.539223393561358,
+    "lossPct": 13.539223393561358,
+    "reached": true
+  },
+  {
+    "time": "2026-12-22 14:55:00",
+    "equity": 10743.14,
+    "cash": 969.14,
+    "marketValue": 9774,
+    "returnPct": -13.466730675052196,
+    "lossPct": 13.466730675052196,
+    "reached": true
+  },
+  {
+    "time": "2026-12-22 15:00:00",
+    "equity": 10734.14,
+    "cash": 969.14,
+    "marketValue": 9765,
+    "returnPct": -13.539223393561358,
+    "lossPct": 13.539223393561358,
+    "reached": true
+  },
+  {
+    "time": "2026-12-23 09:35:00",
+    "equity": 9969.14,
+    "cash": 969.14,
+    "marketValue": 9000,
+    "returnPct": -19.70110446684022,
+    "lossPct": 19.70110446684022,
+    "reached": true
+  },
+  {
+    "time": "2026-12-23 09:40:00",
+    "equity": 10077.14,
+    "cash": 969.14,
+    "marketValue": 9108,
+    "returnPct": -18.831191844730263,
+    "lossPct": 18.831191844730263,
+    "reached": true
+  },
+  {
+    "time": "2026-12-23 09:45:00",
+    "equity": 10095.14,
+    "cash": 969.14,
+    "marketValue": 9126,
+    "returnPct": -18.686206407711936,
+    "lossPct": 18.686206407711936,
+    "reached": true
+  },
+  {
+    "time": "2026-12-23 09:50:00",
+    "equity": 10302.14,
+    "cash": 969.14,
+    "marketValue": 9333,
+    "returnPct": -17.018873882001184,
+    "lossPct": 17.018873882001184,
+    "reached": true
+  },
+  {
+    "time": "2026-12-23 09:55:00",
+    "equity": 10284.14,
+    "cash": 969.14,
+    "marketValue": 9315,
+    "returnPct": -17.16385931901951,
+    "lossPct": 17.16385931901951,
+    "reached": true
+  },
+  {
+    "time": "2026-12-23 10:00:00",
+    "equity": 10248.14,
+    "cash": 969.14,
+    "marketValue": 9279,
+    "returnPct": -17.453830193056163,
+    "lossPct": 17.453830193056163,
+    "reached": true
+  },
+  {
+    "time": "2026-12-23 10:05:00",
+    "equity": 10212.14,
+    "cash": 969.14,
+    "marketValue": 9243,
+    "returnPct": -17.743801067092818,
+    "lossPct": 17.743801067092818,
+    "reached": true
+  },
+  {
+    "time": "2026-12-23 10:10:00",
+    "equity": 10419.14,
+    "cash": 969.14,
+    "marketValue": 9450,
+    "returnPct": -16.076468541382066,
+    "lossPct": 16.076468541382066,
+    "reached": true
+  },
+  {
+    "time": "2026-12-23 10:15:00",
+    "equity": 10518.14,
+    "cash": 969.14,
+    "marketValue": 9549,
+    "returnPct": -15.27904863778127,
+    "lossPct": 15.27904863778127,
+    "reached": true
+  },
+  {
+    "time": "2026-12-23 10:20:00",
+    "equity": 11040.14,
+    "cash": 969.14,
+    "marketValue": 10071,
+    "returnPct": -11.074470964249812,
+    "lossPct": 11.074470964249812,
+    "reached": true
+  },
+  {
+    "time": "2026-12-23 10:25:00",
+    "equity": 11103.14,
+    "cash": 969.14,
+    "marketValue": 10134,
+    "returnPct": -10.567021934685672,
+    "lossPct": 10.567021934685672,
+    "reached": true
+  },
+  {
+    "time": "2026-12-23 10:30:00",
+    "equity": 11058.14,
+    "cash": 969.14,
+    "marketValue": 10089,
+    "returnPct": -10.929485527231487,
+    "lossPct": 10.929485527231487,
+    "reached": true
+  },
+  {
+    "time": "2026-12-23 10:35:00",
+    "equity": 11022.14,
+    "cash": 969.14,
+    "marketValue": 10053,
+    "returnPct": -11.21945640126814,
+    "lossPct": 11.21945640126814,
+    "reached": true
+  },
+  {
+    "time": "2026-12-23 10:40:00",
+    "equity": 11121.14,
+    "cash": 969.14,
+    "marketValue": 10152,
+    "returnPct": -10.422036497667346,
+    "lossPct": 10.422036497667346,
+    "reached": true
+  },
+  {
+    "time": "2026-12-23 10:45:00",
+    "equity": 11051.21,
+    "cash": 8809.21,
+    "marketValue": 2242,
+    "returnPct": -10.985304920483543,
+    "lossPct": 10.985304920483543,
+    "reached": true
+  },
+  {
+    "time": "2026-12-23 10:50:00",
+    "equity": 11077.21,
+    "cash": 8809.21,
+    "marketValue": 2268,
+    "returnPct": -10.775881511457072,
+    "lossPct": 10.775881511457072,
+    "reached": true
+  },
+  {
+    "time": "2026-12-23 10:55:00",
+    "equity": 11059.08,
+    "cash": 11059.08,
+    "marketValue": 0,
+    "returnPct": -10.92191406552053,
+    "lossPct": 10.92191406552053,
+    "reached": true
+  },
+  {
+    "time": "2026-12-23 11:00:00",
+    "equity": 11059.08,
+    "cash": 11059.08,
+    "marketValue": 0,
+    "returnPct": -10.92191406552053,
+    "lossPct": 10.92191406552053,
+    "reached": true
+  },
+  {
+    "time": "2026-12-23 11:05:00",
+    "equity": 11059.08,
+    "cash": 11059.08,
+    "marketValue": 0,
+    "returnPct": -10.92191406552053,
+    "lossPct": 10.92191406552053,
+    "reached": true
+  },
+  {
+    "time": "2026-12-23 11:10:00",
+    "equity": 11059.08,
+    "cash": 11059.08,
+    "marketValue": 0,
+    "returnPct": -10.92191406552053,
+    "lossPct": 10.92191406552053,
+    "reached": true
+  },
+  {
+    "time": "2026-12-23 11:15:00",
+    "equity": 11059.08,
+    "cash": 11059.08,
+    "marketValue": 0,
+    "returnPct": -10.92191406552053,
+    "lossPct": 10.92191406552053,
+    "reached": true
+  },
+  {
+    "time": "2026-12-23 11:20:00",
+    "equity": 11059.08,
+    "cash": 11059.08,
+    "marketValue": 0,
+    "returnPct": -10.92191406552053,
+    "lossPct": 10.92191406552053,
+    "reached": true
+  },
+  {
+    "time": "2026-12-23 11:25:00",
+    "equity": 11059.08,
+    "cash": 11059.08,
+    "marketValue": 0,
+    "returnPct": -10.92191406552053,
+    "lossPct": 10.92191406552053,
+    "reached": true
+  },
+  {
+    "time": "2026-12-23 11:30:00",
+    "equity": 11059.08,
+    "cash": 11059.08,
+    "marketValue": 0,
+    "returnPct": -10.92191406552053,
+    "lossPct": 10.92191406552053,
+    "reached": true
+  },
+  {
+    "time": "2026-12-23 13:05:00",
+    "equity": 11059.08,
+    "cash": 11059.08,
+    "marketValue": 0,
+    "returnPct": -10.92191406552053,
+    "lossPct": 10.92191406552053,
+    "reached": true
+  },
+  {
+    "time": "2026-12-23 13:10:00",
+    "equity": 11059.08,
+    "cash": 11059.08,
+    "marketValue": 0,
+    "returnPct": -10.92191406552053,
+    "lossPct": 10.92191406552053,
+    "reached": true
+  },
+  {
+    "time": "2026-12-23 13:15:00",
+    "equity": 11059.08,
+    "cash": 11059.08,
+    "marketValue": 0,
+    "returnPct": -10.92191406552053,
+    "lossPct": 10.92191406552053,
+    "reached": true
+  },
+  {
+    "time": "2026-12-23 13:20:00",
+    "equity": 11059.08,
+    "cash": 11059.08,
+    "marketValue": 0,
+    "returnPct": -10.92191406552053,
+    "lossPct": 10.92191406552053,
+    "reached": true
+  },
+  {
+    "time": "2026-12-23 13:25:00",
+    "equity": 11059.08,
+    "cash": 11059.08,
+    "marketValue": 0,
+    "returnPct": -10.92191406552053,
+    "lossPct": 10.92191406552053,
+    "reached": true
+  },
+  {
+    "time": "2026-12-23 13:30:00",
+    "equity": 11059.08,
+    "cash": 11059.08,
+    "marketValue": 0,
+    "returnPct": -10.92191406552053,
+    "lossPct": 10.92191406552053,
+    "reached": true
+  },
+  {
+    "time": "2026-12-23 13:35:00",
+    "equity": 11059.08,
+    "cash": 11059.08,
+    "marketValue": 0,
+    "returnPct": -10.92191406552053,
+    "lossPct": 10.92191406552053,
+    "reached": true
+  },
+  {
+    "time": "2026-12-23 13:40:00",
+    "equity": 11059.08,
+    "cash": 11059.08,
+    "marketValue": 0,
+    "returnPct": -10.92191406552053,
+    "lossPct": 10.92191406552053,
+    "reached": true
+  },
+  {
+    "time": "2026-12-23 13:45:00",
+    "equity": 11059.08,
+    "cash": 11059.08,
+    "marketValue": 0,
+    "returnPct": -10.92191406552053,
+    "lossPct": 10.92191406552053,
+    "reached": true
+  },
+  {
+    "time": "2026-12-23 13:50:00",
+    "equity": 11059.08,
+    "cash": 11059.08,
+    "marketValue": 0,
+    "returnPct": -10.92191406552053,
+    "lossPct": 10.92191406552053,
+    "reached": true
+  },
+  {
+    "time": "2026-12-23 13:55:00",
+    "equity": 11059.08,
+    "cash": 11059.08,
+    "marketValue": 0,
+    "returnPct": -10.92191406552053,
+    "lossPct": 10.92191406552053,
+    "reached": true
+  },
+  {
+    "time": "2026-12-23 14:00:00",
+    "equity": 11059.08,
+    "cash": 11059.08,
+    "marketValue": 0,
+    "returnPct": -10.92191406552053,
+    "lossPct": 10.92191406552053,
+    "reached": true
+  },
+  {
+    "time": "2026-12-23 14:05:00",
+    "equity": 11059.08,
+    "cash": 11059.08,
+    "marketValue": 0,
+    "returnPct": -10.92191406552053,
+    "lossPct": 10.92191406552053,
+    "reached": true
+  },
+  {
+    "time": "2026-12-23 14:10:00",
+    "equity": 11059.08,
+    "cash": 11059.08,
+    "marketValue": 0,
+    "returnPct": -10.92191406552053,
+    "lossPct": 10.92191406552053,
+    "reached": true
+  },
+  {
+    "time": "2026-12-23 14:15:00",
+    "equity": 11059.08,
+    "cash": 11059.08,
+    "marketValue": 0,
+    "returnPct": -10.92191406552053,
+    "lossPct": 10.92191406552053,
+    "reached": true
+  },
+  {
+    "time": "2026-12-23 14:20:00",
+    "equity": 11059.08,
+    "cash": 11059.08,
+    "marketValue": 0,
+    "returnPct": -10.92191406552053,
+    "lossPct": 10.92191406552053,
+    "reached": true
+  },
+  {
+    "time": "2026-12-23 14:25:00",
+    "equity": 11059.08,
+    "cash": 11059.08,
+    "marketValue": 0,
+    "returnPct": -10.92191406552053,
+    "lossPct": 10.92191406552053,
+    "reached": true
+  },
+  {
+    "time": "2026-12-23 14:30:00",
+    "equity": 11059.08,
+    "cash": 11059.08,
+    "marketValue": 0,
+    "returnPct": -10.92191406552053,
+    "lossPct": 10.92191406552053,
+    "reached": true
+  },
+  {
+    "time": "2026-12-23 14:35:00",
+    "equity": 11059.08,
+    "cash": 11059.08,
+    "marketValue": 0,
+    "returnPct": -10.92191406552053,
+    "lossPct": 10.92191406552053,
+    "reached": true
+  },
+  {
+    "time": "2026-12-23 14:40:00",
+    "equity": 11059.08,
+    "cash": 11059.08,
+    "marketValue": 0,
+    "returnPct": -10.92191406552053,
+    "lossPct": 10.92191406552053,
+    "reached": true
+  },
+  {
+    "time": "2026-12-23 14:45:00",
+    "equity": 11059.08,
+    "cash": 11059.08,
+    "marketValue": 0,
+    "returnPct": -10.92191406552053,
+    "lossPct": 10.92191406552053,
+    "reached": true
+  },
+  {
+    "time": "2026-12-23 14:50:00",
+    "equity": 11059.08,
+    "cash": 11059.08,
+    "marketValue": 0,
+    "returnPct": -10.92191406552053,
+    "lossPct": 10.92191406552053,
+    "reached": true
+  },
+  {
+    "time": "2026-12-23 14:55:00",
+    "equity": 11059.08,
+    "cash": 11059.08,
+    "marketValue": 0,
+    "returnPct": -10.92191406552053,
+    "lossPct": 10.92191406552053,
+    "reached": true
+  },
+  {
+    "time": "2026-12-23 15:00:00",
+    "equity": 11059.08,
+    "cash": 11059.08,
+    "marketValue": 0,
+    "returnPct": -10.92191406552053,
+    "lossPct": 10.92191406552053,
+    "reached": true
+  },
+  {
+    "time": "2026-12-24 09:35:00",
+    "equity": 11059.08,
+    "cash": 11059.08,
+    "marketValue": 0,
+    "returnPct": -10.92191406552053,
+    "lossPct": 10.92191406552053,
+    "reached": true
+  },
+  {
+    "time": "2026-12-24 09:40:00",
+    "equity": 11059.08,
+    "cash": 11059.08,
+    "marketValue": 0,
+    "returnPct": -10.92191406552053,
+    "lossPct": 10.92191406552053,
+    "reached": true
+  },
+  {
+    "time": "2026-12-24 09:45:00",
+    "equity": 11059.08,
+    "cash": 11059.08,
+    "marketValue": 0,
+    "returnPct": -10.92191406552053,
+    "lossPct": 10.92191406552053,
+    "reached": true
+  },
+  {
+    "time": "2026-12-24 09:50:00",
+    "equity": 11059.08,
+    "cash": 11059.08,
+    "marketValue": 0,
+    "returnPct": -10.92191406552053,
+    "lossPct": 10.92191406552053,
+    "reached": true
+  },
+  {
+    "time": "2026-12-24 09:55:00",
+    "equity": 11059.08,
+    "cash": 11059.08,
+    "marketValue": 0,
+    "returnPct": -10.92191406552053,
+    "lossPct": 10.92191406552053,
+    "reached": true
+  },
+  {
+    "time": "2026-12-24 10:00:00",
+    "equity": 11059.08,
+    "cash": 11059.08,
+    "marketValue": 0,
+    "returnPct": -10.92191406552053,
+    "lossPct": 10.92191406552053,
+    "reached": true
+  },
+  {
+    "time": "2026-12-24 10:05:00",
+    "equity": 11059.08,
+    "cash": 11059.08,
+    "marketValue": 0,
+    "returnPct": -10.92191406552053,
+    "lossPct": 10.92191406552053,
+    "reached": true
+  },
+  {
+    "time": "2026-12-24 10:10:00",
+    "equity": 11059.08,
+    "cash": 11059.08,
+    "marketValue": 0,
+    "returnPct": -10.92191406552053,
+    "lossPct": 10.92191406552053,
+    "reached": true
+  },
+  {
+    "time": "2026-12-24 10:15:00",
+    "equity": 11059.08,
+    "cash": 11059.08,
+    "marketValue": 0,
+    "returnPct": -10.92191406552053,
+    "lossPct": 10.92191406552053,
+    "reached": true
+  },
+  {
+    "time": "2026-12-24 10:20:00",
+    "equity": 11059.08,
+    "cash": 11059.08,
+    "marketValue": 0,
+    "returnPct": -10.92191406552053,
+    "lossPct": 10.92191406552053,
+    "reached": true
+  },
+  {
+    "time": "2026-12-24 10:25:00",
+    "equity": 11059.08,
+    "cash": 11059.08,
+    "marketValue": 0,
+    "returnPct": -10.92191406552053,
+    "lossPct": 10.92191406552053,
+    "reached": true
+  },
+  {
+    "time": "2026-12-24 10:30:00",
+    "equity": 11059.08,
+    "cash": 11059.08,
+    "marketValue": 0,
+    "returnPct": -10.92191406552053,
+    "lossPct": 10.92191406552053,
+    "reached": true
+  },
+  {
+    "time": "2026-12-24 10:35:00",
+    "equity": 11059.08,
+    "cash": 11059.08,
+    "marketValue": 0,
+    "returnPct": -10.92191406552053,
+    "lossPct": 10.92191406552053,
+    "reached": true
+  },
+  {
+    "time": "2026-12-24 10:40:00",
+    "equity": 11059.08,
+    "cash": 11059.08,
+    "marketValue": 0,
+    "returnPct": -10.92191406552053,
+    "lossPct": 10.92191406552053,
+    "reached": true
+  },
+  {
+    "time": "2026-12-24 10:45:00",
+    "equity": 11059.08,
+    "cash": 11059.08,
+    "marketValue": 0,
+    "returnPct": -10.92191406552053,
+    "lossPct": 10.92191406552053,
+    "reached": true
+  },
+  {
+    "time": "2026-12-24 10:50:00",
+    "equity": 11059.08,
+    "cash": 11059.08,
+    "marketValue": 0,
+    "returnPct": -10.92191406552053,
+    "lossPct": 10.92191406552053,
+    "reached": true
+  },
+  {
+    "time": "2026-12-24 10:55:00",
+    "equity": 11059.08,
+    "cash": 11059.08,
+    "marketValue": 0,
+    "returnPct": -10.92191406552053,
+    "lossPct": 10.92191406552053,
+    "reached": true
+  },
+  {
+    "time": "2026-12-24 11:00:00",
+    "equity": 11059.08,
+    "cash": 11059.08,
+    "marketValue": 0,
+    "returnPct": -10.92191406552053,
+    "lossPct": 10.92191406552053,
+    "reached": true
+  },
+  {
+    "time": "2026-12-24 11:05:00",
+    "equity": 11059.08,
+    "cash": 11059.08,
+    "marketValue": 0,
+    "returnPct": -10.92191406552053,
+    "lossPct": 10.92191406552053,
+    "reached": true
+  },
+  {
+    "time": "2026-12-24 11:10:00",
+    "equity": 11059.08,
+    "cash": 11059.08,
+    "marketValue": 0,
+    "returnPct": -10.92191406552053,
+    "lossPct": 10.92191406552053,
+    "reached": true
+  },
+  {
+    "time": "2026-12-24 11:15:00",
+    "equity": 11059.08,
+    "cash": 11059.08,
+    "marketValue": 0,
+    "returnPct": -10.92191406552053,
+    "lossPct": 10.92191406552053,
+    "reached": true
+  },
+  {
+    "time": "2026-12-24 11:20:00",
+    "equity": 11059.08,
+    "cash": 11059.08,
+    "marketValue": 0,
+    "returnPct": -10.92191406552053,
+    "lossPct": 10.92191406552053,
+    "reached": true
+  },
+  {
+    "time": "2026-12-24 11:25:00",
+    "equity": 11059.08,
+    "cash": 11059.08,
+    "marketValue": 0,
+    "returnPct": -10.92191406552053,
+    "lossPct": 10.92191406552053,
+    "reached": true
+  },
+  {
+    "time": "2026-12-24 11:30:00",
+    "equity": 11059.08,
+    "cash": 11059.08,
+    "marketValue": 0,
+    "returnPct": -10.92191406552053,
+    "lossPct": 10.92191406552053,
+    "reached": true
+  },
+  {
+    "time": "2026-12-24 13:05:00",
+    "equity": 11059.08,
+    "cash": 11059.08,
+    "marketValue": 0,
+    "returnPct": -10.92191406552053,
+    "lossPct": 10.92191406552053,
+    "reached": true
+  },
+  {
+    "time": "2026-12-24 13:10:00",
+    "equity": 11059.08,
+    "cash": 11059.08,
+    "marketValue": 0,
+    "returnPct": -10.92191406552053,
+    "lossPct": 10.92191406552053,
+    "reached": true
+  },
+  {
+    "time": "2026-12-24 13:15:00",
+    "equity": 11059.08,
+    "cash": 11059.08,
+    "marketValue": 0,
+    "returnPct": -10.92191406552053,
+    "lossPct": 10.92191406552053,
+    "reached": true
+  },
+  {
+    "time": "2026-12-24 13:20:00",
+    "equity": 11059.08,
+    "cash": 11059.08,
+    "marketValue": 0,
+    "returnPct": -10.92191406552053,
+    "lossPct": 10.92191406552053,
+    "reached": true
+  },
+  {
+    "time": "2026-12-24 13:25:00",
+    "equity": 11059.08,
+    "cash": 11059.08,
+    "marketValue": 0,
+    "returnPct": -10.92191406552053,
+    "lossPct": 10.92191406552053,
+    "reached": true
+  },
+  {
+    "time": "2026-12-24 13:30:00",
+    "equity": 11059.08,
+    "cash": 11059.08,
+    "marketValue": 0,
+    "returnPct": -10.92191406552053,
+    "lossPct": 10.92191406552053,
+    "reached": true
+  },
+  {
+    "time": "2026-12-24 13:35:00",
+    "equity": 11059.08,
+    "cash": 11059.08,
+    "marketValue": 0,
+    "returnPct": -10.92191406552053,
+    "lossPct": 10.92191406552053,
+    "reached": true
+  },
+  {
+    "time": "2026-12-24 13:40:00",
+    "equity": 11059.08,
+    "cash": 11059.08,
+    "marketValue": 0,
+    "returnPct": -10.92191406552053,
+    "lossPct": 10.92191406552053,
+    "reached": true
+  },
+  {
+    "time": "2026-12-24 13:45:00",
+    "equity": 11059.08,
+    "cash": 11059.08,
+    "marketValue": 0,
+    "returnPct": -10.92191406552053,
+    "lossPct": 10.92191406552053,
+    "reached": true
+  },
+  {
+    "time": "2026-12-24 13:50:00",
+    "equity": 11059.08,
+    "cash": 11059.08,
+    "marketValue": 0,
+    "returnPct": -10.92191406552053,
+    "lossPct": 10.92191406552053,
+    "reached": true
+  },
+  {
+    "time": "2026-12-24 13:55:00",
+    "equity": 11059.08,
+    "cash": 11059.08,
+    "marketValue": 0,
+    "returnPct": -10.92191406552053,
+    "lossPct": 10.92191406552053,
+    "reached": true
+  },
+  {
+    "time": "2026-12-24 14:00:00",
+    "equity": 11059.08,
+    "cash": 11059.08,
+    "marketValue": 0,
+    "returnPct": -10.92191406552053,
+    "lossPct": 10.92191406552053,
+    "reached": true
+  },
+  {
+    "time": "2026-12-24 14:05:00",
+    "equity": 11059.08,
+    "cash": 11059.08,
+    "marketValue": 0,
+    "returnPct": -10.92191406552053,
+    "lossPct": 10.92191406552053,
+    "reached": true
+  },
+  {
+    "time": "2026-12-24 14:10:00",
+    "equity": 11059.08,
+    "cash": 11059.08,
+    "marketValue": 0,
+    "returnPct": -10.92191406552053,
+    "lossPct": 10.92191406552053,
+    "reached": true
+  },
+  {
+    "time": "2026-12-24 14:15:00",
+    "equity": 11059.08,
+    "cash": 11059.08,
+    "marketValue": 0,
+    "returnPct": -10.92191406552053,
+    "lossPct": 10.92191406552053,
+    "reached": true
+  },
+  {
+    "time": "2026-12-24 14:20:00",
+    "equity": 11059.08,
+    "cash": 11059.08,
+    "marketValue": 0,
+    "returnPct": -10.92191406552053,
+    "lossPct": 10.92191406552053,
+    "reached": true
+  },
+  {
+    "time": "2026-12-24 14:25:00",
+    "equity": 11059.08,
+    "cash": 11059.08,
+    "marketValue": 0,
+    "returnPct": -10.92191406552053,
+    "lossPct": 10.92191406552053,
+    "reached": true
+  },
+  {
+    "time": "2026-12-24 14:30:00",
+    "equity": 11059.08,
+    "cash": 11059.08,
+    "marketValue": 0,
+    "returnPct": -10.92191406552053,
+    "lossPct": 10.92191406552053,
+    "reached": true
+  },
+  {
+    "time": "2026-12-24 14:35:00",
+    "equity": 11059.08,
+    "cash": 11059.08,
+    "marketValue": 0,
+    "returnPct": -10.92191406552053,
+    "lossPct": 10.92191406552053,
+    "reached": true
+  },
+  {
+    "time": "2026-12-24 14:40:00",
+    "equity": 11059.08,
+    "cash": 11059.08,
+    "marketValue": 0,
+    "returnPct": -10.92191406552053,
+    "lossPct": 10.92191406552053,
+    "reached": true
+  },
+  {
+    "time": "2026-12-24 14:45:00",
+    "equity": 11059.08,
+    "cash": 11059.08,
+    "marketValue": 0,
+    "returnPct": -10.92191406552053,
+    "lossPct": 10.92191406552053,
+    "reached": true
+  },
+  {
+    "time": "2026-12-24 14:50:00",
+    "equity": 11059.08,
+    "cash": 11059.08,
+    "marketValue": 0,
+    "returnPct": -10.92191406552053,
+    "lossPct": 10.92191406552053,
+    "reached": true
+  },
+  {
+    "time": "2026-12-24 14:55:00",
+    "equity": 11059.08,
+    "cash": 11059.08,
+    "marketValue": 0,
+    "returnPct": -10.92191406552053,
+    "lossPct": 10.92191406552053,
+    "reached": true
+  },
+  {
+    "time": "2026-12-24 15:00:00",
+    "equity": 11059.08,
+    "cash": 11059.08,
+    "marketValue": 0,
+    "returnPct": -10.92191406552053,
+    "lossPct": 10.92191406552053,
+    "reached": true
+  },
+  {
+    "time": "2026-12-25 09:35:00",
+    "equity": 11059.08,
+    "cash": 11059.08,
+    "marketValue": 0,
+    "returnPct": -10.92191406552053,
+    "lossPct": 10.92191406552053,
+    "reached": true
+  },
+  {
+    "time": "2026-12-25 09:40:00",
+    "equity": 11059.08,
+    "cash": 11059.08,
+    "marketValue": 0,
+    "returnPct": -10.92191406552053,
+    "lossPct": 10.92191406552053,
+    "reached": true
+  },
+  {
+    "time": "2026-12-25 09:45:00",
+    "equity": 11059.08,
+    "cash": 11059.08,
+    "marketValue": 0,
+    "returnPct": -10.92191406552053,
+    "lossPct": 10.92191406552053,
+    "reached": true
+  },
+  {
+    "time": "2026-12-25 09:50:00",
+    "equity": 11059.08,
+    "cash": 11059.08,
+    "marketValue": 0,
+    "returnPct": -10.92191406552053,
+    "lossPct": 10.92191406552053,
+    "reached": true
+  },
+  {
+    "time": "2026-12-25 09:55:00",
+    "equity": 11059.08,
+    "cash": 11059.08,
+    "marketValue": 0,
+    "returnPct": -10.92191406552053,
+    "lossPct": 10.92191406552053,
+    "reached": true
+  },
+  {
+    "time": "2026-12-25 10:00:00",
+    "equity": 11059.08,
+    "cash": 11059.08,
+    "marketValue": 0,
+    "returnPct": -10.92191406552053,
+    "lossPct": 10.92191406552053,
+    "reached": true
+  },
+  {
+    "time": "2026-12-25 10:05:00",
+    "equity": 11059.08,
+    "cash": 11059.08,
+    "marketValue": 0,
+    "returnPct": -10.92191406552053,
+    "lossPct": 10.92191406552053,
+    "reached": true
+  },
+  {
+    "time": "2026-12-25 10:10:00",
+    "equity": 11059.08,
+    "cash": 11059.08,
+    "marketValue": 0,
+    "returnPct": -10.92191406552053,
+    "lossPct": 10.92191406552053,
+    "reached": true
+  },
+  {
+    "time": "2026-12-25 10:15:00",
+    "equity": 11059.08,
+    "cash": 11059.08,
+    "marketValue": 0,
+    "returnPct": -10.92191406552053,
+    "lossPct": 10.92191406552053,
+    "reached": true
+  },
+  {
+    "time": "2026-12-25 10:20:00",
+    "equity": 11059.08,
+    "cash": 11059.08,
+    "marketValue": 0,
+    "returnPct": -10.92191406552053,
+    "lossPct": 10.92191406552053,
+    "reached": true
+  },
+  {
+    "time": "2026-12-25 10:25:00",
+    "equity": 11059.08,
+    "cash": 11059.08,
+    "marketValue": 0,
+    "returnPct": -10.92191406552053,
+    "lossPct": 10.92191406552053,
+    "reached": true
+  },
+  {
+    "time": "2026-12-25 10:30:00",
+    "equity": 11059.08,
+    "cash": 11059.08,
+    "marketValue": 0,
+    "returnPct": -10.92191406552053,
+    "lossPct": 10.92191406552053,
+    "reached": true
+  },
+  {
+    "time": "2026-12-25 10:35:00",
+    "equity": 11059.08,
+    "cash": 11059.08,
+    "marketValue": 0,
+    "returnPct": -10.92191406552053,
+    "lossPct": 10.92191406552053,
+    "reached": true
+  },
+  {
+    "time": "2026-12-25 10:40:00",
+    "equity": 11059.08,
+    "cash": 11059.08,
+    "marketValue": 0,
+    "returnPct": -10.92191406552053,
+    "lossPct": 10.92191406552053,
+    "reached": true
+  },
+  {
+    "time": "2026-12-25 10:45:00",
+    "equity": 11059.08,
+    "cash": 11059.08,
+    "marketValue": 0,
+    "returnPct": -10.92191406552053,
+    "lossPct": 10.92191406552053,
+    "reached": true
+  },
+  {
+    "time": "2026-12-25 10:50:00",
+    "equity": 11059.08,
+    "cash": 11059.08,
+    "marketValue": 0,
+    "returnPct": -10.92191406552053,
+    "lossPct": 10.92191406552053,
+    "reached": true
+  },
+  {
+    "time": "2026-12-25 10:55:00",
+    "equity": 11059.08,
+    "cash": 11059.08,
+    "marketValue": 0,
+    "returnPct": -10.92191406552053,
+    "lossPct": 10.92191406552053,
+    "reached": true
+  },
+  {
+    "time": "2026-12-25 11:00:00",
+    "equity": 11059.08,
+    "cash": 11059.08,
+    "marketValue": 0,
+    "returnPct": -10.92191406552053,
+    "lossPct": 10.92191406552053,
+    "reached": true
+  },
+  {
+    "time": "2026-12-25 11:05:00",
+    "equity": 11059.08,
+    "cash": 11059.08,
+    "marketValue": 0,
+    "returnPct": -10.92191406552053,
+    "lossPct": 10.92191406552053,
+    "reached": true
+  },
+  {
+    "time": "2026-12-25 11:10:00",
+    "equity": 11059.08,
+    "cash": 11059.08,
+    "marketValue": 0,
+    "returnPct": -10.92191406552053,
+    "lossPct": 10.92191406552053,
+    "reached": true
+  },
+  {
+    "time": "2026-12-25 11:15:00",
+    "equity": 11059.08,
+    "cash": 11059.08,
+    "marketValue": 0,
+    "returnPct": -10.92191406552053,
+    "lossPct": 10.92191406552053,
+    "reached": true
+  },
+  {
+    "time": "2026-12-25 11:20:00",
+    "equity": 11059.08,
+    "cash": 11059.08,
+    "marketValue": 0,
+    "returnPct": -10.92191406552053,
+    "lossPct": 10.92191406552053,
+    "reached": true
+  },
+  {
+    "time": "2026-12-25 11:25:00",
+    "equity": 11059.08,
+    "cash": 11059.08,
+    "marketValue": 0,
+    "returnPct": -10.92191406552053,
+    "lossPct": 10.92191406552053,
+    "reached": true
+  },
+  {
+    "time": "2026-12-25 11:30:00",
+    "equity": 11059.08,
+    "cash": 11059.08,
+    "marketValue": 0,
+    "returnPct": -10.92191406552053,
+    "lossPct": 10.92191406552053,
+    "reached": true
+  },
+  {
+    "time": "2026-12-25 13:05:00",
+    "equity": 11059.08,
+    "cash": 11059.08,
+    "marketValue": 0,
+    "returnPct": -10.92191406552053,
+    "lossPct": 10.92191406552053,
+    "reached": true
+  },
+  {
+    "time": "2026-12-25 13:10:00",
+    "equity": 11059.08,
+    "cash": 11059.08,
+    "marketValue": 0,
+    "returnPct": -10.92191406552053,
+    "lossPct": 10.92191406552053,
+    "reached": true
+  },
+  {
+    "time": "2026-12-25 13:15:00",
+    "equity": 11059.08,
+    "cash": 11059.08,
+    "marketValue": 0,
+    "returnPct": -10.92191406552053,
+    "lossPct": 10.92191406552053,
+    "reached": true
+  },
+  {
+    "time": "2026-12-25 13:20:00",
+    "equity": 11059.08,
+    "cash": 11059.08,
+    "marketValue": 0,
+    "returnPct": -10.92191406552053,
+    "lossPct": 10.92191406552053,
+    "reached": true
+  },
+  {
+    "time": "2026-12-25 13:25:00",
+    "equity": 11059.08,
+    "cash": 11059.08,
+    "marketValue": 0,
+    "returnPct": -10.92191406552053,
+    "lossPct": 10.92191406552053,
+    "reached": true
+  },
+  {
+    "time": "2026-12-25 13:30:00",
+    "equity": 11059.08,
+    "cash": 11059.08,
+    "marketValue": 0,
+    "returnPct": -10.92191406552053,
+    "lossPct": 10.92191406552053,
+    "reached": true
+  },
+  {
+    "time": "2026-12-25 13:35:00",
+    "equity": 11059.08,
+    "cash": 11059.08,
+    "marketValue": 0,
+    "returnPct": -10.92191406552053,
+    "lossPct": 10.92191406552053,
+    "reached": true
+  },
+  {
+    "time": "2026-12-25 13:40:00",
+    "equity": 11059.08,
+    "cash": 11059.08,
+    "marketValue": 0,
+    "returnPct": -10.92191406552053,
+    "lossPct": 10.92191406552053,
+    "reached": true
+  },
+  {
+    "time": "2026-12-25 13:45:00",
+    "equity": 11059.08,
+    "cash": 11059.08,
+    "marketValue": 0,
+    "returnPct": -10.92191406552053,
+    "lossPct": 10.92191406552053,
+    "reached": true
+  },
+  {
+    "time": "2026-12-25 13:50:00",
+    "equity": 11059.08,
+    "cash": 11059.08,
+    "marketValue": 0,
+    "returnPct": -10.92191406552053,
+    "lossPct": 10.92191406552053,
+    "reached": true
+  },
+  {
+    "time": "2026-12-25 13:55:00",
+    "equity": 11059.08,
+    "cash": 11059.08,
+    "marketValue": 0,
+    "returnPct": -10.92191406552053,
+    "lossPct": 10.92191406552053,
+    "reached": true
+  },
+  {
+    "time": "2026-12-25 14:00:00",
+    "equity": 11059.08,
+    "cash": 11059.08,
+    "marketValue": 0,
+    "returnPct": -10.92191406552053,
+    "lossPct": 10.92191406552053,
+    "reached": true
+  },
+  {
+    "time": "2026-12-25 14:05:00",
+    "equity": 11059.08,
+    "cash": 11059.08,
+    "marketValue": 0,
+    "returnPct": -10.92191406552053,
+    "lossPct": 10.92191406552053,
+    "reached": true
+  },
+  {
+    "time": "2026-12-25 14:10:00",
+    "equity": 11059.08,
+    "cash": 11059.08,
+    "marketValue": 0,
+    "returnPct": -10.92191406552053,
+    "lossPct": 10.92191406552053,
+    "reached": true
+  },
+  {
+    "time": "2026-12-25 14:15:00",
+    "equity": 11059.08,
+    "cash": 11059.08,
+    "marketValue": 0,
+    "returnPct": -10.92191406552053,
+    "lossPct": 10.92191406552053,
+    "reached": true
+  },
+  {
+    "time": "2026-12-25 14:20:00",
+    "equity": 11059.08,
+    "cash": 11059.08,
+    "marketValue": 0,
+    "returnPct": -10.92191406552053,
+    "lossPct": 10.92191406552053,
+    "reached": true
+  },
+  {
+    "time": "2026-12-25 14:25:00",
+    "equity": 11059.08,
+    "cash": 11059.08,
+    "marketValue": 0,
+    "returnPct": -10.92191406552053,
+    "lossPct": 10.92191406552053,
+    "reached": true
+  },
+  {
+    "time": "2026-12-25 14:30:00",
+    "equity": 11059.08,
+    "cash": 11059.08,
+    "marketValue": 0,
+    "returnPct": -10.92191406552053,
+    "lossPct": 10.92191406552053,
+    "reached": true
+  },
+  {
+    "time": "2026-12-25 14:35:00",
+    "equity": 11059.08,
+    "cash": 11059.08,
+    "marketValue": 0,
+    "returnPct": -10.92191406552053,
+    "lossPct": 10.92191406552053,
+    "reached": true
+  },
+  {
+    "time": "2026-12-25 14:40:00",
+    "equity": 11059.08,
+    "cash": 11059.08,
+    "marketValue": 0,
+    "returnPct": -10.92191406552053,
+    "lossPct": 10.92191406552053,
+    "reached": true
+  },
+  {
+    "time": "2026-12-25 14:45:00",
+    "equity": 11059.08,
+    "cash": 11059.08,
+    "marketValue": 0,
+    "returnPct": -10.92191406552053,
+    "lossPct": 10.92191406552053,
+    "reached": true
+  },
+  {
+    "time": "2026-12-25 14:50:00",
+    "equity": 11059.08,
+    "cash": 11059.08,
+    "marketValue": 0,
+    "returnPct": -10.92191406552053,
+    "lossPct": 10.92191406552053,
+    "reached": true
+  },
+  {
+    "time": "2026-12-25 14:55:00",
+    "equity": 11059.08,
+    "cash": 11059.08,
+    "marketValue": 0,
+    "returnPct": -10.92191406552053,
+    "lossPct": 10.92191406552053,
+    "reached": true
+  },
+  {
+    "time": "2026-12-25 15:00:00",
+    "equity": 11059.08,
+    "cash": 11059.08,
+    "marketValue": 0,
+    "returnPct": -10.92191406552053,
+    "lossPct": 10.92191406552053,
+    "reached": true
+  }
+]

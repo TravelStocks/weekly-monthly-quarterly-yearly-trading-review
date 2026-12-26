@@ -1,6 +1,6 @@
 {
-  "periodCount": 31,
-  "archiveCount": 31,
+  "periodCount": 32,
+  "archiveCount": 32,
   "reflectionOnly": [],
   "incompleteReports": [
     {
@@ -9,9 +9,9 @@
       "reason": "周五6笔已补，合计17笔；按周五持仓核算，保留12元估值差。"
     }
   ],
-  "latest": "12.14-12.18",
-  "totalChange": -16522.95,
-  "latestDrawdown": -59.987611185900214,
+  "latest": "12.21-12.25",
+  "totalChange": -17878.91,
+  "latestDrawdown": -64.35772990773815,
   "maxDrawdown": -72.73822764542595,
   "weeks": [
     {
@@ -712,13 +712,38 @@
       "conditional": false,
       "bestStock": {
         "names": [
-          "西安饮食"
+          "首开股份"
         ],
-        "pnl": 89.44,
-        "status": "待核"
+        "pnl": 1865.68,
+        "status": "已核"
       },
       "weekPct": 14.141240480982193,
       "drawdown": -59.987611185900214
+    },
+    {
+      "label": "12.21-12.25",
+      "href": "../2026-12-21_2026-12-25/",
+      "pnl": -1355.96,
+      "equity": 11059.08,
+      "equityLabel": "11,059.08",
+      "equityStatus": "周五空仓，余额已核",
+      "equityNote": "12/18 收盘权益 12,415.04 元，12/25 空仓 11,059.08 元。本人确认周内无额外资金变动。浙大网新整轮 +78.10 元，本周贡献 +1.12 元。",
+      "avgPosition": 21.701937322184694,
+      "bestDay": "周三 12-23 +324.94",
+      "worstDay": "周二 12-22 -1,616.00",
+      "estimatedWeekPct": -10.92191406552053,
+      "rateBasis": "期初期末口径",
+      "source": "../2026-12-21_2026-12-25/data/summary.json",
+      "conditional": false,
+      "bestStock": {
+        "names": [
+          "浙大网新"
+        ],
+        "pnl": 78.1,
+        "status": "已核"
+      },
+      "weekPct": -10.92191406552053,
+      "drawdown": -64.35772990773815
     }
   ]
 }
