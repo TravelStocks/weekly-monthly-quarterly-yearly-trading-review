@@ -136,6 +136,7 @@
     el('table-toggle').setAttribute('aria-expanded',!el('numbers').hidden);
   };
   const months=[...new Set(data.days.map(d=>d.date.slice(0,7)))].sort();
+  const discrepancy=d=>d.amount*d.rate<0?'原周报金额与收益率方向不一致，待核。':'';
   let month=months.length-1;
   function showDay(key){
     const d=dayMap.get(key);
@@ -143,7 +144,7 @@
     const items=d.trades.map(t=>`<li><strong class="${t.side==='buy'?'gain':'loss'}">${t.side==='buy'?'买入':'卖出'}</strong> ${esc(t.name)} ${esc(t.code)}　${t.qty.toLocaleString('en-US')} 股 · ${t.count} 笔</li>`);
     el('day-title').textContent=d.date+' 交割复盘';
     el('detail').innerHTML=`<div class="ui-day-pnl">${signed(d.amount)} 元　${signed(d.rate,true)}</div>
-      <p>${esc(d.basis)}</p><ul>${items.join('')||`<li>${d.summaryOnly?'收盘已核，逐笔待补':'无成交'}</li>`}</ul>
+      <p>${discrepancy(d)}${esc(d.basis)}</p><ul>${items.join('')||`<li>${d.summaryOnly?'收盘已核，逐笔待补':'无成交'}</li>`}</ul>
       <p>${esc(d.summary)}</p>${(d.notes||[]).map(note=>`<p>${esc(note)}</p>`).join('')}
       ${d.source?`<a href="${esc(d.source)}">查看对应复盘</a>`:''}`;
     el('day-detail').showModal();
@@ -171,8 +172,11 @@
       if([0,6].includes(new Date(yr,mon-1,day).getDay()))continue;
       const key=months[month]+'-'+String(day).padStart(2,'0'),d=dayMap.get(key);
       if(!d){cells+=`<div class="ui-empty">${day}</div>`;continue;}
-      const cls=d.amount>0?'profit':d.amount<0?'negative':'neutral';
-      cells+=`<button class="${cls}" data-day="${key}" aria-label="${key} ${n(d.amount,true)}" title="${esc(d.basis||'交割明细')}"><span>${day}</span><strong>${Number.isFinite(d.amount)?n(d.amount,true):'待核'}</strong></button>`;
+      const warning=discrepancy(d);
+      const cls=warning?'neutral':d.amount>0?'profit':d.amount<0?'negative':'neutral';
+      const amount=n(d.amount,true),hasRate=Number.isFinite(d.rate);
+      const label=`${key} 盈亏 ${amount}${Number.isFinite(d.amount)?' 元':''}，收益率 ${hasRate?n(d.rate,true)+'%':'待核'}。${warning}`;
+      cells+=`<button class="${cls}" data-day="${key}" aria-label="${label}" title="${warning}${esc(d.basis||'交割明细')}"><span>${day}${warning?' 待核':''}</span><strong class="${d.amount>0?'gain':d.amount<0?'loss':''}">${amount}</strong>${hasRate?signed(d.rate,true):''}</button>`;
     }
     el('days').innerHTML=cells;
   }

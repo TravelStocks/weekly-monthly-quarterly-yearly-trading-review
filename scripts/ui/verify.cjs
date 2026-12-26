@@ -24,6 +24,15 @@ async function test(browser,width){
     await go('');
     await loc('#ui-graph polyline').waitFor();
     await shot('home');
+    const day=key=>loc('#ui-days button[data-day="'+key+'"]');
+    assert.equal(await day('2026-12-22').locator('strong').innerText(),'-1,616.00');
+    assert.equal(await day('2026-12-22').locator('b').innerText(),'-13.08%');
+    assert.equal(await day('2026-12-23').locator('b').innerText(),'+3.03%');
+    assert.equal(await day('2026-12-25').locator('b').innerText(),'0.00%');
+    for(let i=0;i<5;i++)await loc('#ui-prev').click();
+    assert.match(await day('2026-07-06').getAttribute('aria-label'),/待核/);
+    assert.equal(await day('2026-07-06').locator('b.loss').innerText(),'-2.02%');
+    for(let i=0;i<5;i++)await loc('#ui-next').click();
     for(const i of [0,2,3,1]){
       await loc(`#ui-range [data-scope="${i}"]`).click();
       for(const field of ['rate','position','draw','profit','asset']){
