@@ -181,3 +181,17 @@ li::marker{color:var(--blue);font-weight:700}
   .review-page table td,.review-page table th{padding:3px}
   .timeline>div,.chart,.journal article,.weekly-core-lessons li{break-inside:avoid}
 }
+#learning-progress .eyebrow{display:block}
+#learning-progress figure{margin:16px 0}
+#growth-title span{display:inline-block}
+#learning-progress .learning-plot{position:relative;--growth-band:#fff2cf;background:var(--wash)}
+:root[data-skin="dark"] #learning-progress .learning-plot{--growth-band:#463718}
+#learning-progress .learning-plot svg{display:block;width:100%;height:90px}
+#learning-progress .learning-plot b{position:absolute;top:8px;transform:translateX(-50%);color:var(--warn-text);font-size:13px;white-space:nowrap}
+#learning-progress .learning-plot b::before,#learning-progress .learning-plot b::after{position:absolute;content:"";left:50%;transform:translateX(-50%);background:var(--warn-text)}
+#learning-progress .learning-plot b::before{top:26px;height:48px;width:1px}
+#learning-progress .learning-plot b::after{top:69px;width:10px;height:10px;border-radius:50%;box-shadow:0 0 0 2px var(--paper)}
+#learning-progress ol{display:grid;grid-template-columns:16fr 33fr 27fr 24fr;list-style:none;padding:0;margin:4px 0 8px;text-align:center;font-size:14px}
+#learning-progress li{margin:0;padding:5px 0 0;border-top:3px solid var(--edge);color:var(--muted)}
+#learning-progress li[aria-current]{border-color:var(--warn-text);color:var(--warn-text);font-weight:700}
+#learning-progress figcaption{color:var(--muted);font-size:13px}
