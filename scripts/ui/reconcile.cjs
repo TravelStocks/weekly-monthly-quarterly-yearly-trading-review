@@ -83,7 +83,7 @@ module.exports=function reconcile({audit,calendar,week,ledger,latest,json,doc}){
     c.methodology[1]=`清仓重开另计。${stocks.length} 轮股票含 2 轮跨入，按首次入场月份归档，ETF 另列。`;
     for(const x of c.items)x.detail=x.detail.replace('12月新增 11 轮，9 轮意图待核',`12月新增 ${dec.length} 轮，${modes.pending} 轮意图待核`).replace('136 轮，67 轮有明确执行偏离，18 轮有局部过程依据，51 轮待补证',`${stocks.length} 轮，${v.deviation} 轮有明确执行偏离，${v.supported} 轮有局部过程依据，${v.pending} 轮待补证`);
   }
-  const evidence=$('#core-lessons li').eq(1).find('p').eq(1).clone().children('b').remove().end().text();
+  const evidence=$('#core-lessons li').has('h3:contains("海能达")').find('p:has(b:contains("本周依据"))').first().clone().children('b').remove().end().text();
   assert(evidence.includes('海能达'));
   const issue={category:'theme_support',evidence,source:file+'#core-lessons',stocks:[{name:'海能达',code:'002583'}],scope:'当日操作'};
   const days=[{date:cutoff},...w.account.days];
