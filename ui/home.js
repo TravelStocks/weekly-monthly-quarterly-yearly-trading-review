@@ -15,7 +15,7 @@
   const scaled=(value,step)=>Math.ceil(value/step)*step;
   function renderGraph(){
     const weekly=weeklyPlot||scope>=2;
-    const metric=weeklyPlot?'profit':field.value;
+    const metric=weeklyPlot?'rate':field.value;
     const pct=['position','rate','draw'].includes(metric);
     const fmt=v=>n(v,['profit','rate','draw'].includes(metric))+(pct&&Number.isFinite(v)?'%':'');
     const start=[monthBefore(data.latest),quarterStart,data.latest.slice(0,4)+'-01-01',''][scope];
@@ -38,7 +38,7 @@
     const scaleP=Math.max(1,...points.map(p=>Math.abs(p.profit)));
     const desc=weeklyPlot?'按最后交易日归周':weekly?'周度归档':'逐日收盘';
     const texts={asset:'总资产',rate:weekly?'周收益率':'日收益率',draw:weekly?'周末权益回撤':'季内权益回撤',position:weekly?'平均收盘仓位':'收盘仓位',profit:weekly?'周盈亏':'日盈亏'};
-    el('basis').textContent=weeklyPlot?`${points[0].label.slice(0,5)} – ${short(points.at(-1).date)} · ${points.length} 周 · 每周盈亏（元）${points.some(x=>x.estimated)?'，含估算':''}`:`${short(points[0].date)} – ${short(points.at(-1).date)} · ${desc} · ${texts[metric]}${weekly?'，含历史估算':'，含收盘估值'}　柱形为${weekly?'周':'日'}盈亏（元）`;
+    el('basis').textContent=weeklyPlot?`${points[0].label.slice(0,5)} – ${short(points.at(-1).date)} · ${points.length} 周 · 周收益率（%）${points.some(x=>x.estimated)?'，含估算':''}`:`${short(points[0].date)} – ${short(points.at(-1).date)} · ${desc} · ${texts[metric]}${weekly?'，含历史估算':'，含收盘估值'}　柱形为${weekly?'周':'日'}盈亏（元）`;
     let svg=`<svg width="${ww}" height="${H}" viewBox="0 0 ${ww} ${H}" role="img" aria-label="${el('basis').textContent}"><defs><linearGradient id="area" x2="0" y2="1"><stop stop-color="var(--brand)" stop-opacity=".17"/><stop offset="1" stop-color="var(--brand)" stop-opacity=".015"/></linearGradient></defs>`;
     for(let v=low;v<=high+.0001;v+=step){
       svg+=`<line class="ui-grid" x1="${left}" x2="${right}" y1="${y(v)}" y2="${y(v)}"/><text x="${left-9}" y="${y(v)+4}" text-anchor="end">${Number(v.toFixed(1)).toLocaleString('en-US')}${pct?'%':''}</text>`;
@@ -54,13 +54,13 @@
       if(weeklyPlot){
         svg+=`<line x1="${left}" x2="${right}" y1="${y(0)}" y2="${y(0)}" stroke="var(--muted)"/>`;
         for(const i of segment){
-          const p=points[i].profit;
+          const p=points[i][metric];
           svg+=`<line x1="${x(i)}" x2="${x(i)}" y1="${y(0)}" y2="${y(p)}" stroke="${p>0?'var(--up)':'var(--down)'}" opacity=".19" stroke-width="${Math.min(22,dx*.6)}"/>`;
         }
       }else svg+=`<polygon points="${x(segment[0])},${base} ${d} ${x(segment.at(-1))},${base}" fill="url(#area)"/>`;
       svg+=`<polyline points="${d}" fill="none" stroke="var(--brand)" stroke-width="2.4" stroke-linejoin="round"/>`;
       if(weekly)for(const i of segment){
-        const p=points[i],color=!weeklyPlot?'--brand':p.profit>0?'--up':p.profit<0?'--down':'--muted';
+        const p=points[i],color=!weeklyPlot?'--brand':p[metric]>0?'--up':p[metric]<0?'--down':'--muted';
         svg+=`<circle cx="${x(i)}" cy="${y(p[metric])}" r="${weeklyPlot?4.8:3.1}" fill="var(${color})" stroke="var(--paper)" stroke-width="1.3"/>`;
       }
       segment=[];
@@ -91,7 +91,7 @@
       const p=points[cursor];
       tip.innerHTML=`<strong>${esc(p.label||p.date)}</strong><div>${texts[metric]}　${fmt(p[metric])}</div>${metric==='profit'?'':`<div>${weekly?'周':'日'}盈亏　${signed(p.profit)}</div>`}<small>${esc(p.note)}</small>`;
       tip.hidden=false;
-      if(weeklyPlot)tip.innerHTML=`<strong>${esc(p.label)}</strong><div>周盈亏　${signed(p.profit)} 元</div><div>收益率　${signed(p.rate,true)}</div><small>${esc(p.note)}</small>`;
+      if(weeklyPlot)tip.innerHTML=`<strong>${esc(p.label)}</strong><div>周收益率　${signed(p.rate,true)}</div><div>周盈亏　${signed(p.profit)} 元</div><small>${esc(p.note)}</small>`;
       tip.style.left=Math.max(0,Math.min(ww-tip.offsetWidth,x(cursor)+(x(cursor)<ww*.56?10:-tip.offsetWidth-10)))+'px';
       guide.setAttribute('x1',x(cursor));guide.setAttribute('x2',x(cursor));guide.setAttribute('visibility','visible');
     }
