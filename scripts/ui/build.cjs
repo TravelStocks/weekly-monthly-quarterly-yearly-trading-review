@@ -5,6 +5,9 @@ const {icons}=require('lucide');
 const {root,files,html,read,json,doc,flat,week,weeks,latest,stats,data,scores,audit,dayByDate}=require('./data.cjs');
 const out=path.join(__dirname,'preview');
 const {analysisData,calendar,rounds}=require('./data.cjs');
+const {createHash}=require('node:crypto');
+const version=source=>createHash('sha256').update(source.replaceAll('\r\n','\n')).digest('hex').slice(0,12);
+const accountScript='window.reviewData='+JSON.stringify(data).replaceAll('<','\\u003c')+';';
 const outputs=new Set();
 const write=(name,body)=>{
   outputs.add(name);
@@ -82,7 +85,7 @@ function home(){
     <div><b>累计收益率待核</b><p>从 ${money(stats.opening)} 元至 ${money(week.equity)} 元，权益变化 ${money(delta,true)} 元，与周盈亏合计差 ${money(delta-stats.total,true)} 元。出入金和缺周待核。</p></div></div>
     <p>周末权益回撤以归档周末权益相对历史周末峰值计算。12/18 三笔成交已补，推算现金比确认余额少 0.73 元，未调入本周。<a href="${folder}/index.html#trade-carry">查看核对记录</a></p></section>
     <dialog id="ui-day-detail" aria-label="当日交割与反思"><div class="ui-row"><h2 id="ui-day-title"></h2>${button('ui-back','X','关闭日历详情')}</div><div id="ui-detail"></div></dialog>
-    <script src="ui/account.js"></script><script src="ui/home.js" defer></script>`);
+    <script src="ui/account.js?v=${version(accountScript)}"></script><script src="ui/home.js?v=${version(read('scripts/ui/home.js'))}" defer></script>`);
 }
 function system(){
   const risk=require('../weekly-risk-rule.cjs');
@@ -364,7 +367,7 @@ const archive=require('./archive.cjs');
 const custom=new Set(['index.html',...(decUpdate?[week.dir+'/index.html',weeks.at(-2).dir+'/index.html']:[]),'large-profit-review/index.html','large-loss-review/index.html','system/index.html']);
 for(const file of html)if(!custom.has(file))archive(file,{write,head,chrome,esc,kpis,money,icon,removeFrame});
 const count=search();
-write('ui/account.js','window.reviewData='+JSON.stringify(data).replaceAll('<','\\u003c')+';');
+write('ui/account.js',accountScript);
 if(process.argv.includes('--publish')){
   for(const name of outputs){
     const target=path.resolve(root,name);
