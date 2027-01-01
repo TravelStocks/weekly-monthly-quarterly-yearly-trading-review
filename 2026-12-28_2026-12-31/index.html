@@ -28,7 +28,7 @@
 </style>
 <script>try{if(localStorage.getItem('review-skin')==='dark')document.documentElement.dataset.skin='dark'}catch{}</script>
   <link rel="stylesheet" href="../ui/workbench.css">
-  <script src="../ui/common.js" defer="" data-root="../"></script></head>
+  <script src="../ui/common.js" defer="" data-root="../"></script><link rel="stylesheet" href="../ui/weekly.css"><link rel="stylesheet" href="../ui/history.css"></head>
 <body class="ui-history-week ui-root ui-archive"><a class="ui-skip" href="#ui-main">跳到主要内容</a>
   <div id="ui-scrim" hidden=""></div><aside id="ui-side" aria-label="站点目录">
   <a class="ui-logo" href="../index.html"><svg class="ui-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 7h6v6"></path><path d="m22 7-8.5 8.5-5-5L2 17"></path></svg><span>交易复盘</span></a>
@@ -39,7 +39,7 @@
   <button id="ui-theme" class="ui-btn" aria-label="切换深色模式" title="切换深色模式"><svg class="ui-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"></path></svg><svg class="ui-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg></button></header>
   <dialog id="ui-dialog" aria-label="全站搜索"><div class="ui-row"><svg class="ui-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34"></path><circle cx="11" cy="11" r="8"></circle></svg><input type="search" id="ui-query" aria-label="搜索股票、模式、反思" placeholder="搜索股票、代码、模式、反思" autofocus=""><button type="button" class="ui-btn" id="ui-close" aria-label="关闭搜索" title="关闭搜索"><svg class="ui-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button></div>
   <div id="ui-results" aria-live="polite"></div></dialog><div id="ui-main" tabindex="-1"><main id="evidence">
-<section id="overview">
+<section id="overview"><div class="mast"><a href="../reviews.html">全部复盘</a><a href="record.html">原始资料</a></div>
 <h2>本周交割复盘 · 12.28 至 12.31</h2>
 <div data-decision-priority=""><strong>天时 → 地利 → 人和 → 题材 → 阶段 → 个股 → 地位 → 模式 → 失效条件 → 最大风险 → 仓位 → 买点 → 卖点</strong><br>逐笔核对：先写失效条件、算清整户风险，再定仓位了吗？</div>
 </section>
@@ -62,10 +62,10 @@
 <p>沿着图里的 B、S、T 标记，逐次对照当日分时和交割单：哪次减仓后接回了，哪次卖出后仓位一直偏低？把做 T 的差价和底仓变化分开看。</p>
 </div>
 </div>
-<p class="source">本周先收录这张重点图。筹码平均成本不是账户持仓成本，图中标记也不能确认成交数量和盈亏。本页不计入周度账户统计。<a href="../weekly-trading-review/">返回周度复盘</a></p>
+<p class="source">本周先收录这张重点图。筹码平均成本不是账户持仓成本，图中标记也不能确认成交数量和盈亏。本页不计入周度账户统计。<a href="../weekly-trading-review/index.html">返回周度复盘</a></p>
 </section>
 </main></div>
 
 
 
-</body></html>
+<script src="../ui/weekly.js"></script></body></html>

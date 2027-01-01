@@ -22,4 +22,3 @@
 .trading-discipline .discipline-threshold,.trading-discipline .discipline-check,.trading-discipline .discipline-stop{font-size:14px;line-height:1.8;margin:16px 0 0;overflow-wrap:anywhere}
 .trading-discipline .discipline-stop{color:#8d302a;border-top:1px solid #d8e1dd;padding-top:12px}
 @media(max-width:800px){.discipline-grid{grid-template-columns:1fr;gap:22px}.trading-discipline h2{font-size:24px!important}.trading-discipline{scroll-margin-top:120px}}
-

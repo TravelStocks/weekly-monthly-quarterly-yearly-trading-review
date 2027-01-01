@@ -1,670 +1,83 @@
 <!DOCTYPE html><html lang="zh-CN"><head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>2026.07.10 - 2026.07.18 周度交易复盘</title>
-  <style>
-    :root{--bg:#f5f7fa;--panel:#fff;--ink:#0f1b2a;--muted:#64748b;--line:#d9e1ea;--accent:#c2412d;--profit:#b91c1c;--loss:#047857;--blue:#1d4ed8;--soft:#f8fafc;--shadow:0 18px 45px rgba(15,27,42,.08)}
-    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,"Microsoft YaHei",sans-serif;line-height:1.7}a{color:inherit;text-decoration:none}
-    .page-shell{width:min(1180px,calc(100% - 32px));margin:0 auto;padding:28px 0 48px}.rail{position:sticky;top:0;z-index:10;display:flex;gap:8px;flex-wrap:wrap;width:min(1180px,calc(100% - 32px));margin:0 auto;padding:10px 0;background:rgba(245,247,250,.92);backdrop-filter:blur(10px)}.rail a,.button{border-radius:8px;background:var(--ink);color:#fff;padding:10px 14px;font-weight:700;font-size:14px}.rail a{background:#fff;color:var(--ink);border:1px solid var(--line)}.button.secondary{background:#fff;color:var(--ink);border:1px solid var(--line)}.button-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
-    .hero,.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);padding:28px;margin-bottom:18px}.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:center}.label{display:inline-block;border-radius:999px;background:#fff0ec;color:var(--accent);font-weight:800;font-size:12px;padding:6px 10px;margin-bottom:10px}h1{font-size:48px;line-height:1.1;margin:0 0 14px;letter-spacing:0}h2{font-size:26px;margin:0 0 10px}h3{margin:0 0 8px}.date-range{display:grid}.lead,.hero p{color:#475569;font-size:16px}
-    .metrics,.summary-grid,.stock-metrics,.account-placeholder,.account-strip,.latest-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.metric,.summary-grid span,.stock-metrics span,.account-placeholder article,.account-strip span{border:1px solid var(--line);border-radius:8px;background:var(--soft);padding:12px}.metric span,.summary-grid span,.stock-metrics em,.account-strip span{color:var(--muted);font-style:normal}.metric strong{display:block;font-size:24px}.metric small,.stock-metrics em{display:block;font-size:12px;color:var(--muted)}
-    .is-profit{color:var(--profit)!important}.is-loss{color:var(--loss)!important}.is-buy{color:#dc2626;font-weight:800}.is-sell{color:#1d4ed8;font-weight:800}.thesis-grid,.stock-grid,.rules,.missing-list,.day-grid-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.thesis-grid article,.stock-card,.rules article,.missing-list article,.day-card{border:1px solid var(--line);border-radius:10px;background:#fff;padding:16px}.stock-grid.tight{grid-template-columns:repeat(2,minmax(0,1fr))}
-    .stock-card-head,.day-card-head{display:flex;justify-content:space-between;gap:10px;align-items:start}.code,.chip{color:var(--muted);font-size:13px}.chip{border:1px solid var(--line);border-radius:999px;padding:4px 8px;background:var(--soft)}.chart-frame{border:1px solid var(--line);border-radius:9px;background:#f8fafc;padding:14px;margin-top:12px}.chart-empty{display:grid;gap:4px;color:var(--muted)}.chart-empty b{color:var(--ink)}.trade-points{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}.trade-points span{border:1px solid var(--line);border-radius:8px;background:#fff;padding:8px;font-size:12px}
-    .table-wrap{overflow:auto;border:1px solid var(--line);border-radius:10px}.compact-table{margin-bottom:16px}table{width:100%;border-collapse:collapse;min-width:920px;background:#fff}th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}th:first-child,td:first-child,th:nth-child(4),td:nth-child(4){text-align:left}thead th{background:#f8fafc;color:#475569;font-size:13px}tbody tr:hover{background:#fff7ed}
-    @media(max-width:920px){.hero,.metrics,.summary-grid,.stock-metrics,.account-placeholder,.account-strip,.thesis-grid,.stock-grid,.rules,.missing-list,.day-grid-cards,.stock-grid.tight{grid-template-columns:1fr}h1{font-size:36px}.panel,.hero{padding:20px}.page-shell,.rail{width:calc(100% - 16px)}}
-  </style>
-<style id="weekly-account-income-style">.workbook-account .account-summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:10px}.workbook-account .account-summary>span{border:1px solid var(--line);border-radius:8px;background:#f8fafc;padding:12px;color:var(--muted);font-size:13px}.workbook-account .account-summary b{display:block;margin-top:5px;font-size:17px;color:var(--ink)}.workbook-account .account-bars{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:12px;margin:18px 0}.workbook-account .account-day{min-width:0;border:1px solid var(--line);border-radius:8px;background:#fff;padding:12px;display:grid;gap:8px;align-content:start}.workbook-account .account-day-head{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--muted)}.workbook-account .account-bar-track{height:80px;background:#f1f5f9;display:flex;align-items:end;border-radius:6px;overflow:hidden}.workbook-account .account-bar-track i{display:block;width:100%;border-radius:6px 6px 0 0}.workbook-account .account-day>strong{font-size:20px}.workbook-account .account-day>small{color:var(--muted);line-height:1.6}.workbook-account .account-source{font-size:13px;color:var(--muted);overflow-wrap:anywhere}.workbook-account .is-profit{color:#c2412d!important}.workbook-account .is-loss{color:#14845f!important}.workbook-account .account-income-table{min-width:620px}.workbook-account .daily-trades{min-width:0}@media(max-width:560px){.workbook-account .account-summary,.workbook-account .account-bars{grid-template-columns:1fr}}</style><style id="weekly-day-symbols-style">.weekly-day-symbols-cell{text-align:left!important;white-space:normal!important;min-width:220px;vertical-align:top}.weekly-day-symbols{display:grid;gap:9px;font-size:13px;line-height:1.5;min-width:0}.weekly-day-symbols .day-trade-group{display:grid;grid-template-columns:32px minmax(0,1fr);gap:8px}.weekly-day-symbols .is-buy{color:#b42318}.weekly-day-symbols .is-sell{color:#1d4ed8}.weekly-day-symbols ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}.weekly-day-symbols li{min-width:0;overflow-wrap:anywhere;white-space:normal}.weekly-day-symbols a{color:var(--ink,#162131);text-decoration:underline;text-underline-offset:3px}.weekly-day-symbols a:focus-visible{outline:2px solid #2563eb;outline-offset:3px}.weekly-day-symbols .symbol-code{font-size:12px;color:var(--muted,#64748b);margin-left:6px}.weekly-day-symbols .trade-quantity{display:block;font-size:12px;color:var(--muted,#64748b);font-variant-numeric:tabular-nums}.weekly-day-symbols .no-trades{color:var(--muted,#64748b)}.weekly-day-symbols-wrap{max-width:100%;overflow-x:auto;border:1px solid var(--line,#dbe3eb);border-radius:8px;margin:16px 0}.weekly-day-symbols-table{width:100%;border-collapse:collapse;font-size:13px;min-width:460px}.weekly-day-symbols-table th,.weekly-day-symbols-table td{padding:12px;border-bottom:1px solid var(--line,#dbe3eb);text-align:left;vertical-align:top;line-height:1.5}.weekly-day-symbols-table th{background:#f8fafc;color:var(--muted,#64748b)}.weekly-day-symbols-table td:first-child{white-space:nowrap}.weekly-day-symbols-table tr:last-child td{border-bottom:0}.page:has([data-weekly-trade-summary]){min-width:0}.weekly-day-symbols-wrap{width:100%;min-width:0}#daily-review-section:has(>[data-weekly-trade-summary]){opacity:1;transform:none}</style><script>try{if(localStorage.getItem('review-skin')==='dark')document.documentElement.dataset.skin='dark'}catch{}</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>07/13-07/17 · 周度复盘 | 半导两笔退出，哈药加仓依据还要单验</title>
+<link rel="stylesheet" href="../assets/weekly-review-layout.css">
+<link rel="stylesheet" href="../assets/trading-discipline.css">
+<link rel="stylesheet" href="../ui/base.css">
+<script>try{if(localStorage.getItem('review-skin')==='dark')document.documentElement.dataset.skin='dark'}catch{}</script>
   <link rel="stylesheet" href="../ui/workbench.css">
-  <script src="../ui/common.js" defer="" data-root="../"></script></head>
-<body class="ui-history-week ui-root ui-archive"><a class="ui-skip" href="#ui-main">跳到主要内容</a>
+  <script src="../ui/common.js" defer="" data-root="../"></script><link rel="stylesheet" href="../ui/weekly.css"><link rel="stylesheet" href="../ui/history.css"></head>
+<body id="top" class="ui-root ui-week ui-current"><a class="ui-skip" href="#ui-main">跳到主要内容</a>
   <div id="ui-scrim" hidden=""></div><aside id="ui-side" aria-label="站点目录">
   <a class="ui-logo" href="../index.html"><svg class="ui-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 7h6v6"></path><path d="m22 7-8.5 8.5-5-5L2 17"></path></svg><span>交易复盘</span></a>
-  <nav aria-label="主导航"><div class="ui-navgroup"><span>复盘周期</span><a href="../index.html" title="账户总览" aria-label="账户总览"><svg class="ui-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"></path><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg><span>账户总览</span></a><a href="../weekly-trading-review/index.html" aria-current="page" title="周度复盘" aria-label="周度复盘"><svg class="ui-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v4"></path><path d="M16 2v4"></path><rect width="18" height="18" x="3" y="4" rx="2"></rect><path d="M3 10h18"></path><path d="M8 14h.01"></path><path d="M12 14h.01"></path><path d="M16 14h.01"></path><path d="M8 18h.01"></path><path d="M12 18h.01"></path><path d="M16 18h.01"></path></svg><span>周度复盘</span></a><a href="../monthly-quarterly-trading-review/index.html#months" title="月度复盘" aria-label="月度复盘"><svg class="ui-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="4" rx="2"></rect><path d="M16 2v4"></path><path d="M3 10h18"></path><path d="M8 2v4"></path><path d="M17 14h-6"></path><path d="M13 18H7"></path><path d="M7 14h.01"></path><path d="M17 18h.01"></path></svg><span>月度复盘</span></a><a href="../monthly-quarterly-trading-review/index.html#quarters" title="季度复盘" aria-label="季度复盘"><svg class="ui-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21v-6"></path><path d="M12 21V3"></path><path d="M19 21V9"></path></svg><span>季度复盘</span></a><a href="../yearly-trading-review/index.html" title="年度复盘" aria-label="年度复盘"><svg class="ui-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"></path><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"></path><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"></path></svg><span>年度复盘</span></a></div><div class="ui-navgroup"><span>交易分析</span><a href="../large-loss-review/index.html" title="盈亏分析" aria-label="盈亏分析"><svg class="ui-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12c.552 0 1.005-.449.95-.998a10 10 0 0 0-8.953-8.951c-.55-.055-.998.398-.998.95v8a1 1 0 0 0 1 1z"></path><path d="M21.21 15.89A10 10 0 1 1 8 2.83"></path></svg><span>盈亏分析</span></a><a href="../success-failure-trade-review/index.html" title="案例库" aria-label="案例库"><svg class="ui-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14"></path><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"></path></svg><span>案例库</span></a><a href="../mode-audit/index.html" title="模式审计" aria-label="模式审计"><svg class="ui-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12 2 2 4-4"></path></svg><span>模式审计</span></a></div><div class="ui-navgroup"><span>体系建设</span><a href="../system/index.html" title="我的交易体系" aria-label="我的交易体系"><svg class="ui-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="16" y="16" width="6" height="6" rx="1"></rect><rect x="2" y="16" width="6" height="6" rx="1"></rect><rect x="9" y="2" width="6" height="6" rx="1"></rect><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"></path><path d="M12 12V8"></path></svg><span>我的交易体系</span></a></div></nav><nav class="ui-local" aria-label="本页目录"><details open=""><summary>本页目录</summary><a href="#overview">总览</a><a href="#profit-loss">盈亏票</a><a href="#account">账户收益</a><a href="#stocks">标的</a><a href="#daily">逐日</a><a href="#rules">规则</a><a href="#trades">成交</a></details><details id="ui-tickers"><summary>按股票查看</summary><a href="#stock-159516">半导体设备ETF国泰 159516</a><a href="#stock-600664">哈药股份 600664</a><a href="#stock-588170">科创半导ETF华夏 588170</a><a href="#stock-512760">芯片ETF国泰 512760</a></details></nav></aside>
+  <nav aria-label="主导航"><div class="ui-navgroup"><span>复盘周期</span><a href="../index.html" title="账户总览" aria-label="账户总览"><svg class="ui-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"></path><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg><span>账户总览</span></a><a href="../weekly-trading-review/index.html" aria-current="page" title="周度复盘" aria-label="周度复盘"><svg class="ui-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v4"></path><path d="M16 2v4"></path><rect width="18" height="18" x="3" y="4" rx="2"></rect><path d="M3 10h18"></path><path d="M8 14h.01"></path><path d="M12 14h.01"></path><path d="M16 14h.01"></path><path d="M8 18h.01"></path><path d="M12 18h.01"></path><path d="M16 18h.01"></path></svg><span>周度复盘</span></a><a href="../monthly-quarterly-trading-review/index.html#months" title="月度复盘" aria-label="月度复盘"><svg class="ui-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="4" rx="2"></rect><path d="M16 2v4"></path><path d="M3 10h18"></path><path d="M8 2v4"></path><path d="M17 14h-6"></path><path d="M13 18H7"></path><path d="M7 14h.01"></path><path d="M17 18h.01"></path></svg><span>月度复盘</span></a><a href="../monthly-quarterly-trading-review/index.html#quarters" title="季度复盘" aria-label="季度复盘"><svg class="ui-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21v-6"></path><path d="M12 21V3"></path><path d="M19 21V9"></path></svg><span>季度复盘</span></a><a href="../yearly-trading-review/index.html" title="年度复盘" aria-label="年度复盘"><svg class="ui-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"></path><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"></path><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"></path></svg><span>年度复盘</span></a></div><div class="ui-navgroup"><span>交易分析</span><a href="../large-loss-review/index.html" title="盈亏分析" aria-label="盈亏分析"><svg class="ui-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12c.552 0 1.005-.449.95-.998a10 10 0 0 0-8.953-8.951c-.55-.055-.998.398-.998.95v8a1 1 0 0 0 1 1z"></path><path d="M21.21 15.89A10 10 0 1 1 8 2.83"></path></svg><span>盈亏分析</span></a><a href="../success-failure-trade-review/index.html" title="案例库" aria-label="案例库"><svg class="ui-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14"></path><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"></path></svg><span>案例库</span></a><a href="../mode-audit/index.html" title="模式审计" aria-label="模式审计"><svg class="ui-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12 2 2 4-4"></path></svg><span>模式审计</span></a></div><div class="ui-navgroup"><span>体系建设</span><a href="../system/index.html" title="我的交易体系" aria-label="我的交易体系"><svg class="ui-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="16" y="16" width="6" height="6" rx="1"></rect><rect x="2" y="16" width="6" height="6" rx="1"></rect><rect x="9" y="2" width="6" height="6" rx="1"></rect><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"></path><path d="M12 12V8"></path></svg><span>我的交易体系</span></a></div></nav><nav class="ui-local" aria-label="本期目录"><details open><summary>07/13-07/17</summary><a href="#overview">本期概览</a><a href="#preflight">风险与核验</a><a href="#trading-discipline">现行三份清单</a><a href="#core-lessons">三点核心心得</a><a href="#learning-progress">交易成长</a><a href="#plan-checks">交易与持仓计划</a><a href="#account">逐日账户</a><a href="#charts">逐票买卖点</a><a href="#trades">逐笔成交</a><a href="#daily">每日经验</a><a href="#pending">原件与待核</a></details><a href="../reviews.html">全部复盘</a><a href="record.html">历史原件</a></nav></aside>
   <header id="ui-bar"><button type="button" class="ui-btn" id="ui-menu" aria-label="切换导航" title="切换导航"><svg class="ui-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"></rect><path d="M9 3v18"></path></svg></button><h1>周度复盘</h1><div class="ui-spacer"></div>
   <button id="ui-search" aria-label="全站搜索" title="全站搜索"><svg class="ui-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34"></path><circle cx="11" cy="11" r="8"></circle></svg><span>搜索股票、模式、反思</span></button>
-  <span class="ui-date" title="账户收盘 2026-12-25，逐笔已核至 2026-12-25"><svg class="ui-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v4"></path><path d="M16 2v4"></path><rect width="18" height="18" x="3" y="4" rx="2"></rect><path d="M3 10h18"></path><path d="M8 14h.01"></path><path d="M12 14h.01"></path><path d="M16 14h.01"></path><path d="M8 18h.01"></path><path d="M12 18h.01"></path><path d="M16 18h.01"></path></svg>数据至 12月25日</span>
+  <span class="ui-date">2026 · 07/13 至 07/17</span>
   <button id="ui-theme" class="ui-btn" aria-label="切换深色模式" title="切换深色模式"><svg class="ui-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"></path></svg><svg class="ui-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg></button></header>
   <dialog id="ui-dialog" aria-label="全站搜索"><div class="ui-row"><svg class="ui-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34"></path><circle cx="11" cy="11" r="8"></circle></svg><input type="search" id="ui-query" aria-label="搜索股票、模式、反思" placeholder="搜索股票、代码、模式、反思" autofocus=""><button type="button" class="ui-btn" id="ui-close" aria-label="关闭搜索" title="关闭搜索"><svg class="ui-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button></div>
-  <div id="ui-results" aria-live="polite"></div></dialog><div id="ui-main" tabindex="-1"><nav class="rail ui-old-nav" aria-label="页面导航">
-    <a href="../weekly-trading-review/">周度主页</a>
-    <a href="../">总入口</a>
-    <a href="#overview">总览</a>
-    <a href="#profit-loss">盈亏票</a>
-    <a href="#account">账户收益</a>
-    <a href="#stocks">标的</a>
-    <a href="#daily">逐日</a>
-    <a href="#rules">规则</a>
-    <a href="#trades">成交</a>
-  </nav><main class="page-shell"><div class="ui-section-title ui-dated"><b>2026 · 07.13-07.17</b><a href="../2026-07-06_2026-07-10/index.html">前一周</a><a href="../2026-07-20_2026-07-24/index.html">后一周</a><a href="../weekly-trading-review/#archive">全部周报</a></div><dl class="ui-kpis"><div><dt>收盘总资产</dt><dd class="">15,838.94</dd></div><div><dt>本周盈亏</dt><dd class="gain">+243.00</dd></div><div><dt>本周收益率</dt><dd class="gain">+1.68%</dd></div><div><dt>平均收盘仓位</dt><dd class="">待核</dd></div><div><dt>周末权益回撤</dt><dd class="loss">-48.95%</dd></div></dl>
-    <section class="hero" id="overview">
-      <div>
-        <span class="label">补档草稿 / 截图成交口径</span>
-        <h1><span class="date-range"><span>2026.07.10 -</span><span>2026.07.18</span></span>周度交易复盘</h1>
-        <p>本页基于 2026/7/10-7/18 成交截图补档生成。截图含 7/10 与 07.06-07.10 周报重叠的成本/卖出行，账户日收益已补齐；期末持仓、日度KISS与二次反思待补后再校准。</p>
-        <div class="button-row">
-          <a class="button" href="../weekly-trading-review/">返回周度主页</a>
-          <a class="button secondary" href="#missing">待补清单</a>
-        </div>
-      </div>
-      <details class="ui-archive-fold"><summary>原周报统计</summary><div class="metrics">
-        <article class="metric"><span>成交笔数</span><strong class="">24</strong><small>仅统计截图可见已成记录</small></article>
-        <article class="metric"><span>可见闭环盈亏</span><strong class="is-loss">-533.37</strong><small>FIFO / 只算截图内可配对买卖</small></article>
-        <article class="metric"><span>期末可见成本</span><strong class="">0.00</strong><small>0 个未闭环标的</small></article>
-        <article class="metric"><span>账户日盈亏合计</span><strong class="is-profit">+243.00</strong><small>每日收益率相加 +1.68%</small></article>
-      </div></details>
-    </section>
+  <div id="ui-results" aria-live="polite"></div></dialog>
+<div class="review-shell" id="ui-main" tabindex="-1">
 
-    <section class="panel thesis-panel">
-      <span class="label">Week Thesis</span>
-      <h2>半导ETF快进快出，哈药股份盈利闭环</h2>
-      <p class="lead">这一周的核心是两段交易：7/10 下午重新买入半导体ETF和科创半导，7/13 卖出后形成亏损闭环；7/14-7/16 分批买入哈药股份，7/17 全部卖出，形成正向闭环。截图可见口径下，哈药盈利抵消了一部分 ETF 亏损，但账户真实结果仍需每日收益表校准。</p>
-      <div class="thesis-grid">
-        <article><b>成交口径</b><p>本页按截图中可见的成交日期、价格、数量、手续费、印花税、发生金额重建；不发布合同号、成交编号等敏感字段。</p></article>
-        <article><b>账户口径</b><p>账户日收益金额与收益率已补齐；每日仓位与券商确认权益仍待补；本页只计算截图内可配对买卖贡献，7/10 上午部分卖出缺历史成本，不强行计入真实盈亏。</p></article>
-        <article><b>跨周提醒</b><p>截图中存在跨周成本行，已在对应标的里单独说明；未配对的历史卖出不强行计算盈亏。</p></article>
-      </div>
-    </section>
+<main class="review-page" data-label="周交割复盘"><header id="overview"><div class="mast"><span>2026 · 07/13-07/17 · 周报记录（元）</span><a href="../reviews.html">全部复盘</a><a href="record.html">原文与图表</a></div><h2>半导两笔退出，哈药加仓依据还要单验</h2>
+ <dl class="ui-kpis"><div class="wr-key"><dt>本周盈亏</dt><dd><span class="plus">+243.00</span></dd></div><div class="wr-key"><dt>日率合计</dt><dd><span class="plus">+1.68%</span></dd></div><div class=""><dt>期末资产</dt><dd>15,838.94</dd></div><div class=""><dt>成交笔数</dt><dd>7 笔</dd></div><div class=""><dt>涉及标的</dt><dd>3 只</dd></div><div class=""><dt>有成交日</dt><dd>4 天</dd></div></dl>
+ <p class="muted vnote">原周表的百分比为日率相加，不代表复合收益或周亏触线。 截至 2026-07-17：现金 15,838.94；可见持仓 0.00；合计 15,838.94 元</p></header>
+<section class="panel" id="preflight"><div class="eyebrow">盘前三问 · 历史对照</div><h2>先看风险，再看结果</h2><p>本期日率或金额口径不能直接判线，需核周一基准、流水和盘中单位净值。</p>
+ <div class="vduo"><div><h3>亏损最大日 · <a href="#day-2026-07-13">07/13</a>　<span class="minus">-612.00</span></h3><p>卖出上周买回的科创半导ETF和半导体设备ETF，回看7月10日参与反弹的节奏。本人把这天的大亏主因归为“趋势模式不熟悉”。科技处于下降趋势时，我容易踏错反弹节奏。趋势模式最多用账户两成仓位。大仓位只留给熟悉的龙头模式。</p></div><div><h3>这一期还缺什么</h3><p>159516上页按周内买卖净额推算余7,200份，本页7/13卖出10,400份。前序持仓和份额口径未核清，本页配对不代表全部历史盈亏。</p></div></div>
+ <p class="muted vnote">按现行手册回看，不改写当时规则。周一盘前单位净值为固定起点，计费、剔除出入金，周内盈利先抵亏。累计亏损达到 5% 后停常规和计划外新开。另核本人是否急于回本、当时天时与题材是否支持该仓位，亏损本身不是动机证据。</p></section>
+<section class="trading-discipline" id="trading-discipline" data-trading-discipline>
+<h2>三份交易清单</h2>
+<p class="discipline-date">个人执行纪律 · 周初净值固定为基准 · 先过风控三问，再逐票归类</p>
+<div class="discipline-grid">
+<section class="discipline-column discipline-forbidden" data-trading-category="forbidden"><h3>禁忌清单</h3><p class="discipline-action">不新增开仓</p><ul>
+<li><strong>抢反弹、抄底、切换</strong></li><li><strong>同身位PK</strong></li><li><strong>低身位卡高身位PK</strong></li>
+</ul><ol class="discipline-four-stops"><li>不抢未定龙</li><li>不做被动跟风</li><li>不在弱天时左侧重仓</li><li>不为回本放宽纪律</li></ol><p>切换不再保留旧版“半成仓试错”例外。</p></section>
+<section class="discipline-column discipline-limited" data-trading-category="limited"><h3>少做清单</h3><p class="discipline-action">严格筛选，条件写清</p><ul>
+<li><strong>普通补涨</strong><span>仅确认地位的“补涨三板龙”列入主做，其余仍少做。</span></li>
+<li><strong>监管反核</strong><span>若做，仅限首日，最多两成仓；更严限仓和周风控优先。</span></li>
+<li><strong>绕异动</strong></li>
+</ul></section>
+<section class="discipline-column discipline-primary" data-trading-category="primary"><h3>主做清单</h3><p class="discipline-action">模式内确认，不自动放行</p><ol class="primary-mode-priority">
+<li><span class="mode-priority-label">最熟 · 主线一 <b>50%</b></span><strong>题材第一波主升二阶段连板龙</strong><span>竞价超预期缺口；回封大单半路；板上连续大单进攻。</span></li>
+<li><span class="mode-priority-label">第二熟 · 主线二 <b>30%</b></span><strong>龙头二波</strong><span>突破平台或反包板。</span></li>
+<li><span class="mode-priority-label">第二熟 · 主线二 <b>15%</b></span><strong>抱团龙</strong><span>反包或突破平台，只做主动核心。</span></li>
+<li><span class="mode-priority-label">次要模式 · 严格择机 <b>5%</b></span><strong>补涨三板龙</strong><span>确认地位的三板买点，不延伸为四板盲接。</span></li>
+</ol><p>50%、30%、15%、5%是模式侧重与重要程度，不是单笔仓位比例或开仓指令；二波与抱团合计45%，与主升50%近似对半。风控与确认条件始终优先。</p></section>
+</div>
+<p class="discipline-threshold"><strong>1/4口径：</strong>连续进攻大单金额 ≥ 上方压单金额 × 1/4，仅作为准备排单信号；仍须同时核对题材、龙头地位、量能与失效条件，不是自动买入。</p>
+<p class="discipline-check"><strong>逐票核对：</strong>标的 → 清单归类 → 依据与时点 → 买点及失效条件 → 新增预算。禁忌票新增预算0；少做须写清参与条件；未确认标待核。主做不等于无条件做。</p>
+<p class="discipline-stop"><strong>从周一开盘前的单位净值起算，扣费并剔除出入金影响。当周累计亏损达到5%，暂停本周常规试错与计划外新开仓；唯一例外是盘前明确定义的冰点转暖强信号，可用1–2成极小仓验证；其他更严风控优先。</strong></p>
+</section>
 
-    <section class="panel data-panel">
-      <div>
-        <span class="label">Data Scope</span>
-        <h2>本版数据口径</h2>
-        <p>成交截图不含账户日收益、期末持仓市值与完整历史成本。本页先用于补齐交割动作、可闭环票、开放仓位和待补材料；后续你给账户表和二次反思后再校准账户结论。</p>
-      </div>
-      <div class="summary-grid">
-        <span>买入笔数 <b>13</b></span>
-        <span>卖出笔数 <b>11</b></span>
-        <span>成交额 <b>70,888.70</b></span>
-        <span>现金差额 <b class="is-profit">+12,650.73</b></span>
-        <span>费用合计 <b>127.70</b></span>
-        <span>未闭环成本 <b>0.00</b></span>
-      </div>
-    </section>
-
-    <section class="panel" id="profit-loss">
-    <span class="label">Profit / Loss Roots</span>
-    <h2>本周持有/闭环票：赚钱与亏损主因</h2>
-    <div class="stock-grid tight">
-      <article class="stock-card">
-        <div class="stock-card-head"><div><span class="code">159516</span><h3>半导体设备ETF国泰</h3></div><span class="chip">13 笔</span></div>
-        <div class="stock-metrics">
-          <span>可见已实现 <b class="is-loss">-913.70</b><em>另有历史卖出 6,400 未配成本</em></span>
-          <span>期末可见 <b>已清仓</b><em>持仓截图待校准</em></span>
-        </div>
-        <p>主要亏损票之一。7/10 下午买入10400份，7/13 全部卖出，截图内形成负贡献；7/10 上午另有6400份卖出缺历史成本，不纳入本页真实盈亏。</p>
-      </article>
-      <article class="stock-card">
-        <div class="stock-card-head"><div><span class="code">600664</span><h3>哈药股份</h3></div><span class="chip">5 笔</span></div>
-        <div class="stock-metrics">
-          <span>可见已实现 <b class="is-profit">+855.03</b><em>截图内FIFO</em></span>
-          <span>期末可见 <b>已清仓</b><em>持仓截图待校准</em></span>
-        </div>
-        <p>主要赚钱票。7/14 与 7/16 分四笔买入3100股，7/17 全部卖出，截图内可配对闭环约为正贡献。赚钱根源是买入后能等到强度兑现，而不是来回切换。</p>
-      </article>
-      <article class="stock-card">
-        <div class="stock-card-head"><div><span class="code">588170</span><h3>科创半导ETF华夏</h3></div><span class="chip">5 笔</span></div>
-        <div class="stock-metrics">
-          <span>可见已实现 <b class="is-loss">-474.70</b><em>另有历史卖出 3,300 未配成本</em></span>
-          <span>期末可见 <b>已清仓</b><em>持仓截图待校准</em></span>
-        </div>
-        <p>主要亏损票之一。7/10 下午买入3400份，7/13 卖出3400份形成亏损闭环；7/10 上午卖出3300份属于历史仓处理，缺前序成本。</p>
-      </article>
-      <article class="stock-card">
-        <div class="stock-card-head"><div><span class="code">512760</span><h3>芯片ETF国泰</h3></div><span class="chip">1 笔</span></div>
-        <div class="stock-metrics">
-          <span>可见已实现 <b class="is-profit">0.00</b><em>另有历史卖出 1,400 未配成本</em></span>
-          <span>期末可见 <b>已清仓</b><em>持仓截图待校准</em></span>
-        </div>
-        <p>芯片ETF国泰 7/10 上午卖出1400份，截图内没有对应买入成本，只记录历史仓卖出动作，不计算真实盈亏。</p>
-      </article>
-    </div>
-  </section>
-    <section class="panel workbook-account" id="account" data-account-source="每日收益明细_20260713-20260930.xlsx" data-account-amount-cents="24300" data-account-rate-basis-points="168">
-    <span class="label">Account Curve</span>
-    <h2>账户收益与仓位</h2>
-    <p class="lead">2026-07-13 至 2026-07-17，共 5 条每日记录。日盈亏合计 +243.00 元，日收益率简单相加 +1.68%。金额为截图整数元之和，不等于现金余额变化或交割闭环盈亏；收益率不计复利。</p><div class="account-summary"><span data-account-field="amount">日盈亏合计（整数元） <b class="is-profit">+243.00</b></span><span data-account-field="rate">收益率（每日相加） <b class="is-profit">+1.68%</b></span><span data-account-field="count">每日记录 <b class="">5 天</b></span><span data-account-field="best">最赚日 <b class="is-profit">周四 07-16 +395.00</b></span><span data-account-field="worst">最亏日 <b class="is-loss">周一 07-13 -612.00</b></span><span data-account-field="position">平均仓位 <b class="">待补</b></span></div><div class="account-bars"><article class="account-day" data-account-date="2026-07-13"><div class="account-day-head"><b>周一</b><span>07-13</span></div><div class="account-bar-track"><i style="height: 100%; background: rgb(20, 132, 95);"></i></div><strong class="is-loss">-612.00</strong><small>-3.93% / 仓位待补</small></article><article class="account-day" data-account-date="2026-07-14"><div class="account-day-head"><b>周二</b><span>07-14</span></div><div class="account-bar-track"><i style="height: 6%; background: rgb(194, 65, 45);"></i></div><strong class="is-profit">+11.00</strong><small>+0.07% / 仓位待补</small></article><article class="account-day" data-account-date="2026-07-15"><div class="account-day-head"><b>周三</b><span>07-15</span></div><div class="account-bar-track"><i style="height: 60.2941%; background: rgb(194, 65, 45);"></i></div><strong class="is-profit">+369.00</strong><small>+2.46% / 仓位待补</small></article><article class="account-day" data-account-date="2026-07-16"><div class="account-day-head"><b>周四</b><span>07-16</span></div><div class="account-bar-track"><i style="height: 64.5425%; background: rgb(194, 65, 45);"></i></div><strong class="is-profit">+395.00</strong><small>+2.57% / 仓位待补</small></article><article class="account-day" data-account-date="2026-07-17"><div class="account-day-head"><b>周五</b><span>07-17</span></div><div class="account-bar-track"><i style="height: 13.0719%; background: rgb(194, 65, 45);"></i></div><strong class="is-profit">+80.00</strong><small>+0.51% / 仓位待补</small></article></div>
-
-  <div class="table-wrap compact-table"><table class="account-income-table"><thead><tr><th>日期</th><th scope="col">当日操作标的</th><th>星期</th><th>日收益率</th><th>日盈亏金额（元）</th><th>仓位</th><th>当前总金额</th></tr></thead><tbody><tr data-account-date="2026-07-13"><td>2026/07/13</td><td class="weekly-day-symbols-cell"><div class="daily-trades weekly-day-symbols" data-date="2026-07-13"><div class="day-trade-group"><b class="is-sell">卖出</b><ul><li data-code="159516" data-side="sell" data-qty="10400" data-count="1"><a href="#stock-159516">半导体设备ETF国泰</a><span class="symbol-code">159516</span><span class="trade-quantity">10,400份 · 1笔</span></li><li data-code="588170" data-side="sell" data-qty="3400" data-count="1"><a href="#stock-588170">科创半导ETF华夏</a><span class="symbol-code">588170</span><span class="trade-quantity">3,400份 · 1笔</span></li></ul></div></div></td><td>周一</td><td class="is-loss" data-rate-basis-points="-393">-3.93%</td><td class="is-loss" data-amount-cents="-61200">-612.00</td><td>待补</td><td>待补</td></tr><tr data-account-date="2026-07-14"><td>2026/07/14</td><td class="weekly-day-symbols-cell"><div class="daily-trades weekly-day-symbols" data-date="2026-07-14"><div class="day-trade-group"><b class="is-buy">买入</b><ul><li data-code="600664" data-side="buy" data-qty="900" data-count="2"><a href="#stock-600664">哈药股份</a><span class="symbol-code">600664</span><span class="trade-quantity">900股 · 2笔</span></li></ul></div></div></td><td>周二</td><td class="is-profit" data-rate-basis-points="7">+0.07%</td><td class="is-profit" data-amount-cents="1100">+11.00</td><td>待补</td><td>待补</td></tr><tr data-account-date="2026-07-15"><td>2026/07/15</td><td class="weekly-day-symbols-cell"><div class="daily-trades weekly-day-symbols" data-date="2026-07-15"><span class="no-trades">无成交</span></div></td><td>周三</td><td class="is-profit" data-rate-basis-points="246">+2.46%</td><td class="is-profit" data-amount-cents="36900">+369.00</td><td>待补</td><td>待补</td></tr><tr data-account-date="2026-07-16"><td>2026/07/16</td><td class="weekly-day-symbols-cell"><div class="daily-trades weekly-day-symbols" data-date="2026-07-16"><div class="day-trade-group"><b class="is-buy">买入</b><ul><li data-code="600664" data-side="buy" data-qty="2200" data-count="2"><a href="#stock-600664">哈药股份</a><span class="symbol-code">600664</span><span class="trade-quantity">2,200股 · 2笔</span></li></ul></div></div></td><td>周四</td><td class="is-profit" data-rate-basis-points="257">+2.57%</td><td class="is-profit" data-amount-cents="39500">+395.00</td><td>待补</td><td>待补</td></tr><tr data-account-date="2026-07-17"><td>2026/07/17</td><td class="weekly-day-symbols-cell"><div class="daily-trades weekly-day-symbols" data-date="2026-07-17"><div class="day-trade-group"><b class="is-sell">卖出</b><ul><li data-code="600664" data-side="sell" data-qty="3100" data-count="1"><a href="#stock-600664">哈药股份</a><span class="symbol-code">600664</span><span class="trade-quantity">3,100股 · 1笔</span></li></ul></div></div></td><td>周五</td><td class="is-profit" data-rate-basis-points="51">+0.51%</td><td class="is-profit" data-amount-cents="8000">+80.00</td><td>待补</td><td>待补</td></tr></tbody></table></div><p class="account-source">来源：《每日收益明细_20260713-20260930.xlsx》的“每日明细”与“每周汇总”。每日金额按源表整数元录入，未提供的数据不反推。</p><h3>区间内其他成交日</h3><div class="weekly-day-symbols-wrap" data-weekly-trade-summary=""><table class="weekly-day-symbols-table"><thead><tr><th>成交日期</th><th scope="col">当日操作标的</th><th>成交笔数</th></tr></thead><tbody><tr><td>2026-07-10</td><td class="weekly-day-symbols-cell"><div class="daily-trades weekly-day-symbols" data-date="2026-07-10"><div class="day-trade-group"><b class="is-buy">买入</b><ul><li data-code="159516" data-side="buy" data-qty="10400" data-count="6"><a href="#stock-159516">半导体设备ETF国泰</a><span class="symbol-code">159516</span><span class="trade-quantity">10,400份 · 6笔</span></li><li data-code="588170" data-side="buy" data-qty="3400" data-count="3"><a href="#stock-588170">科创半导ETF华夏</a><span class="symbol-code">588170</span><span class="trade-quantity">3,400份 · 3笔</span></li></ul></div><div class="day-trade-group"><b class="is-sell">卖出</b><ul><li data-code="512760" data-side="sell" data-qty="1400" data-count="1"><a href="#stock-512760">芯片ETF国泰</a><span class="symbol-code">512760</span><span class="trade-quantity">1,400份 · 1笔</span></li><li data-code="588170" data-side="sell" data-qty="3300" data-count="1"><a href="#stock-588170">科创半导ETF华夏</a><span class="symbol-code">588170</span><span class="trade-quantity">3,300份 · 1笔</span></li><li data-code="159516" data-side="sell" data-qty="6400" data-count="6"><a href="#stock-159516">半导体设备ETF国泰</a><span class="symbol-code">159516</span><span class="trade-quantity">6,400份 · 6笔</span></li></ul></div></div></td><td>17</td></tr></tbody></table></div></section>
-    <section class="panel" id="stocks">
-    <span class="label">Stock Review</span>
-    <h2>标的复盘与买卖点</h2>
-    <div class="table-wrap compact-table">
-      <table>
-        <thead><tr><th>标的</th><th>买入数量</th><th>买入金额</th><th>卖出数量</th><th>卖出金额</th><th>可见已实现</th><th>期末可见</th></tr></thead>
-        <tbody>
-          <tr>
-            <td><a href="#stock-159516">159516 半导体设备ETF国泰</a></td>
-            <td>10,400</td>
-            <td>9,929.90</td>
-            <td>16,800</td>
-            <td>15,436.00</td>
-            <td class="is-loss">-913.70</td>
-            <td>已清仓</td>
-          </tr>
-          <tr>
-            <td><a href="#stock-600664">600664 哈药股份</a></td>
-            <td>3,100</td>
-            <td>14,519.00</td>
-            <td>3,100</td>
-            <td>15,407.00</td>
-            <td class="is-profit">+855.03</td>
-            <td>已清仓</td>
-          </tr>
-          <tr>
-            <td><a href="#stock-588170">588170 科创半导ETF华夏</a></td>
-            <td>3,400</td>
-            <td>4,606.10</td>
-            <td>6,700</td>
-            <td>8,801.10</td>
-            <td class="is-loss">-474.70</td>
-            <td>已清仓</td>
-          </tr>
-          <tr>
-            <td><a href="#stock-512760">512760 芯片ETF国泰</a></td>
-            <td>0</td>
-            <td>0.00</td>
-            <td>1,400</td>
-            <td>2,189.60</td>
-            <td class="is-profit">0.00</td>
-            <td>已清仓</td>
-          </tr></tbody>
-      </table>
-    </div>
-    <div class="stock-grid"><article class="stock-card" id="stock-159516">
-    <div class="stock-card-head">
-      <div><span class="code">159516</span><h3>半导体设备ETF国泰</h3></div>
-      <span class="chip">13 笔</span>
-    </div>
-    <div class="stock-metrics">
-      <span>买入 <b>10,400</b><em>9,929.90 / 现金9,959.90</em></span>
-      <span>卖出 <b>16,800</b><em>15,436.00 / 到账15,401.00</em></span>
-      <span>可见已实现 <b class="is-loss">-913.70</b><em>FIFO / 含截图费用</em></span>
-      <span>期末可见 <b>已清仓</b><em>持仓截图待校准</em></span>
-    </div>
-    <p>主要亏损票之一。7/10 下午买入10400份，7/13 全部卖出，截图内形成负贡献；7/10 上午另有6400份卖出缺历史成本，不纳入本页真实盈亏。</p>
-    <div class="chart-frame">
-      <div class="chart-empty">
-        <b>真实5分钟走势待补</b>
-        <span>当前补档页只展示截图成交点，不伪造价格路径。补分时图或可用行情数据后再画完整买卖点走势。</span>
-      </div>
-      <div class="trade-points">
-        <span class="is-sell">S 07-10 09:37 1.00 / 1,600</span>
-        <span class="is-sell">S 07-10 09:40 1.00 / 1,200</span>
-        <span class="is-sell">S 07-10 09:43 1.00 / 1,200</span>
-        <span class="is-sell">S 07-10 09:43 1.00 / 1,200</span>
-        <span class="is-sell">S 07-10 09:44 1.00 / 600</span>
-        <span class="is-sell">S 07-10 09:56 1.00 / 600</span>
-        <span class="is-buy">B 07-10 13:00 0.96 / 1,000</span>
-        <span class="is-buy">B 07-10 13:21 0.96 / 2,900</span>
-        <span class="is-buy">B 07-10 13:22 0.96 / 2,000</span>
-        <span class="is-buy">B 07-10 13:49 0.95 / 2,100</span>
-        <span class="is-buy">B 07-10 13:54 0.95 / 1,300</span>
-        <span class="is-buy">B 07-10 14:03 0.94 / 1,100</span>
-        <span class="is-sell">S 07-13 13:01 0.87 / 10,400</span></div>
-    </div>
-  </article><article class="stock-card" id="stock-600664">
-    <div class="stock-card-head">
-      <div><span class="code">600664</span><h3>哈药股份</h3></div>
-      <span class="chip">5 笔</span>
-    </div>
-    <div class="stock-metrics">
-      <span>买入 <b>3,100</b><em>14,519.00 / 现金14,539.14</em></span>
-      <span>卖出 <b>3,100</b><em>15,407.00 / 到账15,394.17</em></span>
-      <span>可见已实现 <b class="is-profit">+855.03</b><em>FIFO / 含截图费用</em></span>
-      <span>期末可见 <b>已清仓</b><em>持仓截图待校准</em></span>
-    </div>
-    <p>主要赚钱票。7/14 与 7/16 分四笔买入3100股，7/17 全部卖出，截图内可配对闭环约为正贡献。赚钱根源是买入后能等到强度兑现，而不是来回切换。</p>
-    <div class="chart-frame">
-      <div class="chart-empty">
-        <b>真实5分钟走势待补</b>
-        <span>当前补档页只展示截图成交点，不伪造价格路径。补分时图或可用行情数据后再画完整买卖点走势。</span>
-      </div>
-      <div class="trade-points">
-        <span class="is-buy">B 07-14 09:44 4.08 / 600</span>
-        <span class="is-buy">B 07-14 09:46 4.01 / 300</span>
-        <span class="is-buy">B 07-16 09:42 4.94 / 1,800</span>
-        <span class="is-buy">B 07-16 09:42 4.94 / 400</span>
-        <span class="is-sell">S 07-17 10:23 4.97 / 3,100</span></div>
-    </div>
-  </article><article class="stock-card" id="stock-588170">
-    <div class="stock-card-head">
-      <div><span class="code">588170</span><h3>科创半导ETF华夏</h3></div>
-      <span class="chip">5 笔</span>
-    </div>
-    <div class="stock-metrics">
-      <span>买入 <b>3,400</b><em>4,606.10 / 现金4,621.10</em></span>
-      <span>卖出 <b>6,700</b><em>8,801.10 / 到账8,791.10</em></span>
-      <span>可见已实现 <b class="is-loss">-474.70</b><em>FIFO / 含截图费用</em></span>
-      <span>期末可见 <b>已清仓</b><em>持仓截图待校准</em></span>
-    </div>
-    <p>主要亏损票之一。7/10 下午买入3400份，7/13 卖出3400份形成亏损闭环；7/10 上午卖出3300份属于历史仓处理，缺前序成本。</p>
-    <div class="chart-frame">
-      <div class="chart-empty">
-        <b>真实5分钟走势待补</b>
-        <span>当前补档页只展示截图成交点，不伪造价格路径。补分时图或可用行情数据后再画完整买卖点走势。</span>
-      </div>
-      <div class="trade-points">
-        <span class="is-sell">S 07-10 09:35 1.41 / 3,300</span>
-        <span class="is-buy">B 07-10 13:20 1.37 / 1,500</span>
-        <span class="is-buy">B 07-10 13:49 1.35 / 1,200</span>
-        <span class="is-buy">B 07-10 14:04 1.33 / 700</span>
-        <span class="is-sell">S 07-13 13:02 1.22 / 3,400</span></div>
-    </div>
-  </article><article class="stock-card" id="stock-512760">
-    <div class="stock-card-head">
-      <div><span class="code">512760</span><h3>芯片ETF国泰</h3></div>
-      <span class="chip">1 笔</span>
-    </div>
-    <div class="stock-metrics">
-      <span>买入 <b>0</b><em>0.00 / 现金0.00</em></span>
-      <span>卖出 <b>1,400</b><em>2,189.60 / 到账2,184.60</em></span>
-      <span>可见已实现 <b class="is-profit">0.00</b><em>FIFO / 含截图费用</em></span>
-      <span>期末可见 <b>已清仓</b><em>持仓截图待校准</em></span>
-    </div>
-    <p>芯片ETF国泰 7/10 上午卖出1400份，截图内没有对应买入成本，只记录历史仓卖出动作，不计算真实盈亏。</p>
-    <div class="chart-frame">
-      <div class="chart-empty">
-        <b>真实5分钟走势待补</b>
-        <span>当前补档页只展示截图成交点，不伪造价格路径。补分时图或可用行情数据后再画完整买卖点走势。</span>
-      </div>
-      <div class="trade-points">
-        <span class="is-sell">S 07-10 09:35 1.56 / 1,400</span></div>
-    </div>
-  </article></div>
-  </section>
-    <section class="panel" id="daily">
-    <span class="label">Daily Review</span>
-    <h2>逐日复盘</h2>
-    <div class="day-grid-cards"><article class="day-card">
-        <div class="day-card-head"><b>周五</b><span>07-10</span></div>
-        <h3>ETF历史卖出与重新买入</h3>
-        <p>上午卖出芯片ETF、科创半导ETF和半导体设备ETF；下午重新买入半导体设备ETF10400份、科创半导ETF3400份。</p>
-        <div class="account-strip"><span>买入额 <b>14,536.00</b></span><span>卖出额 <b>13,224.10</b></span><span>成交笔数 <b>17</b></span></div>
-        <p><b>初步复盘：</b>这一天和 07.06-07.10 页面存在重叠。上午卖出缺前序成本，下午买回则为 7/13 卖出提供可见成本。半导方向属于反核/修复试错，不能直接升级成趋势主升。</p>
-      </article><article class="day-card">
-        <div class="day-card-head"><b>周一</b><span>07-13</span></div>
-        <h3>半导ETF兑现</h3>
-        <p>卖出科创半导ETF3400份、半导体设备ETF10400份。</p>
-        <div class="account-strip"><span>买入额 <b>0.00</b></span><span>卖出额 <b>13,202.60</b></span><span>成交笔数 <b>2</b></span></div>
-        <p><b>初步复盘：</b>截图内可配对后形成亏损闭环。它验证了科技ETF如果买点偏早或反弹力度不足，隔日兑现未必盈利；ETF也要看节奏，不是无条件安全。</p>
-      </article><article class="day-card">
-        <div class="day-card-head"><b>周二</b><span>07-14</span></div>
-        <h3>哈药股份建仓</h3>
-        <p>分2笔买入哈药股份900股。</p>
-        <div class="account-strip"><span>买入额 <b>3,651.00</b></span><span>卖出额 <b>0.00</b></span><span>成交笔数 <b>2</b></span></div>
-        <p><b>初步复盘：</b>开始切到医药方向，仓位先试，属于更清晰的个股闭环起点。后续 7/16 加仓、7/17 兑现，说明这笔比 ETF 更顺。</p>
-      </article><article class="day-card">
-        <div class="day-card-head"><b>周四</b><span>07-16</span></div>
-        <h3>哈药股份加仓</h3>
-        <p>分2笔买入哈药股份2200股。</p>
-        <div class="account-strip"><span>买入额 <b>10,868.00</b></span><span>卖出额 <b>0.00</b></span><span>成交笔数 <b>2</b></span></div>
-        <p><b>初步复盘：</b>加仓后总持仓达到3100股，仓位明显集中。这里需要后续二次反思确认：是强度确认后的合理加仓，还是利润弹性驱动的放大仓位。</p>
-      </article><article class="day-card">
-        <div class="day-card-head"><b>周五</b><span>07-17</span></div>
-        <h3>哈药股份兑现</h3>
-        <p>卖出哈药股份3100股。</p>
-        <div class="account-strip"><span>买入额 <b>0.00</b></span><span>卖出额 <b>15,407.00</b></span><span>成交笔数 <b>1</b></span></div>
-        <p><b>初步复盘：</b>哈药股份形成截图内最清楚的赚钱闭环，买入分批、卖出一次性兑现，说明强度确认后集中处理比科技ETF来回试错更干净。</p>
-      </article></div>
-  </section>
-    <section class="panel" id="rules">
-    <span class="label">Rules</span>
-    <h2>本周暂定规则</h2>
-    <p class="lead">这些规则来自截图成交反推，等你补二次反思后再替换成正式版本。</p>
-    <div class="rules"><article><span>01</span><b>ETF也要看节奏</b><p>ETF比单一个股分散，但买在反弹强度不足的位置，隔日也会亏；不能把ETF当成无风险替代品。</p></article><article><span>02</span><b>历史卖出另算</b><p>7/10 上午 ETF 卖出缺前序成本，必须和下午重新买入后的闭环分开，不把现金到账误判成盈利。</p></article><article><span>03</span><b>强度确认后再集中</b><p>哈药股份分批建仓后能集中兑现，说明确定性更强的标的可以给更多仓位，但前提是强度已经被市场确认。</p></article><article><span>04</span><b>跨页重叠要标注</b><p>这类筛选区间和上一周重叠时，要明确哪些行是成本/历史行，避免同一笔交易在周报中重复归因。</p></article></div>
-  </section>
-    <details class="ui-archive-fold"><summary>成交明细</summary><section class="panel" id="trades">
-    <span class="label">Transactions</span>
-    <h2>成交明细</h2>
-    <div class="table-wrap">
-      <table>
-        <thead><tr><th>日期</th><th>时间</th><th>代码</th><th>名称</th><th>方向</th><th>数量</th><th>均价</th><th>金额</th><th>费用</th><th>发生金额</th><th>资金余额</th><th>市场</th></tr></thead>
-        <tbody>
-          <tr>
-            <td>2026-07-17</td>
-            <td>10:23:28</td>
-            <td>600664</td>
-            <td>哈药股份</td>
-            <td class="is-sell">卖出</td>
-            <td>3,100</td>
-            <td>4.97</td>
-            <td>15,407.00</td>
-            <td>12.70</td>
-            <td class="is-profit">+15,394.17</td>
-            <td>15,838.94</td>
-            <td>沪A</td>
-          </tr>
-          <tr>
-            <td>2026-07-16</td>
-            <td>09:42:57</td>
-            <td>600664</td>
-            <td>哈药股份</td>
-            <td class="is-buy">买入</td>
-            <td>1,800</td>
-            <td>4.94</td>
-            <td>8,892.00</td>
-            <td>5.00</td>
-            <td class="is-loss">-8,897.09</td>
-            <td>2,425.79</td>
-            <td>沪A</td>
-          </tr>
-          <tr>
-            <td>2026-07-16</td>
-            <td>09:42:57</td>
-            <td>600664</td>
-            <td>哈药股份</td>
-            <td class="is-buy">买入</td>
-            <td>400</td>
-            <td>4.94</td>
-            <td>1,976.00</td>
-            <td>5.00</td>
-            <td class="is-loss">-1,981.02</td>
-            <td>4,447.77</td>
-            <td>沪A</td>
-          </tr>
-          <tr>
-            <td>2026-07-14</td>
-            <td>09:46:45</td>
-            <td>600664</td>
-            <td>哈药股份</td>
-            <td class="is-buy">买入</td>
-            <td>300</td>
-            <td>4.01</td>
-            <td>1,203.00</td>
-            <td>5.00</td>
-            <td class="is-loss">-1,208.01</td>
-            <td>11,322.88</td>
-            <td>沪A</td>
-          </tr>
-          <tr>
-            <td>2026-07-14</td>
-            <td>09:44:28</td>
-            <td>600664</td>
-            <td>哈药股份</td>
-            <td class="is-buy">买入</td>
-            <td>600</td>
-            <td>4.08</td>
-            <td>2,448.00</td>
-            <td>5.00</td>
-            <td class="is-loss">-2,453.02</td>
-            <td>12,530.89</td>
-            <td>沪A</td>
-          </tr>
-          <tr>
-            <td>2026-07-13</td>
-            <td>13:02:11</td>
-            <td>588170</td>
-            <td>科创半导ETF华夏</td>
-            <td class="is-sell">卖出</td>
-            <td>3,400</td>
-            <td>1.22</td>
-            <td>4,151.40</td>
-            <td>5.00</td>
-            <td class="is-profit">+4,146.40</td>
-            <td>14,983.91</td>
-            <td>沪A</td>
-          </tr>
-          <tr>
-            <td>2026-07-13</td>
-            <td>13:01:59</td>
-            <td>159516</td>
-            <td>半导体设备ETF国泰</td>
-            <td class="is-sell">卖出</td>
-            <td>10,400</td>
-            <td>0.87</td>
-            <td>9,051.20</td>
-            <td>5.00</td>
-            <td class="is-profit">+9,046.20</td>
-            <td>10,837.51</td>
-            <td>深A</td>
-          </tr>
-          <tr>
-            <td>2026-07-10</td>
-            <td>14:04:05</td>
-            <td>588170</td>
-            <td>科创半导ETF华夏</td>
-            <td class="is-buy">买入</td>
-            <td>700</td>
-            <td>1.33</td>
-            <td>933.80</td>
-            <td>5.00</td>
-            <td class="is-loss">-938.80</td>
-            <td>1,791.31</td>
-            <td>沪A</td>
-          </tr>
-          <tr>
-            <td>2026-07-10</td>
-            <td>14:03:43</td>
-            <td>159516</td>
-            <td>半导体设备ETF国泰</td>
-            <td class="is-buy">买入</td>
-            <td>1,100</td>
-            <td>0.94</td>
-            <td>1,030.70</td>
-            <td>5.00</td>
-            <td class="is-loss">-1,035.70</td>
-            <td>2,730.11</td>
-            <td>深A</td>
-          </tr>
-          <tr>
-            <td>2026-07-10</td>
-            <td>13:54:12</td>
-            <td>159516</td>
-            <td>半导体设备ETF国泰</td>
-            <td class="is-buy">买入</td>
-            <td>1,300</td>
-            <td>0.95</td>
-            <td>1,233.70</td>
-            <td>5.00</td>
-            <td class="is-loss">-1,238.70</td>
-            <td>3,765.81</td>
-            <td>深A</td>
-          </tr>
-          <tr>
-            <td>2026-07-10</td>
-            <td>13:49:44</td>
-            <td>588170</td>
-            <td>科创半导ETF华夏</td>
-            <td class="is-buy">买入</td>
-            <td>1,200</td>
-            <td>1.35</td>
-            <td>1,618.80</td>
-            <td>5.00</td>
-            <td class="is-loss">-1,623.80</td>
-            <td>5,004.51</td>
-            <td>沪A</td>
-          </tr>
-          <tr>
-            <td>2026-07-10</td>
-            <td>13:49:31</td>
-            <td>159516</td>
-            <td>半导体设备ETF国泰</td>
-            <td class="is-buy">买入</td>
-            <td>2,100</td>
-            <td>0.95</td>
-            <td>1,988.70</td>
-            <td>5.00</td>
-            <td class="is-loss">-1,993.70</td>
-            <td>6,628.31</td>
-            <td>深A</td>
-          </tr>
-          <tr>
-            <td>2026-07-10</td>
-            <td>13:22:32</td>
-            <td>159516</td>
-            <td>半导体设备ETF国泰</td>
-            <td class="is-buy">买入</td>
-            <td>2,000</td>
-            <td>0.96</td>
-            <td>1,924.00</td>
-            <td>5.00</td>
-            <td class="is-loss">-1,929.00</td>
-            <td>8,622.01</td>
-            <td>深A</td>
-          </tr>
-          <tr>
-            <td>2026-07-10</td>
-            <td>13:21:56</td>
-            <td>159516</td>
-            <td>半导体设备ETF国泰</td>
-            <td class="is-buy">买入</td>
-            <td>2,900</td>
-            <td>0.96</td>
-            <td>2,789.80</td>
-            <td>5.00</td>
-            <td class="is-loss">-2,794.80</td>
-            <td>10,551.01</td>
-            <td>深A</td>
-          </tr>
-          <tr>
-            <td>2026-07-10</td>
-            <td>13:20:38</td>
-            <td>588170</td>
-            <td>科创半导ETF华夏</td>
-            <td class="is-buy">买入</td>
-            <td>1,500</td>
-            <td>1.37</td>
-            <td>2,053.50</td>
-            <td>5.00</td>
-            <td class="is-loss">-2,058.50</td>
-            <td>13,345.81</td>
-            <td>沪A</td>
-          </tr>
-          <tr>
-            <td>2026-07-10</td>
-            <td>13:00:00</td>
-            <td>159516</td>
-            <td>半导体设备ETF国泰</td>
-            <td class="is-buy">买入</td>
-            <td>1,000</td>
-            <td>0.96</td>
-            <td>963.00</td>
-            <td>5.00</td>
-            <td class="is-loss">-968.00</td>
-            <td>15,404.31</td>
-            <td>深A</td>
-          </tr>
-          <tr>
-            <td>2026-07-10</td>
-            <td>09:56:14</td>
-            <td>159516</td>
-            <td>半导体设备ETF国泰</td>
-            <td class="is-sell">卖出</td>
-            <td>600</td>
-            <td>1.00</td>
-            <td>599.40</td>
-            <td>5.00</td>
-            <td class="is-profit">+594.40</td>
-            <td>16,372.31</td>
-            <td>深A</td>
-          </tr>
-          <tr>
-            <td>2026-07-10</td>
-            <td>09:44:09</td>
-            <td>159516</td>
-            <td>半导体设备ETF国泰</td>
-            <td class="is-sell">卖出</td>
-            <td>600</td>
-            <td>1.00</td>
-            <td>597.00</td>
-            <td>5.00</td>
-            <td class="is-profit">+592.00</td>
-            <td>15,777.91</td>
-            <td>深A</td>
-          </tr>
-          <tr>
-            <td>2026-07-10</td>
-            <td>09:43:44</td>
-            <td>159516</td>
-            <td>半导体设备ETF国泰</td>
-            <td class="is-sell">卖出</td>
-            <td>1,200</td>
-            <td>1.00</td>
-            <td>1,195.20</td>
-            <td>5.00</td>
-            <td class="is-profit">+1,190.20</td>
-            <td>15,185.91</td>
-            <td>深A</td>
-          </tr>
-          <tr>
-            <td>2026-07-10</td>
-            <td>09:43:22</td>
-            <td>159516</td>
-            <td>半导体设备ETF国泰</td>
-            <td class="is-sell">卖出</td>
-            <td>1,200</td>
-            <td>1.00</td>
-            <td>1,197.60</td>
-            <td>5.00</td>
-            <td class="is-profit">+1,192.60</td>
-            <td>13,995.71</td>
-            <td>深A</td>
-          </tr>
-          <tr>
-            <td>2026-07-10</td>
-            <td>09:40:38</td>
-            <td>159516</td>
-            <td>半导体设备ETF国泰</td>
-            <td class="is-sell">卖出</td>
-            <td>1,200</td>
-            <td>1.00</td>
-            <td>1,203.60</td>
-            <td>5.00</td>
-            <td class="is-profit">+1,198.60</td>
-            <td>12,803.11</td>
-            <td>深A</td>
-          </tr>
-          <tr>
-            <td>2026-07-10</td>
-            <td>09:37:19</td>
-            <td>159516</td>
-            <td>半导体设备ETF国泰</td>
-            <td class="is-sell">卖出</td>
-            <td>1,600</td>
-            <td>1.00</td>
-            <td>1,592.00</td>
-            <td>5.00</td>
-            <td class="is-profit">+1,587.00</td>
-            <td>11,604.51</td>
-            <td>深A</td>
-          </tr>
-          <tr>
-            <td>2026-07-10</td>
-            <td>09:35:34</td>
-            <td>588170</td>
-            <td>科创半导ETF华夏</td>
-            <td class="is-sell">卖出</td>
-            <td>3,300</td>
-            <td>1.41</td>
-            <td>4,649.70</td>
-            <td>5.00</td>
-            <td class="is-profit">+4,644.70</td>
-            <td>10,017.51</td>
-            <td>沪A</td>
-          </tr>
-          <tr>
-            <td>2026-07-10</td>
-            <td>09:35:20</td>
-            <td>512760</td>
-            <td>芯片ETF国泰</td>
-            <td class="is-sell">卖出</td>
-            <td>1,400</td>
-            <td>1.56</td>
-            <td>2,189.60</td>
-            <td>5.00</td>
-            <td class="is-profit">+2,184.60</td>
-            <td>5,372.81</td>
-            <td>沪A</td>
-          </tr></tbody>
-      </table>
-    </div>
-  </section></details>
-    <details class="ui-archive-fold"><summary>后续待补内容</summary><section class="panel missing-panel" id="missing">
-    <span class="label">To Fill</span>
-    <h2>后续待补内容</h2>
-    <div class="missing-list"><article><b>1. 7/10 前芯片ETF、科创半导ETF、半导体设备ETF历史持仓成本</b><p>7/10 前芯片ETF、科创半导ETF、半导体设备ETF历史持仓成本，用于校准上午卖出真实盈亏。</p></article><article><b>2. 每日仓位与券商账户权益</b><p>每日收益金额与收益率已补齐。仍需每日仓位、券商确认总资产及期间出入金记录，用于核对仓位和每日权益回撤。</p></article><article><b>3. 7/18 或该周最后交易日的期末持仓截图</b><p>7/18 或该周最后交易日的期末持仓截图，确认是否有未显示持仓、现金和账户总资产。</p></article><article><b>4. 本周日度KISS复盘与二次反思。</b><p>本周日度KISS复盘与二次反思。</p></article><article><b>5. 若需要真实5分钟走势</b><p>若需要真实5分钟走势，请补券商/同花顺分时截图或确认使用行情接口可得数据。</p></article></div>
-  </section></details>
-  </main></div>
-  
-  
-</body></html>
+<section class="panel" id="core-lessons"><div class="eyebrow">根据原文与交割整理</div><h2>本周最值得复盘的三件事</h2><ol class="weekly-core-lessons"><li><h3>两只半导ETF承担了同向风险</h3><p class="lesson-focus">7/13 13:01:59、13:02:11分别卖出半导设备10,400份、科创半导3,400份。按本页与7/10午后买入配对，跨周两轮分别净亏913.70元、474.70元。</p><p><strong>再遇到时：</strong>把两只基金合并做一次隔夜压力测算；7/10只作成本衔接，整轮损失不全记到周一。</p></li><li><h3>无成交日仍有持仓</h3><p class="lesson-focus">7/14 买哈药股份600股和300股，7/15没有成交，账户日盈亏为+369元；900股仍在账上。</p><p><strong>再遇到时：</strong>无成交日也留持仓截图和继续持有的依据，逐票核市值变化，不把账户变动全归给哈药。</p></li><li><h3>加仓比首仓大，盈利不能替它作证</h3><p class="lesson-focus">7/16 09:42:57哈药股份两笔共加2,200股，7/17 10:23:28一次卖出3,100股，整轮扣费后盈利855.03元。</p><p><strong>再遇到时：</strong>保留同秒两笔成交，回查追加前的强度证据、退出距离和整户可亏金额，分开评价加仓与卖点。</p></li></ol></section>
+<section class="panel" id="learning-progress"><div class="eyebrow">交易成长 · 第 13 周 · 按手册分段回看</div><h2>绝望之谷 · 前段</h2><p>7/10 留下强修复也降仓、不再摊平的安排。7/13 只见两笔半导卖出，未见继续买入；缺当时分时记录，不能确认按哪种修复分支退出。</p><ol class="growsteps"><li>入门</li><li aria-current="step">绝望之谷</li><li>成长期</li><li>谦逊平原</li></ol>
+ <div class="learning-evidence vduo"><div><h3><a href="../2026-07-06_2026-07-10/index.html">07/06-07/10 · 上期练习</a></h3><p>下周只练卖后接回：每次卖出后另存一张带时间的板块与目标分时图，写接回条件和取消条件，周末逐笔核对哪个先出现。</p></div><div><h3>本期执行证据</h3><p>7/16 09:42:57哈药股份两笔共加2,200股，7/17 10:23:28一次卖出3,100股，整轮扣费后盈利855.03元。</p></div></div>
+ <p class="practice"><strong>下一练：</strong>下一次只练追加前留证：先写原仓股数、新增确认和追加后最坏损失，再与成交回报核对，周末检查记录是否早于委托。</p></section>
+<section class="panel" id="plan-checks"><h2>交易计划与持仓计划的十二问</h2><p class="muted vnote">本期训练：下一次只练追加前留证：先写原仓股数、新增确认和追加后最坏损失，再与成交回报核对，周末检查记录是否早于委托。</p><p>天时 → 地利 → 人和 → 题材 → 阶段 → 个股 → 地位 → 模式 → 失效条件 → 最大风险 → 仓位 → 买点 → 卖点</p><div class="twins">
+<div><h3>先看这笔交易成不成立</h3>
+<ol class="questions" start="1">
+<li><strong>天时。</strong>大盘、量能、情绪和监管环境，支持今天进攻吗？</li>
+<li><strong>地利。</strong>题材有没有持续性？核心、中军和后排首板是否同步？</li>
+<li><strong>题材阶段。</strong>启动、主升、分歧、震荡还是退潮？我预期下一步是什么？</li>
+<li><strong>个股地位。</strong>总龙、轮动核心、补涨还是掉队高标？哪条证据能推翻我的判断？</li>
+<li><strong>交易模式。</strong>这一笔按哪种模式做？明天还能沿用这套持有逻辑吗？</li>
+<li><strong>买点。</strong>要看到什么才下单？没有出现就放弃，不能临时改模式。</li>
+</ol></div>
+<div><h3>再看错了怎么办</h3>
+<ol class="questions" start="7">
+<li><strong>交易计划失效。</strong>成交前出现哪些信号就放弃、撤销未成交委托并核对撤单结果？</li>
+<li><strong>持仓计划失效。</strong>板块转弱，或板块转强而持仓不跟，什么表现说明继续持有的理由消失了？</li>
+<li><strong>最大风险。</strong>最怕发生什么？写出隔夜利空、低开、连续急跌或多只持仓一起失效的情景。</li>
+<li><strong>最大可承受损失。</strong>这笔最多愿意亏多少元？同一题材合计能承受多少？账户还剩多少风险预算？</li>
+<li><strong>仓位。</strong>用天时、地利限定参与范围，再按损失预算、退出距离和现有持仓核对总敞口，不能给每只票重复算一份预算。</li>
+<li><strong>卖点与条件单。</strong>走强怎样保护利润？不及预期在哪里退出？盘前写好触发条件、可卖数量和未成交时的处理。</li>
+</ol></div>
+</div><p class="muted vnote">买前另查四项：监管函首日是否已过最后买点；补涨地位与三板条件是否成立；唯一龙头是否决出；回封信号出现时是否仍能执行。与既有持仓的保护和退出分别记录。</p></section>
+<section class="panel" id="account"><h2>逐日账户与成交笔数</h2><p class="muted vnote">原日记录合计 +243.00 元。买卖为索引所列笔数；未列成交不等于空仓。日收益率不直接相加。</p><div class="vtable" tabindex="0"><table><thead><tr><th scope="col">日期</th><th scope="col">当日盈亏</th><th scope="col">日收益率</th><th scope="col">买入</th><th scope="col">卖出</th><th scope="col">记录口径</th></tr></thead><tbody><tr><td><a href="#day-2026-07-13">07/13</a></td><td><span class="minus">-612.00</span></td><td><span class="minus">-3.93%</span></td><td>0</td><td>2</td><td>每日收益明细 · 已归档源表</td></tr><tr><td><a href="#day-2026-07-14">07/14</a></td><td><span class="plus">+11.00</span></td><td><span class="plus">+0.07%</span></td><td>2</td><td>0</td><td>每日收益明细 · 已归档源表</td></tr><tr><td><a href="#day-2026-07-15">07/15</a></td><td><span class="plus">+369.00</span></td><td><span class="plus">+2.46%</span></td><td>0</td><td>0</td><td>每日收益明细 · 已归档源表</td></tr><tr><td><a href="#day-2026-07-16">07/16</a></td><td><span class="plus">+395.00</span></td><td><span class="plus">+2.57%</span></td><td>2</td><td>0</td><td>每日收益明细 · 已归档源表</td></tr><tr><td><a href="#day-2026-07-17">07/17</a></td><td><span class="plus">+80.00</span></td><td><span class="plus">+0.51%</span></td><td>0</td><td>1</td><td>每日收益明细 · 已归档源表</td></tr></tbody></table></div></section>
+<section class="panel" id="charts"><h2>按标的核对买卖点</h2><p class="muted vnote">原周表亮点：哈药股份 · <span class="plus">+855.03</span> 元。按原表口径，跨期持仓不能用本期卖款减买款计算收益。</p><p class="muted vnote">红买绿卖，编号与本期交割表一致。无五分钟原档时只画成交价，同日重叠点以逐笔编号为准。</p><nav class="tickers"><a href="#quote-159516">半导设备 · 1</a><a href="#quote-588170">科创半导ETF · 1</a><a href="#quote-600664">哈药股份 · 5</a></nav><article class="figure" id="quote-159516"><h3>半导设备 <small>159516　买 0 ／ 卖 10400</small></h3><p><a href="#day-2026-07-13">07/13 当日复盘</a></p><div class="markers"></div><p class="muted vnote">仅按成交先后展示已知成交价，不代表连续行情 · 图示 1 / 1 笔 </p><div class="chart" tabindex="0"><svg viewBox="0 0 600 243" width="600" height="243" style="min-width:600px" role="img" aria-label="半导设备成交价与买卖编号"><path d="M56 193H586" stroke="var(--edge)"/><text x="50" y="197" text-anchor="end">0.850</text><path d="M56 156H586" stroke="var(--edge)"/><text x="50" y="160" text-anchor="end">0.860</text><path d="M56 119H586" stroke="var(--edge)"/><text x="50" y="123" text-anchor="end">0.870</text><path d="M56 82H586" stroke="var(--edge)"/><text x="50" y="86" text-anchor="end">0.880</text><path d="M56 45H586" stroke="var(--edge)"/><text x="50" y="49" text-anchor="end">0.890</text><a href="#trade-1" aria-label="卖出第1笔"><title>07/13 13:01:59 · 卖出 10400 股 · 0.870308</title><path stroke="var(--down)" d="M322 119 L322 20"/><circle cx="322" cy="119" r="4.1" fill="var(--down)" stroke="white"/><rect x="307" y="10" width="30" height="19" rx="3" fill="var(--down)"/><text x="322" y="24" text-anchor="middle" style="fill:white">1</text></a><text x="322" y="234" text-anchor="middle">07/13</text></svg></div><a href="../2026-07-10_2026-07-18/record.html">原记录与归因</a></article><article class="figure" id="quote-588170"><h3>科创半导ETF <small>588170　买 0 ／ 卖 3400</small></h3><p><a href="#day-2026-07-13">07/13 当日复盘</a></p><div class="markers"></div><p class="muted vnote">仅按成交先后展示已知成交价，不代表连续行情 · 图示 1 / 1 笔 </p><div class="chart" tabindex="0"><svg viewBox="0 0 600 243" width="600" height="243" style="min-width:600px" role="img" aria-label="科创半导ETF成交价与买卖编号"><path d="M56 193H586" stroke="var(--edge)"/><text x="50" y="197" text-anchor="end">1.201</text><path d="M56 156H586" stroke="var(--edge)"/><text x="50" y="160" text-anchor="end">1.211</text><path d="M56 119H586" stroke="var(--edge)"/><text x="50" y="123" text-anchor="end">1.221</text><path d="M56 82H586" stroke="var(--edge)"/><text x="50" y="86" text-anchor="end">1.231</text><path d="M56 45H586" stroke="var(--edge)"/><text x="50" y="49" text-anchor="end">1.241</text><a href="#trade-2" aria-label="卖出第2笔"><title>07/13 13:02:11 · 卖出 3400 股 · 1.221</title><path stroke="var(--down)" d="M322 119 L322 20"/><circle cx="322" cy="119" r="4.1" fill="var(--down)" stroke="white"/><rect x="307" y="10" width="30" height="19" rx="3" fill="var(--down)"/><text x="322" y="24" text-anchor="middle" style="fill:white">2</text></a><text x="322" y="234" text-anchor="middle">07/13</text></svg></div><p><strong>07/13 · </strong>卖出上周买回的科创半导ETF和半导体设备ETF，回看7月10日参与反弹的节奏。本人把这天的大亏主因归为“趋势模式不熟悉”。科技处于下降趋势时，我容易踏错反弹节奏。趋势模式最多用账户两成仓位。大仓位只留给熟悉的龙头模式。</p><p><strong>07/13 · </strong>卖出科创半导ETF3400份、半导体设备ETF10400份。</p><a href="../2026-07-10_2026-07-18/record.html">原记录与归因</a></article><article class="figure" id="quote-600664"><h3>哈药股份 <small>600664　买 3100 ／ 卖 3100</small></h3><p><a href="#day-2026-07-14">07/14 当日复盘</a>　<a href="#day-2026-07-16">07/16 当日复盘</a>　<a href="#day-2026-07-17">07/17 当日复盘</a></p><div class="markers"></div><p class="muted vnote">仅按成交先后展示已知成交价，不代表连续行情 · 图示 5 / 5 笔 </p><div class="chart" tabindex="0"><svg viewBox="0 0 600 243" width="600" height="243" style="min-width:600px" role="img" aria-label="哈药股份成交价与买卖编号"><path d="M56 193H586" stroke="var(--edge)"/><text x="50" y="197" text-anchor="end">4.01</text><path d="M56 156H586" stroke="var(--edge)"/><text x="50" y="160" text-anchor="end">4.25</text><path d="M56 119H586" stroke="var(--edge)"/><text x="50" y="123" text-anchor="end">4.49</text><path d="M56 82H586" stroke="var(--edge)"/><text x="50" y="86" text-anchor="end">4.73</text><path d="M56 45H586" stroke="var(--edge)"/><text x="50" y="49" text-anchor="end">4.97</text><a href="#trade-3" aria-label="买入第3笔"><title>07/14 09:44:28 · 买入 600 股 · 4.08</title><path stroke="var(--up)" d="M114 182.21 L114 20"/><circle cx="114" cy="182.21" r="4.1" fill="var(--up)" stroke="white"/><rect x="99" y="10" width="30" height="19" rx="3" fill="var(--up)"/><text x="114" y="24" text-anchor="middle" style="fill:white">3</text></a><text x="114" y="234" text-anchor="middle">07/14</text><a href="#trade-4" aria-label="买入第4笔"><title>07/14 09:46:45 · 买入 300 股 · 4.01</title><path stroke="var(--up)" d="M218 193 L218 20"/><circle cx="218" cy="193" r="4.1" fill="var(--up)" stroke="white"/><rect x="203" y="10" width="30" height="19" rx="3" fill="var(--up)"/><text x="218" y="24" text-anchor="middle" style="fill:white">4</text></a><text x="218" y="234" text-anchor="middle">07/14</text><a href="#trade-5" aria-label="买入第5笔"><title>07/16 09:42:57 · 买入 400 股 · 4.94</title><path stroke="var(--up)" d="M322 49.62 L322 208"/><circle cx="322" cy="49.62" r="4.1" fill="var(--up)" stroke="white"/><rect x="307" y="198" width="30" height="19" rx="3" fill="var(--up)"/><text x="322" y="212" text-anchor="middle" style="fill:white">5</text></a><text x="322" y="234" text-anchor="middle">07/16</text><a href="#trade-6" aria-label="买入第6笔"><title>07/16 09:42:57 · 买入 1800 股 · 4.94</title><path stroke="var(--up)" d="M426 49.62 L426 208"/><circle cx="426" cy="49.62" r="4.1" fill="var(--up)" stroke="white"/><rect x="411" y="198" width="30" height="19" rx="3" fill="var(--up)"/><text x="426" y="212" text-anchor="middle" style="fill:white">6</text></a><text x="426" y="234" text-anchor="middle">07/16</text><a href="#trade-7" aria-label="卖出第7笔"><title>07/17 10:23:28 · 卖出 3100 股 · 4.97</title><path stroke="var(--down)" d="M530 45 L530 208"/><circle cx="530" cy="45" r="4.1" fill="var(--down)" stroke="white"/><rect x="515" y="198" width="30" height="19" rx="3" fill="var(--down)"/><text x="530" y="212" text-anchor="middle" style="fill:white">7</text></a><text x="530" y="234" text-anchor="middle">07/17</text></svg></div><p><strong>07/17 · </strong>初步复盘： 哈药股份形成截图内最清楚的赚钱闭环，买入分批、卖出一次性兑现，说明强度确认后集中处理比科技ETF来回试错更干净。</p><a href="../2026-07-10_2026-07-18/record.html">原记录与归因</a></article></section>
+<section class="panel" id="trades"><h2>逐笔交割 · 7 笔</h2><p class="muted vnote">按日期、时间排序，同秒成交不合并。本表金额为成交额，不等于扣费后净额。同代码出现不同简称，按代码归组，异名保留在原始记录列。</p><div class="ledger vtable" tabindex="0"><table><thead><tr><th scope="col">编号</th><th scope="col">日期</th><th scope="col">成交时间</th><th scope="col">标的</th><th scope="col">方向</th><th scope="col">股数</th><th scope="col">均价</th><th scope="col">成交额</th><th scope="col">原始记录</th></tr></thead><tbody><tr id="trade-1"><td>1</td><td>07/13</td><td>13:01:59</td><td>半导设备</td><td><span class="minus">卖出</span></td><td>10400</td><td>0.870</td><td>9,051.20</td><td><a href="../2026-07-10_2026-07-18/record.html">159516</a></td></tr><tr id="trade-2"><td>2</td><td>07/13</td><td>13:02:11</td><td>科创半导ETF</td><td><span class="minus">卖出</span></td><td>3400</td><td>1.221</td><td>4,151.40</td><td><a href="../2026-07-10_2026-07-18/record.html">科创半导</a></td></tr><tr id="trade-3"><td>3</td><td>07/14</td><td>09:44:28</td><td>哈药股份</td><td><span class="plus">买入</span></td><td>600</td><td>4.080</td><td>2,448.00</td><td><a href="../2026-07-10_2026-07-18/record.html">600664</a></td></tr><tr id="trade-4"><td>4</td><td>07/14</td><td>09:46:45</td><td>哈药股份</td><td><span class="plus">买入</span></td><td>300</td><td>4.010</td><td>1,203.00</td><td><a href="../2026-07-10_2026-07-18/record.html">600664</a></td></tr><tr id="trade-5"><td>5</td><td>07/16</td><td>09:42:57</td><td>哈药股份</td><td><span class="plus">买入</span></td><td>400</td><td>4.940</td><td>1,976.00</td><td><a href="../2026-07-10_2026-07-18/record.html">600664</a></td></tr><tr id="trade-6"><td>6</td><td>07/16</td><td>09:42:57</td><td>哈药股份</td><td><span class="plus">买入</span></td><td>1800</td><td>4.940</td><td>8,892.00</td><td><a href="../2026-07-10_2026-07-18/record.html">600664</a></td></tr><tr id="trade-7"><td>7</td><td>07/17</td><td>10:23:28</td><td>哈药股份</td><td><span class="minus">卖出</span></td><td>3100</td><td>4.970</td><td>15,407.00</td><td><a href="../2026-07-10_2026-07-18/record.html">600664</a></td></tr></tbody></table></div></section>
+<section class="panel" id="daily"><h2>每天做了什么，留下了什么</h2><div class="journal"><article id="day-2026-07-13"><div><b>07/13</b><br><span class="minus">-612.00</span></div><div><h3>半导设备、科创半导</h3><p>卖出上周买回的科创半导ETF和半导体设备ETF，回看7月10日参与反弹的节奏。本人把这天的大亏主因归为“趋势模式不熟悉”。科技处于下降趋势时，我容易踏错反弹节奏。趋势模式最多用账户两成仓位。大仓位只留给熟悉的龙头模式。</p><ul><li>卖出科创半导ETF3400份、半导体设备ETF10400份。</li><li>初步复盘： 截图内可配对后形成亏损闭环。它验证了科技ETF如果买点偏早或反弹力度不足，隔日兑现未必盈利；ETF也要看节奏，不是无条件安全。</li></ul><a href="../2026-07-10_2026-07-18/record.html">当日记录出处</a></div></article><article id="day-2026-07-14"><div><b>07/14</b><br><span class="plus">+11.00</span></div><div><h3>哈药股份</h3><p>每日收益明细 · 已归档源表</p><ul><li>初步复盘： 开始切到医药方向，仓位先试，属于更清晰的个股闭环起点。后续 7/16 加仓、7/17 兑现，说明这笔比 ETF 更顺。</li></ul><a href="../2026-07-10_2026-07-18/record.html">当日记录出处</a></div></article><article id="day-2026-07-15"><div><b>07/15</b><br><span class="plus">+369.00</span></div><div><h3>交割表未列成交</h3><p>每日收益明细 · 已归档源表</p><a href="../2026-07-10_2026-07-18/record.html">当日记录出处</a></div></article><article id="day-2026-07-16"><div><b>07/16</b><br><span class="plus">+395.00</span></div><div><h3>哈药股份</h3><p>每日收益明细 · 已归档源表</p><ul><li>初步复盘： 加仓后总持仓达到3100股，仓位明显集中。这里需要后续二次反思确认：是强度确认后的合理加仓，还是利润弹性驱动的放大仓位。</li></ul><a href="../2026-07-10_2026-07-18/record.html">当日记录出处</a></div></article><article id="day-2026-07-17"><div><b>07/17</b><br><span class="plus">+80.00</span></div><div><h3>哈药股份</h3><p>每日收益明细 · 已归档源表</p><ul><li>初步复盘： 哈药股份形成截图内最清楚的赚钱闭环，买入分批、卖出一次性兑现，说明强度确认后集中处理比科技ETF来回试错更干净。</li></ul><a href="../2026-07-10_2026-07-18/record.html">当日记录出处</a></div></article></div></section>
+<section class="panel" id="pending"><h2>原件、核算依据与待核项</h2><p>159516上页按周内买卖净额推算余7,200份，本页7/13卖出10,400份。前序持仓和份额口径未核清，本页配对不代表全部历史盈亏。</p><p><a href="record.html#account">账户收益与仓位</a>　<a href="record.html#trades">成交明细</a></p><p><a href="record.html">整份历史原件</a>　<a href="../ui/account.js">账户日历与交割索引</a>　<a href="../weekly-trading-review/overview-data.json">周度统计底稿</a></p><p class="muted vnote">交易事实取自留存记录。心得和训练为按现行手册整理的历史复盘，不追认当时已执行，不以事后收益认定合规。</p></section><footer class="vpager"><a href="../2026-07-06_2026-07-10/index.html">上一期 · 07/06-07/10</a><a href="../reviews.html">全部复盘</a><a href="../2026-07-20_2026-07-24/index.html">下一期 · 07/20-07/24</a></footer></main></div>
+ <script src="../ui/weekly.js"></script>
+ <script>function legacyAnchor(){const id=decodeURIComponent(location.hash.slice(1));if(id&&!document.getElementById(id)&&["weekly-account-income-style","weekly-day-symbols-style","ui-scrim","ui-side","ui-tickers","ui-bar","ui-menu","ui-search","ui-theme","ui-dialog","ui-query","ui-close","ui-results","ui-main","overview","profit-loss","account","stocks","stock-159516","stock-600664","stock-588170","stock-512760","daily","rules","trades","missing"].includes(id))location.replace('record.html'+location.hash)}legacyAnchor();addEventListener('hashchange',legacyAnchor)</script></body></html>
