@@ -1,17 +1,22 @@
 {
-  "periodCount": 32,
-  "archiveCount": 32,
+  "periodCount": 33,
+  "archiveCount": 33,
   "reflectionOnly": [],
   "incompleteReports": [
     {
       "folder": "2026-11-23_2026-11-27",
       "date": "2026-11-27",
       "reason": "周五6笔已补，合计17笔；按周五持仓核算，保留12元估值差。"
+    },
+    {
+      "folder": "2026-12-28_2026-12-31",
+      "date": "2026-12-31",
+      "reason": "周四仅有汇总"
     }
   ],
-  "latest": "12.21-12.25",
-  "totalChange": -17953.02,
-  "latestDrawdown": -64.35772990773815,
+  "latest": "12.28-12.31",
+  "totalChange": -17710.22,
+  "latestDrawdown": -63.575210640457215,
   "maxDrawdown": -72.73822764542595,
   "weeks": [
     {
@@ -744,6 +749,31 @@
       },
       "weekPct": -10.92191406552053,
       "drawdown": -64.35772990773815
+    },
+    {
+      "label": "12.28-12.31",
+      "href": "../2026-12-28_2026-12-31/",
+      "provisional": true,
+      "coveredThrough": "2026-12-31",
+      "source": "../2026-12-28_2026-12-31/data/summary.json",
+      "pnl": 242.8,
+      "weekPct": 2.195480998419397,
+      "avgPosition": 45.367904210664975,
+      "equity": 11301.88,
+      "equityLabel": "11,301.88",
+      "equityNote": "按前周空仓权益、逐笔资金余额、5 分钟末价及周四账户快照重建；假设无出入金。",
+      "equityStatus": "初稿 · 周四按快照",
+      "bestDay": "周四 12-31 +423.84",
+      "worstDay": "周三 12-30 -417.56",
+      "rateBasis": "期初期末估算",
+      "bestStock": {
+        "names": [
+          "天融信"
+        ],
+        "pnl": 444.09,
+        "status": "待核"
+      },
+      "drawdown": -63.575210640457215
     }
   ]
 }

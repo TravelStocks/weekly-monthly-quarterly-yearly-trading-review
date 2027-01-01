@@ -1,0 +1,1453 @@
+[
+  {
+    "date": "2026-12-28",
+    "time": "09:35:00",
+    "cash": 7326.08,
+    "value": 3684,
+    "equity": 11010.08,
+    "position": 33.46,
+    "vsOpen": -0.44,
+    "drawdown": -0.44
+  },
+  {
+    "date": "2026-12-28",
+    "time": "09:40:00",
+    "cash": 7326.08,
+    "value": 3672,
+    "equity": 10998.08,
+    "position": 33.39,
+    "vsOpen": -0.55,
+    "drawdown": -0.55
+  },
+  {
+    "date": "2026-12-28",
+    "time": "09:45:00",
+    "cash": 7326.08,
+    "value": 3728,
+    "equity": 11054.08,
+    "position": 33.73,
+    "vsOpen": -0.05,
+    "drawdown": -0.05
+  },
+  {
+    "date": "2026-12-28",
+    "time": "09:50:00",
+    "cash": 7326.08,
+    "value": 3728,
+    "equity": 11054.08,
+    "position": 33.73,
+    "vsOpen": -0.05,
+    "drawdown": -0.05
+  },
+  {
+    "date": "2026-12-28",
+    "time": "09:55:00",
+    "cash": 7326.08,
+    "value": 3728,
+    "equity": 11054.08,
+    "position": 33.73,
+    "vsOpen": -0.05,
+    "drawdown": -0.05
+  },
+  {
+    "date": "2026-12-28",
+    "time": "10:00:00",
+    "cash": 7326.08,
+    "value": 3728,
+    "equity": 11054.08,
+    "position": 33.73,
+    "vsOpen": -0.05,
+    "drawdown": -0.05
+  },
+  {
+    "date": "2026-12-28",
+    "time": "10:05:00",
+    "cash": 7326.08,
+    "value": 3728,
+    "equity": 11054.08,
+    "position": 33.73,
+    "vsOpen": -0.05,
+    "drawdown": -0.05
+  },
+  {
+    "date": "2026-12-28",
+    "time": "10:10:00",
+    "cash": 7326.08,
+    "value": 3728,
+    "equity": 11054.08,
+    "position": 33.73,
+    "vsOpen": -0.05,
+    "drawdown": -0.05
+  },
+  {
+    "date": "2026-12-28",
+    "time": "10:15:00",
+    "cash": 7326.08,
+    "value": 3728,
+    "equity": 11054.08,
+    "position": 33.73,
+    "vsOpen": -0.05,
+    "drawdown": -0.05
+  },
+  {
+    "date": "2026-12-28",
+    "time": "10:20:00",
+    "cash": 7326.08,
+    "value": 3728,
+    "equity": 11054.08,
+    "position": 33.73,
+    "vsOpen": -0.05,
+    "drawdown": -0.05
+  },
+  {
+    "date": "2026-12-28",
+    "time": "10:25:00",
+    "cash": 7326.08,
+    "value": 3728,
+    "equity": 11054.08,
+    "position": 33.73,
+    "vsOpen": -0.05,
+    "drawdown": -0.05
+  },
+  {
+    "date": "2026-12-28",
+    "time": "10:30:00",
+    "cash": 7326.08,
+    "value": 3728,
+    "equity": 11054.08,
+    "position": 33.73,
+    "vsOpen": -0.05,
+    "drawdown": -0.05
+  },
+  {
+    "date": "2026-12-28",
+    "time": "10:35:00",
+    "cash": 7326.08,
+    "value": 3728,
+    "equity": 11054.08,
+    "position": 33.73,
+    "vsOpen": -0.05,
+    "drawdown": -0.05
+  },
+  {
+    "date": "2026-12-28",
+    "time": "10:40:00",
+    "cash": 7326.08,
+    "value": 3728,
+    "equity": 11054.08,
+    "position": 33.73,
+    "vsOpen": -0.05,
+    "drawdown": -0.05
+  },
+  {
+    "date": "2026-12-28",
+    "time": "10:45:00",
+    "cash": 7326.08,
+    "value": 3728,
+    "equity": 11054.08,
+    "position": 33.73,
+    "vsOpen": -0.05,
+    "drawdown": -0.05
+  },
+  {
+    "date": "2026-12-28",
+    "time": "10:50:00",
+    "cash": 7326.08,
+    "value": 3728,
+    "equity": 11054.08,
+    "position": 33.73,
+    "vsOpen": -0.05,
+    "drawdown": -0.05
+  },
+  {
+    "date": "2026-12-28",
+    "time": "10:55:00",
+    "cash": 7326.08,
+    "value": 3728,
+    "equity": 11054.08,
+    "position": 33.73,
+    "vsOpen": -0.05,
+    "drawdown": -0.05
+  },
+  {
+    "date": "2026-12-28",
+    "time": "11:00:00",
+    "cash": 7326.08,
+    "value": 3728,
+    "equity": 11054.08,
+    "position": 33.73,
+    "vsOpen": -0.05,
+    "drawdown": -0.05
+  },
+  {
+    "date": "2026-12-28",
+    "time": "11:05:00",
+    "cash": 7326.08,
+    "value": 3728,
+    "equity": 11054.08,
+    "position": 33.73,
+    "vsOpen": -0.05,
+    "drawdown": -0.05
+  },
+  {
+    "date": "2026-12-28",
+    "time": "11:10:00",
+    "cash": 7326.08,
+    "value": 3728,
+    "equity": 11054.08,
+    "position": 33.73,
+    "vsOpen": -0.05,
+    "drawdown": -0.05
+  },
+  {
+    "date": "2026-12-28",
+    "time": "11:15:00",
+    "cash": 7326.08,
+    "value": 3728,
+    "equity": 11054.08,
+    "position": 33.73,
+    "vsOpen": -0.05,
+    "drawdown": -0.05
+  },
+  {
+    "date": "2026-12-28",
+    "time": "11:20:00",
+    "cash": 7326.08,
+    "value": 3728,
+    "equity": 11054.08,
+    "position": 33.73,
+    "vsOpen": -0.05,
+    "drawdown": -0.05
+  },
+  {
+    "date": "2026-12-28",
+    "time": "11:25:00",
+    "cash": 7326.08,
+    "value": 3728,
+    "equity": 11054.08,
+    "position": 33.73,
+    "vsOpen": -0.05,
+    "drawdown": -0.05
+  },
+  {
+    "date": "2026-12-28",
+    "time": "11:30:00",
+    "cash": 7326.08,
+    "value": 3728,
+    "equity": 11054.08,
+    "position": 33.73,
+    "vsOpen": -0.05,
+    "drawdown": -0.05
+  },
+  {
+    "date": "2026-12-28",
+    "time": "13:05:00",
+    "cash": 7326.08,
+    "value": 3728,
+    "equity": 11054.08,
+    "position": 33.73,
+    "vsOpen": -0.05,
+    "drawdown": -0.05
+  },
+  {
+    "date": "2026-12-28",
+    "time": "13:10:00",
+    "cash": 7326.08,
+    "value": 3728,
+    "equity": 11054.08,
+    "position": 33.73,
+    "vsOpen": -0.05,
+    "drawdown": -0.05
+  },
+  {
+    "date": "2026-12-28",
+    "time": "13:15:00",
+    "cash": 7326.08,
+    "value": 3728,
+    "equity": 11054.08,
+    "position": 33.73,
+    "vsOpen": -0.05,
+    "drawdown": -0.05
+  },
+  {
+    "date": "2026-12-28",
+    "time": "13:20:00",
+    "cash": 7326.08,
+    "value": 3728,
+    "equity": 11054.08,
+    "position": 33.73,
+    "vsOpen": -0.05,
+    "drawdown": -0.05
+  },
+  {
+    "date": "2026-12-28",
+    "time": "13:25:00",
+    "cash": 7326.08,
+    "value": 3728,
+    "equity": 11054.08,
+    "position": 33.73,
+    "vsOpen": -0.05,
+    "drawdown": -0.05
+  },
+  {
+    "date": "2026-12-28",
+    "time": "13:30:00",
+    "cash": 7326.08,
+    "value": 3728,
+    "equity": 11054.08,
+    "position": 33.73,
+    "vsOpen": -0.05,
+    "drawdown": -0.05
+  },
+  {
+    "date": "2026-12-28",
+    "time": "13:35:00",
+    "cash": 7326.08,
+    "value": 3728,
+    "equity": 11054.08,
+    "position": 33.73,
+    "vsOpen": -0.05,
+    "drawdown": -0.05
+  },
+  {
+    "date": "2026-12-28",
+    "time": "13:40:00",
+    "cash": 7326.08,
+    "value": 3728,
+    "equity": 11054.08,
+    "position": 33.73,
+    "vsOpen": -0.05,
+    "drawdown": -0.05
+  },
+  {
+    "date": "2026-12-28",
+    "time": "13:45:00",
+    "cash": 7326.08,
+    "value": 3728,
+    "equity": 11054.08,
+    "position": 33.73,
+    "vsOpen": -0.05,
+    "drawdown": -0.05
+  },
+  {
+    "date": "2026-12-28",
+    "time": "13:50:00",
+    "cash": 7326.08,
+    "value": 3728,
+    "equity": 11054.08,
+    "position": 33.73,
+    "vsOpen": -0.05,
+    "drawdown": -0.05
+  },
+  {
+    "date": "2026-12-28",
+    "time": "13:55:00",
+    "cash": 7326.08,
+    "value": 3728,
+    "equity": 11054.08,
+    "position": 33.73,
+    "vsOpen": -0.05,
+    "drawdown": -0.05
+  },
+  {
+    "date": "2026-12-28",
+    "time": "14:00:00",
+    "cash": 7326.08,
+    "value": 3728,
+    "equity": 11054.08,
+    "position": 33.73,
+    "vsOpen": -0.05,
+    "drawdown": -0.05
+  },
+  {
+    "date": "2026-12-28",
+    "time": "14:05:00",
+    "cash": 7326.08,
+    "value": 3728,
+    "equity": 11054.08,
+    "position": 33.73,
+    "vsOpen": -0.05,
+    "drawdown": -0.05
+  },
+  {
+    "date": "2026-12-28",
+    "time": "14:10:00",
+    "cash": 7326.08,
+    "value": 3728,
+    "equity": 11054.08,
+    "position": 33.73,
+    "vsOpen": -0.05,
+    "drawdown": -0.05
+  },
+  {
+    "date": "2026-12-28",
+    "time": "14:15:00",
+    "cash": 7326.08,
+    "value": 3728,
+    "equity": 11054.08,
+    "position": 33.73,
+    "vsOpen": -0.05,
+    "drawdown": -0.05
+  },
+  {
+    "date": "2026-12-28",
+    "time": "14:20:00",
+    "cash": 7326.08,
+    "value": 3728,
+    "equity": 11054.08,
+    "position": 33.73,
+    "vsOpen": -0.05,
+    "drawdown": -0.05
+  },
+  {
+    "date": "2026-12-28",
+    "time": "14:25:00",
+    "cash": 7326.08,
+    "value": 3728,
+    "equity": 11054.08,
+    "position": 33.73,
+    "vsOpen": -0.05,
+    "drawdown": -0.05
+  },
+  {
+    "date": "2026-12-28",
+    "time": "14:30:00",
+    "cash": 7326.08,
+    "value": 3728,
+    "equity": 11054.08,
+    "position": 33.73,
+    "vsOpen": -0.05,
+    "drawdown": -0.05
+  },
+  {
+    "date": "2026-12-28",
+    "time": "14:35:00",
+    "cash": 7326.08,
+    "value": 3728,
+    "equity": 11054.08,
+    "position": 33.73,
+    "vsOpen": -0.05,
+    "drawdown": -0.05
+  },
+  {
+    "date": "2026-12-28",
+    "time": "14:40:00",
+    "cash": 7326.08,
+    "value": 3728,
+    "equity": 11054.08,
+    "position": 33.73,
+    "vsOpen": -0.05,
+    "drawdown": -0.05
+  },
+  {
+    "date": "2026-12-28",
+    "time": "14:45:00",
+    "cash": 7326.08,
+    "value": 3728,
+    "equity": 11054.08,
+    "position": 33.73,
+    "vsOpen": -0.05,
+    "drawdown": -0.05
+  },
+  {
+    "date": "2026-12-28",
+    "time": "14:50:00",
+    "cash": 7326.08,
+    "value": 3728,
+    "equity": 11054.08,
+    "position": 33.73,
+    "vsOpen": -0.05,
+    "drawdown": -0.05
+  },
+  {
+    "date": "2026-12-28",
+    "time": "14:55:00",
+    "cash": 7326.08,
+    "value": 3728,
+    "equity": 11054.08,
+    "position": 33.73,
+    "vsOpen": -0.05,
+    "drawdown": -0.05
+  },
+  {
+    "date": "2026-12-28",
+    "time": "15:00:00",
+    "cash": 7326.08,
+    "value": 3728,
+    "equity": 11054.08,
+    "position": 33.73,
+    "vsOpen": -0.05,
+    "drawdown": -0.05
+  },
+  {
+    "date": "2026-12-29",
+    "time": "09:35:00",
+    "cash": 9267.1,
+    "value": 2012,
+    "equity": 11279.1,
+    "position": 17.84,
+    "vsOpen": 1.99,
+    "drawdown": 0
+  },
+  {
+    "date": "2026-12-29",
+    "time": "09:40:00",
+    "cash": 10270.6,
+    "value": 1025,
+    "equity": 11295.6,
+    "position": 9.07,
+    "vsOpen": 2.14,
+    "drawdown": 0
+  },
+  {
+    "date": "2026-12-29",
+    "time": "09:45:00",
+    "cash": 10270.6,
+    "value": 1025,
+    "equity": 11295.6,
+    "position": 9.07,
+    "vsOpen": 2.14,
+    "drawdown": 0
+  },
+  {
+    "date": "2026-12-29",
+    "time": "09:50:00",
+    "cash": 10270.6,
+    "value": 1025,
+    "equity": 11295.6,
+    "position": 9.07,
+    "vsOpen": 2.14,
+    "drawdown": 0
+  },
+  {
+    "date": "2026-12-29",
+    "time": "09:55:00",
+    "cash": 10270.6,
+    "value": 1025,
+    "equity": 11295.6,
+    "position": 9.07,
+    "vsOpen": 2.14,
+    "drawdown": 0
+  },
+  {
+    "date": "2026-12-29",
+    "time": "10:00:00",
+    "cash": 10270.6,
+    "value": 1025,
+    "equity": 11295.6,
+    "position": 9.07,
+    "vsOpen": 2.14,
+    "drawdown": 0
+  },
+  {
+    "date": "2026-12-29",
+    "time": "10:05:00",
+    "cash": 10270.6,
+    "value": 1025,
+    "equity": 11295.6,
+    "position": 9.07,
+    "vsOpen": 2.14,
+    "drawdown": 0
+  },
+  {
+    "date": "2026-12-29",
+    "time": "10:10:00",
+    "cash": 10270.6,
+    "value": 1025,
+    "equity": 11295.6,
+    "position": 9.07,
+    "vsOpen": 2.14,
+    "drawdown": 0
+  },
+  {
+    "date": "2026-12-29",
+    "time": "10:15:00",
+    "cash": 10270.6,
+    "value": 1025,
+    "equity": 11295.6,
+    "position": 9.07,
+    "vsOpen": 2.14,
+    "drawdown": 0
+  },
+  {
+    "date": "2026-12-29",
+    "time": "10:20:00",
+    "cash": 10270.6,
+    "value": 1025,
+    "equity": 11295.6,
+    "position": 9.07,
+    "vsOpen": 2.14,
+    "drawdown": 0
+  },
+  {
+    "date": "2026-12-29",
+    "time": "10:25:00",
+    "cash": 10270.6,
+    "value": 1025,
+    "equity": 11295.6,
+    "position": 9.07,
+    "vsOpen": 2.14,
+    "drawdown": 0
+  },
+  {
+    "date": "2026-12-29",
+    "time": "10:30:00",
+    "cash": 10270.6,
+    "value": 1025,
+    "equity": 11295.6,
+    "position": 9.07,
+    "vsOpen": 2.14,
+    "drawdown": 0
+  },
+  {
+    "date": "2026-12-29",
+    "time": "10:35:00",
+    "cash": 10270.6,
+    "value": 1025,
+    "equity": 11295.6,
+    "position": 9.07,
+    "vsOpen": 2.14,
+    "drawdown": 0
+  },
+  {
+    "date": "2026-12-29",
+    "time": "10:40:00",
+    "cash": 10270.6,
+    "value": 1025,
+    "equity": 11295.6,
+    "position": 9.07,
+    "vsOpen": 2.14,
+    "drawdown": 0
+  },
+  {
+    "date": "2026-12-29",
+    "time": "10:45:00",
+    "cash": 10270.6,
+    "value": 1025,
+    "equity": 11295.6,
+    "position": 9.07,
+    "vsOpen": 2.14,
+    "drawdown": 0
+  },
+  {
+    "date": "2026-12-29",
+    "time": "10:50:00",
+    "cash": 10270.6,
+    "value": 1025,
+    "equity": 11295.6,
+    "position": 9.07,
+    "vsOpen": 2.14,
+    "drawdown": 0
+  },
+  {
+    "date": "2026-12-29",
+    "time": "10:55:00",
+    "cash": 10270.6,
+    "value": 1025,
+    "equity": 11295.6,
+    "position": 9.07,
+    "vsOpen": 2.14,
+    "drawdown": 0
+  },
+  {
+    "date": "2026-12-29",
+    "time": "11:00:00",
+    "cash": 10270.6,
+    "value": 1025,
+    "equity": 11295.6,
+    "position": 9.07,
+    "vsOpen": 2.14,
+    "drawdown": 0
+  },
+  {
+    "date": "2026-12-29",
+    "time": "11:05:00",
+    "cash": 10270.6,
+    "value": 1025,
+    "equity": 11295.6,
+    "position": 9.07,
+    "vsOpen": 2.14,
+    "drawdown": 0
+  },
+  {
+    "date": "2026-12-29",
+    "time": "11:10:00",
+    "cash": 10270.6,
+    "value": 1025,
+    "equity": 11295.6,
+    "position": 9.07,
+    "vsOpen": 2.14,
+    "drawdown": 0
+  },
+  {
+    "date": "2026-12-29",
+    "time": "11:15:00",
+    "cash": 10270.6,
+    "value": 1025,
+    "equity": 11295.6,
+    "position": 9.07,
+    "vsOpen": 2.14,
+    "drawdown": 0
+  },
+  {
+    "date": "2026-12-29",
+    "time": "11:20:00",
+    "cash": 10270.6,
+    "value": 1025,
+    "equity": 11295.6,
+    "position": 9.07,
+    "vsOpen": 2.14,
+    "drawdown": 0
+  },
+  {
+    "date": "2026-12-29",
+    "time": "11:25:00",
+    "cash": 10270.6,
+    "value": 1025,
+    "equity": 11295.6,
+    "position": 9.07,
+    "vsOpen": 2.14,
+    "drawdown": 0
+  },
+  {
+    "date": "2026-12-29",
+    "time": "11:30:00",
+    "cash": 10270.6,
+    "value": 1025,
+    "equity": 11295.6,
+    "position": 9.07,
+    "vsOpen": 2.14,
+    "drawdown": 0
+  },
+  {
+    "date": "2026-12-29",
+    "time": "13:05:00",
+    "cash": 10270.6,
+    "value": 1025,
+    "equity": 11295.6,
+    "position": 9.07,
+    "vsOpen": 2.14,
+    "drawdown": 0
+  },
+  {
+    "date": "2026-12-29",
+    "time": "13:10:00",
+    "cash": 10270.6,
+    "value": 1025,
+    "equity": 11295.6,
+    "position": 9.07,
+    "vsOpen": 2.14,
+    "drawdown": 0
+  },
+  {
+    "date": "2026-12-29",
+    "time": "13:15:00",
+    "cash": 10270.6,
+    "value": 1025,
+    "equity": 11295.6,
+    "position": 9.07,
+    "vsOpen": 2.14,
+    "drawdown": 0
+  },
+  {
+    "date": "2026-12-29",
+    "time": "13:20:00",
+    "cash": 10270.6,
+    "value": 1025,
+    "equity": 11295.6,
+    "position": 9.07,
+    "vsOpen": 2.14,
+    "drawdown": 0
+  },
+  {
+    "date": "2026-12-29",
+    "time": "13:25:00",
+    "cash": 10270.6,
+    "value": 1025,
+    "equity": 11295.6,
+    "position": 9.07,
+    "vsOpen": 2.14,
+    "drawdown": 0
+  },
+  {
+    "date": "2026-12-29",
+    "time": "13:30:00",
+    "cash": 10270.6,
+    "value": 1025,
+    "equity": 11295.6,
+    "position": 9.07,
+    "vsOpen": 2.14,
+    "drawdown": 0
+  },
+  {
+    "date": "2026-12-29",
+    "time": "13:35:00",
+    "cash": 10270.6,
+    "value": 1025,
+    "equity": 11295.6,
+    "position": 9.07,
+    "vsOpen": 2.14,
+    "drawdown": 0
+  },
+  {
+    "date": "2026-12-29",
+    "time": "13:40:00",
+    "cash": 10270.6,
+    "value": 1025,
+    "equity": 11295.6,
+    "position": 9.07,
+    "vsOpen": 2.14,
+    "drawdown": 0
+  },
+  {
+    "date": "2026-12-29",
+    "time": "13:45:00",
+    "cash": 10270.6,
+    "value": 1025,
+    "equity": 11295.6,
+    "position": 9.07,
+    "vsOpen": 2.14,
+    "drawdown": 0
+  },
+  {
+    "date": "2026-12-29",
+    "time": "13:50:00",
+    "cash": 10270.6,
+    "value": 1025,
+    "equity": 11295.6,
+    "position": 9.07,
+    "vsOpen": 2.14,
+    "drawdown": 0
+  },
+  {
+    "date": "2026-12-29",
+    "time": "13:55:00",
+    "cash": 10270.6,
+    "value": 1025,
+    "equity": 11295.6,
+    "position": 9.07,
+    "vsOpen": 2.14,
+    "drawdown": 0
+  },
+  {
+    "date": "2026-12-29",
+    "time": "14:00:00",
+    "cash": 10270.6,
+    "value": 1025,
+    "equity": 11295.6,
+    "position": 9.07,
+    "vsOpen": 2.14,
+    "drawdown": 0
+  },
+  {
+    "date": "2026-12-29",
+    "time": "14:05:00",
+    "cash": 10270.6,
+    "value": 1025,
+    "equity": 11295.6,
+    "position": 9.07,
+    "vsOpen": 2.14,
+    "drawdown": 0
+  },
+  {
+    "date": "2026-12-29",
+    "time": "14:10:00",
+    "cash": 10270.6,
+    "value": 1025,
+    "equity": 11295.6,
+    "position": 9.07,
+    "vsOpen": 2.14,
+    "drawdown": 0
+  },
+  {
+    "date": "2026-12-29",
+    "time": "14:15:00",
+    "cash": 10270.6,
+    "value": 1025,
+    "equity": 11295.6,
+    "position": 9.07,
+    "vsOpen": 2.14,
+    "drawdown": 0
+  },
+  {
+    "date": "2026-12-29",
+    "time": "14:20:00",
+    "cash": 10270.6,
+    "value": 1025,
+    "equity": 11295.6,
+    "position": 9.07,
+    "vsOpen": 2.14,
+    "drawdown": 0
+  },
+  {
+    "date": "2026-12-29",
+    "time": "14:25:00",
+    "cash": 10270.6,
+    "value": 1025,
+    "equity": 11295.6,
+    "position": 9.07,
+    "vsOpen": 2.14,
+    "drawdown": 0
+  },
+  {
+    "date": "2026-12-29",
+    "time": "14:30:00",
+    "cash": 10270.6,
+    "value": 1025,
+    "equity": 11295.6,
+    "position": 9.07,
+    "vsOpen": 2.14,
+    "drawdown": 0
+  },
+  {
+    "date": "2026-12-29",
+    "time": "14:35:00",
+    "cash": 10270.6,
+    "value": 1025,
+    "equity": 11295.6,
+    "position": 9.07,
+    "vsOpen": 2.14,
+    "drawdown": 0
+  },
+  {
+    "date": "2026-12-29",
+    "time": "14:40:00",
+    "cash": 10270.6,
+    "value": 1025,
+    "equity": 11295.6,
+    "position": 9.07,
+    "vsOpen": 2.14,
+    "drawdown": 0
+  },
+  {
+    "date": "2026-12-29",
+    "time": "14:45:00",
+    "cash": 10270.6,
+    "value": 1025,
+    "equity": 11295.6,
+    "position": 9.07,
+    "vsOpen": 2.14,
+    "drawdown": 0
+  },
+  {
+    "date": "2026-12-29",
+    "time": "14:50:00",
+    "cash": 10270.6,
+    "value": 1025,
+    "equity": 11295.6,
+    "position": 9.07,
+    "vsOpen": 2.14,
+    "drawdown": 0
+  },
+  {
+    "date": "2026-12-29",
+    "time": "14:55:00",
+    "cash": 10270.6,
+    "value": 1025,
+    "equity": 11295.6,
+    "position": 9.07,
+    "vsOpen": 2.14,
+    "drawdown": 0
+  },
+  {
+    "date": "2026-12-29",
+    "time": "15:00:00",
+    "cash": 10270.6,
+    "value": 1025,
+    "equity": 11295.6,
+    "position": 9.07,
+    "vsOpen": 2.14,
+    "drawdown": 0
+  },
+  {
+    "date": "2026-12-30",
+    "time": "09:35:00",
+    "cash": 6436.6,
+    "value": 4957,
+    "equity": 11393.6,
+    "position": 43.51,
+    "vsOpen": 3.02,
+    "drawdown": 0
+  },
+  {
+    "date": "2026-12-30",
+    "time": "09:40:00",
+    "cash": 5315.6,
+    "value": 6071,
+    "equity": 11386.6,
+    "position": 53.32,
+    "vsOpen": 2.96,
+    "drawdown": -0.06
+  },
+  {
+    "date": "2026-12-30",
+    "time": "09:45:00",
+    "cash": 2197.6,
+    "value": 9073,
+    "equity": 11270.6,
+    "position": 80.5,
+    "vsOpen": 1.91,
+    "drawdown": -1.08
+  },
+  {
+    "date": "2026-12-30",
+    "time": "09:50:00",
+    "cash": 3320.04,
+    "value": 7995,
+    "equity": 11315.04,
+    "position": 70.66,
+    "vsOpen": 2.31,
+    "drawdown": -0.69
+  },
+  {
+    "date": "2026-12-30",
+    "time": "09:55:00",
+    "cash": 3320.04,
+    "value": 7995,
+    "equity": 11315.04,
+    "position": 70.66,
+    "vsOpen": 2.31,
+    "drawdown": -0.69
+  },
+  {
+    "date": "2026-12-30",
+    "time": "10:00:00",
+    "cash": 3320.04,
+    "value": 7989,
+    "equity": 11309.04,
+    "position": 70.64,
+    "vsOpen": 2.26,
+    "drawdown": -0.74
+  },
+  {
+    "date": "2026-12-30",
+    "time": "10:05:00",
+    "cash": 3320.04,
+    "value": 7926,
+    "equity": 11246.04,
+    "position": 70.48,
+    "vsOpen": 1.69,
+    "drawdown": -1.3
+  },
+  {
+    "date": "2026-12-30",
+    "time": "10:10:00",
+    "cash": 1085.04,
+    "value": 10064,
+    "equity": 11149.04,
+    "position": 90.27,
+    "vsOpen": 0.81,
+    "drawdown": -2.15
+  },
+  {
+    "date": "2026-12-30",
+    "time": "10:15:00",
+    "cash": 1085.04,
+    "value": 10012,
+    "equity": 11097.04,
+    "position": 90.22,
+    "vsOpen": 0.34,
+    "drawdown": -2.6
+  },
+  {
+    "date": "2026-12-30",
+    "time": "10:20:00",
+    "cash": 1085.04,
+    "value": 10070,
+    "equity": 11155.04,
+    "position": 90.27,
+    "vsOpen": 0.87,
+    "drawdown": -2.09
+  },
+  {
+    "date": "2026-12-30",
+    "time": "10:25:00",
+    "cash": 1085.04,
+    "value": 10120,
+    "equity": 11205.04,
+    "position": 90.32,
+    "vsOpen": 1.32,
+    "drawdown": -1.65
+  },
+  {
+    "date": "2026-12-30",
+    "time": "10:30:00",
+    "cash": 1085.04,
+    "value": 10094,
+    "equity": 11179.04,
+    "position": 90.29,
+    "vsOpen": 1.08,
+    "drawdown": -1.88
+  },
+  {
+    "date": "2026-12-30",
+    "time": "10:35:00",
+    "cash": 1085.04,
+    "value": 10051,
+    "equity": 11136.04,
+    "position": 90.26,
+    "vsOpen": 0.7,
+    "drawdown": -2.26
+  },
+  {
+    "date": "2026-12-30",
+    "time": "10:40:00",
+    "cash": 1085.04,
+    "value": 10052,
+    "equity": 11137.04,
+    "position": 90.26,
+    "vsOpen": 0.7,
+    "drawdown": -2.25
+  },
+  {
+    "date": "2026-12-30",
+    "time": "10:45:00",
+    "cash": 1085.04,
+    "value": 10010,
+    "equity": 11095.04,
+    "position": 90.22,
+    "vsOpen": 0.33,
+    "drawdown": -2.62
+  },
+  {
+    "date": "2026-12-30",
+    "time": "10:50:00",
+    "cash": 1085.04,
+    "value": 10059,
+    "equity": 11144.04,
+    "position": 90.26,
+    "vsOpen": 0.77,
+    "drawdown": -2.19
+  },
+  {
+    "date": "2026-12-30",
+    "time": "10:55:00",
+    "cash": 1085.04,
+    "value": 10014,
+    "equity": 11099.04,
+    "position": 90.22,
+    "vsOpen": 0.36,
+    "drawdown": -2.59
+  },
+  {
+    "date": "2026-12-30",
+    "time": "11:00:00",
+    "cash": 1085.04,
+    "value": 9974,
+    "equity": 11059.04,
+    "position": 90.19,
+    "vsOpen": 0,
+    "drawdown": -2.94
+  },
+  {
+    "date": "2026-12-30",
+    "time": "11:05:00",
+    "cash": 1085.04,
+    "value": 9969,
+    "equity": 11054.04,
+    "position": 90.18,
+    "vsOpen": -0.05,
+    "drawdown": -2.98
+  },
+  {
+    "date": "2026-12-30",
+    "time": "11:10:00",
+    "cash": 1085.04,
+    "value": 10090,
+    "equity": 11175.04,
+    "position": 90.29,
+    "vsOpen": 1.05,
+    "drawdown": -1.92
+  },
+  {
+    "date": "2026-12-30",
+    "time": "11:15:00",
+    "cash": 1085.04,
+    "value": 10119,
+    "equity": 11204.04,
+    "position": 90.32,
+    "vsOpen": 1.31,
+    "drawdown": -1.66
+  },
+  {
+    "date": "2026-12-30",
+    "time": "11:20:00",
+    "cash": 1085.04,
+    "value": 10027,
+    "equity": 11112.04,
+    "position": 90.24,
+    "vsOpen": 0.48,
+    "drawdown": -2.47
+  },
+  {
+    "date": "2026-12-30",
+    "time": "11:25:00",
+    "cash": 1085.04,
+    "value": 10001,
+    "equity": 11086.04,
+    "position": 90.21,
+    "vsOpen": 0.24,
+    "drawdown": -2.7
+  },
+  {
+    "date": "2026-12-30",
+    "time": "11:30:00",
+    "cash": 1085.04,
+    "value": 9972,
+    "equity": 11057.04,
+    "position": 90.19,
+    "vsOpen": -0.02,
+    "drawdown": -2.95
+  },
+  {
+    "date": "2026-12-30",
+    "time": "13:05:00",
+    "cash": 1085.04,
+    "value": 9913,
+    "equity": 10998.04,
+    "position": 90.13,
+    "vsOpen": -0.55,
+    "drawdown": -3.47
+  },
+  {
+    "date": "2026-12-30",
+    "time": "13:10:00",
+    "cash": 1085.04,
+    "value": 9873,
+    "equity": 10958.04,
+    "position": 90.1,
+    "vsOpen": -0.91,
+    "drawdown": -3.82
+  },
+  {
+    "date": "2026-12-30",
+    "time": "13:15:00",
+    "cash": 1085.04,
+    "value": 9883,
+    "equity": 10968.04,
+    "position": 90.11,
+    "vsOpen": -0.82,
+    "drawdown": -3.74
+  },
+  {
+    "date": "2026-12-30",
+    "time": "13:20:00",
+    "cash": 1085.04,
+    "value": 9979,
+    "equity": 11064.04,
+    "position": 90.19,
+    "vsOpen": 0.04,
+    "drawdown": -2.89
+  },
+  {
+    "date": "2026-12-30",
+    "time": "13:25:00",
+    "cash": 1085.04,
+    "value": 9948,
+    "equity": 11033.04,
+    "position": 90.17,
+    "vsOpen": -0.24,
+    "drawdown": -3.16
+  },
+  {
+    "date": "2026-12-30",
+    "time": "13:30:00",
+    "cash": 1085.04,
+    "value": 9964,
+    "equity": 11049.04,
+    "position": 90.18,
+    "vsOpen": -0.09,
+    "drawdown": -3.02
+  },
+  {
+    "date": "2026-12-30",
+    "time": "13:35:00",
+    "cash": 1085.04,
+    "value": 9840,
+    "equity": 10925.04,
+    "position": 90.07,
+    "vsOpen": -1.21,
+    "drawdown": -4.11
+  },
+  {
+    "date": "2026-12-30",
+    "time": "13:40:00",
+    "cash": 1085.04,
+    "value": 9830,
+    "equity": 10915.04,
+    "position": 90.06,
+    "vsOpen": -1.3,
+    "drawdown": -4.2
+  },
+  {
+    "date": "2026-12-30",
+    "time": "13:45:00",
+    "cash": 1085.04,
+    "value": 9725,
+    "equity": 10810.04,
+    "position": 89.96,
+    "vsOpen": -2.25,
+    "drawdown": -5.12
+  },
+  {
+    "date": "2026-12-30",
+    "time": "13:50:00",
+    "cash": 1085.04,
+    "value": 9763,
+    "equity": 10848.04,
+    "position": 90,
+    "vsOpen": -1.91,
+    "drawdown": -4.79
+  },
+  {
+    "date": "2026-12-30",
+    "time": "13:55:00",
+    "cash": 1085.04,
+    "value": 9743,
+    "equity": 10828.04,
+    "position": 89.98,
+    "vsOpen": -2.09,
+    "drawdown": -4.96
+  },
+  {
+    "date": "2026-12-30",
+    "time": "14:00:00",
+    "cash": 1085.04,
+    "value": 9793,
+    "equity": 10878.04,
+    "position": 90.03,
+    "vsOpen": -1.64,
+    "drawdown": -4.52
+  },
+  {
+    "date": "2026-12-30",
+    "time": "14:05:00",
+    "cash": 1085.04,
+    "value": 9813,
+    "equity": 10898.04,
+    "position": 90.04,
+    "vsOpen": -1.46,
+    "drawdown": -4.35
+  },
+  {
+    "date": "2026-12-30",
+    "time": "14:10:00",
+    "cash": 1085.04,
+    "value": 9835,
+    "equity": 10920.04,
+    "position": 90.06,
+    "vsOpen": -1.26,
+    "drawdown": -4.16
+  },
+  {
+    "date": "2026-12-30",
+    "time": "14:15:00",
+    "cash": 1085.04,
+    "value": 9807,
+    "equity": 10892.04,
+    "position": 90.04,
+    "vsOpen": -1.51,
+    "drawdown": -4.4
+  },
+  {
+    "date": "2026-12-30",
+    "time": "14:20:00",
+    "cash": 1085.04,
+    "value": 9848,
+    "equity": 10933.04,
+    "position": 90.08,
+    "vsOpen": -1.14,
+    "drawdown": -4.04
+  },
+  {
+    "date": "2026-12-30",
+    "time": "14:25:00",
+    "cash": 1085.04,
+    "value": 9861,
+    "equity": 10946.04,
+    "position": 90.09,
+    "vsOpen": -1.02,
+    "drawdown": -3.93
+  },
+  {
+    "date": "2026-12-30",
+    "time": "14:30:00",
+    "cash": 1085.04,
+    "value": 9909,
+    "equity": 10994.04,
+    "position": 90.13,
+    "vsOpen": -0.59,
+    "drawdown": -3.51
+  },
+  {
+    "date": "2026-12-30",
+    "time": "14:35:00",
+    "cash": 1085.04,
+    "value": 9826,
+    "equity": 10911.04,
+    "position": 90.06,
+    "vsOpen": -1.34,
+    "drawdown": -4.24
+  },
+  {
+    "date": "2026-12-30",
+    "time": "14:40:00",
+    "cash": 1085.04,
+    "value": 9807,
+    "equity": 10892.04,
+    "position": 90.04,
+    "vsOpen": -1.51,
+    "drawdown": -4.4
+  },
+  {
+    "date": "2026-12-30",
+    "time": "14:45:00",
+    "cash": 1085.04,
+    "value": 9794,
+    "equity": 10879.04,
+    "position": 90.03,
+    "vsOpen": -1.63,
+    "drawdown": -4.52
+  },
+  {
+    "date": "2026-12-30",
+    "time": "14:50:00",
+    "cash": 1085.04,
+    "value": 9819,
+    "equity": 10904.04,
+    "position": 90.05,
+    "vsOpen": -1.4,
+    "drawdown": -4.3
+  },
+  {
+    "date": "2026-12-30",
+    "time": "14:55:00",
+    "cash": 1085.04,
+    "value": 9821,
+    "equity": 10906.04,
+    "position": 90.05,
+    "vsOpen": -1.38,
+    "drawdown": -4.28
+  },
+  {
+    "date": "2026-12-30",
+    "time": "15:00:00",
+    "cash": 1085.04,
+    "value": 9793,
+    "equity": 10878.04,
+    "position": 90.03,
+    "vsOpen": -1.64,
+    "drawdown": -4.52
+  },
+  {
+    "date": "2026-12-31",
+    "time": "15:00:00",
+    "available": 5802.88,
+    "unresolved": 1,
+    "value": 5498,
+    "equity": 11301.88,
+    "position": 48.65,
+    "vsOpen": 2.2,
+    "drawdown": -0.81
+  }
+]

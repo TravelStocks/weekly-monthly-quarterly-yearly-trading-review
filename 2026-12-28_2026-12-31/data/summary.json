@@ -1,0 +1,405 @@
+{
+  "status": "draft",
+  "week": [
+    "2026-12-28",
+    "2026-12-31"
+  ],
+  "verifiedFillsThrough": "2026-12-30",
+  "account": {
+    "openingEquity": 11059.08,
+    "endingEquity": 11301.88,
+    "pnl": 242.8,
+    "weeklyReturnPct": 2.195480998419397,
+    "averagePosition": 45.367904210664975,
+    "coveredThrough": "2026-12-31",
+    "days": [
+      {
+        "date": "2026-12-28",
+        "cash": 7326.08,
+        "value": 3728,
+        "equity": 11054.08,
+        "position": 33.72510421491432,
+        "pnl": -5,
+        "rate": -0.045211717430382325,
+        "holdings": {
+          "002212": 400,
+          "000837": 0,
+          "000795": 0,
+          "002268": 0
+        },
+        "trades": [
+          {
+            "code": "002212",
+            "name": "天融信",
+            "side": "buy",
+            "qty": 400,
+            "count": 1
+          }
+        ],
+        "summaryOnly": false
+      },
+      {
+        "date": "2026-12-29",
+        "cash": 10270.6,
+        "value": 1025,
+        "equity": 11295.6,
+        "position": 9.074329827543467,
+        "pnl": 241.52,
+        "rate": 2.1848946271421976,
+        "holdings": {
+          "002212": 100,
+          "000837": 0,
+          "000795": 0,
+          "002268": 0
+        },
+        "trades": [
+          {
+            "code": "002212",
+            "name": "天融信",
+            "side": "sell",
+            "qty": 300,
+            "count": 3
+          }
+        ],
+        "summaryOnly": false
+      },
+      {
+        "date": "2026-12-30",
+        "cash": 1085.04,
+        "value": 9793,
+        "equity": 10878.04,
+        "position": 90.02540898911936,
+        "pnl": -417.56,
+        "rate": -3.696660646623462,
+        "holdings": {
+          "002212": 500,
+          "000837": 300,
+          "000795": 0,
+          "002268": 0
+        },
+        "trades": [
+          {
+            "code": "002212",
+            "name": "天融信",
+            "side": "buy",
+            "qty": 500,
+            "count": 4
+          },
+          {
+            "code": "000837",
+            "name": "秦川机床",
+            "side": "buy",
+            "qty": 300,
+            "count": 3
+          },
+          {
+            "code": "002212",
+            "name": "天融信",
+            "side": "sell",
+            "qty": 100,
+            "count": 1
+          }
+        ],
+        "summaryOnly": false
+      },
+      {
+        "date": "2026-12-31",
+        "available": 5802.88,
+        "unresolved": 1,
+        "value": 5498,
+        "equity": 11301.88,
+        "position": 48.64677381108276,
+        "pnl": 423.84,
+        "rate": 3.8962901405032335,
+        "holdings": {
+          "002212": 0,
+          "000837": 0,
+          "000795": 200,
+          "002268": 100
+        },
+        "trades": [
+          {
+            "code": "002212",
+            "name": "天融信",
+            "side": "sell",
+            "qty": 500,
+            "count": null
+          },
+          {
+            "code": "000837",
+            "name": "秦川机床",
+            "side": "sell",
+            "qty": 300,
+            "count": null
+          },
+          {
+            "code": "000795",
+            "name": "英洛华",
+            "side": "buy",
+            "qty": 200,
+            "count": null
+          },
+          {
+            "code": "002268",
+            "name": "电科网安",
+            "side": "buy",
+            "qty": 100,
+            "count": null
+          }
+        ],
+        "summaryOnly": true
+      }
+    ],
+    "basis": "按前周空仓权益、逐笔资金余额、5 分钟末价及周四账户快照重建；假设无出入金。"
+  },
+  "fills": [
+    {
+      "id": 1,
+      "date": "2026-12-28",
+      "time": "09:32:26",
+      "code": "002212",
+      "name": "天融信",
+      "side": "buy",
+      "qty": 400,
+      "price": 9.32,
+      "commission": 5,
+      "tax": 0,
+      "gross": 3728,
+      "net": -3733,
+      "cash": 7326.08,
+      "after": 400,
+      "bar": 0
+    },
+    {
+      "id": 2,
+      "date": "2026-12-29",
+      "time": "09:31:27",
+      "code": "002212",
+      "name": "天融信",
+      "side": "sell",
+      "qty": 100,
+      "price": 9.75,
+      "commission": 5,
+      "tax": 0.49,
+      "gross": 975,
+      "net": 969.51,
+      "cash": 8295.59,
+      "after": 300,
+      "bar": 48
+    },
+    {
+      "id": 3,
+      "date": "2026-12-29",
+      "time": "09:31:44",
+      "code": "002212",
+      "name": "天融信",
+      "side": "sell",
+      "qty": 100,
+      "price": 9.77,
+      "commission": 5,
+      "tax": 0.49,
+      "gross": 977,
+      "net": 971.51,
+      "cash": 9267.1,
+      "after": 200,
+      "bar": 48
+    },
+    {
+      "id": 4,
+      "date": "2026-12-29",
+      "time": "09:36:38",
+      "code": "002212",
+      "name": "天融信",
+      "side": "sell",
+      "qty": 100,
+      "price": 10.09,
+      "commission": 5,
+      "tax": 0.5,
+      "gross": 1009,
+      "net": 1003.5,
+      "cash": 10270.6,
+      "after": 100,
+      "bar": 49
+    },
+    {
+      "id": 5,
+      "date": "2026-12-30",
+      "time": "09:33:13",
+      "code": "002212",
+      "name": "天融信",
+      "side": "buy",
+      "qty": 200,
+      "price": 11.28,
+      "commission": 5,
+      "tax": 0,
+      "gross": 2256,
+      "net": -2261,
+      "cash": 8009.6,
+      "after": 300,
+      "bar": 96
+    },
+    {
+      "id": 6,
+      "date": "2026-12-30",
+      "time": "09:33:59",
+      "code": "000837",
+      "name": "秦川机床",
+      "side": "buy",
+      "qty": 100,
+      "price": 15.68,
+      "commission": 5,
+      "tax": 0,
+      "gross": 1568,
+      "net": -1573,
+      "cash": 6436.6,
+      "after": 100,
+      "bar": 96
+    },
+    {
+      "id": 7,
+      "date": "2026-12-30",
+      "time": "09:39:35",
+      "code": "002212",
+      "name": "天融信",
+      "side": "buy",
+      "qty": 100,
+      "price": 11.16,
+      "commission": 5,
+      "tax": 0,
+      "gross": 1116,
+      "net": -1121,
+      "cash": 5315.6,
+      "after": 400,
+      "bar": 97
+    },
+    {
+      "id": 8,
+      "date": "2026-12-30",
+      "time": "09:40:04",
+      "code": "000837",
+      "name": "秦川机床",
+      "side": "buy",
+      "qty": 100,
+      "price": 15.57,
+      "commission": 5,
+      "tax": 0,
+      "gross": 1557,
+      "net": -1562,
+      "cash": 3753.6,
+      "after": 200,
+      "bar": 98
+    },
+    {
+      "id": 9,
+      "date": "2026-12-30",
+      "time": "09:41:20",
+      "code": "000837",
+      "name": "秦川机床",
+      "side": "buy",
+      "qty": 100,
+      "price": 15.51,
+      "commission": 5,
+      "tax": 0,
+      "gross": 1551,
+      "net": -1556,
+      "cash": 2197.6,
+      "after": 300,
+      "bar": 98
+    },
+    {
+      "id": 10,
+      "date": "2026-12-30",
+      "time": "09:49:58",
+      "code": "002212",
+      "name": "天融信",
+      "side": "sell",
+      "qty": 100,
+      "price": 11.28,
+      "commission": 5,
+      "tax": 0.56,
+      "gross": 1128,
+      "net": 1122.44,
+      "cash": 3320.04,
+      "after": 300,
+      "bar": 99
+    },
+    {
+      "id": 11,
+      "date": "2026-12-30",
+      "time": "10:05:12",
+      "code": "002212",
+      "name": "天融信",
+      "side": "buy",
+      "qty": 100,
+      "price": 11.13,
+      "commission": 5,
+      "tax": 0,
+      "gross": 1113,
+      "net": -1118,
+      "cash": 2202.04,
+      "after": 400,
+      "bar": 103
+    },
+    {
+      "id": 12,
+      "date": "2026-12-30",
+      "time": "10:09:17",
+      "code": "002212",
+      "name": "天融信",
+      "side": "buy",
+      "qty": 100,
+      "price": 11.12,
+      "commission": 5,
+      "tax": 0,
+      "gross": 1112,
+      "net": -1117,
+      "cash": 1085.04,
+      "after": 500,
+      "bar": 103
+    }
+  ],
+  "snapshots": [
+    {
+      "code": "002212",
+      "name": "天融信",
+      "side": "sell",
+      "qty": 500,
+      "pnl": 444.09,
+      "dayPnl": 520,
+      "close": 11.47
+    },
+    {
+      "code": "000837",
+      "name": "秦川机床",
+      "side": "sell",
+      "qty": 300,
+      "pnl": -131.29,
+      "dayPnl": -1,
+      "close": 15.29
+    },
+    {
+      "code": "000795",
+      "name": "英洛华",
+      "side": "buy",
+      "qty": 200,
+      "pnl": -65,
+      "dayPnl": -65,
+      "cost": 11.295,
+      "close": 10.97
+    },
+    {
+      "code": "002268",
+      "name": "电科网安",
+      "side": "buy",
+      "qty": 100,
+      "pnl": -5,
+      "dayPnl": -5,
+      "cost": 33.09,
+      "close": 33.04
+    }
+  ],
+  "brokerDaily": [
+    449,
+    479
+  ]
+}

@@ -141,7 +141,7 @@
   function showDay(key){
     const d=dayMap.get(key);
     if(!d)return;
-    const items=d.trades.map(t=>`<li><strong class="${t.side==='buy'?'gain':'loss'}">${t.side==='buy'?'买入':'卖出'}</strong> ${esc(t.name)} ${esc(t.code)}　${t.qty.toLocaleString('en-US')} 股 · ${t.count} 笔</li>`);
+    const items=d.trades.map(t=>`<li><strong class="${t.side==='buy'?'gain':'loss'}">${t.side==='buy'?'买入':'卖出'}</strong> ${esc(t.name)} ${esc(t.code)}　${t.qty.toLocaleString('en-US')} 股 · ${t.count==null?"汇总":t.count+" 笔"}</li>`);
     el('day-title').textContent=d.date+' 交割复盘';
     el('detail').innerHTML=`<div class="ui-day-pnl">${signed(d.amount)} 元　${signed(d.rate,true)}</div>
       <p>${discrepancy(d)}${esc(d.basis)}</p><ul>${items.join('')||`<li>${d.summaryOnly?'收盘已核，逐笔待补':'无成交'}</li>`}</ul>
