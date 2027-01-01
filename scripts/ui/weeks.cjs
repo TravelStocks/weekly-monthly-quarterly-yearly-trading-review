@@ -7,7 +7,8 @@ function monday(date){
   return stamp(d);
 }
 // Report folders can start on the previous Friday. Use the labelled dates for ownership.
-module.exports=function weeklyCalendar(days,archives){
+module.exports=function weeklyCalendar(days,archives,calendarDays=[]){
+  const openingByDate=new Map(calendarDays.map(d=>[d.date,d.income?.calculation?.previousEquity]));
   const calendar=new Map();
   for(const d of days){
     const key=monday(d.date);
@@ -37,7 +38,15 @@ module.exports=function weeklyCalendar(days,archives){
         note.push('跨周报告按日拆分，收益率按周初权益计算');
       }
     }else if(!whole){
-      note.push(known?'含估算，按已收录交易日合计，缺周初权益':'未提供完整日收益，不计作零');
+      // Use the first session's previous close, even when a report starts midweek.
+      const opening=openingByDate.get(from);
+      if(known&&Number.isFinite(opening)&&cents(opening)>0){
+        rate=cents(profit)/cents(opening)*100;
+        note.push('按日盈亏合计 ÷ 周初估算权益 '+opening.toLocaleString('zh-CN',{minimumFractionDigits:2,maximumFractionDigits:2})+' 元');
+        if(report)note.push('自 '+report.from.slice(5).replace('-','/')+' 起采用原站日盈亏');
+      }else{
+        note.push(known?'含估算，按已收录交易日合计，缺周初权益':'未提供完整日收益，不计作零');
+      }
     }
     const label=[from,date].map(x=>x.slice(5).replace('-','/')).join(' – ');
     result.push({key,date,from,label,profit,rate,note:note.filter(Boolean).join('；'),

@@ -91,7 +91,7 @@ const days=calendar.days.map(d=>({date:d.date,amount:d.income?.amount??null,rate
   basis:d.income?.basis,summary:d.summary,notes:d.notes?.map(x=>x.text),trades:d.trades,
   summaryOnly:d.summaryOnly || d.snapshotOnly,source:[d.source,d.income?.source].find(s=>s?.includes('.html'))||getWeek(d.date)?.dir+'/index.html'}));
 for(const d of days)if(!files.includes(d.source.split('#')[0]))d.source='';
-const data={stats,weekly,series,days,weekCalendar:require('./weeks.cjs')(days,weekly),verified:audit.verifiedFillsThrough,
+const data={stats,weekly,series,days,weekCalendar:require('./weeks.cjs')(days,weekly,calendar.days),verified:audit.verifiedFillsThrough,
   records:fills.map(({date,time,code,name,side,price,qty,gross})=>{
     const report=weekly.find(w=>w.date>=date&&w.date.slice(0,4)+'-'+w.label.slice(0,5).replace('.','-')<=date);
     return {date,time,code,name,side,price,qty,gross,url:report?.url===week.dir+'/index.html'?report.url+'#quote-'+code:report?.url||'weekly-trading-review/index.html'};
