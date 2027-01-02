@@ -184,25 +184,43 @@
     group.before(controls);tally();
   }
 
-  const daily=q('#account table'),profitCol=field(daily,'当日盈亏'),dateCol=field(daily,'日期');
-  if(profitCol>=0&&dateCol>=0&&rows(daily).length){
-    const strip=create('div','wr-week');
-    strip.setAttribute('aria-label','逐日盈亏（元）');
+  const daily=q('#account table'),dateCol=field(daily,'日期');
+  const rateCol=Math.max(field(daily,'日收益率'),field(daily,'收益率'));
+  if(rateCol>=0&&dateCol>=0&&rows(daily).length){
     const values=rows(daily).map(row=>{
-      const date=cell(row,dateCol),amount=cell(row,profitCol),raw=amount.replaceAll(',','').replace('−','-');
-      const value=/^[+-]?\d+(\.\d+)?$/.test(raw)?Number(raw):null;
-      return {date,value,amount,day:days.find(d=>dayLabel(d)===date)};
+      const date=cell(row,dateCol),raw=cell(row,rateCol).replace('−','-').replace(/\s/g,'');
+      const value=/^[+-]?\d+(\.\d+)?%$/.test(raw)?Number(raw.slice(0,-1)):null;
+      return {date,value,day:days.find(d=>dayLabel(d)===date)};
     });
-    const max=Math.max(1,...values.map(x=>Math.abs(x.value||0)));
-    for(const {date,amount,value,day} of values){
-      const item=day?.id?link(day.id,''):create('div');
-      const line=create('i');line.setAttribute('aria-hidden','true');
-      line.style.setProperty('--wr-size',(value===null?0:Math.abs(value)/max*100)+'%');
-      item.dataset.sign=value>0?'up':value<0?'down':'flat';
-      item.append(create('span','',date),create('b','',value===null?'待核':amount),line);
-      strip.append(item);
+    const chart=create('div','wr-week'),plot=create('div','wr-plot');
+    chart.setAttribute('role','group');
+    chart.setAttribute('aria-label','账户日收益率');
+    const rates=values.map(d=>d.value).filter(Number.isFinite);
+    const high=Math.max(0,...rates),low=Math.min(0,...rates);
+    const step=[.25,.5,1,2,2.5,5,10,20,50,100].find(n=>n*4>=high-low)||100;
+    const above=Math.max(1,Math.ceil(high/step)),below=Math.max(1,Math.ceil(-low/step));
+    const zero=above/(above+below)*100;
+    plot.style.setProperty('--wr-days',values.length);
+    plot.style.setProperty('--wr-zero',zero+'%');
+    for(let tick=above;tick>=-below;tick--){
+      const grid=create('div','wr-tick'+(tick===0?' wr-zero':''));
+      grid.style.top=(above-tick)/(above+below)*100+'%';
+      grid.setAttribute('aria-hidden','true');
+      grid.append(create('span','',tick*step+'%'));
+      plot.append(grid);
     }
-    if(metrics)metrics.after(strip);else overview.append(strip);
+    for(const {date,value,day} of values){
+      const item=day?.id?link(day.id,'','wr-column'):create('div','wr-column');
+      const label=value===null?'待核':(value>0?'+':'')+value.toFixed(2)+'%';
+      item.dataset.sign=value>0?'up':value<0?'down':'flat';
+      item.setAttribute('aria-label',date+' 日收益率 '+label);
+      item.style.setProperty('--wr-height',Math.abs(value??0)/step/(above+below)*100+'%');
+      if(value!==null)item.append(create('i'));
+      item.append(create('b','',label),create('span','',date));
+      plot.append(item);
+    }
+    chart.append(create('h3','','每日收益率'),plot);
+    if(metrics)metrics.after(chart);else overview.append(chart);
   }
   if(snapshot){
     const source=q('p.source');

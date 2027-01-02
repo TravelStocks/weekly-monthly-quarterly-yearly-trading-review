@@ -136,22 +136,8 @@
 #ui-main [data-weekly] .wr-check{width:18px;height:18px;vertical-align:middle;margin:0 9px 3px 0;accent-color:var(--accent)}
 #ui-main [data-weekly] #plan-checks .questions li:has(:checked){background:var(--wash)}
 
-#ui-main [data-weekly] .wr-week{display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:14px;margin:13px 0 17px}
-#ui-main [data-weekly] .wr-week>*{min-width:0;display:grid;grid-template-columns:auto 1fr;gap:4px 6px;align-items:baseline;color:var(--ink);font-size:14px;text-decoration:none;padding-block:5px}
-#ui-main [data-weekly] .wr-week span{color:var(--muted);font-size:13px}
-#ui-main [data-weekly] .wr-week b{text-align:right;color:var(--wr-pnl,var(--ink));overflow-wrap:anywhere}
-#ui-main [data-weekly] .wr-week i{grid-column:1/-1;height:4px;background:var(--edge)}
-#ui-main [data-weekly] .wr-week i:before{content:"";display:block;height:100%;background:var(--wr-pnl,var(--edge));width:var(--wr-size)}
-#ui-main [data-weekly] .wr-week a:hover span{color:var(--accent);text-decoration:underline}
-.wr-week [data-sign=up]{--wr-pnl:var(--up)}.wr-week [data-sign=down]{--wr-pnl:var(--down)}
-:root[data-skin=dark] #ui-main [data-weekly] .wr-week [data-sign] b{color:var(--wr-pnl,var(--ink))!important}
-:root[data-skin=dark] #ui-main [data-weekly] .wr-week i:before{background:var(--wr-pnl,var(--edge))!important}
 #ui-main #evidence[data-weekly] #overview .source{margin-top:12px;color:var(--muted);font-size:14px;line-height:1.72}
-@media(max-width:960px){#ui-main [data-weekly] .wr-week>*{display:flex;flex-direction:column;gap:3px}#ui-main [data-weekly] .wr-week i{width:100%}}
 @media(max-width:620px){
- #ui-main [data-weekly] .wr-week{display:flex;gap:7px;overflow-x:auto}
- #ui-main [data-weekly] .wr-week>*{flex:1 0 57px;font-size:12px}
- #ui-main [data-weekly] .wr-week b{font-size:12px;white-space:nowrap}
 }
 @media print{
  :root,html[data-skin=dark]{--paper:white;--ink:#101921;--muted:#34445c;--rail-w:0px;--header:0px;color-scheme:light}
@@ -161,4 +147,26 @@
  #ui-main [data-weekly] :is(table,.chart svg){min-width:0;width:100%}
  #ui-main [data-weekly] :is(table,.ledger) :is(td,th){padding:3px;font-size:8px;white-space:normal;overflow-wrap:anywhere;position:static}
  #ui-main [data-weekly] :is(h2,h3,summary){break-after:avoid}#ui-main [data-weekly] :is(tr,figure,.chart){break-inside:avoid}
+}
+#ui-main [data-weekly] .wr-week{margin:17px 0;overflow-x:auto;font-variant-numeric:tabular-nums}
+#ui-main [data-weekly] .wr-week h3{font-size:16px;color:var(--ink);margin:0}
+#ui-main .wr-plot{position:relative;display:grid;grid-template-columns:repeat(var(--wr-days),minmax(0,1fr));margin:32px 8px 52px 52px;min-width:calc(var(--wr-days)*68px);height:200px}
+#ui-main .wr-tick{position:absolute;left:0;right:0;border-top:1px dashed var(--edge);pointer-events:none}
+#ui-main .wr-tick span{position:absolute;right:calc(100% + 9px);transform:translateY(-50%);color:var(--muted);font-size:13px}
+#ui-main .wr-zero{border-top:1px solid var(--muted)}
+#ui-main .wr-column{position:relative;min-width:0;display:block;text-align:center;text-decoration:none;--wr-color:var(--muted)}
+#ui-main .wr-column[data-sign=up]{--wr-color:var(--up)}
+#ui-main .wr-column[data-sign=down]{--wr-color:var(--down)}
+#ui-main .wr-column i{position:absolute;left:50%;transform:translateX(-50%);width:min(46%,78px);height:max(2px,var(--wr-height));background:var(--wr-color);bottom:calc(100% - var(--wr-zero));border-radius:4px 4px 0 0}
+#ui-main .wr-column[data-sign=down] i{bottom:auto;top:var(--wr-zero);border-radius:0 0 4px 4px}
+#ui-main .wr-column b,#ui-main .wr-column span{position:absolute;left:0;width:100%;white-space:nowrap;line-height:20px}
+#ui-main .wr-column b{bottom:calc(100% - var(--wr-zero) + var(--wr-height) + 4px);font-size:16px;color:var(--wr-color)!important}
+#ui-main .wr-column[data-sign=down] b{bottom:auto;top:calc(var(--wr-zero) + var(--wr-height) + 4px)}
+#ui-main .wr-column span{top:calc(100% + 28px);font-size:14px;color:var(--muted)}
+#ui-main a.wr-column:hover{background:color-mix(in srgb,var(--brand) 5%,transparent)}
+#ui-main a.wr-column:hover span{color:var(--brand);text-decoration:underline}
+@media(max-width:700px){
+ #ui-main .wr-plot{height:164px;margin-left:40px;margin-right:0;min-width:calc(var(--wr-days)*60px)}
+ #ui-main .wr-tick span{font-size:11px;right:calc(100% + 5px)}
+ #ui-main .wr-column b,#ui-main .wr-column span{font-size:13px}
 }
