@@ -30,7 +30,7 @@
 
   const nav=create('nav','wr-nav');
   nav.setAttribute('aria-label','本期速查');
-  const keys=[['overview','概览'],['preflight','风控'],['trading-discipline','清单'],['core-lessons','心得'],['learning-progress','成长'],['plan-checks','预案'],['account','账户'],['charts','买卖点'],['trades','交割'],['daily','逐日'],['pending','待核']];
+  const keys=[['overview','概览'],['preflight','风控'],['trading-discipline','清单'],['core-lessons','心得'],['learning-progress','成长'],['quantum-rotation','量子轮动'],['plan-checks','预案'],['account','账户'],['charts','买卖点'],['trades','交割'],['daily','逐日'],['pending','待核']];
   if(snapshot)for(const item of all('section[id^="quote-"]'))keys.push([item.id,q('h2',item)?.textContent||'原图']);
   const pairs=[];
   for(const [id,label] of keys){
