@@ -16,23 +16,55 @@
 #mm-title{font-size:24px}
 #mm-cross{margin:10px 0;padding:6px 0;border-block:1px solid var(--edge);line-height:2}
 #mm-cross button{color:var(--accent);padding:2px 5px}
-.mm-key i{font-style:normal}
 .mm-key :is(i,span)::before{display:inline-block;content:"";vertical-align:middle;background:var(--brand);width:20px;height:3px;margin-right:6px}
 .mm-key span:nth-child(2)::before{background:#cf8613}
 .mm-key span:nth-child(3)::before{background:#9964cf}
-.mm-key span:nth-child(4)::before{height:12px;width:9px}
-.mm-key i::before{height:12px;width:12px}
-.mm-key .mm-down::before{background:var(--down)}
-.mm-key .mm-flat::before{background:#7185a2}
-.mm-key .mm-up::before{background:var(--up)}
-.mm-key .mm-na::before{background:var(--edge)}
-.mm-key b{color:var(--warn-text)}
-#mm-chart{cursor:crosshair;margin:8px 0;touch-action:pan-y}
-#mm-chart svg{display:block}
-#mm-chart text{fill:var(--muted);font:13px var(--sans)}
-#mm-chart text.mm-band{fill:var(--paper);font-weight:650}
-#mm-chart text.mm-missing{fill:var(--ink)}
-#mm-mark text{fill:var(--paper);font-weight:700}
+.mm-key b,.mm-alert{color:var(--warn-text)}
+.mm-period{margin-top:12px}
+.mm-dates,#mm-pages{display:flex;align-items:center;gap:8px}
+#market-map .mm-dates input{padding:5px 7px;min-width:0;background:var(--paper);color:var(--ink);font:inherit}
+#mm-error{color:var(--up)}
+#mm-error:empty{display:none}
+#mm-total,#mm-pages{margin-left:auto}
+#mm-total b{font-size:18px}
+#mm-pages button{font-size:23px;width:32px;line-height:28px;color:var(--accent);border:1px solid var(--edge)}
+#mm-pages button:disabled{color:var(--muted);opacity:.38;cursor:default}
+#mm-pages button:hover:not(:disabled){background:var(--tint)}
+#mm-board{margin:10px 0;border-block:1px solid var(--edge)}
+#mm-chart{overflow-x:auto;overscroll-behavior-x:contain;scrollbar-color:var(--muted) var(--wash)}
+.mm-matrix{display:grid;width:max-content;min-width:100%;font-size:14px;line-height:1.45}
+.mm-marker{font-size:14px;font-weight:700}
+.mm-matrix svg{cursor:crosshair}
+.mm-cell,.mm-axis{display:flex;flex-direction:column;justify-content:center;align-items:center;padding:5px 2px;border-bottom:1px solid var(--edge);min-width:0}
+.mm-cell{border-left:1px solid var(--edge);cursor:pointer;overflow-wrap:anywhere;text-align:center}
+.mm-cell:hover,.mm-selected{background:var(--wash)}
+.mm-axis{position:sticky;left:0;z-index:1;background:var(--wash);font-weight:600;font-size:13px}
+.mm-price{position:sticky;font-weight:400;color:var(--muted)}
+.mm-price span{position:absolute;right:9px;transform:translateY(-50%)}
+.mm-day{background:var(--rail);font-weight:600}
+.mm-day.mm-selected{background:var(--brand);color:var(--paper)}
+.mm-index{font-size:13px}
+.mm-cell:is(.mm-state,.mm-overall){padding:0}
+.mm-cell:is(.mm-state,.mm-overall) span{width:100%;padding:4px;line-height:22px}
+.mm-up{background:var(--rose);color:var(--up)}
+.mm-down{background:var(--leaf);color:var(--down)}
+.mm-neutral,.mm-unknown{color:var(--muted);background:var(--wash)}
+.mm-overall span{font-size:15px;font-weight:700;color:var(--paper)}
+.mm-overall .mm-up{background:var(--up)}
+.mm-overall .mm-down{background:var(--down)}
+.mm-overall .mm-neutral{background:var(--muted)}
+.mm-overall .mm-unknown{color:var(--muted)}
+.mm-buy,.mm-sell{font-weight:700;min-height:44px;gap:3px;padding:7px 3px}
+.mm-buy{color:var(--up)}
+.mm-sell{color:var(--down)}
+.mm-cell.mm-buy span::before{content:'▲';font-size:10px;margin-right:3px}
+.mm-cell.mm-sell span::before{content:'▼';font-size:10px;margin-right:3px}
+.mm-pos{gap:4px;padding-block:7px}
+.mm-pos>i{display:block;width:80%;background:var(--edge);height:6px;border-radius:2px;overflow:hidden}
+.mm-pos i i{display:block;height:100%}
+.mm-profit{font-size:15px;padding-top:8px;border-bottom:none;padding-bottom:0}
+.mm-rate{padding-top:0;padding-bottom:8px;border-bottom:none}
+.mm-cell.mm-profit,.mm-cell.mm-rate{background:var(--wash)}
 #mm-date{font:inherit;color:var(--ink);border:1px solid var(--edge);background:var(--paper);padding:4px}
 .mm-both{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr));margin:12px 0}
 .mm-snapshot{border-left:4px solid var(--signal);padding:8px 12px}
@@ -72,10 +104,11 @@
   #mm-table td{border:0;padding:3px 0}
   #mm-table td br{display:inline}
   #mm-table td:nth-child(2)::before{content:"沪指 "}
-  #mm-table td:nth-child(3)::before{content:"仓位 "}
+  #mm-table td:nth-child(3)::before{content:"账户盈亏 "}
+  #mm-table td:nth-child(4)::before{content:"仓位 "}
   #mm-table td:nth-child(4)::before{content:"买入 "}
-  #mm-table td:nth-child(5)::before{content:"卖出 "}
-  #mm-table td:nth-child(6)::before{content:"涨停分组 "}
+  #mm-table td:nth-child(6)::before{content:"卖出 "}
+  #mm-table td:nth-child(7)::before{content:"涨停分组 "}
 }
 @media(max-width:740px){
   .mm-both{grid-template-columns:1fr}
@@ -83,11 +116,28 @@
   #mm-focus{gap:5px 12px;padding:10px;font-size:13px}
   #mm-focus strong{font-size:18px}
   #mm-focus small{margin-left:0}
-  #mm-chart text{font-size:11px}
+  #mm-total{font-size:13px;margin-left:0}
+  #mm-total b{font-size:15px}
+  #mm-pages{width:100%;justify-content:space-between}
+  .mm-dates{max-width:100%;gap:5px}
+  #market-map .mm-dates input{font-size:13px;padding:4px;width:133px}
+  .mm-matrix,.mm-profit{font-size:13px}
+  .mm-axis{font-size:12px}
+  .mm-cell.mm-buy span::before,.mm-cell.mm-sell span::before{font-size:9px;margin-right:1px}
+  .mm-cell.mm-overall span{font-size:14px}
   .mm-key{font-size:12px}
   .mm-snapshot{padding:6px}
   .mm-snapshot small{font-size:13px}
   #mm-readout{font-size:14px}
   #mm-range{max-width:140px}
-  #mm-clock{flex-basis:100%}
+  #mm-clock{flex-basis:auto}
+  #market-map .mm-period{display:grid;grid-template-columns:auto 1fr}
+  #market-map .mm-period :is(#mm-error,#mm-total){grid-column:1/-1}
+  #market-map .mm-period #mm-range{font-size:13px;width:88px;padding-inline:3px}
+  #market-map .mm-dates input{width:100%;padding:4px 1px;font-size:12px}
+  .mm-dates{min-width:0;gap:3px;font-size:12px}
+}
+@media(max-width:370px){
+  #market-map .mm-period{display:flex}
+  #market-map .mm-dates input{width:125px}
 }
