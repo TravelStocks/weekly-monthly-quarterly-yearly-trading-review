@@ -1,7 +1,7 @@
 'use strict';
 
 async function initHeavy(archive) {
-  const output = $('heavy-result'), limit = $('heavy-limit'), kind = $('heavy-kind');
+  const output = $('heavy-result'), limit = $('heavy-limit');
   const groups = [
     { keys: ['regulatory_timing','catch_up_height','second_wave_entry'], title: '入场时点与高度错位',
       action: '我把监管窗口、补涨高度和二波突破分别写进预案。错过窗口或突破未确认，就不拿仓位赌下一步。' },
@@ -91,27 +91,27 @@ async function initHeavy(archive) {
     </article>`;
   }
   try {
-    const response = await fetch('./heavy-data.json',{cache:'no-cache'});
+    const response = await fetch('./heavy-data.json?v=3',{cache:'no-cache'});
     if(!response.ok) throw Error('HTTP '+response.status);
-    const {rounds} = await response.json();
-    const candidates = archive.records.filter(r=>r.status==='closed' && r.rate<=-8).map(r=>{
+    const {rounds,lossThreshold} = await response.json();
+    if (!Number.isFinite(lossThreshold)) throw Error('缺少个股亏损门槛');
+    const pool = archive.records.filter(r=>r.instrument==='stock' && r.status==='closed' && r.rate<=-lossThreshold).map(r=>{
       const basis = rounds[r.id];
       if(!basis || basis.start!==r.start || basis.cost!==r.cost || !(basis.equity>0))
         return {...r,pending:basis?.pending || '投入数据待更新'};
       return {...r,...basis,share:r.cost*100/basis.equity};
     }).sort((a,b)=>a.pnl-b.pnl);
-    renderAudit(candidates);
+    renderAudit(pool);
     function refresh() {
-      const pool = candidates.filter(r=>kind.value==='all'||r.instrument===kind.value);
       const rows = pool.filter(r=>r.share>=Number(limit.value));
       const excluded = pool.filter(r=>r.pending || r.share<Number(limit.value));
       const loss = total(rows);
       const top = rows.slice(0,3);
       const many = rows.filter(r=>r.buys>=3);
       output.innerHTML = `<div class="hv-stats" aria-live="polite">
-        ${metric('入选轮次',rows.length+' / '+pool.length,'亏损 ≥ 8% 的已平仓轮次')}
+        ${metric('入选轮次',rows.length+' / '+pool.length,'亏损 ≥ '+lossThreshold+'% 的已平仓个股轮次')}
         ${metric('合计净亏损（元）',money(loss),'含交易费用')}
-        ${metric('亏损金额占比',pool.length?pct(loss/total(pool)*100):'暂无','对比全部亏损 ≥ 8% 的轮次')}
+        ${metric('亏损金额占比',pool.length?pct(loss/total(pool)*100):'暂无','对比全部亏损 ≥ '+lossThreshold+'% 的个股轮次')}
         ${metric('最大单轮亏损',rows.length?money(rows[0].pnl):'暂无',rows.length?name(rows[0])+' · '+pct(rows[0].rate):'无入选记录')}
       </div>
       ${rows.length?`<h3>原因复盘</h3>
@@ -126,7 +126,6 @@ async function initHeavy(archive) {
       <small>交割档案截至 ${escape(archive.updated)} · 仅统计本档案内已核算的完整轮次。</small>`;
     }
     limit.addEventListener('change',refresh);
-    kind.addEventListener('change',refresh);
     refresh();
     if(location.hash==='#heavy-method') $('heavy-method').scrollIntoView();
   } catch(error) {

@@ -5,6 +5,7 @@ const { days } = require('../large-loss-review/calendar-data.json');
 const account = JSON.parse(fs.readFileSync(require.resolve('../ui/account.js'),'utf8').trim()
   .replace(/^window\.reviewData\s*=\s*/, '').replace(/;$/, ''));
 const output = 'large-loss-review/heavy-data.json';
+const lossThreshold = 6.5;
 const cents = value => Math.round(value * 100);
 const closes = new Map([...account.weekly, ...account.series]
   .filter(item => item.asset > 0).map(item => [item.date, item.asset]));
@@ -67,10 +68,10 @@ function inspect(round) {
 module.exports = { opening };
 if (require.main === module) {
 const rounds = {};
-for (const r of records.filter(r => r.status === 'closed' && r.rate <= -8)) {
+for (const r of records.filter(r => r.instrument === 'stock' && r.status === 'closed' && r.rate <= -lossThreshold)) {
   rounds[r.id] = inspect(r);
 }
-const json = JSON.stringify({updated, rounds}, null, 2) + '\n';
+const json = JSON.stringify({updated, lossThreshold, rounds}, null, 2) + '\n';
 if (process.argv.includes('--check')) {
   if (fs.readFileSync(output,'utf8').replace(/\r\n/g,'\n') !== json) throw Error('请重新生成 '+output);
 } else fs.writeFileSync(output, json);

@@ -12,7 +12,7 @@
 
 ## 重仓超大亏损
 
-`#heavy` 默认筛选已平仓整轮含费收益率 ≤ −8%、投入占比估计 ≥ 50% 的标的。更新 data.json、calendar-data.json 或 ui/account.js 后，在仓库根目录运行 `node scripts/build-heavy-loss.cjs`，再用 `node scripts/build-heavy-loss.cjs --check` 校验。生成的 heavy-data.json 只记录权益依据和买入统计。按现有佣金口径，轮次成本减买入成交额超出每笔 0 至 6 元的合计范围时转待核；首次买入后交错买卖的轮次不按累计流水推仓位。
+`#heavy` 仅计已平仓个股，不含 ETF。整轮含费收益率 ≤ −6.5%，单股投入占比估计 ≥ 50%，按平仓月自检。下方投入筛选不改变自检结果。更新 data.json、calendar-data.json 或 ui/account.js 后，在仓库根目录运行 `node scripts/build-heavy-loss.cjs`，再用 `node scripts/build-heavy-loss.cjs --check` 校验。生成的 heavy-data.json 记录门槛、权益依据和买入统计。按现有佣金口径，轮次成本减买入成交额超出每笔 0 至 6 元的合计范围时转待核；首次买入后交错买卖的轮次不按累计流水推仓位。
 
 ## 日期视角
 

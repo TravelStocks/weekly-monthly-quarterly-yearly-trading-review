@@ -6,7 +6,7 @@
   <link rel="stylesheet" href="./style.css">
   <link rel="stylesheet" href="./calendar.css?v=20261105-month-errors">
   <link rel="stylesheet" href="../large-loss-review/dec-update.css?v=20261219">
-  <script src="./heavy.js?v=2" defer=""></script>
+  <script src="./heavy.js?v=3" defer=""></script>
   <script src="./app.js?v=20270102" defer=""></script>
   <script src="./calendar.js?v=20270102" defer=""></script>
 <script>try{if(localStorage.getItem('review-skin')==='dark')document.documentElement.dataset.skin='dark'}catch{}</script>
@@ -34,29 +34,28 @@
       <div class="view-switch" role="group" aria-label="复盘视角">
         <button id="view-stock" type="button" aria-pressed="true" aria-controls="stock-view">个股视角<span>单轮交易与错误排行榜</span></button>
         <button id="view-date" type="button" aria-pressed="false" aria-controls="date-view">日期视角<span>账户大亏日历与当天操作</span></button>
-        <button id="view-heavy" type="button" aria-pressed="false" aria-controls="heavy-view">重仓超大亏损<span>单轮亏损 ≥ 8% · 投入与归因</span></button>
+        <button id="view-heavy" type="button" aria-pressed="false" aria-controls="heavy-view">重仓超大亏损<span>个股单轮亏损 ≥ 6.5% · 投入与归因</span></button>
       </div>
       <section id="heavy-view" hidden aria-labelledby="heavy-title">
         <div class="hv-audit">
           <h2 id="heavy-title">重仓超大亏损 · 月度入门自检</h2>
           <p><strong>一个月内只要出现一轮重仓超大亏损，我就还没有跨越「绝望之谷」，还没有真正入门。</strong> 当月其他盈利不能抵消这次失误。零次也不代表已经过关。</p>
-          <small>固定口径：股票及 ETF，单标的投入估计 ≥ 50%，整轮含费收益率 ≤ −8%。按平仓自然月记一次，不随下方筛选改变。</small>
+          <small>仅个股，不含 ETF。单只股票投入占比估计 ≥ 50%，整轮含费收益率 ≤ −6.5%。每轮按平仓自然月记一次，不随下方筛选改变。</small>
           <div id="heavy-audit"></div>
         </div>
         <div class="hv-tools">
-          <h2>亏损样本分析</h2>
+          <h2>个股亏损样本分析</h2>
           <label>投入占比
             <select id="heavy-limit">
               <option value="50">≥ 50%</option><option value="60">≥ 60%</option>
               <option value="70">≥ 70%</option><option value="80">≥ 80%</option><option value="90">≥ 90%</option>
             </select>
           </label>
-          <label>标的 <select id="heavy-kind"><option value="all">股票及 ETF</option><option value="stock">仅股票</option><option value="ETF">仅 ETF</option></select></label>
         </div>
         <div id="heavy-result">正在核对交易轮次…</div>
         <div id="heavy-method">
           <h3>计算与归类口径</h3>
-          <p>只计已平仓、整轮含费收益率 ≤ −8% 的交易，跨周不拆轮。投入占比估算值 = 首次卖出前累计买入成本 ÷ 开仓前账户权益。它不是账户总仓位、盘中峰值或账户跌幅。筛选用未四舍五入的数值。</p>
+          <p>只计已平仓个股，跨周不拆轮。单股整轮含费净盈亏 ÷ 本轮买入成本 ≤ −6.5% 才计入亏损样本，不看账户跌幅。投入占比估算值 = 该股首次卖出前累计买入成本 ÷ 开仓前账户权益，不是账户总仓位或盘中峰值。筛选用未四舍五入的数值。</p>
           <p>权益优先取日历记录或前一交易日收盘权益。缺失时，从相距不超过五个交易日的已知权益按每日盈亏推算，假设期间无额外出入金。交错买卖、成本或权益无法核对的轮次单列待核。</p>
           <p>首次达到五成的笔次按累计成交额核对，不分摊汇总费用。如果费用可能改变笔次，则标为待核。时间差从首笔买入成交起算，分笔成交不等于多次主动下单。</p>
           <p>按原复盘第一项错误归入一个主因，其他原因保留在原记录。买入笔数只反映成交次数，不代表加仓动机。统计限于亏损样本，不能据此推算所有重仓交易的亏损概率。</p>
