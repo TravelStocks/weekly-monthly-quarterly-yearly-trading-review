@@ -114,7 +114,14 @@ async function test(browser,width){
     await loc('#view-date').click();
     await loc('#calendar-grid [data-date="2026-12-22"]').first().waitFor();
     await go('system/#growth');
-    assert.equal(await loc('#growth .ui-spark').count(),5);
+    assert.equal(await loc('#growth .ui-spark').count(),7);
+    for(const name of ['攻击力','防守力']){
+      const row=loc('#growth tbody tr').filter({hasText:name});
+      assert.equal(await row.count(),1);
+      await row.locator('a').last().click();
+      await loc('#growth details[open]').first().waitFor();
+    }
+    await go('system/#growth');
     await shot('system');
     assert.deepEqual(errors,[]);
     console.log('OK',width);

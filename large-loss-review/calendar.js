@@ -15,11 +15,18 @@
   const isLoss = d => activeIncome(d) && d.income.rate < archive.threshold;
   const displayName = t => names.get(t.code)||t.name.normalize('NFKC').replace(/\s/g,'');
 
-  function showView(dateView) {
-    methodLink.href=dateView?'#calendar-method':'#method';
-    el('stock-view').hidden=dateView;el('date-view').hidden=!dateView;
-    el('view-stock').setAttribute('aria-pressed',String(!dateView));
-    el('view-date').setAttribute('aria-pressed',String(dateView));
+  function showView(dateView,heavyView) {
+    methodLink.href=heavyView?'#heavy-method':dateView?'#calendar-method':'#method';
+    const current=heavyView?'heavy':dateView?'date':'stock';
+    for(const view of ['heavy','date','stock']){
+      el(view+'-view').hidden=view!==current;
+      el('view-'+view).setAttribute('aria-pressed',String(view===current));
+    }
+    if(heavyView){
+      heroScope.innerHTML='筛选：单轮含费收益率 <strong>≤ −8%</strong> · 仅已平仓';
+      heroNote.textContent='按开仓前账户权益估算单只标的投入占比，按整轮净亏损金额排序。';
+      return;
+    }
     heroScope.innerHTML=dateView?'筛选：账户当日收益率 <strong>低于 −2%</strong> · 点击日历回看当天操作与反思':stockScope;
     heroNote.textContent=dateView?'日收益记录与交割按日期对应，默认包含估算并单独标记；当天买卖、此前持仓风险和未确认归因分别展示。':stockNote;
   }
@@ -105,12 +112,14 @@
   }
   function route() {
     const hash=location.hash.slice(1),date=/^day=(\d{4}-\d{2}-\d{2})$/.exec(hash)?.[1];
-    const dateView=hash==='calendar'||hash==='calendar-method'||Boolean(date);showView(dateView);
+    const dateView=hash==='calendar'||hash==='calendar-method'||Boolean(date);
+    showView(dateView,hash==='heavy'||hash==='heavy-method');
     if(dateView && archive){if(date&&dates.has(date))selectDate(date);else render();}
     if(el(hash))el(hash).scrollIntoView();
   }
   el('view-stock').addEventListener('click',()=>{location.hash='stocks';});
   el('view-date').addEventListener('click',()=>{location.hash='calendar';});
+  el('view-heavy').addEventListener('click',()=>{location.hash='heavy';});
   window.addEventListener('hashchange',route);route();
   async function init() {
     try {

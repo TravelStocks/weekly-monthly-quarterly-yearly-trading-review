@@ -92,6 +92,7 @@ function system(){
   const discipline=doc('assets/trading-discipline.html');
   if(flat(discipline('.discipline-stop').text())===flat(risk.summary))discipline('.discipline-stop').remove();
   const names=scores[0].values.map(x=>x.name);
+  const abilities=require('./growth.cjs')(scores.map(s=>s.month));
   assert(scores.every(s=>s.values.map(x=>x.name).join()===names.join()));
   const growth=names.map((name,i)=>{
     const dots=scores.map((s,k)=>[20+90*k,96-(s.values[i].value-1)*19]);
@@ -100,8 +101,8 @@ function system(){
   }).join('');
   return page(headings[3],`<section><h2>每周风险预算</h2><p>${esc(risk.summary)}</p><p>${esc(risk.basis)}</p><a href="../${folder}/index.html#preflight">最近一次盘前核对</a></section>
   ${discipline('body').html()}
-  <section id="growth"><h2>交易能力成长曲线</h2><p>满分 5 分。仅列有完整评分的阶段，9 月含 8 月 15 日至 9 月底，12 月评分沿用 12/18，账表已核至 12/25。</p><div class="ui-scroll">
-  <table><thead><tr><th>能力</th><th>阶段走势</th>${scores.map(s=>`<th>${Number(s.month.slice(-2))} 月<small>${s.stage}</small></th>`).join('')}</tr></thead><tbody>${growth}</tbody></table></div>
+  <section id="growth"><h2>交易能力成长曲线</h2><p>满分 5 分。前五项沿用原评分，攻击力和防守力按交割记录估分。9 月含 8 月 15 日至 9 月底，12 月评分截至 12/18，账表已核至 12/25。</p><div class="ui-scroll">
+  <table><thead><tr><th>能力</th><th>阶段走势</th>${scores.map(s=>`<th>${Number(s.month.slice(-2))} 月<small>${s.stage}</small></th>`).join('')}</tr></thead><tbody>${growth}${abilities.rows}</tbody></table></div>${abilities.details}
   <p><a href="../2026-12-14_2026-12-18/index.html#learning-progress">交易成长记录</a> · <a href="../mode-audit/index.html">全交割模式审计</a></p></section>`,'../');
 }
 function removeFrame($){

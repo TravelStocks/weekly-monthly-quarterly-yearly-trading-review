@@ -183,6 +183,7 @@
   el('prev').onclick=()=>{month--;calendar();};
   el('next').onclick=()=>{month++;calendar();};
   el('days').onclick=e=>showDay(e.target.closest('button')?.dataset.day);
+  el('main').addEventListener('review-day',event=>showDay(event.detail));
   el('weeks').onclick=e=>{const a=e.target.closest('[data-date]');if(a){e.preventDefault();showDay(a.dataset.date);}};
   buttons('cal-mode','mode',i=>{weeklyView=!!i;calendar();});
   el('back').onclick=()=>el('day-detail').close();

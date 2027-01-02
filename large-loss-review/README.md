@@ -8,7 +8,11 @@
 
 静态 GitHub Pages 模块，入口为 `large-loss-review/index.html`。首页及成功/失败案例页均有入口。
 
-页面提供个股与日期两种视角；`#calendar` 直达日期日历，`#day=2026-07-28` 可链接到指定日期。
+页面提供个股、日期和重仓超大亏损三种视角；`#calendar` 直达日期日历，`#day=2026-07-28` 可链接到指定日期。
+
+## 重仓超大亏损
+
+`#heavy` 默认筛选已平仓整轮含费收益率 ≤ −8%、投入占比估计 ≥ 50% 的标的。更新 data.json、calendar-data.json 或 ui/account.js 后，在仓库根目录运行 `node scripts/build-heavy-loss.cjs`，再用 `node scripts/build-heavy-loss.cjs --check` 校验。生成的 heavy-data.json 只记录权益依据和买入统计。按现有佣金口径，轮次成本减买入成交额超出每笔 0 至 6 元的合计范围时转待核；首次买入后交错买卖的轮次不按累计流水推仓位。
 
 ## 日期视角
 

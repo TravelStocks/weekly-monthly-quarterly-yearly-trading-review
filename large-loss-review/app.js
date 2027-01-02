@@ -100,8 +100,10 @@ async function init() {
     $('audit-details').innerHTML=`<h3>已扫描档案</h3><ul>${DATA.audit.scannedPages.map(p=>`<li><a href="${escape(link(p.source))}">${escape(p.source.replace('/index.html',''))}</a> · ${escape(p.kind)}</li>`).join('')}</ul><h3>未配齐成本的历史卖出</h3><p class="subtle">以下卖出不凭现金流计算亏损率。4月独立报告已核算的轮次另行使用其已补成本。</p><ul>${DATA.audit.unknownCostSales.map(t=>`<li>${t.date} · ${escape(t.name)} ${t.code} · <a href="${escape(link(t.source))}">来源</a></li>`).join('')||'<li>无</li>'}</ul>`;
     $('updated').textContent=DATA.updated;$('load-state').hidden=true;$('content').hidden=false;render();openHash();
     window.addEventListener('hashchange',openHash);
+    initHeavy(DATA);
   } catch(error) {
     $('load-state').textContent='档案暂未加载成功，请刷新重试。';
+    $('heavy-result').textContent='档案暂未加载成功，请刷新重试。';
     const retry=document.createElement('button');retry.textContent='刷新重试';retry.addEventListener('click',()=>location.reload());$('load-state').append(retry);
     console.error(error);
   }

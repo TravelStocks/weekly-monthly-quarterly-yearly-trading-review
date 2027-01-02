@@ -1,0 +1,62 @@
+#market-map{padding:20px 0 14px;border-block:1px solid var(--edge);scroll-margin-top:var(--header);font-size:13px;line-height:1.6;font-variant-numeric:tabular-nums}
+#market-map .ui-row{flex-wrap:wrap;gap:8px 16px}
+#market-map h2{margin-right:auto}
+#market-map select{max-width:100%;font:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--edge);padding:5px 8px;border-radius:5px}
+#mm-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin:16px 0 18px}
+#mm-summary>div{border-top:3px solid var(--stage);padding-top:8px}
+#mm-summary h3{font-size:16px;margin:0 0 4px}
+#mm-summary small{display:inline-block;color:var(--muted);font-size:12px;font-weight:400;margin-left:10px}
+#mm-summary p,#mm-readout p,#market-map details p{color:var(--muted);margin:3px 0}
+#mm-summary b{color:var(--ink);font-size:15px}
+.mm-key{display:flex;align-items:center;flex-wrap:wrap;gap:6px 15px;font-size:12px;color:var(--muted)}
+#mm-cross{margin:0 0 14px;padding:6px 0;border-block:1px solid var(--edge);line-height:2}
+#mm-cross button{color:var(--accent);padding:2px 5px}
+.mm-key i{font-style:normal}
+.mm-key :is(i,span)::before{display:inline-block;content:"";vertical-align:middle;background:var(--brand);width:14px;height:3px;margin-right:6px}
+.mm-key span:nth-child(2)::before{height:10px;width:8px;opacity:.7}
+.mm-key span:nth-child(3)::before{display:none}
+.mm-key i::before{height:8px}
+.mm-key .mm-down::before{background:var(--down)}
+.mm-key .mm-flat::before{background:#8796ae}
+.mm-key .mm-up::before{background:var(--up)}
+#mm-chart{cursor:crosshair;margin:8px 0;touch-action:pan-y}
+#mm-chart svg{display:block}
+#mm-chart text{fill:var(--muted);font:11px var(--sans)}
+#mm-readout{background:var(--wash);padding:11px 14px;min-height:100px}
+#market-map button[data-date]{color:var(--accent);font-weight:600}
+#mm-readout button{margin-left:auto}
+#market-map summary{cursor:pointer;color:var(--accent);font-size:14px;font-weight:600;padding:9px 0}
+#market-map details+details{border-top:1px solid var(--edge)}
+#market-map details p{margin:8px 0}
+#mm-table{max-height:480px}
+#mm-table th{position:sticky;top:0}
+#mm-table :is(th,td){padding:8px 10px;font-size:13px}
+.mm-fill{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:2px 0}
+@media(max-width:830px){
+  #mm-summary{gap:10px}
+  #mm-summary small{display:block;margin:0}
+}
+@media(max-width:640px){
+  #market-map h2{flex-basis:100%}
+  #market-map .ui-row{gap:6px 10px}
+  #mm-summary{grid-template-columns:1fr}
+  #mm-summary>div{border-top:0;border-left:3px solid var(--stage);padding:0 0 0 10px}
+  #mm-summary small{display:inline;margin-left:10px}
+  #mm-summary p{font-size:12px;display:inline-block;margin-right:10px}
+  #mm-summary h3{margin-bottom:0;font-size:14px}
+  #mm-summary b{font-size:13px}
+  #mm-readout{padding:8px;min-height:145px}
+  #mm-readout button{margin-left:0}
+  .mm-key{gap:4px 9px}
+  .mm-key span:nth-child(3){display:none}
+  #mm-table :is(table,tbody,tr,td){display:block;white-space:normal;text-align:left;min-width:0}
+  #mm-table thead{display:none}
+  #mm-table tr{padding:8px 0;border-bottom:1px solid var(--line)}
+  #mm-table td{border:0;padding:3px 0}
+  #mm-table td br{display:inline}
+  #mm-table td:nth-child(2)::before{content:"沪指 "}
+  #mm-table td:nth-child(3)::before{content:"仓位 "}
+  #mm-table td:nth-child(4)::before{content:"买入 "}
+  #mm-table td:nth-child(5)::before{content:"卖出 "}
+  #mm-table td:nth-child(6)::before{content:"涨停分组 "}
+}
