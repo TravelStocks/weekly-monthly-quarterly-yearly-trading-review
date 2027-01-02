@@ -1,5 +1,6 @@
 // node scripts/build-market-map.cjs path/to/daily-baseline.json [--check]
 const fs = require('node:fs');
+const timing = require('./market-timing.cjs');
 const assert = require('node:assert/strict');
 const account = JSON.parse(fs.readFileSync('ui/account.js','utf8').trim()
   .replace(/^window\.reviewData\s*=\s*/, '').replace(/;$/, ''));
@@ -34,9 +35,17 @@ for (const day of account.days.filter(d=>d.date>=raw.klines[0].slice(0,10))) {
     audit[t.code] = { mode:labels.length===1?labels[0]:'pending',theme:match?.[0] };
   }
   const declines = rows('market').find(row=>row[0]==='跌停家数')?.[1];
-  series[day.date] = {close,change:+change.toFixed(2),declines:Number.isFinite(declines)?declines:null,leaders:themes.slice(0,2).map(row=>row.slice(0,2)),audit};
+  const metric = pattern=>rows('market').find(([key,value])=>pattern.test(key)&&Number.isFinite(value))?.[1]??null;
+  const rising=metric(/^(沪深A股)?上涨家数$/),falling=metric(/^(沪深A股)?下跌家数$/);
+  const limitDown=metric(/^(跌停家数|东方财富跌停池)$/);
+  const premium=metric(/^昨日连板(表现|等权收盘涨幅)/);
+  // Keep the original growth score's narrower declines field for historical comparability.
+  series[day.date] = {close,change:+change.toFixed(2),declines:Number.isFinite(declines)?declines:null,
+    rising,falling,limitDown,premium,leaders:themes.slice(0,2).map(row=>row.slice(0,2)),audit};
 }
 const dates = Object.keys(series);
+const history=Object.values(series);
+history.forEach((row,i)=>{row.timing=timing(history,i);});
 assert.deepEqual(dates,[...new Set([...prices.keys(),...base.sessions])].filter(d=>d>=dates[0]&&d<=dates.at(-1)).sort());
 for (let i=1;i<dates.length;i++) {
   const current = series[dates[i]];

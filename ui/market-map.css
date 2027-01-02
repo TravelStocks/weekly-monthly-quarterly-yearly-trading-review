@@ -1,4 +1,4 @@
-#market-map{padding:20px 0 14px;border-block:1px solid var(--edge);scroll-margin-top:var(--header);font-size:13px;line-height:1.6;font-variant-numeric:tabular-nums}
+#market-map{padding:20px 0 14px;border-block:1px solid var(--edge);scroll-margin-top:var(--header);font-size:15px;line-height:1.6;font-variant-numeric:tabular-nums}
 #market-map .ui-row{flex-wrap:wrap;gap:8px 16px}
 #market-map h2{margin-right:auto}
 #market-map select{max-width:100%;font:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--edge);padding:5px 8px;border-radius:5px}
@@ -8,20 +8,37 @@
 #mm-summary small{display:inline-block;color:var(--muted);font-size:12px;font-weight:400;margin-left:10px}
 #mm-summary p,#mm-readout p,#market-map details p{color:var(--muted);margin:3px 0}
 #mm-summary b{color:var(--ink);font-size:15px}
-.mm-key{display:flex;align-items:center;flex-wrap:wrap;gap:6px 15px;font-size:12px;color:var(--muted)}
-#mm-cross{margin:0 0 14px;padding:6px 0;border-block:1px solid var(--edge);line-height:2}
+.mm-key,#mm-focus{display:flex;align-items:center;gap:8px 20px;flex-wrap:wrap;font-size:14px}
+#mm-focus{padding:12px 16px;margin:12px 0;background:var(--wash);font-size:15px}
+#mm-focus strong{font-size:23px;margin-left:5px;vertical-align:middle}
+#mm-focus small{margin-left:auto;color:var(--muted)}
+#mm-clock button{font-size:16px}
+#mm-title{font-size:24px}
+#mm-cross{margin:10px 0;padding:6px 0;border-block:1px solid var(--edge);line-height:2}
 #mm-cross button{color:var(--accent);padding:2px 5px}
 .mm-key i{font-style:normal}
-.mm-key :is(i,span)::before{display:inline-block;content:"";vertical-align:middle;background:var(--brand);width:14px;height:3px;margin-right:6px}
-.mm-key span:nth-child(2)::before{height:10px;width:8px;opacity:.7}
-.mm-key span:nth-child(3)::before{display:none}
-.mm-key i::before{height:8px}
+.mm-key :is(i,span)::before{display:inline-block;content:"";vertical-align:middle;background:var(--brand);width:20px;height:3px;margin-right:6px}
+.mm-key span:nth-child(2)::before{background:#cf8613}
+.mm-key span:nth-child(3)::before{background:#9964cf}
+.mm-key span:nth-child(4)::before{height:12px;width:9px}
+.mm-key i::before{height:12px;width:12px}
 .mm-key .mm-down::before{background:var(--down)}
-.mm-key .mm-flat::before{background:#8796ae}
+.mm-key .mm-flat::before{background:#7185a2}
 .mm-key .mm-up::before{background:var(--up)}
+.mm-key .mm-na::before{background:var(--edge)}
+.mm-key b{color:var(--warn-text)}
 #mm-chart{cursor:crosshair;margin:8px 0;touch-action:pan-y}
 #mm-chart svg{display:block}
-#mm-chart text{fill:var(--muted);font:11px var(--sans)}
+#mm-chart text{fill:var(--muted);font:13px var(--sans)}
+#mm-chart text.mm-band{fill:var(--paper);font-weight:650}
+#mm-chart text.mm-missing{fill:var(--ink)}
+#mm-mark text{fill:var(--paper);font-weight:700}
+#mm-date{font:inherit;color:var(--ink);border:1px solid var(--edge);background:var(--paper);padding:4px}
+.mm-both{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr));margin:12px 0}
+.mm-snapshot{border-left:4px solid var(--signal);padding:8px 12px}
+.mm-snapshot.chosen{background:var(--paper)}
+.mm-snapshot b{font-size:17px}
+.mm-snapshot small{font-size:14px;color:var(--muted)}
 #mm-readout{background:var(--wash);padding:11px 14px;min-height:100px}
 #market-map button[data-date]{color:var(--accent);font-weight:600}
 #mm-readout button{margin-left:auto}
@@ -48,7 +65,7 @@
   #mm-readout{padding:8px;min-height:145px}
   #mm-readout button{margin-left:0}
   .mm-key{gap:4px 9px}
-  .mm-key span:nth-child(3){display:none}
+
   #mm-table :is(table,tbody,tr,td){display:block;white-space:normal;text-align:left;min-width:0}
   #mm-table thead{display:none}
   #mm-table tr{padding:8px 0;border-bottom:1px solid var(--line)}
@@ -59,4 +76,18 @@
   #mm-table td:nth-child(4)::before{content:"买入 "}
   #mm-table td:nth-child(5)::before{content:"卖出 "}
   #mm-table td:nth-child(6)::before{content:"涨停分组 "}
+}
+@media(max-width:740px){
+  .mm-both{grid-template-columns:1fr}
+  #mm-title{font-size:21px}
+  #mm-focus{gap:5px 12px;padding:10px;font-size:13px}
+  #mm-focus strong{font-size:18px}
+  #mm-focus small{margin-left:0}
+  #mm-chart text{font-size:11px}
+  .mm-key{font-size:12px}
+  .mm-snapshot{padding:6px}
+  .mm-snapshot small{font-size:13px}
+  #mm-readout{font-size:14px}
+  #mm-range{max-width:140px}
+  #mm-clock{flex-basis:100%}
 }

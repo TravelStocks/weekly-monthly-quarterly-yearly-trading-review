@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>账户总览 · 交易复盘</title><script>try{if(localStorage.getItem('review-skin')==='dark')document.documentElement.dataset.skin='dark'}catch{}</script>
   <link rel="stylesheet" href="ui/workbench.css">
-  <link rel="stylesheet" href="ui/market-map.css">
+  <link rel="stylesheet" href="ui/market-map.css?v=2">
   <script src="ui/common.js" defer="" data-root=""></script></head>
   <body class="ui-root"><a class="ui-skip" href="#ui-main">跳到主要内容</a>
   <div id="ui-scrim" hidden=""></div><aside id="ui-side" aria-label="站点目录">
@@ -24,18 +24,21 @@
     <section id="market-map" aria-labelledby="mm-title">
       <div class="ui-row mm-tools">
         <h2 id="mm-title">天时与操作的映射</h2>
+        <div id="mm-clock" class="ui-tabs" role="group" aria-label="天时判断时点"><button data-clock="before" aria-pressed="true">盘前判断</button><button data-clock="after" aria-pressed="false">收盘复核</button></div>
         <label>重仓 <select id="mm-limit"><option value="50">≥ 50%</option><option value="70">≥ 70%</option><option value="80">≥ 80%</option><option value="90">≥ 90%</option></select></label>
-        <select id="mm-range" aria-label="映射区间"><option value="positions">有仓位记录</option><option value="all">全部日线</option></select>
+        <select id="mm-range" aria-label="映射区间"><option value="positions">有仓位记录</option><option value="10">近 10 日</option><option value="20">近 20 日</option><option value="all">全部日线</option></select>
       </div>
-      <div id="mm-summary"></div>
-      <div id="mm-cross"></div>
-      <div class="mm-key"><span>沪指收盘</span><span>收盘总仓位</span><span>盘前五日波段</span><i class="mm-down">下降</i><i class="mm-flat">横盘观察</i><i class="mm-up">上升</i></div>
+      <div id="mm-focus"></div>
+      <div class="mm-key"><span>沪指收盘</span><span>MA5</span><span>MA10</span><span>收盘仓位</span><i class="mm-down">弱</i><i class="mm-flat">中</i><i class="mm-up">强</i><i class="mm-na">待核</i><b>◆ 弱市转重仓</b></div>
       <div id="mm-chart" tabindex="0" role="slider" aria-label="沪指与仓位逐日对照" aria-valuemin="1"></div>
       <div id="mm-readout"></div>
+      <div id="mm-cross"></div>
+      <div id="mm-summary"></div>
       <details id="mm-daily">
         <summary>每日操作与题材核对</summary>
         <div class="mm-tools ui-row">
-          <select id="mm-stage" aria-label="按盘前波段筛选"><option value="">所有波段</option><option>下降</option><option>横盘观察</option><option>上升</option><option>待核</option></select>
+          <select id="mm-stage" aria-label="按天时筛选"><option value="">全部天时</option><option>偏弱</option><option>中等</option><option>偏强</option><option>待核</option></select>
+          <select id="mm-trend" aria-label="按指数波段筛选"><option value="">全部波段</option><option>下降</option><option>震荡</option><option>上升</option><option>待核</option></select>
           <select id="mm-filter" aria-label="按操作筛选"><option value="">所有操作</option><option value="heavy">收盘重仓</option><option value="cross">轻仓或空仓转重仓</option><option value="in">加仓日</option><option value="out">降仓日</option><option value="cash">收盘空仓</option><option value="attack">主升或共振买入</option><option value="sync">共振候选</option><option value="defense">防御买入</option><option value="review">题材待核</option></select>
           <small id="mm-count"></small>
         </div>
@@ -43,15 +46,18 @@
         <div class="ui-scroll" id="mm-table"></div>
       </details>
       <details><summary>波段判断与数据口径</summary>
-        <p>盘前只看截至前一交易日的沪指五日涨跌幅，≤ −1% 记下降，≥ +1% 记上升，其余为横盘观察，不等于确认企稳。最初六日缺前序数据。当天收盘涨跌和题材涨停家数只用于事后对照，不倒推盘中信号。</p>
+        <p>盘前判断只用上一交易日收盘信息。收盘复核使用当日数据，不能倒推买入时已经知道结果。图中的沪指、均线与账户仓位始终画在各自实际收盘日。以下为复盘估计，非交易信号；不改成长曲线的历史评分。</p>
+        <p>指数波段：近五个收盘价最高比最低高不超过 1%，且距十日线不超过 0.5%，优先记窄幅震荡。否则跌破前五日收盘低点，或收在五、十日线下且五日线下行，记下降。收在双线上、五日线上行且高于十日线，记上升。其余为震荡，历史不足十天待核。</p>
+        <p>短线情绪：涨家占涨跌家数 ≤ 30%、跌停 ≥ 30 家、昨日连板今日平均表现 ≤ −1% 为负反馈。跌停集中或至少两项负反馈，记亏钱明显。无负反馈且上涨占比 ≥ 60%、跌停 ≤ 10 家、连板表现 ≥ 1% 中满足两项，记回暖。跌停家数缺原口径时取东方财富跌停池。</p>
+        <p>综合天时：下降、亏钱明显，或震荡中跌破五日线且出现负反馈，优先判弱。回暖且上升，或回暖同时普涨、沪指涨 ≥ 1% 且站上五日线，判强。其余为中等。缺少充分证据标待核，已有明确风险仍单独提示。未量化监管、题材持续性和个股地位。</p>
         <p>仓位按账户收盘持仓市值占总权益估算。相邻交易日仓位变动含市值波动，加仓日要求有买入且仓位上升，降仓日要求有卖出且仓位下降。空仓、重仓按收盘判断。仓位缺失不记为空仓，不计入仓位统计。</p>
         <p>单标的重买按当日该标的买入成交额累计 ÷ 前收账户权益估算，可能含做 T 的重复投入，不代表持仓峰值。主升来自模式审计或本人标注；共振、防御需本人核对。买入日按天去重，多种角色可同日出现，未标注不等于未参与。重仓或空仓本身不判对错。</p>
         <p>共振候选：沪指当天收涨，且买入标的出现在当日涨停家数前两位的题材分组中（剔除“其他概念”）。仅作盘后复核线索，不自动记为已确认的共振。</p>
         <p>沪指：站内东方财富日线至 11/20，之后接每日复盘指数底表。题材取当日涨停分组家数前两位，同名标的仅展示分组线索。账户来自站内交割日历与权益估值，12/31 仅有持仓汇总。早期缺少仓位或题材记录的日期仅作部分对照。</p>
       </details>
     </section>
-    <script src="ui/market-data.js" defer></script>
-    <script src="ui/market-map.js" defer></script>
+    <script src="ui/market-data.js?v=2" defer></script>
+    <script src="ui/market-map.js?v=2" defer></script>
     <div class="ui-pair"><section id="weekly-calendar"><div class="ui-row ui-cal-head"><div class="ui-tabs ui-periods" id="ui-cal-mode" role="group" aria-label="盈亏日历视图"><button data-mode="0" aria-pressed="true">盈亏日历</button><button data-mode="1" aria-pressed="false">盈亏周历</button></div>
       <div class="ui-row ui-month"><button type="button" class="ui-btn" id="ui-prev" aria-label="上一月" title="上一月"><svg class="ui-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></button><strong id="ui-month"></strong><button type="button" class="ui-btn" id="ui-next" aria-label="下一月" title="下一月"><svg class="ui-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></button></div></div>
       <div id="ui-days"></div><div id="ui-weeks" hidden=""></div></section>

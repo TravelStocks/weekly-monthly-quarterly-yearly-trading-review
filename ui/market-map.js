@@ -9,8 +9,11 @@
   let tags={};
   try { tags=JSON.parse(localStorage.getItem(stamp))||{}; } catch {}
   const roles={rise:'主升',sync:'共振',defense:'防御',other:'其他',unknown:'待核'};
-  const stages=['下降','横盘观察','上升'];
-  const colors={'下降':'var(--down)','横盘观察':'#8796ae','上升':'var(--up)','待核':'var(--edge)'};
+  const stages=['偏弱','中等','偏强'];
+  const colors={'偏弱':'var(--down)','中等':'#7185a2','偏强':'var(--up)','待核':'var(--edge)'};
+  let after=false;
+  const clock=()=>after?'收盘':'盘前';
+  const pending={state:'待核',trend:'待核',reason:'历史不足',mood:'待核',signals:[]};
   const byDate=new Map(account.days.map(d=>[d.date,d]));
   const equity=new Map([...account.weekly,...account.series].map(d=>[d.date,d.asset]));
   const positions=new Map(account.series.map(d=>[d.date,d.position]));
@@ -18,8 +21,7 @@
   const days=dates.map((date,i)=>{
     const {close,change,leaders,audit}=market[date];
     const d=byDate.get(date), position=positions.get(date), prev=positions.get(dates[i-1]);
-    const move=i>=6?(market[dates[i-1]].close/market[dates[i-6]].close-1)*100:null;
-    const stage=move===null?'待核':move<=-1?stages[0]:move>=1?stages[2]:stages[1];
+    const before=market[dates[i-1]], today=market[date];
     const buys=d.trades.filter(t=>t.side==='buy').map(t=>{
       const fills=account.records.filter(f=>f.date===date&&f.side==='buy'&&f.code===t.code);
       const asset=equity.get(dates[i-1]);
@@ -30,7 +32,10 @@
       return {...t,key:date+':'+t.code,invested,possible,theme:info?.theme,base:info?.mode==='main-rise'?'rise':'unknown'};
     });
     const sells=d.trades.filter(t=>t.side==='sell');
-    return {date,close,change,leaders,position,prev,move,stage,buys,sells,
+    return {date,close,change,leaders,position,prev,buys,sells,before,today,
+      get snapshot(){return after?today:before;},
+      get timing(){return this.snapshot?.timing||pending;},
+      get stage(){return this.timing.state;},
       delta:Number.isFinite(prev)&&Number.isFinite(position)?position-prev:null};
   });
   for(const month of [...new Set(dates.map(d=>d.slice(0,7)))].reverse())
@@ -53,7 +58,7 @@
       const sample=shown.filter(d=>d.stage===stage), known=sample.filter(d=>Number.isFinite(d.position));
       const count=fn=>sample.filter(fn).length;
       const avg=known.length?pct(known.reduce((n,d)=>n+d.position,0)/known.length):'待核';
-      const down=stage==='下降';
+      const down=stage==='偏弱';
       const purchases=sample.filter(d=>d.buys.length);
       const special=down?tests.defense:tests.attack;
       const label=down?'防御':'主升或共振';
@@ -64,55 +69,113 @@
         <p>${purchases.length} 天有买入 · 已标${label} ${count(special)} 天</p>
         <p>${label}重买 ${purchases.some(d=>d.buys.some(t=>Number.isFinite(t.invested)))?taggedHeavy+' 天':'待核'} · 角色待核 ${count(tests.review)} 天</p></div>`;
     }).join('');
-    const crossings=shown.filter(d=>d.stage==='下降'&&tests.cross(d));
+    const weak=shown.filter(d=>d.stage==='偏弱'&&Number.isFinite(d.position));
+    const crossings=weak.filter(tests.cross);
+    const unverified=shown.filter(d=>d.stage==='待核');
+    el('focus').innerHTML=`<b>${clock()}偏弱 · ${weak.length} 天有仓位记录</b>
+      <span>收盘重仓 <strong>${weak.length?weak.filter(heavy).length:'待核'}</strong></span>
+      <span>转重仓 <strong>${weak.length?crossings.length:'待核'}</strong></span>
+      <span>收盘空仓 <strong>${weak.length?weak.filter(tests.cash).length:'待核'}</strong></span>
+      <small>${short(shown[0].date)} 至 ${short(shown.at(-1).date)} · 天时待核 ${unverified.length} 天</small>`;
     const opportunities=shown.filter(d=>[stages[1],stages[2]].includes(d.stage)&&tests.sync(d));
     const links=rows=>rows.map(d=>`<button data-jump="${d.date}">${short(d.date)}</button>`).join(' ');
-    el('cross').innerHTML=`<div>下降日买入后转重仓 · ${crossings.length} 天　${links(crossings)}</div>
-      <div>横盘或上升日买到共振候选 · ${opportunities.length} 天　${links(opportunities)}</div>`;
+    el('cross').innerHTML=`<div>${clock()}偏弱，买入后转重仓 · ${crossings.length} 天　${links(crossings)}</div>
+      <div>${clock()}中等或偏强，买到共振候选 · ${opportunities.length} 天　${links(opportunities)}</div>`;
     if(!shown.some(d=>Number.isFinite(d.position))) el('cross').firstElementChild.textContent='本月仓位待核，无法统计转重仓日期。';
     if(!shown.some(d=>d.leaders.length)) el('cross').lastElementChild.textContent='本期涨停分组缺失，共振候选待核。';
   }
   function chart(){
     const width=el('chart').clientWidth;
     if(!width) return;
-    const step=(width-56)/shown.length;
-    const prices=shown.map(d=>d.close);
+    const left=width<600?45:64, right=width-10, step=(right-left)/shown.length;
+    const prices=shown.flatMap(d=>[d.close,d.today.timing.ma5,d.today.timing.ma10]).filter(Number.isFinite);
     const top=Math.ceil(Math.max(...prices)/10)*10, bottom=Math.floor(Math.min(...prices)/10)*10;
-    const x=i=>48+step*(i+.5), y=n=>14+(top-n)*112/Math.max(1,top-bottom);
-    const ticks=Math.min(shown.length,Math.max(2,Math.floor(width/92)));
+    const x=i=>left+step*(i+.5), y=n=>23+(top-n)*205/Math.max(1,top-bottom);
+    const ticks=Math.min(shown.length,Math.max(2,Math.floor(width/94)));
     const text=(x,y,value,anchor='end')=>`<text x="${x}" y="${y}" text-anchor="${anchor}">${value}</text>`;
-    const grid=(h,label)=>text(42,h+4,label)+`<path d="M48 ${h} H${width-8}" stroke="var(--edge)" stroke-dasharray="3 4"/>`;
-    scale={x,step,y};
-    el('chart').innerHTML=`<svg width="100%" height="252" aria-hidden="true">
-      ${grid(14,top)}${grid(70,(top+bottom)/2)}${grid(126,bottom)}
-      ${grid(164,'100%')}${grid(191,'50%')}${grid(218,'0%')}
-      ${shown.map((d,i)=>`<rect x="${x(i)-step/2}" y="139" width="${step+.15}" height="9" fill="${colors[d.stage]}"/>
-      ${Number.isFinite(d.position)?`<rect x="${x(i)-step*.34}" width="${step*.68}" y="${218-d.position*.54}" height="${d.position*.54}" fill="var(--brand)" opacity="${heavy(d)?.84:.32}"/>`:''}`).join('')}
-      <polyline fill="none" stroke="var(--brand)" stroke-width="2" points="${shown.map((d,i)=>x(i)+','+y(d.close)).join(' ')}"/>
-      ${Array.from({length:ticks},(_,j)=>{const i=Math.round((shown.length-1)*j/(ticks-1));return text(Math.min(width-20,x(i)),240,short(shown[i].date),'middle')}).join('')}
+    const grid=(h,label)=>text(left-7,h+5,label)+`<path d="M${left} ${h} H${right}" stroke="var(--edge)" stroke-dasharray="4 5"/>`;
+    const line=(read,color,weight)=>`<polyline fill="none" stroke="${color}" stroke-width="${weight}" stroke-linejoin="round" points="${shown.map((d,i)=>Number.isFinite(read(d))?x(i)+','+y(read(d)):'').join(' ')}"/>`;
+    scale={x,step,y,left};
+    function stripe(label,offset,read){
+      const bands=[];
+      shown.forEach((d,i)=>{
+        const [name,state]=read(d);
+        if(!bands.length||bands.at(-1).name!==name)bands.push({start:i,width:0,name,state});
+        bands.at(-1).width+=step;
+      });
+      return text(left-7,offset+18,label)+bands.map(b=>{
+        const start=left+step*b.start;
+        const title=b.width>16*b.name.length+4?b.name:b.width>18?({'上升':'升','下降':'降','震荡':'震','待核':'?','亏钱':'亏','回暖':'暖','分化':'分','承压':'压','偏强':'强','偏弱':'弱','中等':'中'})[b.name]:'';
+        return `<rect x="${start}" y="${offset}" width="${b.width}" height="25" fill="${colors[b.state]}" opacity="${offset===312?1:.82}"/>
+          ${title?text(start+b.width/2,offset+18,title,'middle').replace('<text',b.state==='待核'?'<text class="mm-missing"':'<text class="mm-band"'):''}`;
+      }).join('');
+    }
+    const trendColor={'下降':'偏弱','震荡':'中等','上升':'偏强','待核':'待核'};
+    const moodColor={'亏钱明显':'偏弱','承压':'偏弱','分化':'中等','回暖':'偏强','待核':'待核'};
+    el('chart').innerHTML=`<svg width="100%" height="525" aria-hidden="true">
+      ${shown.map((d,i)=>`<rect x="${left+i*step}" y="8" width="${step+.1}" height="237" fill="${colors[d.stage]}" opacity=".08"/>`).join('')}
+      ${stripe('波段',252,d=>[d.timing.trend,trendColor[d.timing.trend]])}
+      ${stripe('情绪',282,d=>[d.timing.mood==='亏钱明显'?'亏钱':d.timing.mood,moodColor[d.timing.mood]])}
+      ${stripe('天时',312,d=>[d.stage,d.stage])}
+      ${[0,.25,.5,.75,1].map(t=>grid(23+t*205,Math.round(top-(top-bottom)*t))).join('')}
+      ${line(d=>d.today.timing.ma10,'#9964cf',2)}
+      ${line(d=>d.today.timing.ma5,'#cf8613',2)}
+      ${line(d=>d.close,'var(--brand)',3)}
+      ${[0,50,100].map(t=>grid(487-t*1.14,t+'%')).join('')}
+      ${shown.map((d,i)=>{
+        const alert=d.stage==='偏弱'&&tests.cross(d);
+        const px=x(i), h=d.position*1.14;
+        if(!Number.isFinite(d.position))return '';
+        return `<rect x="${px-step*.34}" width="${step*.68}" y="${487-h}" height="${h}" fill="${alert?'#d97706':'var(--brand)'}" opacity="${heavy(d)?.88:.32}"/>
+          ${alert?`<path d="M${px} ${470-h}l6 6 -6 6 -6 -6Z" fill="#d97706"/>`:''}`;
+      }).join('')}
+      <path d="M${left} ${487-limit()*1.14} H${right}" stroke="var(--muted)" stroke-dasharray="5 4"/>
+      ${Array.from({length:ticks},(_,j)=>{const i=Math.round((shown.length-1)*j/Math.max(1,ticks-1));return text(Math.min(width-28,x(i)),512,short(shown[i].date),'middle')}).join('')}
       <g id="mm-mark"></g></svg>`;
     select(active);
   }
   function select(i){
     active=Math.max(0,Math.min(i,shown.length-1));
     const d=shown[active], x=scale.x(active), y=scale.y(d.close);
-    el('mark').innerHTML=`<path d="M${x} 4V220" stroke="var(--muted)" stroke-dasharray="4 3"/><circle cx="${x}" cy="${y}" r="4.5" fill="var(--brand)" stroke="var(--paper)" stroke-width="2"/>`;
+    const tag=Math.min(x,el('chart').clientWidth-28);
+    el('mark').innerHTML=`<path d="M${x} 4V487" stroke="var(--ink)" stroke-dasharray="4 3"/><circle cx="${x}" cy="${y}" r="5" fill="var(--brand)" stroke="var(--paper)" stroke-width="2"/>
+      <rect x="${tag-26}" y="495" width="52" height="26" rx="4" fill="var(--ink)"/>
+      <text x="${tag}" y="513" text-anchor="middle">${short(d.date)}</text>`;
+    for (const label of el('chart').querySelectorAll('svg > text[y="512"]'))
+      label.style.visibility=Math.abs(Number(label.getAttribute('x'))-tag)<49?'hidden':'';
     el('chart').setAttribute('aria-valuenow',active+1);
     el('chart').setAttribute('aria-valuemax',shown.length);
-    el('chart').setAttribute('aria-valuetext',d.date+' '+d.stage+' 沪指 '+d.close+' 仓位 '+pct(d.position));
+    el('chart').setAttribute('aria-valuetext',d.date+' '+clock()+d.stage+' 沪指 '+d.close+' 仓位 '+pct(d.position));
     const change=d.delta==null?'':`（${d.delta>0?'+':''}${d.delta.toFixed(1)} 个百分点）`;
-    el('readout').innerHTML=`<div class="ui-row"><b>${d.date} · ${d.stage}</b><span>盘前五日 ${pct(d.move,true)}</span>
+    const snapshot=(r,label,selected)=>{
+      const t=r?.timing||pending;
+      return `<div class="mm-snapshot ${selected?'chosen':''}" style="--signal:${colors[t.state]}">
+        <b>${label} · ${t.state}</b>　沪指${t.trend} · ${t.rebound?'强修复':t.reason}
+        <p>情绪${t.mood}　${t.signals.join(' / ')}</p>
+        <small>涨 / 跌 ${r?.rising??'缺'} / ${r?.falling??'缺'}　跌停 ${r?.limitDown??'缺'}　连板表现 ${pct(r?.premium,true)}</small>
+      </div>`;
+    };
+    el('readout').innerHTML=`<div class="ui-row">
+      <input type="date" aria-label="查看交易日期" id="mm-date" min="${shown[0].date}" max="${shown.at(-1).date}" value="${d.date}">
       <span>沪指 ${d.close.toFixed(2)} <b class="${d.change>0?'gain':d.change<0?'loss':''}">${pct(d.change,true)}</b></span>
-      <span>仓位 ${pct(d.position)}${change}</span><button data-date="${d.date}">查看交割 ↗</button></div>
+      <span>仓位 <b>${pct(d.position)}</b>${change}</span><button data-date="${d.date}">查看交割 ↗</button></div>
+      <div class="mm-both">${snapshot(d.before,'盘前',!after)}${snapshot(d.today,'收盘',after)}</div>
       <p>买入：${d.buys.map(t=>esc(t.name)+'（'+roles[role(t)]+' · 投入 '+pct(t.invested)+(t.possible?' · 共振候选':'')+'）').join('、')||'无'}　卖出：${d.sells.map(t=>esc(t.name)).join('、')||'无'}</p>
       <p>盘后涨停分组：${d.leaders.map(([name,n])=>esc(name)+' '+n+' 家').join(' · ')||'待核'}　${tests.in(d)?'有买入，仓位上升':tests.out(d)?'有卖出，仓位下降':''}${heavy(d)?' · 收盘重仓':''}</p>`;
   }
+  el('readout').onchange=e=>{
+    const index=shown.findIndex(d=>d.date===e.target.value);
+    if(index>=0)select(index);
+    else {e.target.setCustomValidity('当前区间无该日记录');e.target.reportValidity();}
+  };
+  el('readout').oninput=e=>e.target.setCustomValidity('');
   function table(){
     const phase=el('stage').value, fn=tests[el('filter').value];
-    const rows=shown.filter(d=>(!phase||phase===d.stage)&&(!fn||fn(d))).reverse();
+    const trend=el('trend').value;
+    const rows=shown.filter(d=>(!trend||trend===d.timing.trend)&&(!phase||phase===d.stage)&&(!fn||fn(d))).reverse();
     el('count').textContent=rows.length+' 个交易日';
-    el('table').innerHTML=rows.length?`<table><thead><tr><th>日期 / 盘前波段</th><th>沪指 / 涨跌</th><th>收盘仓位 / 变动</th><th>买入 · 投入占比 / 角色</th><th>卖出</th><th>涨停分组前二</th></tr></thead>
-      <tbody>${rows.map(d=>`<tr><td><button data-date="${d.date}">${short(d.date)} ↗</button><br>${d.stage} ${pct(d.move,true)}</td>
+    el('table').innerHTML=rows.length?`<table><thead><tr><th>日期 / ${clock()}天时</th><th>沪指 / 涨跌</th><th>收盘仓位 / 变动</th><th>买入 · 投入占比 / 角色</th><th>卖出</th><th>涨停分组前二</th></tr></thead>
+      <tbody>${rows.map(d=>`<tr><td><button data-date="${d.date}">${short(d.date)} ↗</button><br>${d.stage} · ${d.timing.trend} / ${d.timing.mood}</td>
         <td>${d.close.toFixed(2)}<br>${pct(d.change,true)}</td>
         <td>${pct(d.position)}<br>${d.delta==null?'待核':(d.delta>0?'+':'')+d.delta.toFixed(1)+' 个百分点'}</td>
         <td>${d.buys.map(t=>`<div class="mm-fill"><span>${esc(t.name)} ${big(t)?'<b>'+pct(t.invested)+'</b>':pct(t.invested)}${t.theme?'<br>'+esc(t.theme):''}${t.possible?' · 共振候选':''}</span>
@@ -121,13 +184,20 @@
   }
   function refresh(){
     const range=el('range').value;
-    shown=days.filter(d=>range==='all'||(range==='positions'?Number.isFinite(d.position):d.date.startsWith(range)));
+    shown=Number(range)>0?days.slice(-Number(range)):
+      days.filter(d=>range==='all'||(range==='positions'?Number.isFinite(d.position):d.date.startsWith(range)));
     active=shown.length-1;
     summary();chart();table();
   }
   el('range').onchange=refresh;
   el('limit').onchange=()=>{summary();chart();table();};
-  el('stage').onchange=el('filter').onchange=table;
+  el('stage').onchange=el('trend').onchange=el('filter').onchange=table;
+  el('clock').onclick=e=>{
+    if(!e.target.dataset.clock)return;
+    after=e.target.dataset.clock==='after';
+    for(const b of el('clock').children)b.setAttribute('aria-pressed',String(b===e.target));
+    summary();chart();table();
+  };
   el('table').onchange=e=>{
     const {key}=e.target.dataset;
     if(!key) return;
@@ -136,7 +206,10 @@
     catch { el('note').textContent='无法写入浏览器，标注仅在本次打开期间有效。'; }
     summary();table();select(active);
   };
-  const pick=e=>select(Math.floor((e.clientX-el('chart').getBoundingClientRect().left-48)/scale.step));
+  const pick=e=>{
+    const index=Math.floor((e.clientX-el('chart').getBoundingClientRect().left-scale.left)/scale.step);
+    if(index!==active)select(index);
+  };
   el('chart').onclick=pick;
   el('chart').onpointermove=e=>{if(e.pointerType==='mouse')pick(e);};
   el('chart').onkeydown=e=>{
@@ -155,7 +228,7 @@
   refresh();
   new ResizeObserver(chart).observe(el('chart'));
   function linkedMap(){
-    if(location.hash==='#market-map') document.getElementById('market-map').scrollIntoView({behavior:'instant'});
+    if(location.hash==='#market-map') requestAnimationFrame(()=>requestAnimationFrame(()=>document.getElementById('market-map').scrollIntoView({behavior:'instant'})));
   }
   window.addEventListener('load',linkedMap,{once:true});
 })();
